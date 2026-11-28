@@ -6,12 +6,12 @@
 <title>帕梅拉斯 vs 基多体大 · 解放者杯 - Matlas</title>
 <meta name="description" content="2026-09-09 解放者杯 周三013 帕梅拉斯 对阵 基多体大 的赛前量化数据与结论">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/matches/2026-09-09-013.html">
-<link rel="stylesheet" href="../assets/style.css?v=1795886446">
+<link rel="stylesheet" href="../assets/style.css?v=1795887387">
 <meta property="og:type" content="article">
 <meta property="og:title" content="帕梅拉斯 vs 基多体大 · 解放者杯 - Matlas">
 <meta property="og:description" content="2026-09-09 解放者杯 周三013 帕梅拉斯 对阵 基多体大 的赛前量化数据与结论">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-09-09-013.html","url":"https://jinbigbig.github.io/matlas/matches/2026-09-09-013.html","headline":"帕梅拉斯 vs 基多体大 · 解放者杯","description":"2026-09-09 解放者杯 周三013 帕梅拉斯 对阵 基多体大 的赛前量化数据与结论","datePublished":"2026-11-29T01:20:46","dateModified":"2026-11-29T01:20:46","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-09-09-013.html","url":"https://jinbigbig.github.io/matlas/matches/2026-09-09-013.html","headline":"帕梅拉斯 vs 基多体大 · 解放者杯","description":"2026-09-09 解放者杯 周三013 帕梅拉斯 对阵 基多体大 的赛前量化数据与结论","datePublished":"2026-11-29T01:36:27","dateModified":"2026-11-29T01:36:27","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"帕梅拉斯 vs 基多体大","startDate":"","location":{"@type":"Place","name":"—"},"competition":"解放者杯","homeTeam":{"@type":"SportsTeam","name":"帕梅拉斯"},"awayTeam":{"@type":"SportsTeam","name":"基多体大"}}</script>
 </head>
 <body>
@@ -301,6 +301,46 @@ window.LIVE_MODE = "remote";
           st.className = "prediction-stamp " + (hit ? "stamp-red" : "stamp-black");
           st.textContent = hit ? "✔" : "✘";
           st.hidden = false;
+        }
+      }
+      // 逐项标记：比分一到就按实际赛果现算四个维度，不等 days 存档回填。
+      if (m.status === "已结束" && m.score) {
+        var g = String(m.score).match(/(\d+)\s*[-:：]\s*(\d+)/);
+        if (g) {
+          var gh = Number(g[1]), ga = Number(g[2]);
+          var side = function (a, b) { return a > b ? "主" : (a < b ? "客" : "平"); };
+          var fullSide = side(gh, ga);
+          var hg = String(m.half || "").match(/(\d+)\s*[-:：]\s*(\d+)/);
+          var kinds = ["方向", "比分", "进球", "半全场"];
+          [].slice.call(c.querySelectorAll(".mc-tags .mc-tag")).forEach(function (t) {
+            var kind = t.getAttribute("title") || "";
+            if (kinds.indexOf(kind) < 0) return;
+            var label = "";
+            [].slice.call(t.childNodes).forEach(function (n) {
+              if (n.nodeType === 3) label += n.nodeValue;
+            });
+            label = label.trim();
+            if (!label) return;
+            var ok = null;
+            if (kind === "方向") {
+              ok = ({ "主胜": "主", "平": "平", "客胜": "客" })[label] === fullSide;
+            } else if (kind === "比分") {
+              ok = label.replace(/\s/g, "").replace(/:/g, "-") === gh + "-" + ga;
+            } else if (kind === "进球") {
+              ok = label.replace(/\s/g, "") === (gh + ga) + "球";
+            } else if (hg) {
+              var w = label.split("/");
+              ok = w.length === 2 && w[0].trim() === side(Number(hg[1]), Number(hg[2])) && w[1].trim() === fullSide;
+            }
+            if (ok === null) return;
+            t.className = "mc-tag " + (ok ? "hit" : "miss");
+            var old = t.querySelector(".tag-state");
+            if (old) t.removeChild(old);
+            var sp = document.createElement("span");
+            sp.className = "tag-state";
+            sp.innerHTML = ok ? "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>" : "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18M6 6l12 12\"></path></svg>";
+            t.appendChild(sp);
+          });
         }
       }
     }
