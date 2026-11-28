@@ -1890,6 +1890,46 @@ window.LIVE_MODE = "remote";
           st.hidden = false;
         }
       }
+      // 逐项标记：比分一到就按实际赛果现算四个维度，不等 days 存档回填。
+      if (m.status === "已结束" && m.score) {
+        var g = String(m.score).match(/(\\d+)\\s*[-:：]\\s*(\\d+)/);
+        if (g) {
+          var gh = Number(g[1]), ga = Number(g[2]);
+          var side = function (a, b) { return a > b ? "主" : (a < b ? "客" : "平"); };
+          var fullSide = side(gh, ga);
+          var hg = String(m.half || "").match(/(\\d+)\\s*[-:：]\\s*(\\d+)/);
+          var kinds = ["方向", "比分", "进球", "半全场"];
+          [].slice.call(c.querySelectorAll(".mc-tags .mc-tag")).forEach(function (t) {
+            var kind = t.getAttribute("title") || "";
+            if (kinds.indexOf(kind) < 0) return;
+            var label = "";
+            [].slice.call(t.childNodes).forEach(function (n) {
+              if (n.nodeType === 3) label += n.nodeValue;
+            });
+            label = label.trim();
+            if (!label) return;
+            var ok = null;
+            if (kind === "方向") {
+              ok = ({ "主胜": "主", "平": "平", "客胜": "客" })[label] === fullSide;
+            } else if (kind === "比分") {
+              ok = label.replace(/\\s/g, "").replace(/:/g, "-") === gh + "-" + ga;
+            } else if (kind === "进球") {
+              ok = label.replace(/\\s/g, "") === (gh + ga) + "球";
+            } else if (hg) {
+              var w = label.split("/");
+              ok = w.length === 2 && w[0].trim() === side(Number(hg[1]), Number(hg[2])) && w[1].trim() === fullSide;
+            }
+            if (ok === null) return;
+            t.className = "mc-tag " + (ok ? "hit" : "miss");
+            var old = t.querySelector(".tag-state");
+            if (old) t.removeChild(old);
+            var sp = document.createElement("span");
+            sp.className = "tag-state";
+            sp.innerHTML = ok ? __ICON_CHECK__ : __ICON_CROSS__;
+            t.appendChild(sp);
+          });
+        }
+      }
     }
     function pollCards() {
       Object.keys(cardDates).forEach(function (d) {
@@ -2133,7 +2173,7 @@ document.addEventListener("change", function (e) {{
 aiSyncArrows();
 </script>
 <script>
-{_LIVE_JS.replace("__SITE_ROOT__", pre)}</script>
+{_LIVE_JS.replace("__SITE_ROOT__", pre).replace("__ICON_CHECK__", json.dumps(ICON_CHECK)).replace("__ICON_CROSS__", json.dumps(ICON_CROSS))}</script>
 </body>
 </html>
 """
