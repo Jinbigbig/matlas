@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>黑山 vs 拉脱维亚 · 欧国联 - Matlas</title>
 <meta name="description" content="2026-11-12 欧国联 周四004 黑山 对阵 拉脱维亚 的赛前量化数据与结论">
-<link rel="canonical" href="https://www.matlas.top/matches/2026-11-12-004.html">
-<link rel="stylesheet" href="../assets/style.css?v=1795936275">
+<link rel="canonical" href="https://jinbigbig.github.io/matlas/matches/2026-11-12-004.html">
+<link rel="stylesheet" href="../assets/style.css?v=1795936612">
 <meta property="og:type" content="article">
 <meta property="og:title" content="黑山 vs 拉脱维亚 · 欧国联 - Matlas">
 <meta property="og:description" content="2026-11-12 欧国联 周四004 黑山 对阵 拉脱维亚 的赛前量化数据与结论">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://www.matlas.top/matches/2026-11-12-004.html","url":"https://www.matlas.top/matches/2026-11-12-004.html","headline":"黑山 vs 拉脱维亚 · 欧国联","description":"2026-11-12 欧国联 周四004 黑山 对阵 拉脱维亚 的赛前量化数据与结论","datePublished":"2026-11-29T15:11:16","dateModified":"2026-11-29T15:11:16","author":{"@type":"Organization","name":"Matlas","url":"https://www.matlas.top"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://www.matlas.top"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-11-12-004.html","url":"https://jinbigbig.github.io/matlas/matches/2026-11-12-004.html","headline":"黑山 vs 拉脱维亚 · 欧国联","description":"2026-11-12 欧国联 周四004 黑山 对阵 拉脱维亚 的赛前量化数据与结论","datePublished":"2026-11-29T15:16:52","dateModified":"2026-11-29T15:16:52","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"黑山 vs 拉脱维亚","startDate":"","location":{"@type":"Place","name":"—"},"competition":"欧国联","homeTeam":{"@type":"SportsTeam","name":"黑山"},"awayTeam":{"@type":"SportsTeam","name":"拉脱维亚"}}</script>
 </head>
 <body>
@@ -145,8 +145,8 @@ window.LIVE_MODE = "remote";
   function ghUrl(date, light) {
     return GH + "/data/live/" + (light ? "light-" : "") + date + ".json?v=" + stamp();
   }
-  // 实时请求：8 秒超时 + 全局并发上限 9（三源×多天）+ 页面隐藏时静默跳过。
-  // 慢链路下若无超时，挂起的请求会占满浏览器对同域的连接，导致点击后整页长时间转圈。
+  // 实时请求：20 秒超时 + 全局并发上限 9（三源×多天）+ 页面隐藏时静默跳过。
+  // 2026-11-29 实测 CF /api/live 在慢链路上要 13 秒才返回，原 8 秒会把有效数据全部取消。
   var _pending = 0, _PMAX = 9, _fail = 0;
   function getJson(u) {
     if (document.hidden || _pending >= _PMAX) return Promise.resolve(null);
@@ -154,7 +154,7 @@ window.LIVE_MODE = "remote";
     var ctl = window.AbortController ? new AbortController() : null;
     var opt = { cache: "no-store" };
     if (ctl) opt.signal = ctl.signal;
-    var timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 8000) : null;
+    var timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 20000) : null;
     function done() {
       if (timer) clearTimeout(timer);
       timer = null;
