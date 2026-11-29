@@ -252,34 +252,54 @@ def _cn_mood(text: str) -> str:
     return s.strip()
 
 
+def _7m_articles(html: str) -> list[tuple[str, str]]:
+    """7M 联赛页每篇新闻一个 <li>：标题 .nnnb，正文 .nnnc。
+
+    源站已不再输出 Tags 分隔符，按 HTML 结构分篇才能避免整页混成一篇。
+    """
+    out: list[tuple[str, str]] = []
+    for li in re.findall(r'<li[^>]*>(.*?)</li>', html, flags=re.S):
+        mt = re.search(r'class="nnnb"[^>]*>(.*?)</span>', li, flags=re.S)
+        mb = re.search(r'class="nnnc"[^>]*>(.*?)</p>', li, flags=re.S)
+        if not (mt and mb):
+            continue
+        title, body = _plain(mt.group(1)), _plain(mb.group(1))
+        if title and body:
+            out.append((title, body))
+    return out
+
+
+def _names_of(cn: str) -> list[str]:
+    """同一队的港译别名 + 竞彩名，7M 正文里两种写法都会出现。"""
+    return [hk for hk, c in HK2CN.items() if c == cn] + [cn]
+
+
+def _has_team(text: str, cn: str) -> bool:
+    return any(n in text for n in _names_of(cn))
+
+
 def fetch_7m(league: str, lid: int, matches: list, verbose=False):
     """7M 联赛页 -> ({队名: 伤停}, {编号: {title, text}})。"""
     url = f'https://news.7m.com.cn/matches/{lid}/index.shtml'
-    text = _plain(_get(url))
-    if '軍情' not in text and '军情' not in text:
+    articles = _7m_articles(_get(url))
+    if not any(('軍情' in b or '军情' in b) for _, b in articles):
         if verbose:
             print(f'  [7M] {league}: 无军情段')
         return {}, {}
 
-    # 按 Tags 切文章（Tags 在文末，故 chunk i 是第 i 篇正文）
-    chunks = re.split(r'Tags[：:]', text)
     teams_out: dict[str, dict] = {}
     moods: dict[str, dict] = {}
     for num, home, away in matches:
-        hk_h = next((h for h, c in HK2CN.items() if c == home), None)
-        hk_a = next((h for h, c in HK2CN.items() if c == away), None)
-        if not hk_h or not hk_a:
-            continue
-        for ch in chunks:
-            if hk_h not in ch or hk_a not in ch:
+        best = None
+        for title, raw in articles:
+            if '軍情' not in raw and '军情' not in raw:
                 continue
-            if '軍情' not in ch and '军情' not in ch:
+            if not (_has_team(title + ' ' + raw, home) and _has_team(title + ' ' + raw, away)):
                 continue
-            # 军情段：从「軍情」到「近況」/「近况」
-            i = ch.find('軍情')
+            i = raw.find('軍情')
             if i < 0:
-                i = ch.find('军情')
-            body = ch[i:]
+                i = raw.find('军情')
+            body = raw[i:]
             for end_key in ('近況', '近况', 'Tags'):
                 j = body.find(end_key)
                 if j > 0:
@@ -288,30 +308,37 @@ def fetch_7m(league: str, lid: int, matches: list, verbose=False):
             body = body.strip()
             if len(body) < 8:
                 continue
-            # 标题：军情前一串文字的最后一段
-            head = ch[:i].strip()
-            title = head.split(' ')[-1] if head else ''
-            moods[num] = {'title': _cn_mood(title)[:40], 'text': _cn_mood(body)[:1200]}
-            # 结构化：按两队港译名切段（队名须紧邻字段标记，避免命中正文叙述里的队名）
-            _MARK = r'(?:停賽：|上陣成疑：|受傷／缺陣：|受傷：|缺陣：)'
-            for hk, cn in ((hk_h, home), (hk_a, away)):
-                m = re.search(re.escape(hk) + _MARK, body)
-                if not m:
+            # 标题命两队名优先，其次正文更完整的一篇
+            score = (sum(_has_team(title, t) for t in (home, away)), len(body))
+            if best is None or score > best[0]:
+                best = (score, title, body)
+        if not best:
+            continue
+        _, title, body = best
+        moods[num] = {'title': _cn_mood(title)[:40], 'text': _cn_mood(body)[:1200]}
+        # 结构化：按两队名切段（名字须紧邻字段标记，避免命中正文叙述里的队名）
+        _MARK = r'(?:停賽：|上陣成疑：|受傷／缺陣：|受傷：|缺陣：)'
+        for cn in (home, away):
+            pos = None
+            for nm in _names_of(cn):
+                m = re.search(re.escape(nm) + _MARK, body)
+                if m and (pos is None or m.start() < pos):
+                    pos = m.start()
+            if pos is None:
+                continue
+            end = len(body)
+            for cn2 in (home, away):
+                if cn2 == cn:
                     continue
-                pos = m.start()
-                nxt = len(body)
-                for hk2 in (hk_h, hk_a):
-                    if hk2 == hk:
-                        continue
-                    m2 = re.search(re.escape(hk2) + _MARK, body[pos + len(hk):])
+                for nm2 in _names_of(cn2):
+                    m2 = re.search(re.escape(nm2) + _MARK, body[pos:])
                     if m2:
-                        nxt = min(nxt, pos + len(hk) + m2.start())
-                got = _seg_fields(body[pos:nxt])
-                if any(got.values()):
-                    teams_out[cn] = got
-            if verbose:
-                print(f'  [7M] {league} {num} {home}vs{away}: 军情 {len(moods[num]["text"])} 字')
-            break
+                        end = min(end, pos + m2.start())
+            got = _seg_fields(body[pos:end])
+            if any(got.values()):
+                teams_out[cn] = got
+        if verbose:
+            print(f'  [7M] {league} {num} {home}vs{away}: 军情 {len(moods[num]["text"])} 字')
     return teams_out, moods
 
 

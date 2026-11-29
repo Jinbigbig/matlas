@@ -486,6 +486,14 @@ def _clean_intel(arts: list) -> list:
     """整理赛前情报：按关键影响因素分层排序，只留有正文的条目。"""
     if not arts:
         return []
+    # 上游情报稿偶有繁体，先归一再分层，避免「傷」等关键词失配、页面残留繁体字
+    arts = [
+        dict(a,
+             title=to_simplified(str(a.get("title") or "")),
+             text=to_simplified(str(a.get("text") or "")),
+             source=to_simplified(str(a.get("source") or "直播吧")))
+        for a in arts
+    ]
     # 影响本场的关键度分层：伤停 > 首发/轮换 > 告别战/换帅 > 战意/走势 > 历史交锋
     TIERS = (
         ("伤", "缺阵", "停赛", "存疑", "伤退", "受伤", "病", "缺席", "无缘"),
