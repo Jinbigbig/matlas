@@ -636,10 +636,10 @@ body:has(#at-tm:checked) .arch-count .ac-tm { display: inline; }
 .stats-range { margin-left: 8px; font-size: 12px; font-weight: 400; color: #6b7280; }
 .stats-box .history-table { margin-top: 8px; }
 /* 球队排名表：序号列收窄、球队列放宽，减少球队名左侧留白 */
-.rank-team-table th:nth-child(1), .rank-team-table td:nth-child(1) { width: 10%; }
-.rank-team-table th:nth-child(2), .rank-team-table td:nth-child(2) { width: 46%; }
-.rank-team-table th:nth-child(3), .rank-team-table td:nth-child(3) { width: 18%; text-align: center; }
-.rank-team-table th:nth-child(4), .rank-team-table td:nth-child(4) { width: 26%; text-align: center; }
+.rank-team-table th:nth-child(1), .rank-team-table td:nth-child(1) { width: 8%; }
+.rank-team-table th:nth-child(2), .rank-team-table td:nth-child(2) { width: 30%; }
+.rank-team-table th:nth-child(3), .rank-team-table td:nth-child(3) { width: 28%; text-align: center; }
+.rank-team-table th:nth-child(4), .rank-team-table td:nth-child(4) { width: 34%; text-align: center; }
 .rank-team-table td:nth-child(2) { padding-left: 0; }
 .rank-team-table .rank-name { width: auto; max-width: 100%; }
 .lg-rank-table th:nth-child(1), .lg-rank-table td:nth-child(1) { width: 26%; }
