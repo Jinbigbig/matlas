@@ -6,7 +6,7 @@
 <title>赔率 - Matlas</title>
 <meta name="description" content="竞彩全玩法赔率快照：胜平负、让球、比分、总进球、半全场，完赛对照高亮">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/odds.html">
-<link rel="stylesheet" href="assets/style.css?v=1796007797">
+<link rel="stylesheet" href="assets/style.css?v=1796009333">
 <meta property="og:type" content="article">
 <meta property="og:title" content="赔率 - Matlas">
 <meta property="og:description" content="竞彩全玩法赔率快照：胜平负、让球、比分、总进球、半全场，完赛对照高亮">
@@ -67,7 +67,7 @@
       return;
     }
     var html = "";
-    rows.forEach(function (r) {
+    rows.forEach(function (r, i) {
       var of = r.of, done = r.gh !== null && r.gh !== undefined;
       var head = '<div class="odds-m-head">'
         + (r.c ? '<span class="odds-code">' + r.c + "</span>" : "")
@@ -82,7 +82,7 @@
       var s = pill("胜", of.spf && of.spf["胜"], w === "胜", "s-h")
         + pill("平", of.spf && of.spf["平"], w === "平", "s-d")
         + pill("负", of.spf && of.spf["负"], w === "负", "s-a");
-      html += '<section class="odds-match">' + head + sec("胜平负", s);
+      html += '<section class="odds-match" id="odds-m' + i + '">' + head + sec("胜平负", s);
       // 让球（多行；走水行不高亮）
       var rq = "";
       (of.rq || []).forEach(function (row) {
@@ -134,7 +134,12 @@
       });
       html += sec("半全场", ht) + "</section>";
     });
-    out.innerHTML = html || '<p class="sub">当日无盘口数据。</p>';
+    var nav = rows.length > 1
+      ? '<nav class="odds-nav">' + rows.map(function (r, i) {
+          return '<a href="#odds-m' + i + '">' + (r.c || i + 1) + "</a>";
+        }).join("") + "</nav>"
+      : "";
+    out.innerHTML = nav + html || '<p class="sub">当日无盘口数据。</p>';
   }
   window.renderOddsDay = render; // 日历控件 change 时由全局 JS 调用
   // 实时全玩法赔率：由全局实时脚本按 match_id 注入后重渲染当前日期
