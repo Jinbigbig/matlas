@@ -1701,6 +1701,16 @@ def compute_ranking(days: list[Day], top: int = 10) -> list[tuple[str, int, int]
     return rows[:top]
 
 
+def _months_before(date_str: str, months: int) -> str:
+    """日期字符串往前推 N 个自然月；日号超出目标月天数时取月末。"""
+    import calendar
+    y, m, d = (int(x) for x in date_str.split("-")[:3])
+    total = y * 12 + m - 1 - months
+    ny, nm0 = divmod(total, 12)
+    nm = nm0 + 1
+    return f"{ny:04d}-{nm:02d}-{min(d, calendar.monthrange(ny, nm)[1]):02d}"
+
+
 def compute_team_ranking(days: list[Day], top: int = 10) -> list[tuple[str, int, int]]:
     """球队命中榜：口径同上，但按参赛队聚合（一支队的已结算场次）。"""
     agg: dict[str, list[int]] = {}
@@ -2439,17 +2449,23 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
         + "</div>"
     )
 
-    # ---- 球队 Top 30 ----
-    top_teams = compute_team_ranking(ordered, top=30)
+    # ---- 球队 Top 30（近两个月，滚动窗口）----
+    latest_date = ordered[-1].date if ordered else ""
+    range_start = _months_before(latest_date, 2) if latest_date else ""
+    recent_days = [d for d in ordered if d.date >= range_start] if range_start else []
+    range_text = f"{range_start[5:]} ~ {latest_date[5:]}" if range_start else ""
+    top_teams = compute_team_ranking(recent_days, top=30)
     t_rows = [
         [str(i), _rank_name(name, logos.crest_url(name)), str(n),
          f'<span class="pct">{h / n * 100:.1f}%</span>']
         for i, (name, h, n) in enumerate(top_teams, 1)
     ]
     team_box = (
-        '<div class="stats-box"><h3>🛡️ 球队准确率排名 (Top 30)</h3>'
+        '<div class="stats-box"><h3>🛡️ 球队准确率排名 (Top 30 · 近两个月)'
+        + (f'<span class="stats-range">{range_text}</span>' if range_text else "")
+        + '</h3>'
         + (
-            C.table(["#", "球队", "已结算", "准确率"], t_rows, cls="history-table rank-team-table")
+            C.table(["#", "球队", "场次", "准确率"], t_rows, cls="history-table rank-team-table")
             if t_rows
             else '<p class="panel-empty">暂无已结算样本。</p>'
         )
