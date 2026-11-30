@@ -2227,7 +2227,7 @@ _IV_JS = """<script>
       if(d.dataset.ivR) d.setAttribute('r',d.dataset.ivR);
     });
     viz.querySelectorAll('.itrend-guide.on').forEach(function(g){g.classList.remove('on');});
-    viz.querySelectorAll('.hbar-row.on').forEach(function(r){r.classList.remove('on');});
+    viz.querySelectorAll('.hbar-row.on,.t-col.on').forEach(function(r){r.classList.remove('on');});
   }
   function place(ax,ay,side){
     var box=viz.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight;
@@ -2267,7 +2267,7 @@ _IV_JS = """<script>
   function hide(){if(locked)return;clearMark();tip.hidden=true;cur=null;}
   viz.addEventListener('pointermove',function(e){
     if(locked)return;
-    var el=e.target.closest?e.target.closest('.itrend-hit,.hbar-row'):null;
+    var el=e.target.closest?e.target.closest('.itrend-hit,.hbar-row,.t-col'):null;
     if(!el){hide();return;}
     if(el!==cur) show(el,e);
     else if(el.dataset.ivKind==='bar'){
@@ -2275,7 +2275,7 @@ _IV_JS = """<script>
     }
   });
   viz.addEventListener('pointerdown',function(e){
-    var el=e.target.closest?e.target.closest('.itrend-hit,.hbar-row'):null;
+    var el=e.target.closest?e.target.closest('.itrend-hit,.hbar-row,.t-col'):null;
     if(!el){if(locked){locked=false;hide();}return;}
     if(locked&&el===cur){locked=false;hide();return;}
     locked=true; show(el,e);
@@ -2337,7 +2337,9 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
             break
     trend.reverse()
     bars = "".join(
-        f'<div class="t-col"><div class="t-val pct">{a:.0f}%</div>'
+        f'<div class="t-col" data-iv-kind="bar" data-iv-label="{C.esc(lab)}"'
+        f' data-iv-val="{a:.1f}" data-iv-n="{n}" data-iv-h="{h}">'
+        f'<div class="t-val pct">{a:.0f}%</div>'
         f'<div class="t-area"><div class="t-bar" style="height:{max(a, 4):.0f}%"></div></div>'
         f'<div class="t-lbl">{C.esc(lab)}</div>'
         f'<div class="t-sub">{h}/{n}</div></div>'
@@ -2345,11 +2347,13 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
     )
     trend_box = (
         '<div class="stats-box"><h3>📈 近10个交易日准确率走势</h3>'
+        '<div class="insight-viz">'
         + (
             f'<div class="trend">{bars}</div>'
             if bars
             else '<p class="panel-empty">暂无已结算样本。</p>'
         )
+        + '<div class="iv-tip" hidden></div></div>'
     )
 
     # ---- 球队表现查询（内嵌全量球队汇总，前端过滤）----
@@ -2442,7 +2446,7 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
     league_box = (
         '<div class="stats-box"><h3>🏆 各联赛、杯赛准确率排名</h3>'
         + (
-            C.table(["赛事", "场次", "准确率", "方向", "比分", "进球", "半全场"], lg_rows, cls="history-table")
+            C.table(["赛事", "场次", "准确率", "方向", "比分", "进球", "半全场"], lg_rows, cls="history-table lg-rank-table")
             if lg_rows
             else '<p class="panel-empty">暂无已结算赛事，赛后自动回填。</p>'
         )
