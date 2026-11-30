@@ -386,7 +386,7 @@ def line_svg(
     if n < 2 or len(labels) != n:
         return ""
     dense = w >= 900
-    pad_l, pad_r, pad_t, pad_b = (38, 12, 22, 34) if dense else (38, 12, 12, 26)
+    pad_l, pad_r, pad_t, pad_b = (38, 12, 30, 34) if dense else (38, 12, 18, 26)
     fs = 10.5 if dense else 10
     has_counts = bool(counts) and len(counts) == n
 
@@ -529,9 +529,11 @@ def radar_one(
                 f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="{LINE}" stroke-width="1"/>'
             )
 
+    # 数据多边形：ratio 设下限避免个别维度趋零时形状坍成尖角
+    r_min = 0.28 if small else 0.12
     poly = " ".join(
         f"{x:.1f},{y:.1f}"
-        for x, y in (pt(i, max(0.0, min(1.0, v / max_val))) for i, v in enumerate(vals))
+        for x, y in (pt(i, max(r_min, min(1.0, v / max_val))) for i, v in enumerate(vals))
     )
     parts.append(
         f'<polygon points="{poly}" fill="{color}" fill-opacity="0.16" '

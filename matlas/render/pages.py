@@ -2505,8 +2505,7 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
         xs = [x[0] for x in day_acc]
         ys = [x[1] for x in day_acc]
         ns = [x[2] for x in day_acc]
-        kw = dict(baseline=33.3, baseline_label="随机基线 33.3",
-                  average=acc, counts=ns)
+        kw = dict(baseline=33.3, baseline_label="", average=acc, counts=ns)
         trend = (
             C.line_svg(xs, ys, w=1120, h=240, cls="itrend-desk", **kw)
             + C.line_svg(xs, ys, w=620, h=200, cls="itrend-mob", **kw)
@@ -2517,7 +2516,7 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
                 '<span><i class="lg-bar"></i>当日场次</span>'
                 '<span><i class="lg-avg"></i>整体均值 <b class="pct">'
                 f'{acc:.1f}%</b></span>'
-                '<span><i class="lg-base"></i>随机基线</span>'
+                '<span><i class="lg-base"></i>随机基线 33.3%</span>'
                 "</div>"
             )
             line_viz.append('<div class="insight-block"><h4>每日命中率走势</h4>'
@@ -2923,7 +2922,7 @@ def _ml_pending(r: dict, board: dict | None = None, date: str = "") -> str:
     """只有赛程的行：竞彩场次标待分析，其它联赛标仅赛程。"""
     jc = 1 if r.get("jc") else 0
     if jc:
-        stat = '<span class="ml-st">待分析</span>'
+        stat = '<span class="ml-st ml-cta">待分析</span>'
     else:
         s = str(r.get("st") or "").strip()
         label = s if any(w in s for w in ("延期", "取消", "完场", "完赛")) else "仅赛程"
@@ -3206,16 +3205,25 @@ def render_search(cfg: Config, days: list[Day]) -> str:
   <button class="search-btn" type="submit">搜索</button>
 </form>
 <p class="sub" id="search-meta"></p>
+<div class="search-quick" id="search-quick"></div>
 <div id="search-results" class="cards"></div>
 </div>
 <script>
 (function () {{
   var DATA = {data_js};
+  var QUICK = ["欧冠", "英超", "西甲", "意甲", "德甲", "中超", "拜仁", "皇马"];
   var q = new URLSearchParams(location.search).get("q") || "";
   document.getElementById("q").value = q;
   var box = document.getElementById("search-results");
   var meta = document.getElementById("search-meta");
-  if (!q.trim()) {{ meta.textContent = ""; return; }}
+  var quick = document.getElementById("search-quick");
+  if (!q.trim()) {{
+    quick.innerHTML = QUICK.map(function (k) {{
+      return '<a class="sq-chip" href="search.html?q=' + encodeURIComponent(k) + '">' + k + "</a>";
+    }}).join("");
+    return;
+  }}
+  quick.style.display = "none";
   var kw = q.trim().toLowerCase();
   var hits = DATA.filter(function (r) {{
     return r.some(function (v, i) {{ return i !== 5 && String(v).toLowerCase().indexOf(kw) !== -1; }});
@@ -3352,7 +3360,7 @@ def render_odds(cfg: Config, ordered: list[Day]) -> str:
       return;
     }
     var html = "";
-    rows.forEach(function (r) {
+    rows.forEach(function (r, i) {
       var of = r.of, done = r.gh !== null && r.gh !== undefined;
       var head = '<div class="odds-m-head">'
         + (r.c ? '<span class="odds-code">' + r.c + "</span>" : "")
@@ -3367,7 +3375,7 @@ def render_odds(cfg: Config, ordered: list[Day]) -> str:
       var s = pill("胜", of.spf && of.spf["胜"], w === "胜", "s-h")
         + pill("平", of.spf && of.spf["平"], w === "平", "s-d")
         + pill("负", of.spf && of.spf["负"], w === "负", "s-a");
-      html += '<section class="odds-match">' + head + sec("胜平负", s);
+      html += '<section class="odds-match" id="odds-m' + i + '">' + head + sec("胜平负", s);
       // 让球（多行；走水行不高亮）
       var rq = "";
       (of.rq || []).forEach(function (row) {
@@ -3419,7 +3427,12 @@ def render_odds(cfg: Config, ordered: list[Day]) -> str:
       });
       html += sec("半全场", ht) + "</section>";
     });
-    out.innerHTML = html || '<p class="sub">当日无盘口数据。</p>';
+    var nav = rows.length > 1
+      ? '<nav class="odds-nav">' + rows.map(function (r, i) {
+          return '<a href="#odds-m' + i + '">' + (r.c || i + 1) + "</a>";
+        }).join("") + "</nav>"
+      : "";
+    out.innerHTML = nav + html || '<p class="sub">当日无盘口数据。</p>';
   }
   window.renderOddsDay = render; // 日历控件 change 时由全局 JS 调用
   // 实时全玩法赔率：由全局实时脚本按 match_id 注入后重渲染当前日期
