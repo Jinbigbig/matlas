@@ -608,6 +608,7 @@ body:has(#at-tm:checked) .arch-count .ac-tm { display: inline; }
 .stats-box { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   padding: 16px; min-width: 0; margin: 16px 0; }
 .stats-box h3 { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #111; }
+.stats-range { margin-left: 8px; font-size: 12px; font-weight: 400; color: #6b7280; }
 .stats-box .history-table { margin-top: 8px; }
 /* 球队排名表：序号列收窄、球队列放宽，减少球队名左侧留白 */
 .rank-team-table th:nth-child(1), .rank-team-table td:nth-child(1) { width: 12%; }
