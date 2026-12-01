@@ -309,6 +309,16 @@ def fetch_one(info: dict) -> dict:
     ana = ana or {}
 
     mi = cmp_data.get('matchInfo') or {}
+    # ID 错位守卫：matches_data 的 matchId 若是体彩 ID，红彩会返回别场比赛
+    # （甚至历史旧赛），空数据还算无害，错场数据会整块灌进 extras。校验队名。
+    mi_home = str((mi.get('homeMatchTeam') or {}).get('teamName') or '').strip()
+    mi_guest = str((mi.get('guestMatchTeam') or {}).get('teamName') or '').strip()
+    if mi and mi_home and mi_guest:
+        sch_home, sch_away = str(info.get('home') or '').strip(), str(info.get('away') or '').strip()
+        pair_ok = lambda a, b: bool(a and b and (a in b or b in a))
+        if not ((pair_ok(sch_home, mi_home) or pair_ok(mi_home, sch_home))
+                and (pair_ok(sch_away, mi_guest) or pair_ok(mi_guest, sch_away))):
+            raise RuntimeError(f'红彩ID错位: 红彩返回 {mi_home} vs {mi_guest}')
     hid, gid = mi.get('homeId'), mi.get('guestId')
     stats = cmp_data.get('statsCompare') or {}
     style = cmp_data.get('styleCompare') or {}

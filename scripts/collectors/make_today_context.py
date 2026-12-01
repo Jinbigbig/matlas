@@ -52,7 +52,9 @@ def build(date: str | None = None) -> dict:
             "home": home,
             "away": away,
             "league": str(r.get("league") or "").strip(),
-            "matchId": str(r.get("mid") or r.get("fid") or ""),
+            # 红彩接口认球小策 fid 这套 ID；体彩 mid 仅竞彩在售行才有，
+            # 拿去查红彩会错位到别场比赛。故优先 fid，缺失才退 mid。
+            "matchId": str(r.get("fid") or r.get("mid") or ""),
             "odds": of,
         })
 
