@@ -801,13 +801,17 @@ def _charts_panel(m: Match) -> str:
     """进球威胁度走势。六维战力已并入「核心数据对比」面板，这里只留走势曲线。"""
     if not (m.momentum and len(m.momentum.labels) >= 2):
         return ""
-    args = (m.momentum.labels, m.momentum.home, m.momentum.away,
-            m.home.name, m.away.name)
-    wide = C.momentum_svg(*args, w=1000, h=230)
-    narrow = C.momentum_svg(*args, w=560, h=200)
+    mo = m.momentum
+    args = (mo.labels, mo.home, mo.away, m.home.name, m.away.name)
+    wide = C.momentum_svg(*args, w=1000, h=230,
+                          home_info=mo.home_info, away_info=mo.away_info)
+    narrow = C.momentum_svg(*args, w=560, h=200,
+                            home_info=mo.home_info, away_info=mo.away_info)
     return C.panel(
         "进球威胁度走势",
-        f'<div class="chart-wide">{wide}</div><div class="chart-narrow">{narrow}</div>',
+        '<div class="insight-viz">'
+        f'<div class="chart-wide">{wide}</div><div class="chart-narrow">{narrow}</div>'
+        '<div class="iv-tip" hidden></div></div>',
     )
 
 
@@ -1456,7 +1460,7 @@ def render_match(cfg: Config, m: Match) -> str:
         cfg,
         title=title,
         description=desc,
-        body="".join(body_parts),
+        body="".join(body_parts) + _IV_JS,   # 趋势点悬浮提示（无容器时空转）
         canonical=url,
         jsonld=jsonld,
         depth=1,
@@ -2190,7 +2194,7 @@ _IV_JS = """<script>
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function clearMark(){
-    viz.querySelectorAll('.itrend-dot.on').forEach(function(d){
+    viz.querySelectorAll('.itrend-dot.on,.mom-dot.on').forEach(function(d){
       d.classList.remove('on');
       if(d.dataset.ivR) d.setAttribute('r',d.dataset.ivR);
     });
@@ -2210,18 +2214,22 @@ _IV_JS = """<script>
   }
   function show(el,ev){
     var d=el.dataset, side=d.ivKind==='bar'?'bar':'line'; clearMark();
-    var html='<div class="iv-t'+(side==='bar'?' horiz':'')+'"><b>'+esc(d.ivLabel)+'</b>'
-      +'<span>命中率 <b class="pct">'+esc(d.ivVal)+'%</b></span>'
-      +'<span>样本 '+esc(d.ivN)+' 场</span>';
-    if(d.ivH) html+='<span>命中约 '+esc(d.ivH)+' 场</span>';
-    tip.innerHTML=html+'</div>'; tip.hidden=false;
+    if(d.ivHtml){ tip.innerHTML=d.ivHtml; }
+    else{
+      var html='<div class="iv-t'+(side==='bar'?' horiz':'')+'"><b>'+esc(d.ivLabel)+'</b>'
+        +'<span>命中率 <b class="pct">'+esc(d.ivVal)+'%</b></span>'
+        +'<span>样本 '+esc(d.ivN)+' 场</span>';
+      if(d.ivH) html+='<span>命中约 '+esc(d.ivH)+' 场</span>';
+      tip.innerHTML=html+'</div>';
+    }
+    tip.hidden=false;
     var ax,ay,r=el.getBoundingClientRect();
     if(d.ivKind==='bar'){
       el.classList.add('on');
       ax=(ev&&ev.clientX)||(r.left+r.width/2); ay=r.top;
     }else{
       var svg=el.ownerSVGElement;
-      var dot=svg.querySelectorAll('.itrend-dot')[Number(d.ivI)];
+      var dot=svg.querySelectorAll('.itrend-dot,.mom-dot')[Number(d.ivI)];
       if(dot){
         dot.dataset.ivR=dot.getAttribute('r');
         dot.setAttribute('r','5'); dot.classList.add('on');
@@ -2235,7 +2243,7 @@ _IV_JS = """<script>
   function hide(){if(locked)return;clearMark();tip.hidden=true;cur=null;}
   viz.addEventListener('pointermove',function(e){
     if(locked)return;
-    var el=e.target.closest?e.target.closest('.itrend-hit,.hbar-row,.t-col'):null;
+    var el=e.target.closest?e.target.closest('.itrend-hit,.hbar-row,.t-col,.mom-hit'):null;
     if(!el){hide();return;}
     if(el!==cur) show(el,e);
     else if(el.dataset.ivKind==='bar'){
@@ -2243,7 +2251,7 @@ _IV_JS = """<script>
     }
   });
   viz.addEventListener('pointerdown',function(e){
-    var el=e.target.closest?e.target.closest('.itrend-hit,.hbar-row,.t-col'):null;
+    var el=e.target.closest?e.target.closest('.itrend-hit,.hbar-row,.t-col,.mom-hit'):null;
     if(!el){if(locked){locked=false;hide();}return;}
     if(locked&&el===cur){locked=false;hide();return;}
     locked=true; show(el,e);

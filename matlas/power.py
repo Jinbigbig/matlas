@@ -98,8 +98,8 @@ def compute(days: list[Day], history: list[dict] | None = None) -> int:
 
     def _record(date: str, comp: str, home: str, away: str, gf: int, ga: int,
                 ph: float | None, pa: float | None) -> None:
-        hist[home].append((date, comp, gf, ga, ph))
-        hist[away].append((date, comp, ga, gf, pa))
+        hist[home].append((date, comp, gf, ga, ph, away))
+        hist[away].append((date, comp, ga, gf, pa, home))
         th, ta = tbl[comp][home], tbl[comp][away]
         th[1] += 1
         ta[1] += 1
@@ -197,10 +197,15 @@ def compute(days: list[Day], history: list[dict] | None = None) -> int:
             hr, ar = hist.get(m.home.name, []), hist.get(m.away.name, [])
             n = min(len(hr), len(ar), MOM_N)
             if n >= 2:
+                # 每点悬浮信息：日期 主/客 vs 对手 进:失（r[5]=该场对手）
+                hinfo = [f"{r[0][5:]} 主 vs {r[5]} {r[2]}:{r[3]}" for r in hr[-n:]]
+                ainfo = [f"{r[0][5:]} 客 vs {r[5]} {r[2]}:{r[3]}" for r in ar[-n:]]
                 m.momentum = Momentum(
                     labels=[f"T-{n - i}" for i in range(n)],
                     home=[float(r[2]) for r in hr[-n:]],
                     away=[float(r[2]) for r in ar[-n:]],
+                    home_info=hinfo,
+                    away_info=ainfo,
                 )
             if m.metrics_home and m.metrics_away:
                 drawn += 1

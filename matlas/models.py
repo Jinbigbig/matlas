@@ -358,6 +358,8 @@ class Momentum:
     labels: list[str] = field(default_factory=list)
     home: list[float] = field(default_factory=list)
     away: list[float] = field(default_factory=list)
+    home_info: list[str] = field(default_factory=list)   # 主队每点：日期/主客/对手/比分
+    away_info: list[str] = field(default_factory=list)
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "Momentum":
@@ -365,6 +367,8 @@ class Momentum:
             labels=list(d.get("labels", [])),
             home=[float(x) for x in d.get("home", [])],
             away=[float(x) for x in d.get("away", [])],
+            home_info=list(d.get("home_info", [])),
+            away_info=list(d.get("away_info", [])),
         )
 
 

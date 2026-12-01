@@ -314,8 +314,14 @@ def momentum_svg(
     *,
     w: int = 560,
     h: int = 200,
+    home_info: Sequence[str] | None = None,
+    away_info: Sequence[str] | None = None,
 ) -> str:
-    """进球威胁度随时间变化。两条线用色 + 虚实 + 端点标记三重区分。"""
+    """进球威胁度随时间变化。两条线用色 + 虚实 + 端点标记三重区分。
+
+    home_info/away_info 提供每点悬浮文案（日期 主/客 vs 对手 进:失），
+    有则在每个点挂透明命中区，配合页面 _IV_JS 出悬浮提示。
+    """
     if len(labels) < 2 or len(home) != len(labels) or len(away) != len(labels):
         return ""
     # 右侧留 26：末点圆点 + 端点队名 + 最后一个时间标签都要落在画布内
@@ -336,22 +342,37 @@ def momentum_svg(
             f'font-size="10" fill="{MUTED}">{val}</text>'
         )
 
-    def line(vals: Sequence[float], color: str, dash: str, name: str) -> None:
+    def hit_html(team: str, info: str | None, i: int, lab: str) -> str:
+        if not info:
+            return ""
+        tip = (f'<div class="iv-t"><b>{esc(team)} · {esc(lab)}</b>'
+               f'<span>{esc(info)}</span></div>')
+        # 整段塞进 data-iv-html 属性：包装标签的引号也要转义（内层文本 esc 后已无裸引号）
+        tip = tip.replace('"', "&quot;")
+        return (f'<circle class="mom-hit" r="11" fill="transparent" data-iv-kind="mom" '
+                f'data-iv-i="{i}" data-iv-html="{tip}"/>')
+
+    hi = list(home_info or [])
+    ai = list(away_info or [])
+
+    def line(vals: Sequence[float], color: str, dash: str, name: str,
+             infos: Sequence[str] | None) -> None:
         pts = [xy(i, v) for i, v in enumerate(vals)]
         d = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
         parts.append(
             f'<polyline points="{d}" fill="none" stroke="{color}" stroke-width="2" '
             f'stroke-dasharray="{dash}" stroke-linejoin="round"/>'
         )
-        for x, y in pts:
-            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="#fff" stroke="{color}" stroke-width="1.6"/>')
+        for i, (x, y) in enumerate(pts):
+            parts.append(f'<circle class="mom-dot" cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="#fff" stroke="{color}" stroke-width="1.6"/>')
+            parts.append(hit_html(name, infos[i] if infos and i < len(infos) else None, i, labels[i]))
         lx, ly = pts[-1]
         parts.append(
             f'<text x="{lx - 4:.1f}" y="{ly - 8:.1f}" text-anchor="end" font-size="11" fill="{color}">{esc(name)}</text>'
         )
 
-    line(home, HOME_COLOR, "0", home_name)
-    line(away, AWAY_COLOR, "5 3", away_name)
+    line(home, HOME_COLOR, "0", home_name, hi)
+    line(away, AWAY_COLOR, "5 3", away_name, ai)
 
     for i, lab in enumerate(labels):
         x = pad_l + iw * i / (len(labels) - 1)
