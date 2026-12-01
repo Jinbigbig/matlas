@@ -18,6 +18,7 @@
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 import sys
@@ -1241,6 +1242,24 @@ def _load_odds_index() -> dict[tuple, dict]:
             idx[(date, num)] = entry
         if len(names) >= 2:
             idx[(date, names[0], names[1])] = entry
+    # 夜场跨营业日：报告快照日期=生成日，竞彩营业日=次日（夜场凌晨开球），
+    # 赔率 date_key 用营业日 → 补 ±1 天别名键，报告日与营业日两种口径都能对上。
+    # 编号含星期（周一002 只出现在周一），±1 天不会撞到另一周的同号场次。
+    def _shift(d: str, days: int) -> str:
+        try:
+            return (dt.date.fromisoformat(d) + dt.timedelta(days=days)).isoformat()
+        except ValueError:
+            return d
+
+    for key, entry in list(idx.items()):
+        if len(key) == 2:
+            date, num = key
+            for sd in (_shift(date, 1), _shift(date, -1)):
+                idx.setdefault((sd, num), entry)
+        else:
+            date, home, away = key
+            for sd in (_shift(date, 1), _shift(date, -1)):
+                idx.setdefault((sd, home, away), entry)
     return idx
 
 
