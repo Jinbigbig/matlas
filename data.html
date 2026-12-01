@@ -6,7 +6,7 @@
 <title>数据统计 - Matlas</title>
 <meta name="description" content="站点赛事统计：总场次、四维准确率、近10天走势、联赛与球队排名">
 <link rel="canonical" href="https://www.matlas.top/data.html">
-<link rel="stylesheet" href="assets/style.css?v=1796131233">
+<link rel="stylesheet" href="assets/style.css?v=1796138628">
 <meta property="og:type" content="article">
 <meta property="og:title" content="数据统计 - Matlas">
 <meta property="og:description" content="站点赛事统计：总场次、四维准确率、近10天走势、联赛与球队排名">
@@ -62,7 +62,7 @@
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function clearMark(){
-    viz.querySelectorAll('.itrend-dot.on').forEach(function(d){
+    viz.querySelectorAll('.itrend-dot.on,.mom-dot.on').forEach(function(d){
       d.classList.remove('on');
       if(d.dataset.ivR) d.setAttribute('r',d.dataset.ivR);
     });
@@ -82,18 +82,22 @@
   }
   function show(el,ev){
     var d=el.dataset, side=d.ivKind==='bar'?'bar':'line'; clearMark();
-    var html='<div class="iv-t'+(side==='bar'?' horiz':'')+'"><b>'+esc(d.ivLabel)+'</b>'
-      +'<span>命中率 <b class="pct">'+esc(d.ivVal)+'%</b></span>'
-      +'<span>样本 '+esc(d.ivN)+' 场</span>';
-    if(d.ivH) html+='<span>命中约 '+esc(d.ivH)+' 场</span>';
-    tip.innerHTML=html+'</div>'; tip.hidden=false;
+    if(d.ivHtml){ tip.innerHTML=d.ivHtml; }
+    else{
+      var html='<div class="iv-t'+(side==='bar'?' horiz':'')+'"><b>'+esc(d.ivLabel)+'</b>'
+        +'<span>命中率 <b class="pct">'+esc(d.ivVal)+'%</b></span>'
+        +'<span>样本 '+esc(d.ivN)+' 场</span>';
+      if(d.ivH) html+='<span>命中约 '+esc(d.ivH)+' 场</span>';
+      tip.innerHTML=html+'</div>';
+    }
+    tip.hidden=false;
     var ax,ay,r=el.getBoundingClientRect();
     if(d.ivKind==='bar'){
       el.classList.add('on');
       ax=(ev&&ev.clientX)||(r.left+r.width/2); ay=r.top;
     }else{
       var svg=el.ownerSVGElement;
-      var dot=svg.querySelectorAll('.itrend-dot')[Number(d.ivI)];
+      var dot=svg.querySelectorAll('.itrend-dot,.mom-dot')[Number(d.ivI)];
       if(dot){
         dot.dataset.ivR=dot.getAttribute('r');
         dot.setAttribute('r','5'); dot.classList.add('on');
@@ -107,7 +111,7 @@
   function hide(){if(locked)return;clearMark();tip.hidden=true;cur=null;}
   viz.addEventListener('pointermove',function(e){
     if(locked)return;
-    var el=e.target.closest?e.target.closest('.itrend-hit,.hbar-row,.t-col'):null;
+    var el=e.target.closest?e.target.closest('.itrend-hit,.hbar-row,.t-col,.mom-hit'):null;
     if(!el){hide();return;}
     if(el!==cur) show(el,e);
     else if(el.dataset.ivKind==='bar'){
@@ -115,7 +119,7 @@
     }
   });
   viz.addEventListener('pointerdown',function(e){
-    var el=e.target.closest?e.target.closest('.itrend-hit,.hbar-row,.t-col'):null;
+    var el=e.target.closest?e.target.closest('.itrend-hit,.hbar-row,.t-col,.mom-hit'):null;
     if(!el){if(locked){locked=false;hide();}return;}
     if(locked&&el===cur){locked=false;hide();return;}
     locked=true; show(el,e);
