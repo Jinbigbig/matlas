@@ -53,18 +53,25 @@ def _num(v) -> str:
         return ""
 
 
-def _opener():
-    """体彩接口在本机需走 WorkBuddy 本地代理（127.0.0.1:65053），
-    无代理直连返回 HTTP 567；计划任务环境不继承会话代理变量，故显式 fallback。"""
-    proxy = (os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
-             or "http://127.0.0.1:65053")
-    return urllib.request.build_opener(urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
+def _openers():
+    """依次尝试：真直连 → 系统代理（动态读取）。代理端口常变，禁写死任何端口。"""
+    ops = [urllib.request.build_opener(urllib.request.ProxyHandler({}))]
+    sys_proxies = urllib.request.getproxies()
+    if sys_proxies:
+        ops.append(urllib.request.build_opener(urllib.request.ProxyHandler(sys_proxies)))
+    return ops
 
 
 def fetch() -> str:
     req = urllib.request.Request(API, headers=HEADERS)
-    with _opener().open(req, timeout=30) as resp:
-        return resp.read().decode("utf-8")
+    last_err: Exception | None = None
+    for op in _openers():
+        try:
+            with op.open(req, timeout=30) as resp:
+                return resp.read().decode("utf-8")
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+    raise RuntimeError(f"体彩接口直连与系统代理均失败: {last_err}")
 
 
 def parse(text: str) -> dict[str, dict]:

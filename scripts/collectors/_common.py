@@ -21,22 +21,31 @@ HEADERS = {
 
 
 def _opener():
-    """体彩接口需走本地代理，计划任务环境不继承会话变量，显式 fallback。"""
-    proxy = (os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
-             or "http://127.0.0.1:65053")
-    return urllib.request.build_opener(
-        urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
+    """真直连 opener。代理端口常变（65053→54307→62072），禁写死任何端口。"""
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def _openers():
+    """依次尝试：真直连 → 系统代理（动态读取，计划任务环境也能拿到注册表配置）。"""
+    ops = [_opener()]
+    sys_proxies = urllib.request.getproxies()
+    if sys_proxies:
+        ops.append(urllib.request.build_opener(urllib.request.ProxyHandler(sys_proxies)))
+    return ops
 
 
 def fetch_odds_from_lottery():
-    """从体彩官网 API 抓取赔率 JSON 文本；失败返回空串。"""
-    try:
-        req = urllib.request.Request(API, headers=HEADERS)
-        with _opener().open(req, timeout=30) as resp:
-            return resp.read().decode("utf-8")
-    except Exception as e:  # noqa: BLE001
-        print(f"[错误] 获取体彩赔率失败: {e}")
-        return ""
+    """从体彩官网 API 抓取赔率 JSON 文本；直连与系统代理依次兜底，失败返回空串。"""
+    req = urllib.request.Request(API, headers=HEADERS)
+    last_err: Exception | None = None
+    for op in _openers():
+        try:
+            with op.open(req, timeout=30) as resp:
+                return resp.read().decode("utf-8")
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+    print(f"[错误] 获取体彩赔率失败: {last_err}")
+    return ""
 
 
 RESULT_TEAM_NAME_MAP = {
