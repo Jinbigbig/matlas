@@ -1126,7 +1126,26 @@ def _bars_block(m: Match, kind: str) -> str:
     axis = "".join(f"<span>{C.esc(label)}′</span>" for label, _, _ in bands)
     legend = (f'<p class="panel-hint"><span class="lg h"></span>{C.esc(m.home.name)}'
               f'<span class="lg a"></span>{C.esc(m.away.name)}</p>')
-    return legend + f'<div class="hc-bars">{cells}</div><div class="hc-axis">{axis}</div>'
+    # 折线对比：同一批时段占比，两队走势叠一张图（悬浮复用 _IV_JS）
+    band_html = ""
+    if n >= 2:
+        hpv = [float(b[1]) if isinstance(b[1], (int, float)) else 0.0 for b in bands]
+        apv = [float(b[2]) if isinstance(b[2], (int, float)) else 0.0 for b in bands]
+        labs = [f"{b[0]}′" for b in bands]
+        hinfo = [f"占比 {v:g}%" for v in hpv]
+        ainfo = [f"占比 {v:g}%" for v in apv]
+        wide = C.momentum_svg(labs, hpv, apv, m.home.name, m.away.name,
+                              w=1000, h=230, home_info=hinfo, away_info=ainfo,
+                              aria="各时段占比折线对比")
+        narrow = C.momentum_svg(labs, hpv, apv, m.home.name, m.away.name,
+                                w=560, h=200, home_info=hinfo, away_info=ainfo,
+                                aria="各时段占比折线对比")
+        band_html = ('<div class="insight-viz">'
+                     f'<div class="chart-wide">{wide}</div>'
+                     f'<div class="chart-narrow">{narrow}</div>'
+                     '<div class="iv-tip" hidden></div></div>')
+    return (legend + f'<div class="hc-bars">{cells}</div><div class="hc-axis">{axis}</div>'
+            + band_html)
 
 
 def _goaldist_panel(m: Match) -> str:

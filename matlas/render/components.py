@@ -316,11 +316,13 @@ def momentum_svg(
     h: int = 200,
     home_info: Sequence[str] | None = None,
     away_info: Sequence[str] | None = None,
+    aria: str = "全场进球威胁度走势",
 ) -> str:
     """进球威胁度随时间变化。两条线用色 + 虚实 + 端点标记三重区分。
 
     home_info/away_info 提供每点悬浮文案（日期 主/客 vs 对手 进:失），
     有则在每个点挂透明命中区，配合页面 _IV_JS 出悬浮提示。
+    aria 随用途变化（时段占比图复用本函数）。
     """
     if len(labels) < 2 or len(home) != len(labels) or len(away) != len(labels):
         return ""
@@ -332,7 +334,7 @@ def momentum_svg(
     def xy(i: int, v: float) -> tuple[float, float]:
         return pad_l + iw * i / (len(labels) - 1), pad_t + ih * (1 - v / top)
 
-    parts = [f'<svg class="mom" viewBox="0 0 {w} {h}" role="img" aria-label="全场进球威胁度走势">']
+    parts = [f'<svg class="mom" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(aria)}">']
     for frac in (0.0, 0.5, 1.0):
         y = pad_t + ih * frac
         parts.append(f'<line x1="{pad_l}" y1="{y:.1f}" x2="{w - pad_r}" y2="{y:.1f}" stroke="{LINE}" stroke-width="1"/>')
@@ -356,7 +358,7 @@ def momentum_svg(
     ai = list(away_info or [])
 
     def line(vals: Sequence[float], color: str, dash: str, name: str,
-             infos: Sequence[str] | None) -> None:
+             infos: Sequence[str] | None, dot_off: int) -> None:
         pts = [xy(i, v) for i, v in enumerate(vals)]
         d = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
         parts.append(
@@ -365,14 +367,16 @@ def momentum_svg(
         )
         for i, (x, y) in enumerate(pts):
             parts.append(f'<circle class="mom-dot" cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="#fff" stroke="{color}" stroke-width="1.6"/>')
-            parts.append(hit_html(name, infos[i] if infos and i < len(infos) else None, i, labels[i]))
+            # 两条线的点混排在同一 SVG：客队命中区索引要加主队点数偏移
+            parts.append(hit_html(name, infos[i] if infos and i < len(infos) else None,
+                                  i + dot_off, labels[i]))
         lx, ly = pts[-1]
         parts.append(
             f'<text x="{lx - 4:.1f}" y="{ly - 8:.1f}" text-anchor="end" font-size="11" fill="{color}">{esc(name)}</text>'
         )
 
-    line(home, HOME_COLOR, "0", home_name, hi)
-    line(away, AWAY_COLOR, "5 3", away_name, ai)
+    line(home, HOME_COLOR, "0", home_name, hi, 0)
+    line(away, AWAY_COLOR, "5 3", away_name, ai, len(home))
 
     for i, lab in enumerate(labels):
         x = pad_l + iw * i / (len(labels) - 1)
