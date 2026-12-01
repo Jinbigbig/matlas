@@ -811,37 +811,6 @@ def _charts_panel(m: Match) -> str:
     )
 
 
-def _intel_panel(m: Match) -> str:
-    """赛前情报速览：基本信息一屏看全（对齐对方单场页首个区块的框架）。"""
-    zh_conf = {"high": "高", "medium": "中", "low": "低", "none": "冷门"}.get(
-        m.confidence, "未评级"
-    )
-    dn = m.extras.get("data_n") or {}
-    rows = [
-        ["赛事", m.competition or "—", "编号", m.code or "—"],
-        ["比赛日", m.day, "开球时间", m.kickoff or "待定"],
-        ["AI 置信度", zh_conf, "结论模型", "量化推演引擎"],
-        ["数据样本", f"主 {dn.get('home', '—')} 场 / 客 {dn.get('away', '—')} 场", "", ""],
-    ]
-    # 半场胜平负概率（2026-10-22 起引擎输出 htft_half）。
-    # table 对以 '<' 开头的单元格按原文输出（内部值均为受控数字/固定枚举）。
-    hh = m.extras.get("htft_half") or {}
-    if hh:
-        rows.append([
-            "半场概率",
-            f'<b>主</b> {_pct(hh.get("home"))} / <b>平</b> {_pct(hh.get("draw"))}'
-            f' / <b>客</b> {_pct(hh.get("away"))}',
-            "半全场首选",
-            next((f'<b>{C.esc(f.label)}</b> <span class="pct">{C.pct(f.prob)}</span>'
-                  for f in m.forecasts_of("htft") if f.rank == 1), "—"),
-        ])
-    return C.panel("赛前情报速览", C.table(["项目", "内容", "项目", "内容"], rows, cls="duo"))
-
-
-def _pct(v) -> str:
-    """百分数展示（情报表用）：引擎给 39.4（百分数），无值出 —。走 pct 类红线口径。"""
-    return f'<span class="pct">{v:g}%</span>' if isinstance(v, (int, float)) else "—"
-
 
 _HC_STATS_A = (
     ("possession", "控球率", "%"),
@@ -1455,7 +1424,6 @@ def render_match(cfg: Config, m: Match) -> str:
         # L1 结论层：看好谁、有多确定
         _main_pick_block(m),    # 一句话主推（有才出现）
         C.panel("综合赛果推演", picks) if picks else "",   # 四宫格：方向/比分/进球/半全场
-        _intel_panel(m),        # 赛前情报速览：基本信息一屏
         _news_intel_panel(m),   # 赛前情报：公开新闻（标题+来源+摘要）
         # L2 基本面层：谁强谁弱
         _compare_panel(m),      # 核心数据对比（10 项场均 + 六维攻防风格雷达 + 综合总分）
