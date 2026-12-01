@@ -4,8 +4,9 @@
 """网易红彩「数据」tab 采集 → hongcai.json
 
 数据链路：
-  scripts/matches_data.json（当日竞彩场次，顶层 matchId 就是红彩 matchInfoId，
-  同一套网易编号体系，无需按队名模糊匹配）
+  scripts/matches_data.json（当日竞彩场次名单）
+  + 红彩官方赛程 getMatchSFCList/v2（自带 jcNum 竞彩编号 → matchInfoId，
+  按编号严格对应，不依赖上下文 ID）
     → /api/front/matchInfo/v5/data/compare/{id}
       统计对比 / 风格指数 / 裁判执法 / 比赛地天气 / 盘路走势 / 交锋统计 /
       进球时段分布 / 主客分项战绩
@@ -14,7 +15,7 @@
     → hongcai.json（按竞彩编号索引，matlas import 与 _gen_report 共用同一份）
 
 口径说明：
-  · matchId 与红彩 matchInfoId 同一编号体系，compare.matchInfo.jcNum（周一001）
+  · matchInfoId 只取自红彩自家赛程接口，compare.matchInfo.jcNum（周一001）
     再兜底校准一次，确保编号与场次严格对应，不靠队名猜。
   · 红彩的 winGameRate / winPlateRate / bigGameRate 是 0~1 小数，这里统一
     转成百分数（整数），下游直接展示，不必各自再乘 100。
@@ -108,6 +109,33 @@ def soft(path: str):
         return api(path), None
     except Exception as e:  # noqa: BLE001
         return None, str(e)
+
+
+SFC_LIST = '/api/web/matchInfo/getMatchSFCList/v2'
+
+
+def hc_ids() -> dict[str, dict]:
+    """红彩官方当日赛程 → {竞彩编号: {matchInfoId, home, away}}。
+
+    红彩有自己的赛程接口且自带 jcNum（竞彩编号），按编号严格对应取
+    matchInfoId——不依赖上下文侧的任何 ID 传递，杜绝 ID 空间错位。
+    """
+    try:
+        rows = api(SFC_LIST) or []
+    except Exception as e:  # noqa: BLE001
+        print(f'⚠️ 红彩赛程接口失败: {e}，退回上下文 matchId', file=sys.stderr)
+        return {}
+    out: dict[str, dict] = {}
+    for x in rows:
+        num = str(x.get('jcNum') or '').strip()
+        mid = x.get('matchInfoId')
+        if num and mid:
+            out[num] = {
+                'matchInfoId': int(mid),
+                'home': str((x.get('homeTeam') or {}).get('teamName') or ''),
+                'away': str((x.get('guestTeam') or {}).get('teamName') or ''),
+            }
+    return out
 
 
 def emb(v):
@@ -444,7 +472,21 @@ def load_schedule(day: str | None) -> list[dict]:
     if day and str(d.get('today') or '')[:10] not in ('', day):
         print(f'⚠️ {MATCHES} 的 today={d.get("today")} 与请求日期 {day} 不一致，'
               f'仍按文件内容采集', file=sys.stderr)
-    return [m for m in (d.get('matches') or []) if str(m.get('matchId') or '').isdigit()]
+    sched = [m for m in (d.get('matches') or []) if str(m.get('matchNumStr') or '').strip()]
+    # 红彩官方赛程按编号校准 matchId（红彩 matchInfoId 与任何外部 ID 空间都不同）
+    ids = hc_ids()
+    if ids:
+        hit = miss = 0
+        for m in sched:
+            num = str(m.get('matchNumStr') or '').strip()
+            row = ids.get(num)
+            if row:
+                m['matchId'] = str(row['matchInfoId'])
+                hit += 1
+            else:
+                miss += 1
+        print(f'[红彩赛程] 编号对上 {hit} 场' + (f'，{miss} 场红彩未收录' if miss else ''))
+    return sched
 
 
 def main() -> None:
