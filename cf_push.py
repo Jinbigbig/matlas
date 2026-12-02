@@ -216,10 +216,10 @@ def _day_settled(obj: dict) -> bool:
     done = 0
     for m in ms:
         s = str(m.get("status") or "")
-        if s in _NON_FINAL or m.get("minute"):
-            return False
         if s in _FINAL_DONE:
-            done += 1
+            done += 1  # 终态以 status 为准；彩源终场后 minute 仍保留 99 等值，不能据此判未结束
+        elif s in _NON_FINAL or m.get("minute"):
+            return False
     return done > 0
 
 
