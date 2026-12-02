@@ -421,7 +421,7 @@ def line_svg(
     def _y(v: float) -> float:
         return pad_t + (h - pad_t - pad_b) * (1 - max(0.0, min(100.0, v)) / 100)
 
-    parts = [f'<svg class="itrend {cls}" viewBox="0 0 {w} {h}" role="img">']
+    parts = [f'<svg class="itrend {cls}" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">']
 
     # 当日场次：底部淡柱，先看样本量再看命中率
     if has_counts:
@@ -488,8 +488,9 @@ def line_svg(
                 f'font-size="{fs + 1}" font-weight="700" fill="{color}">{values[i]:.1f}%</text>'
             )
 
-    # 横轴日期：宽屏抽稀到约 10 个，窄屏约 5 个
-    step = max(1, round(n / (9 if dense else 4)))
+    # 横轴日期：按像素密度抽稀，标签间距不小于约 80px（宽图多标、窄图少标）
+    slots = max(2, int((w - pad_l - pad_r) // 80))
+    step = max(1, round(n / slots))
     for i in sorted({*range(0, n, step), n - 1}):
         parts.append(
             f'<text x="{_x(i):.1f}" y="{h - 8}" text-anchor="middle" font-size="{fs}" '

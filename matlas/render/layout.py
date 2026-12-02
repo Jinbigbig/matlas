@@ -667,12 +667,11 @@ body:has(#at-tm:checked) .arch-count .ac-tm { display: inline; }
 .itrend-dot.on { stroke: #fff; stroke-width: 2; }
 .hbar-row.on { background: rgba(37,99,235,.06); border-radius: 6px; }
 .insight-block h4 { margin: 0 0 8px; font-size: 13px; color: var(--muted); text-align: center; font-weight: 600; }
-svg.itrend { width: 100%; height: auto; display: block; }
-svg.itrend-mob { display: none; }
-@media (max-width: 900px) {
-  svg.itrend-desk { display: none; }
-  svg.itrend-mob { display: block; }
-}
+.trend-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin; scrollbar-color: rgba(148,163,184,.5) transparent; }
+.trend-scroll::-webkit-scrollbar { height: 6px; }
+.trend-scroll::-webkit-scrollbar-thumb { background: rgba(148,163,184,.5); border-radius: 3px; }
+svg.itrend { display: block; height: auto; max-width: none; }
 .itrend-legend { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
   margin: 0 0 6px; font-size: 11.5px; color: var(--muted); }
 .itrend-legend span { display: inline-flex; align-items: center; gap: 5px; }

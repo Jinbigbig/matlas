@@ -2208,6 +2208,7 @@ def _match_jsonld(cfg: Config, m: Match, url: str, title: str, desc: str) -> lis
 _IV_JS = """<script>
 (function(){
   document.querySelectorAll('.insight-viz').forEach(function(viz){
+  viz.querySelectorAll('.trend-scroll').forEach(function(s){ s.scrollLeft = s.scrollWidth; });
   var tip=viz.querySelector('.iv-tip'); if(!tip) return;
   var locked=false, cur=null;
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
@@ -2498,16 +2499,18 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
             by_lg_acc[m.competition] = (h2 + (1 if m.result.direction_hit else 0), n2 + 1)
     lg_ok = [(k, v[0] / v[1] * 100, v[1]) for k, v in by_lg_acc.items() if v[1] >= 5]
 
-    # 折线图区块（全量）—— 洞察总结
+    # 折线图区块（全量）—— 洞察总结；横向滚动，每天固定步宽不挤压
     line_viz: list[str] = []
     if len(day_acc) >= 2:
         xs = [x[0] for x in day_acc]
         ys = [x[1] for x in day_acc]
         ns = [x[2] for x in day_acc]
         kw = dict(baseline=33.3, baseline_label="", average=acc, counts=ns)
+        wide = max(1120, len(xs) * 30)
         trend = (
-            C.line_svg(xs, ys, w=1120, h=240, cls="itrend-desk", **kw)
-            + C.line_svg(xs, ys, w=620, h=200, cls="itrend-mob", **kw)
+            '<div class="trend-scroll">'
+            + C.line_svg(xs, ys, w=wide, h=240, **kw)
+            + "</div>"
         )
         if trend:
             legend = (
