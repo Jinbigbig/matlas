@@ -104,10 +104,16 @@ CREST_EN2CN = {
     "Australia": "澳大利亚", "New Zealand": "新西兰",
 }
 
+# 赛程源与竞彩快照对同一队的写法差异（如泰超 BG 前缀），按队徽匹配前归一。
+CREST_NAME_ALIAS = {
+    "BG巴吞联": "巴吞联",
+}
+
 
 def _crest_cn(name: str) -> str:
-    """赛程源英文队名 → matlas 中文简称；已是中文或不在表内的原样返回。"""
-    return CREST_EN2CN.get(name, name)
+    """赛程源英文/异名队名 → matlas 中文简称；不在表内的原样返回。"""
+    name = CREST_EN2CN.get(name, name)
+    return CREST_NAME_ALIAS.get(name, name)
 
 
 # 联赛名归一：与 matlas 既有叫法/队徽映射（logos.LEAGUE_CREST）对齐。
