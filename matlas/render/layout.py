@@ -269,6 +269,39 @@ h1.match-teams { justify-content: center; gap: 1rem; margin: 0.5rem 0 0.25rem; }
 .of-h { font-size: 0.8rem; font-weight: 700; color: var(--gray-700); margin-bottom: 0.5rem; }
 .of-sec table { margin-top: 0.5rem; }
 
+/* ---------- 洞察页：战绩 / 异动 / 健康 ---------- */
+.ins-sec { margin: 22px 0; }
+.ins-sec h2 { font-size: 1.05rem; font-weight: 700; color: #111; margin: 0 0 8px; }
+.tbl-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--rule); }
+.tbl-wrap table { min-width: 560px; }
+.ins-sec .sub { font-size: 0.74rem; color: #6b7280; }
+.ins-sec span.up, .ins-sec b.up { color: #dc2626; }
+.ins-sec span.down { color: #059669; }
+.review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.review-link { display: block; padding: 9px 12px; background: #fff; border: 1px solid var(--rule);
+  border-radius: 8px; font-size: 0.82rem; color: #374151; text-decoration: none; }
+.review-link:hover { border-color: #93c5fd; color: var(--accent); text-decoration: none; }
+@media (max-width: 640px) { .review-grid { grid-template-columns: 1fr; } }
+/* ---------- 我的：关注球队/联赛 ---------- */
+.me-tabs { display: flex; gap: 8px; margin: 12px 0 16px; }
+.me-tab { padding: 8px 16px; border: 1px solid var(--rule); border-radius: 8px; background: #fff;
+  color: #6b7280; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+.me-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.me-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.me-chip { padding: 9px 6px; border: 1px solid var(--rule); border-radius: 8px; background: #fff;
+  color: #374151; font-size: 0.8rem; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.me-chip.on { background: #eff6ff; border-color: #93c5fd; color: var(--accent); font-weight: 700; }
+.me-match { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #fff;
+  border: 1px solid var(--rule); border-radius: 8px; text-decoration: none; color: #374151; font-size: 0.82rem; }
+.me-match:hover { border-color: #93c5fd; text-decoration: none; }
+.me-mdate { color: var(--muted); white-space: nowrap; }
+.me-mpair { flex: 1; font-weight: 600; }
+.me-mlg { color: var(--muted); white-space: nowrap; }
+.me-empty { padding: 32px; text-align: center; color: #9ca3af; background: #fff;
+  border: 1px solid var(--rule); border-radius: 10px; }
+@media (max-width: 640px) { .me-picker { grid-template-columns: repeat(3, 1fr); }
+  .me-match { flex-wrap: wrap; } .me-mlg { display: none; } }
+
 /* ---------- 表格 ---------- */
 .tw { overflow-x: auto; margin: 0.75rem 0; border-radius: 8px; border: 1px solid var(--rule); }
 /* 定宽布局：列宽按列数均分，避免内容挤在左侧、末列吞掉剩余宽度 */

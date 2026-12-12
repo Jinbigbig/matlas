@@ -3156,6 +3156,11 @@ def render_features(cfg: Config) -> str:
         (L.ICON_TREND, "赔率", "竞彩赔率快照按日浏览，完赛场次附赛果对照", "odds.html"),
         (L.ICON_CPU, "投注", "投注记录本地留存，赛果自动结算与盈亏统计", "bets.html"),
         (L.ICON_CPU, "机器可读数据", "llms.txt / dataset.json，供 LLM 与工具直接消费", "llms.txt"),
+        (L.ICON_TARGET, "战绩公示", "模型历史命中率与固定注额回报，按信心档与联赛统计", "record.html"),
+        (L.ICON_TREND, "赔率异动", "初盘至临场赔率变化与模型市场分歧排行", "alert.html"),
+        (L.ICON_ACTIVITY, "数据健康", "各数据源新鲜度、规模与完赛回填覆盖", "health.html"),
+        (L.ICON_DOC, "赛事文章", "逐场赛前前瞻与赛后复盘，可独立索引", "review/"),
+        (L.ICON_CPU, "RSS 订阅", "最近赛后复盘订阅源", "feed.xml"),
     ]
     cards = "".join(
         f'<a class="feat-item" href="{url}">'
@@ -3172,21 +3177,97 @@ def render_features(cfg: Config) -> str:
     )
 
 
-def render_me(cfg: Config) -> str:
-    """👤我的：会员中心占位。功能未上线，如实说明。"""
+def render_me(cfg: Config, teams: list[str], leagues: list[str],
+              matches: list[list]) -> str:
+    """👤我的：关注球队与联赛，本地留存，筛选我的赛事。"""
+    import json as _json
+
     base = cfg.base_url.rstrip("/")
+    data_js = _json.dumps(
+        {"teams": teams, "leagues": leagues, "matches": matches},
+        ensure_ascii=False, separators=(",", ":"),
+    )
     body = (
         f"<h1 class='page-h1'>{L.ICON_USER} 我的</h1>"
-        '<div class="me-card">'
-        f'<div class="me-avatar">{L.ICON_USER}</div>'
-        "<h2>会员中心</h2>"
-        '<p class="sub">个性化功能（订阅、收藏、推送）正在开发中，敬请期待。</p>'
+        '<div class="me-tabs">'
+        '<button class="me-tab active" data-tab="teams">球队</button>'
+        '<button class="me-tab" data-tab="leagues">联赛</button>'
+        '<button class="me-tab" data-tab="mine">我的赛事</button>'
         "</div>"
+        '<div class="me-panel" id="me-panel-teams"><div class="me-picker" id="me-teams"></div></div>'
+        '<div class="me-panel" id="me-panel-leagues" hidden><div class="me-picker" id="me-leagues"></div></div>'
+        '<div class="me-panel" id="me-panel-mine" hidden><div class="me-picker" id="me-mine"></div></div>'
+        '<script id="me-data" type="application/json">' + data_js + "</script>"
+        "<script>" + _ME_JS + "</script>"
     )
     return L.page(
-        cfg, title="我的", description="会员中心占位页：个性化功能开发中",
+        cfg, title="我的", description="关注球队与联赛，本地留存，筛选我的赛事",
         body=body, canonical=f"{base}/me.html", depth=0,
     )
+
+
+_ME_JS = r"""
+(function(){
+  var DATA = JSON.parse(document.getElementById('me-data').textContent);
+  var KEY = 'matlas_follow_v1';
+  var state;
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  state.teams = Array.isArray(state.teams) ? state.teams : [];
+  state.leagues = Array.isArray(state.leagues) ? state.leagues : [];
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function chips(el, list, kind){
+    var h = '';
+    list.forEach(function(name){
+      var on = state[kind].indexOf(name) >= 0;
+      h += '<button class="me-chip' + (on?' on':'') + '" data-kind="' + kind + '" data-name="' + esc(name) + '">' + esc(name) + '</button>';
+    });
+    el.innerHTML = h;
+  }
+  chips(document.getElementById('me-teams'), DATA.teams, 'teams');
+  chips(document.getElementById('me-leagues'), DATA.leagues, 'leagues');
+  function toggle(btn){
+    var kind = btn.getAttribute('data-kind'), name = btn.getAttribute('data-name');
+    var arr = state[kind], i = arr.indexOf(name);
+    if (i >= 0) { arr.splice(i,1); btn.classList.remove('on'); }
+    else { arr.push(name); btn.classList.add('on'); }
+    save();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.me-chip');
+    if (b) { toggle(b); if (!document.getElementById('me-panel-mine').hidden) renderMine(); return; }
+    var t = e.target.closest('.me-tab');
+    if (t) {
+      document.querySelectorAll('.me-tab').forEach(function(x){x.classList.remove('active');});
+      t.classList.add('active');
+      var k = t.getAttribute('data-tab');
+      ['teams','leagues','mine'].forEach(function(x){
+        document.getElementById('me-panel-' + x).hidden = (x !== k);
+      });
+      if (k === 'mine') renderMine();
+    }
+  });
+  function renderMine(){
+    var el = document.getElementById('me-mine');
+    if (!state.teams.length && !state.leagues.length) {
+      el.innerHTML = '<div class="me-empty">暂无关注</div>'; return;
+    }
+    var rows = DATA.matches.filter(function(m){
+      return state.teams.indexOf(m[3]) >= 0 || state.teams.indexOf(m[4]) >= 0 ||
+             state.leagues.indexOf(m[2]) >= 0;
+    }).slice(0, 120);
+    if (!rows.length) { el.innerHTML = '<div class="me-empty">暂无比赛</div>'; return; }
+    var h = '';
+    rows.forEach(function(m){
+      h += '<a class="me-match" href="matches/' + esc(m[5]) + '.html">' +
+           '<span class="me-mdate">' + esc(m[0]) + '</span>' +
+           '<span class="me-mpair">' + esc(m[3]) + ' vs ' + esc(m[4]) + '</span>' +
+           '<span class="me-mlg">' + esc(m[2]) + '</span></a>';
+    });
+    el.innerHTML = h;
+  }
+})();
+"""
 
 
 def render_search(cfg: Config, days: list[Day]) -> str:

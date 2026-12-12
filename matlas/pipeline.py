@@ -228,9 +228,33 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     L.write(cfg, "depth/index.html", P.render_depth(cfg, ordered, board))
     L.write(cfg, "matches.html", P.render_matches(cfg, ordered, fixtures, board))
     L.write(cfg, "features.html", P.render_features(cfg))
-    L.write(cfg, "me.html", P.render_me(cfg))
+    _me_teams = sorted(tm_matches.keys())
+    _me_leagues = sorted(lg_matches.keys())
+    _me_matches = [
+        [d.date, m.code or "", m.competition or "", m.home.name, m.away.name, m.match_id]
+        for d in ordered for m in d.matches
+    ]
+    L.write(cfg, "me.html", P.render_me(cfg, _me_teams, _me_leagues, _me_matches))
     L.write(cfg, "search.html", P.render_search(cfg, ordered))
-    stats["files"] += 9
+
+    # 洞察页：战绩公示 / 赔率异动 / 数据健康（全部从 days 现算）
+    from . import insights
+    from .render import insight_pages as IP
+
+    L.write(cfg, "record.html", IP.render_record(cfg, insights.track_record(ordered)))
+    L.write(cfg, "alert.html", IP.render_alert(cfg, insights.odds_alerts(ordered)))
+    L.write(cfg, "health.html", IP.render_health(cfg, insights.data_health(cfg.data_dir, ordered)))
+    stats["files"] += 12
+
+    # 赛前/赛后文章页 + RSS：每场一个可索引静态页
+    L.write(cfg, "review/index.html", IP.render_review_index(cfg, ordered))
+    L.write(cfg, "feed.xml", IP.build_feed(cfg, ordered))
+    _n_articles = 0
+    for _d in ordered:
+        for _m in _d.matches:
+            L.write(cfg, f"review/{_m.match_id}.html", IP.render_article(cfg, _m))
+            _n_articles += 1
+    stats["files"] += 2 + _n_articles
 
     # 4. 联赛 / 球队专题页（卡片上的联赛名、球队名可点跳转；数据随导入自动生长）
     for lg, ms in sorted(lg_matches.items()):
