@@ -68,8 +68,8 @@ def write_llms(cfg: Config, days: list[Day], latest: Day | None) -> Path:
 - [全部交易日索引]({_url(cfg, 'days/')})
 - 单场页面路径：`matches/<match_id>.html`
 - 每日归档路径：`days/<YYYY-MM-DD>.html`
-- [战绩公示]({_url(cfg, 'record.html')})：历史命中率与固定注额回报
-- [赔率异动]({_url(cfg, 'alert.html')})：初盘至临场变化与模型市场分歧
+- [数据统计]({_url(cfg, 'data.html')})：命中率、信心档、固定注额回报
+- [赔率]({_url(cfg, 'odds.html')})：全玩法赔率快照与模型市场分歧
 - [数据健康]({_url(cfg, 'health.html')})：数据源新鲜度与覆盖
 - [赛事文章]({_url(cfg, 'review/')})：逐场赛前前瞻与赛后复盘；文章路径 `review/<match_id>.html`
 - [RSS 订阅]({_url(cfg, 'feed.xml')})
@@ -119,7 +119,7 @@ def write_sitemaps(cfg: Config, days: list[Day]) -> tuple[Path, Path]:
 
     # 独立功能页 + 文章索引
     for path in ("data.html", "odds.html", "bets.html", "features.html", "me.html",
-                 "record.html", "alert.html", "health.html", "review/", "preview/", "depth/"):
+                 "health.html", "review/", "preview/", "depth/"):
         all_entries.append((_url(cfg, path), today))
 
     latest = max(days, key=lambda d: d.date) if days else None

@@ -237,14 +237,12 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     L.write(cfg, "me.html", P.render_me(cfg, _me_teams, _me_leagues, _me_matches))
     L.write(cfg, "search.html", P.render_search(cfg, ordered))
 
-    # 洞察页：战绩公示 / 赔率异动 / 数据健康（全部从 days 现算）
+    # 洞察页：数据健康（战绩/信心档/ROI 已并入 data.html，模型分歧已并入 odds.html）
     from . import insights
     from .render import insight_pages as IP
 
-    L.write(cfg, "record.html", IP.render_record(cfg, insights.track_record(ordered)))
-    L.write(cfg, "alert.html", IP.render_alert(cfg, insights.odds_alerts(ordered)))
     L.write(cfg, "health.html", IP.render_health(cfg, insights.data_health(cfg.data_dir, ordered)))
-    stats["files"] += 12
+    stats["files"] += 10
 
     # 赛前/赛后文章页 + RSS：每场一个可索引静态页
     L.write(cfg, "review/index.html", IP.render_review_index(cfg, ordered))

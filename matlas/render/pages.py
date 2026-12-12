@@ -1643,20 +1643,57 @@ def _mc_tags(m: Match) -> str:
     return f'<div class="mc-tags">{"".join(tags)}</div>' if tags else ""
 
 
+def _mc_weather(m: Match) -> str:
+    """列表卡片天气行：图标 + 气温 + 降雨 + 风 + 城市，取自当日天气快照。"""
+    w = (m.extras or {}).get("weather")
+    if not w:
+        return ""
+
+    def fmt(v) -> str:
+        return f"{v:g}" if isinstance(v, (int, float)) else "—"
+
+    name = str(w.get("wx") or "").strip()
+    bits: list[str] = []
+    t_act = w.get("t_actual")
+    if isinstance(t_act, (int, float)):
+        bits.append(f'<span class="mc-wx-temp">{fmt(t_act)}<small>℃</small></span>')
+    else:
+        lo, hi = w.get("t_min"), w.get("t_max")
+        if isinstance(lo, (int, float)) and isinstance(hi, (int, float)):
+            bits.append(f'<span class="mc-wx-temp">{fmt(lo)}~{fmt(hi)}<small>℃</small></span>')
+        elif isinstance(hi, (int, float)):
+            bits.append(f'<span class="mc-wx-temp">{fmt(hi)}<small>℃</small></span>')
+    if name:
+        bits.append(f'<span>{C.esc(name)}</span>')
+    if not bits:
+        return ""
+    return (
+        f'<div class="mc-weather" title="{C.esc(str(w.get("city") or ""))}">'
+        f'<span class="mc-wx-ico">{_wx_icon(name, w)}</span>'
+        + "".join(bits)
+        + "</div>"
+    )
+
+
 def _card(cfg: Config, m: Match, *, pre: str = "", lg: str = "") -> str:
     """首页/归档列表卡片。整卡结构与 class 名对齐 qiuxiaoce 的 `.match-card`。
 
     `lg` 是该场联赛在当日联赛列表里的下标，写进 `data-lg` 供纯 CSS 筛选使用。
     """
     url = f"{pre}matches/{m.match_id}.html"
-    footer = ""
+    footer_left = ""
     if m.main_pick:
-        footer = (
-            '<div class="mc-footer"><div class="mc-footer-left">'
+        footer_left = (
+            '<div class="mc-footer-left">'
             '<span class="mc-highlight-icon">💡</span>'
             f'<span class="mc-highlight-text">{C.esc(m.main_pick)}</span>'
-            "</div></div>"
+            "</div>"
         )
+    weather = _mc_weather(m)
+    if footer_left or weather:
+        footer = f'<div class="mc-footer">{footer_left}{weather}</div>'
+    else:
+        footer = ""
     attr = f' data-lg="{C.esc(lg)}"' if lg else ""
     return (
         f'<a class="match-card" href="{url}" data-live-card="{C.esc(m.match_id)}"{attr}>'
@@ -2570,6 +2607,41 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
             + '<div class="iv-tip" hidden></div></div></div>'
         )
 
+    # ---- 信心档与固定注额回报（原战绩公示独有维度，并入本页避免重复）----
+    from .. import insights
+    rec = insights.track_record(ordered)
+    _conf_zh = {"high": "高", "medium": "中", "low": "低", "none": "冷门"}
+    conf_rows = "".join(
+        f"<tr><td>{C.esc(_conf_zh.get(r['conf'], r['conf']))}</td><td>{r['n']}</td>"
+        f"<td>{r['hit']}</td><td><span class=\"pct\">{r['rate']:.1f}%</span></td></tr>"
+        for r in rec["confs"]
+    )
+    conf_box = (
+        '<div class="stats-box"><h3>🎚️ 信心档命中</h3>'
+        + (
+            '<div class="tbl-wrap"><table class="history-table">'
+            '<thead><tr><th>信心</th><th>场次</th><th>命中</th><th>命中率</th></tr></thead>'
+            f'<tbody>{conf_rows}</tbody></table></div>'
+            if conf_rows
+            else '<p class="panel-empty">暂无已结算样本。</p>'
+        )
+        + "</div>"
+    )
+    roi_txt = "—"
+    if rec["roi"] is not None:
+        _n = rec["roi"]
+        _cls = "pct up" if _n > 0 else ("pct down" if _n < 0 else "pct")
+        _sign = "+" if _n > 0 else ""
+        roi_txt = f'<span class="{_cls}">{_sign}{_n:.1f}%</span>'
+    roi_box = (
+        '<div class="stats-box"><h3>💰 固定注额回报</h3><div class="stats-grid">'
+        f'<div class="stat-card"><div class="stat-num">{roi_txt}</div>'
+        f'<div class="stat-lbl">回报率 · {rec["roi_n"]} 场</div></div>'
+        f'<div class="stat-card"><div class="stat-num">{rec["profit"]}</div>'
+        '<div class="stat-lbl">净盈亏 · 每场 1 注</div></div>'
+        "</div></div>"
+    )
+
     body = (
         f"<h1 class='page-h1'>{L.ICON_DATA} 数据统计</h1>"
         '<div class="stats-grid stats-main">'
@@ -2582,12 +2654,14 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
         + '<div class="stats-box"><h3>🔍 单项维度准确率</h3>'
         f'<div class="dim-grid">{dim_cards}</div></div>'
         f'<div class="stats-duo">{trend_box}{dim10_box}</div>'
+        + conf_box
+        + roi_box
         + search_box
         + f'<div class="stats-duo">{league_box}{team_box}</div>'
         + _IV_JS
     )
     return L.page(
-        cfg, title="数据统计", description="站点赛事统计：总场次、四维准确率、近10天走势、联赛与球队排名",
+        cfg, title="数据统计", description="站点赛事统计：总场次、四维准确率、信心档、固定注额回报、近10天走势、联赛与球队排名",
         body=body, canonical=f"{base}/data.html", depth=0,
     )
 
@@ -3153,11 +3227,9 @@ def render_features(cfg: Config) -> str:
         (L.ICON_SPORTS, "比赛列表", "按日浏览全部赛事，方向与比分旁边就是赛果", "matches.html"),
         (L.ICON_SEARCH, "站内搜索", "按队名、联赛、编号检索历史赛事", "search.html"),
         (L.ICON_ACTIVITY, "深度数据", "各联赛球队六维战力、赔率与让球走势", "depth/"),
-        (L.ICON_TREND, "赔率", "竞彩赔率快照按日浏览，完赛场次附赛果对照", "odds.html"),
+        (L.ICON_TREND, "赔率", "竞彩赔率快照按日浏览，完赛对照高亮，附模型与市场分歧", "odds.html"),
         (L.ICON_CPU, "投注", "投注记录本地留存，赛果自动结算与盈亏统计", "bets.html"),
         (L.ICON_CPU, "机器可读数据", "llms.txt / dataset.json，供 LLM 与工具直接消费", "llms.txt"),
-        (L.ICON_TARGET, "战绩公示", "模型历史命中率与固定注额回报，按信心档与联赛统计", "record.html"),
-        (L.ICON_TREND, "赔率异动", "初盘至临场赔率变化与模型市场分歧排行", "alert.html"),
         (L.ICON_ACTIVITY, "数据健康", "各数据源新鲜度、规模与完赛回填覆盖", "health.html"),
         (L.ICON_DOC, "赛事文章", "逐场赛前前瞻与赛后复盘，可独立索引", "review/"),
         (L.ICON_CPU, "RSS 订阅", "最近赛后复盘订阅源", "feed.xml"),
@@ -3530,10 +3602,35 @@ def render_odds(cfg: Config, ordered: list[Day]) -> str:
   };
   render(DATA.dates[0]);
 })();
-</script>'''
+</script>''')
+
+    # ---- 模型与市场分歧（原赔率异动独有维度，并入本页）----
+    from .. import insights as _ins
+    from . import insight_pages as _ip
+    al = _ins.odds_alerts(ordered, cfg.data_dir)
+    div_rows = "".join(
+        f"<tr><td>{C.esc(r['date'])}</td><td>{C.esc(r['league'])}</td>"
+        f"<td>{C.esc(r['pair'])}</td>"
+        f"<td>{'/'.join(C.esc(x) for x in r['model'])}</td>"
+        f"<td>{'/'.join(C.esc(x) for x in r['market'])}</td>"
+        f"<td>{C.esc(r['edge_dir'])}</td>"
+        f"<td>{_ip._signed(r['edge'])}</td>"
+        f"<td><span class=\"pct\">{r['diff']:.1f}%</span></td></tr>"
+        for r in al["diverges"]
     )
+    div_box = (
+        '<section class="ins-sec"><h2>模型与市场分歧</h2>'
+        '<div class="tbl-wrap"><table class="history-table">'
+        '<thead><tr><th>日期</th><th>联赛</th><th>对阵</th><th>模型%</th><th>市场%</th>'
+        '<th>价值方向</th><th>差值</th><th>平均分歧</th></tr></thead>'
+        f'<tbody>{div_rows}</tbody></table></div></section>'
+        if div_rows
+        else ""
+    )
+    body += div_box
+
     return L.page(
-        cfg, title="赔率", description="竞彩全玩法赔率快照：胜平负、让球、比分、总进球、半全场，完赛对照高亮",
+        cfg, title="赔率", description="竞彩全玩法赔率快照、模型与市场分歧：胜平负、让球、比分、总进球、半全场，完赛对照高亮",
         body=body, canonical=f"{base}/odds.html", depth=0,
     )
 
