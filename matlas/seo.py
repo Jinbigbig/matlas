@@ -125,8 +125,6 @@ def write_sitemaps(cfg: Config, days: list[Day]) -> tuple[Path, Path]:
     latest = max(days, key=lambda d: d.date) if days else None
     for d in sorted(days, key=lambda x: x.date):
         all_entries.append((_url(cfg, f"days/{d.date}.html"), d.date))
-        if d.matches:
-            all_entries.append((_url(cfg, f"preview/{d.date}.html"), d.date))
         for m in d.matches:
             last = (m.result.settled_at[:10] if (m.result and m.result.settled_at) else d.date)
             entry = (_url(cfg, f"matches/{m.match_id}.html"), last)

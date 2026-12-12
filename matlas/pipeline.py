@@ -225,11 +225,6 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     L.write(cfg, "odds.html", P.render_odds(cfg, ordered))
     L.write(cfg, "bets.html", P.render_bets(cfg, ordered))
     L.write(cfg, "preview/index.html", P.render_preview_index(cfg, ordered))
-    _prev_days = [d for d in ordered if d.matches]
-    for _i, _d in enumerate(_prev_days):
-        L.write(cfg, f"preview/{_d.date}.html",
-                P.render_preview_day(cfg, _d, _prev_days[_i - 1] if _i else None))
-    stats["files"] += len(_prev_days)
     L.write(cfg, "depth/index.html", P.render_depth(cfg, ordered, board))
     L.write(cfg, "matches.html", P.render_matches(cfg, ordered, fixtures, board))
     L.write(cfg, "features.html", P.render_features(cfg))
