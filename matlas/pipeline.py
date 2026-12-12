@@ -87,10 +87,12 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     ai_digest = P.build_ai_digest(ordered)
     # 未来赛程（今天+明天，竞彩在售期次）：比赛列表页里没有预测的场次靠它补全
     fixtures: dict = {}
+    _fx_all: dict = {}
     _fp = cfg.data_dir / "fixtures.json"
     if _fp.exists():
         try:
-            fixtures = (json.loads(_fp.read_text(encoding="utf-8")) or {}).get("days") or {}
+            _fx_all = json.loads(_fp.read_text(encoding="utf-8")) or {}
+            fixtures = _fx_all.get("days") or {}
         except (json.JSONDecodeError, OSError):
             fixtures = {}
 
@@ -228,6 +230,36 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     L.write(cfg, "depth/index.html", P.render_depth(cfg, ordered, board))
     L.write(cfg, "matches.html", P.render_matches(cfg, ordered, fixtures, board))
     L.write(cfg, "features.html", P.render_features(cfg))
+
+    # 分析页：指标筛选 / 趋势共振 / 小众精选 / 策略回测 / Elo / 联赛横比
+    # 全部由站内已结算 + history.json 现算，不新增抓取。
+    from . import analytics as AN
+    from .render import extra_pages as XP
+
+    _samples = AN.team_samples(ordered, hist)
+    _elo = AN.elo_table(ordered, hist)
+    L.write(cfg, "screen.html",
+            XP.render_screen(cfg, AN.screen_rows(ordered, _samples)))
+    L.write(cfg, "trends.html",
+            XP.render_trends(cfg, AN.trend_rows(ordered, _samples, _fx_all)))
+    L.write(cfg, "niche.html", XP.render_niche(cfg, AN.niche_rows(ordered)))
+    L.write(cfg, "strategy.html",
+            XP.render_strategy(cfg, AN.backtest(ordered), len(AN.settled(ordered))))
+    L.write(cfg, "elo.html",
+            XP.render_elo(cfg, _elo, AN.schedule_difficulty(_fx_all, _elo),
+                          teams=set(tm_matches)))
+    L.write(cfg, "leagues/index.html",
+            XP.render_league_index(cfg, AN.league_board(ordered)))
+    # 全量逐场 CSV：预测概率、首选结论、赛果与赔率
+    import csv as _csv
+    import io as _io
+
+    _buf = _io.StringIO()
+    _w = _csv.DictWriter(_buf, fieldnames=AN.CSV_HEAD, lineterminator="\n")
+    _w.writeheader()
+    _w.writerows(AN.export_rows(ordered))
+    L.write(cfg, "data/csv/matches.csv", _buf.getvalue())
+    stats["files"] += 7
     _me_teams = sorted(tm_matches.keys())
     _me_leagues = sorted(lg_matches.keys())
     _me_matches = [

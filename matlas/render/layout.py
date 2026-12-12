@@ -1669,6 +1669,76 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
   .wx-temp { font-size: 1.6rem; }
   .ref-t th, .ref-t td { padding: 0.4rem 0.3rem; font-size: 0.74rem; }
 }
+
+/* ---------- 分析页：指标筛选 / 趋势共振 / 策略回测 / Elo / 联赛横比 ---------- */
+.an-tbl th { white-space: nowrap; }
+.an-tbl td { text-align: center; }
+.an-tbl .pct, .scr-tbl .pct { padding: 0; font-size: inherit; }
+.an-tbl td.c-t, .an-tbl td.c-l { text-align: left; }
+.an-tbl td.c-t a { color: #111; font-weight: 600; }
+.an-tbl td.c-t a:hover { color: var(--accent); text-decoration: none; }
+.c-vs { color: #9ca3af; font-weight: 400; font-size: 0.78rem; }
+.c-d { color: #6b7280; font-size: 0.78rem; white-space: nowrap; }
+.c-c { color: #6b7280; font-size: 0.76rem; white-space: nowrap; }
+.c-l { color: #4b5563; font-size: 0.78rem; white-space: nowrap; }
+.c-elo { font-weight: 700; color: #111; }
+.c-q { white-space: nowrap; }
+.an-empty { color: #9ca3af; font-size: 0.84rem; margin: 14px 0; }
+
+/* 指标筛选器 */
+.scr-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px 20px; background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 12px; }
+.scr-f { display: flex; flex-direction: column; gap: 3px; }
+.scr-fl { font-size: 0.76rem; color: #6b7280; }
+.scr-r { width: 100%; accent-color: var(--accent); height: 16px; cursor: pointer; }
+.scr-v { font-size: 0.82rem; font-weight: 700; color: #111; }
+.scr-sum { font-size: 0.82rem; color: #6b7280; margin: 0 0 10px;
+  display: flex; align-items: center; gap: 12px; }
+.dl-btn { margin-left: auto; font-size: 0.78rem; padding: 3px 12px; border-radius: 6px;
+  border: 1px solid var(--rule); background: #fff; color: #4b5563; }
+.dl-btn:hover { color: var(--accent); border-color: #93c5fd; text-decoration: none; }
+.scr-tbl td, .scr-tbl th { padding: 0.4rem 0.5rem; font-size: 0.79rem; }
+
+/* 近况序列方块 */
+.sq { display: inline-block; width: 15px; height: 15px; line-height: 15px;
+  border-radius: 3px; font-size: 9px; font-weight: 700; color: #fff;
+  text-align: center; margin-right: 2px; }
+.sq-w { background: var(--win); }
+.sq-d { background: var(--draw); }
+.sq-l { background: var(--loss); }
+
+/* 判定标签 */
+.tg { display: inline-block; padding: 1px 9px; border-radius: 20px;
+  font-size: 0.71rem; font-weight: 600; white-space: nowrap; }
+.tg-up { background: #ecfdf5; color: #047857; }
+.tg-down { background: #fef2f2; color: #b91c1c; }
+.tg-split { background: #eff6ff; color: #1d4ed8; }
+.tg-flat { background: #f3f4f6; color: #6b7280; }
+
+/* 回测卡 */
+.trk-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px; margin-bottom: 10px; }
+.trk-card { background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+  padding: 14px 16px; }
+.trk-h { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+.trk-n { font-size: 0.96rem; font-weight: 700; color: #111; }
+.trk-r { font-size: 0.74rem; color: #6b7280; }
+.trk-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; text-align: center; }
+.trk-grid b { display: block; font-size: 0.93rem; color: #111; font-weight: 700; }
+.trk-grid span { font-size: 0.68rem; color: #9ca3af; }
+.spark { margin-top: 10px; display: block; width: 100%; }
+
+/* Elo 强度条 */
+.c-bar { width: 92px; }
+.ebar { display: block; height: 6px; border-radius: 3px; min-width: 3px;
+  background: linear-gradient(90deg, #93c5fd, #2563eb); }
+
+@media (max-width: 640px) {
+  .trk-grid { grid-template-columns: repeat(3, 1fr); }
+  .scr-panel { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .an-tbl.scr-tbl { min-width: 940px; }
+}
 """
 
 
