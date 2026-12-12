@@ -250,7 +250,7 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     _n_articles = 0
     for _d in ordered:
         for _m in _d.matches:
-            L.write(cfg, f"review/{_m.match_id}.html", IP.render_article(cfg, _m))
+            L.write(cfg, f"review/{_m.match_id}.html", IP.render_article(cfg, _m, board=board))
             _n_articles += 1
     stats["files"] += 2 + _n_articles
 

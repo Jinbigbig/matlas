@@ -3229,10 +3229,7 @@ def render_features(cfg: Config) -> str:
         (L.ICON_ACTIVITY, "深度数据", "各联赛球队六维战力、赔率与让球走势", "depth/"),
         (L.ICON_TREND, "赔率", "竞彩赔率快照按日浏览，完赛对照高亮，附模型与市场分歧", "odds.html"),
         (L.ICON_CPU, "投注", "投注记录本地留存，赛果自动结算与盈亏统计", "bets.html"),
-        (L.ICON_CPU, "机器可读数据", "llms.txt / dataset.json，供 LLM 与工具直接消费", "llms.txt"),
-        (L.ICON_ACTIVITY, "数据健康", "各数据源新鲜度、规模与完赛回填覆盖", "health.html"),
         (L.ICON_DOC, "赛事文章", "逐场赛前前瞻与赛后复盘，可独立索引", "review/"),
-        (L.ICON_CPU, "RSS 订阅", "最近赛后复盘订阅源", "feed.xml"),
     ]
     cards = "".join(
         f'<a class="feat-item" href="{url}">'
@@ -3242,9 +3239,23 @@ def render_features(cfg: Config) -> str:
         f'<span class="feat-go">进入 →</span></span></a>'
         for ico, name, desc, url in items
     )
-    body = f"<h1 class='page-h1'>{L.ICON_FUNCT} 功能</h1><div class='feat-grid'>{cards}</div>"
+    subs = [
+        ("数据健康", "各数据源新鲜度、规模与完赛回填覆盖", "health.html"),
+        ("机器可读数据", "llms.txt 与全量数据集，供工具直接取用", "llms.txt"),
+        ("RSS 订阅", "最近赛后复盘的订阅源", "feed.xml"),
+    ]
+    sub_links = "".join(
+        f'<a class="site-lnk" href="{url}"><span class="site-lnk-name">{name}</span>'
+        f'<span class="site-lnk-desc">{desc}</span></a>'
+        for name, desc, url in subs
+    )
+    body = (
+        f"<h1 class='page-h1'>{L.ICON_FUNCT} 功能</h1><div class='feat-grid'>{cards}</div>"
+        f'<div class="site-sec"><h2 class="site-sec-h">站点与数据</h2>'
+        f'<div class="site-lnks">{sub_links}</div></div>'
+    )
     return L.page(
-        cfg, title="功能", description="站点功能清单：每日前瞻、历史归档、赛事Top、站内搜索、机器可读数据",
+        cfg, title="功能", description="站点功能清单：每日前瞻、历史归档、赛事Top、站内搜索、赛事文章",
         body=body, canonical=f"{base}/features.html", depth=0,
     )
 
