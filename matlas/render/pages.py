@@ -2691,12 +2691,10 @@ def render_preview_index(cfg: Config, ordered: list[Day]) -> str:
     """📅 每日赛事前瞻（独立模块 preview/）：**列表页**。
 
     只做 AI 报告入口列表：每日一条（日期 / 星期 / 场次 / 覆盖联赛）。
-    报告页暂用原项目（jinbet predictions）的已发布链接，后续可切换为
-    站内 preview/YYYY-MM-DD.html（render_preview_day 已备好未接线）。
+    报告页为站内 preview/YYYY-MM-DD.html（render_preview_day）。
     列表页本身不复刻报告内容。
     """
     base = cfg.base_url.rstrip("/")
-    ext = "https://jinbigbig.github.io/jinbet/predictions"
     days = [d for d in reversed(ordered) if d.matches]
 
     # 按年→月分组，<details> 原生展开收起；最新年/月默认展开
@@ -2707,11 +2705,11 @@ def render_preview_index(cfg: Config, ordered: list[Day]) -> str:
                 lgs.append(m.competition)
         lg_txt = "、".join(lgs[:3]) + ("等" if len(lgs) > 3 else "")
         return (
-            f'<a class="pv-day" href="{ext}/{d.date}/" target="_blank" rel="noopener">'
+            f'<a class="pv-day" href="{d.date}.html">'
             f'<span class="pv-d">{d.date}</span><span class="pv-w">{_pv_wd(d.date)}</span>'
             f'<span class="pv-n">共 {len(d.matches)} 场</span>'
             f'<span class="pv-lg">{C.esc(lg_txt)}</span>'
-            f'<span class="pv-go">打开 AI 报告 ↗</span></a>'
+            f'<span class="pv-go">查看 →</span></a>'
         )
 
     years: dict[str, dict[str, list[Day]]] = {}
@@ -3222,7 +3220,7 @@ def render_features(cfg: Config) -> str:
     """
     base = cfg.base_url.rstrip("/")
     items = [
-        (L.ICON_SPORTS, "每日赛事前瞻", "每日 AI 报告列表，逐日归档可回溯", "preview/"),
+        (L.ICON_SPORTS, "每日赛事前瞻", "每日赛前报告，当日全盘首选与赛前环境", "preview/"),
         (L.ICON_ARCHIVE, "历史归档", "逐日归档，历史结论可回溯比对", "days/"),
         (L.ICON_SPORTS, "比赛列表", "按日浏览全部赛事，方向与比分旁边就是赛果", "matches.html"),
         (L.ICON_SEARCH, "站内搜索", "按队名、联赛、编号检索历史赛事", "search.html"),
@@ -3251,8 +3249,8 @@ def render_features(cfg: Config) -> str:
     )
     body = (
         f"<h1 class='page-h1'>{L.ICON_FUNCT} 功能</h1><div class='feat-grid'>{cards}</div>"
-        f'<div class="site-sec"><h2 class="site-sec-h">站点与数据</h2>'
-        f'<div class="site-lnks">{sub_links}</div></div>'
+        + (f'<div class="site-sec"><h2 class="site-sec-h">站点与数据</h2>'
+           f'<div class="site-lnks">{sub_links}</div></div>' if sub_links else "")
     )
     return L.page(
         cfg, title="功能", description="站点功能清单：每日前瞻、历史归档、赛事Top、站内搜索、赛事文章",
