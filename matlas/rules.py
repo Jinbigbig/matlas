@@ -101,6 +101,9 @@ def _scan_percents(rel: str, text: str) -> list[Violation]:
         if "<style" in line or "width:" in line or "fill-opacity" in line:
             continue
         for m in PERCENT_RE.finditer(line):
+            # 排除 URL 编码里的百分号（如搜索链接 `41%E5%B2%81`，`41%` 后跟两位十六进制是编码续体）
+            if re.match(r"[0-9A-Fa-f]{2}", line[m.end(): m.end() + 2]):
+                continue
             # 排除 CSS 属性中的百分比
             head = line[max(0, m.start() - 120): m.start()]
             if "class=\"pct" in head and head.rfind('class="pct') > head.rfind("<td"):
