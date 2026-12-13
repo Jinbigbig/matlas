@@ -109,19 +109,24 @@ a.fp-opt.active { background: var(--accent); color: #fff; border-color: var(--ac
 .plain-list { margin: 10px 0 0 1.2em; }
 .plain-list li { margin: 6px 0; }
 .feat-list { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; }
-.feat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0; }
-.feat-item { display: flex; align-items: flex-start; gap: 12px; background: #fff;
-  border: 1px solid var(--rule); border-radius: 10px; padding: 16px;
-  text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s; }
+.feat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0; }
+.feat-item { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; aspect-ratio: 1 / 1; background: #fff; border: 1px solid var(--rule);
+  border-radius: 12px; padding: 14px 8px; text-align: center;
+  transition: border-color 0.15s, box-shadow 0.15s; }
 a.feat-item:hover { border-color: #93c5fd; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
   text-decoration: none; }
-.feat-ico { width: 38px; height: 38px; flex: none; border-radius: 10px; background: #eff6ff;
+.feat-ico { width: 56px; height: 56px; flex: none; border-radius: 14px; background: #eff6ff;
   color: var(--accent); display: inline-flex; align-items: center; justify-content: center; }
-.feat-ico svg { width: 20px; height: 20px; }
-.feat-txt { min-width: 0; }
-.feat-name { font-weight: 700; font-size: 15px; color: #111; display: block; }
-.feat-desc { font-size: 13px; color: #6b7280; margin-top: 4px; display: block; }
-a.feat-item .feat-go { font-size: 13px; color: var(--accent); margin-top: 8px; display: block; }
+.feat-ico svg { width: 30px; height: 30px; }
+.feat-name { font-weight: 700; font-size: 14px; color: #111; display: block; }
+@media (max-width: 640px) {
+  .feat-grid { gap: 8px; }
+  .feat-item { padding: 10px 4px; border-radius: 10px; }
+  .feat-ico { width: 46px; height: 46px; border-radius: 12px; }
+  .feat-ico svg { width: 25px; height: 25px; }
+  .feat-name { font-size: 12px; }
+}
 .site-sec { margin: 26px 0 10px; padding-top: 16px; border-top: 1px dashed var(--rule); }
 .site-sec-h { font-size: 13px; font-weight: 600; color: #9ca3af; margin: 0 0 10px;
   letter-spacing: 0.04em; }

@@ -3490,11 +3490,9 @@ def render_features(cfg: Config) -> str:
         (L.ICON_DOC, "赛事文章", "逐场赛前前瞻与赛后复盘，可独立索引", "review/"),
     ]
     cards = "".join(
-        f'<a class="feat-item" href="{url}">'
+        f'<a class="feat-item" href="{url}" title="{C.esc(desc)}">'
         f'<span class="feat-ico">{ico}</span>'
-        f'<span class="feat-txt"><span class="feat-name">{name}</span>'
-        f'<span class="feat-desc">{desc}</span>'
-        f'<span class="feat-go">进入 →</span></span></a>'
+        f'<span class="feat-name">{name}</span></a>'
         for ico, name, desc, url in items
     )
     subs = [
