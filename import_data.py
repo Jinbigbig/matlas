@@ -1415,6 +1415,39 @@ def _inherit_extras(path: Path, matches: list[dict]) -> None:
 
 
 
+def _carry_over_selling_matches(path: Path, date: str, matches: list[dict]) -> list[dict]:
+    """竞彩停售后赛程源会摘掉已开赛场次（13:00 一开赛，001-003 就从 fixtures 消失），
+    但实时源 data/live_scores.json 仍保留当日全部竞彩编号与直播比分。
+    用上一版落盘快照把这些真实场次回填，交易日从开售到完赛始终是完整的 20 场，
+    实时比分才有卡片可挂。只回填实时源在册的编号，不复活任何编造场次。
+    """
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+        live = json.loads((DATA / "live_scores.json").read_text(encoding="utf-8")).get("matches") or {}
+    except Exception:
+        return matches
+    if not live:
+        return matches
+    have = {str(m.get("code") or "").strip() for m in matches}
+    add: list[dict] = []
+    for m in old.get("matches", []):
+        code = str(m.get("code") or "").strip()
+        if not code or code in have or f"{date}|{code}" not in live:
+            continue
+        add.append(m)
+        have.add(code)
+    if not add:
+        return matches
+
+    def _order(m: dict) -> tuple[int, str]:
+        c = str(m.get("code") or "")
+        return (int(c[-3:]) if c[-3:].isdigit() else 999, str(m.get("kickoff") or ""))
+
+    print(f"[carry] {date} 赛程源停售摘场，按实时源回填 "
+          f"{', '.join(str(x.get('code')) for x in add)}")
+    return sorted(matches + add, key=_order)
+
+
 def _download_crest(tid: str) -> bool:
     """单张队徽；只新建不覆盖，避免触发覆盖写拦截。"""
     dest = CREST_DIR / f"{tid}.png"
@@ -1556,6 +1589,8 @@ def main() -> None:
             if cm.get("result"):
                 n_results += 1
             matches.append(cm)
+        if not dry:
+            matches = _carry_over_selling_matches(OUT_DIR / f"{date}.json", date, matches)
         day = {
             "date": date,
             "note": "数据源：本站预测快照，赛果赛后回填。",

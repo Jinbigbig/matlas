@@ -1,9 +1,10 @@
-"""新闻动态详情页：把红彩本场资讯流的每条标题做成可点开的站内页面。
+"""新闻动态详情页：把红彩本场资讯流的每条标题做成带正文的可点开站内页面。
 
-红彩的资讯正文由 App 原生页（路由 117）提供，Web 侧没有对应的内容接口，
-所以这里不编造正文：详情页给出该条资讯的全部真实元信息（标题 / 时间 /
-评论数 / 配图 / 所属赛事），再挂上同一场比赛可核对的真实数据（重点关注、
-伤停）与同场其他资讯，并提供「搜索原文」直达公开搜索。
+正文来自红彩 App 原生资讯详情页（路由 117）同源的接口
+/api/front/forum/topic/info?topicId=...，topicInfo.content 为全文，采集端
+scripts/collectors/_fetch_hongcai.py 的 fill_news_content() 抓取后随
+hc_news 一起落盘；这里不编造、不改写正文，只做分段排版并补上赛事上下文
+（重点关注、伤停、同场资讯）。
 """
 
 from __future__ import annotations
@@ -39,12 +40,32 @@ def news_slug(m: Match, n: dict) -> str:
 def _meta(m: Match, n: dict) -> str:
     when = str(n.get("time") or "").strip()
     cmt = n.get("comments")
-    bits = [f"网易红彩 · {m.competition}" if m.competition else "网易红彩"]
+    src = str(n.get("source") or m.competition or "").strip()
+    bits = [f"网易红彩 · {src}" if src else "网易红彩"]
+    if str(n.get("area") or "").strip():
+        bits.append(str(n["area"]).strip())
     if when:
         bits.append(when)
     if isinstance(cmt, int):
         bits.append(f"{cmt}评论")
     return " · ".join(bits)
+
+
+def _body(n: dict) -> str:
+    """资讯正文：按空行分段，短行作小标题；百分比统一走 _disp 包 pct。"""
+    txt = str(n.get("content") or "").strip()
+    if not txt:
+        return ""
+    out = []
+    for para in re.split(r"\n+", txt):
+        p = para.strip()
+        if not p:
+            continue
+        if len(p) <= 18 and not re.search(r"[。！？.!?：:，,；;]$", p):
+            out.append(f'<h2 class="nw-h2">{_disp(p)}</h2>')
+        else:
+            out.append(f'<p class="nw-p">{_disp(p)}</p>')
+    return f'<div class="nw-body">{"".join(out)}</div>' if out else ""
 
 
 def _cover(n: dict) -> str:
@@ -124,11 +145,13 @@ def render_news_page(cfg: Config, m: Match, n: dict, others: list[dict]) -> str:
         f'<h1 class="nw-h1">{_disp(title)}</h1>'
         f'<p class="nw-meta">{esc(_meta(m, n))}</p>'
         + _cover(n)
-        + '<p class="nw-note">本条为网易红彩资讯流标题。正文由红彩 App 内页提供，'
-          '本站只呈现标题与本场可核对的数据，不转载、不改写正文。</p>'
-        f'<div class="nw-actions"><a class="nw-btn" href="{esc(search)}" '
-        f'target="_blank" rel="noopener">搜索原文 ↗</a>'
-        f'<a class="nw-btn ghost" href="../matches/{esc(m.match_id)}.html">赛事数据 →</a></div>'
+        + _body(n)
+        + ('<p class="nw-src">正文来源：网易红彩资讯流（与红彩 App 资讯详情页同源）</p>'
+           if n.get("content") else
+           '<p class="nw-note">本条资讯红彩暂未提供正文，可查看本场可核对的数据。</p>')
+        + f'<div class="nw-actions"><a class="nw-btn" href="../matches/{esc(m.match_id)}.html">'
+          f'赛事数据 →</a><a class="nw-btn ghost" href="{esc(search)}" '
+          f'target="_blank" rel="noopener">搜索相关报道 ↗</a></div>'
         '</article>'
         + panel("关联赛事", _match_card(m))
         + panel("本场重点关注", _focus(m))

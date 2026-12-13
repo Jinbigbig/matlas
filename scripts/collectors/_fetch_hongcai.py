@@ -117,6 +117,8 @@ FOCUS_LIST = '/api/wap/matchInfo/v4/getUserFocusMatch/0/50'
 MATCH_INFO_LIST = '/api/wap/matchInfo/v4/getMatchInfoList/1'
 # 本场新闻动态：红彩资讯流（type=3 = 按 matchInfoId 取）
 NEWS_LIST = '/api/front/forum/topic/index/article/list?type=3&offset=0&limit=8&id='
+# 资讯正文：App 原生详情页（路由 117）走的就是这个接口，topicInfo.content 为全文
+NEWS_DETAIL = '/api/front/forum/topic/info?topicId='
 IDS_CACHE = str(_pathlib.Path(__file__).resolve().parent / 'hc_ids_cache.json')
 # 红彩 matchInfoId 分段：欧洲联赛 548xxxxx、亚洲/澳超等 557xxxxx。
 # 竞彩停售或未进在售接口的场次（如日职）只能按队名从这些段里反查。
@@ -557,6 +559,43 @@ def norm_news(rows) -> list[dict]:
     return out
 
 
+def fill_news_content(news: list[dict], workers: int = 6) -> int:
+    """就地补齐每条资讯的正文（红彩 topic/info 接口），返回成功条数。
+
+    列表接口只给标题；正文在 App 原生资讯详情页，接口 topicInfo.content 为全文。
+    并发抓取、单条失败不阻塞，已抓过的（content 非空）直接跳过，便于增量补采。
+    """
+    import concurrent.futures as cf
+
+    todo = [n for n in news if n.get('id') and not n.get('content')]
+    if not todo:
+        return 0
+
+    def one(n: dict) -> bool:
+        d, err = soft(f"{NEWS_DETAIL}{n['id']}")
+        if err or not isinstance(d, dict):
+            return False
+        ti = d.get('topicInfo') or {}
+        body = simp(str(ti.get('content') or '').strip())
+        if not body:
+            return False
+        n['content'] = body
+        ui = d.get('userInfo') or {}
+        if ui.get('nickname'):
+            n['source'] = simp(str(ui['nickname']))
+        if ti.get('area'):
+            n['area'] = simp(str(ti['area']))
+        if ti.get('createTime'):
+            n['created'] = ti['createTime']
+        return True
+
+    ok = 0
+    with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+        for hit in ex.map(one, todo):
+            ok += bool(hit)
+    return ok
+
+
 def norm_lineup(lu: dict | None) -> dict | None:
     """球员情报：首发阵容（阵型 / 首发 / 替补），红彩 lineup 接口。"""
     lu = lu or {}
@@ -676,6 +715,8 @@ def fetch_one(info: dict) -> dict:
     line_data = line_data or {}
     news_data, _n_err = soft(f'{NEWS_LIST}{hc_id}&sportType=1&isNew=0')
     news_data = news_data or []
+    news = norm_news(news_data)
+    fill_news_content(news)
 
     mi = cmp_data.get('matchInfo') or {}
     # ID 错位守卫：matches_data 的 matchId 若是体彩 ID，红彩会返回别场比赛
@@ -780,7 +821,7 @@ def fetch_one(info: dict) -> dict:
         'recent': norm_recent(info_data.get('dishroad')),
         'fixture': norm_fixture(info_data.get('fixture')),
         'lineup': norm_lineup(line_data),
-        'news': norm_news(news_data),
+        'news': news,
         'goal_dist': norm_goal_dist(cmp_data.get('goalDistList'), (hid, gid)),
         'analyse': {
             'home': clean_lines(ana.get('homeAnalyseVo')),
