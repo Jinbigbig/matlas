@@ -823,6 +823,9 @@ body:has(#at-tm:checked) .arch-count .ac-tm { display: inline; }
 .rank-team-table .rank-name { width: auto; max-width: 100%; }
 .lg-rank-table th:nth-child(1), .lg-rank-table td:nth-child(1) { width: 26%; }
 .lg-rank-table th:nth-child(n+2), .lg-rank-table td:nth-child(n+2) { width: 12.3%; text-align: center; }
+/* 赛事名完整展示：放开 rank-name 的 76px 截断，长名自动换行 */
+.lg-rank-table .rank-name { width: auto; max-width: 100%; }
+.lg-rank-table .rank-name > span:last-child { white-space: normal; overflow: visible; text-overflow: clip; }
 .insight-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .insight-list li { font-size: 13.5px; color: #374151; background: #f8fafc; border-radius: 8px; padding: 8px 12px; }
 .insight-list li b { color: #111; }
