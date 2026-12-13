@@ -451,6 +451,20 @@ svg.radar, svg.mom { width: 100%; height: auto; display: block; margin-top: 0.25
 svg.radar { max-width: 460px; }
 svg.mom { max-width: 100%; }
 svg.trend { width: 100%; height: auto; display: block; margin-top: 0.25rem; max-width: 100%; }
+/* 赔率走势交互：悬停竖线 + 浮层；图例点击切换系列显隐 */
+.legend span[data-series] { cursor: pointer; user-select: none; }
+.legend span.off { opacity: 0.35; }
+svg.trend.hide-home .tr-home, svg.trend.hide-draw .tr-draw,
+svg.trend.hide-away .tr-away, svg.trend.hide-hcp .tr-hcp { display: none; }
+svg.trend circle.tr-dot.tr-on { r: 5.5px; }
+svg.trend rect.tr-dot.tr-on { stroke: #374151; stroke-width: 1.5; }
+.tr-tip { position: absolute; z-index: 6; pointer-events: none; font-size: 12px;
+  background: rgba(17, 24, 39, 0.92); color: #f9fafb; border-radius: 8px;
+  padding: 6px 10px; white-space: nowrap; line-height: 1.7;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
+.tr-tip b { font-weight: 700; margin-right: 8px; }
+.tr-tip .tl { display: inline-flex; align-items: center; gap: 4px; margin-right: 9px; }
+.tr-tip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .chart-narrow { display: none; }
 @media (max-width: 768px) { .chart-wide { display: none; } .chart-narrow { display: block; } }
 
