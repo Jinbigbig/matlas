@@ -184,7 +184,12 @@ else
   git -c user.name="$(git -C "$ROOT" config user.name)" \
       -c user.email="$(git -C "$ROOT" config user.email)" \
       commit -q -m "site: 构建产物 $(date +%Y-%m-%dT%H:%M:%S)"
-  git push origin gh-pages
+  # 与每分钟跑的 cf-push 快照任务可能撞车：先 rebase 再重试一次，仍失败才报错
+  if ! git push origin gh-pages; then
+    echo "       gh-pages 推送被拒（远端被实时快照推进），rebase 后重试…"
+    git pull --rebase -q origin gh-pages
+    git push origin gh-pages || { echo "[!] gh-pages 二次推送仍失败，请手动处理" >&2; exit 1; }
+  fi
 fi
 
 cd "$ROOT"
