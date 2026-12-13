@@ -115,6 +115,8 @@ SFC_LIST = '/api/web/matchInfo/getMatchSFCList/v2'
 SFC_LIST_WAP = '/api/wap/matchInfo/v4/getMatchSFCList'
 FOCUS_LIST = '/api/wap/matchInfo/v4/getUserFocusMatch/0/50'
 MATCH_INFO_LIST = '/api/wap/matchInfo/v4/getMatchInfoList/1'
+# 本场新闻动态：红彩资讯流（type=3 = 按 matchInfoId 取）
+NEWS_LIST = '/api/front/forum/topic/index/article/list?type=3&offset=0&limit=8&id='
 IDS_CACHE = str(_pathlib.Path(__file__).resolve().parent / 'hc_ids_cache.json')
 # 红彩 matchInfoId 分段：欧洲联赛 548xxxxx、亚洲/澳超等 557xxxxx。
 # 竞彩停售或未进在售接口的场次（如日职）只能按队名从这些段里反查。
@@ -522,6 +524,66 @@ def norm_recent(dr: dict | None) -> dict | None:
     return out or None
 
 
+def simp(s) -> str:
+    """上游正文/人名统一转简体（「內山翔太」「曺貴裁」这类），再修回人名里的乾。"""
+    txt = str(s or "")
+    try:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from matlas.t2s import to_simplified
+
+        txt = to_simplified(txt)
+    except Exception:  # noqa: BLE001 - 转换失败就按原文出，构建期红线还会兜一层
+        return txt
+    return txt.replace("干贵士", "乾贵士")
+
+
+def norm_news(rows) -> list[dict]:
+    """新闻动态：红彩本场资讯流（标题 / 发布时间 / 评论数 / 缩略图）。"""
+    out = []
+    for a in rows or []:
+        t = (a or {}).get('topic') or {}
+        title = str(t.get('title') or '').strip()
+        if not title:
+            continue
+        img = t.get('img') or {}
+        out.append({
+            'title': simp(title),
+            'time': str(t.get('time') or '').strip(),
+            'comments': int(t.get('commentNum') or 0),
+            'img': str(img.get('url') or '') if isinstance(img, dict) else '',
+            'id': t.get('topicId'),
+        })
+    return out
+
+
+def norm_lineup(lu: dict | None) -> dict | None:
+    """球员情报：首发阵容（阵型 / 首发 / 替补），红彩 lineup 接口。"""
+    lu = lu or {}
+    if not lu.get('matchInfoId'):
+        return None
+    out = {'confirmed': bool(lu.get('confirmed'))}
+    for side, pk in (('home', 'homePlayList'), ('away', 'awayPlayList')):
+        ps = lu.get(pk) or []
+        start, bench = [], []
+        for p in ps:
+            row = {
+                'no': str(p.get('shirtNumberStr') or p.get('shirtNumber') or ''),
+                'name': simp(p.get('name')),
+                'pos': (p.get('xaxis'), p.get('yaxis')),
+            }
+            if not row['name']:
+                continue
+            (start if p.get('firstStatus') == 1 else bench).append(row)
+        team = lu.get('homeTeam' if side == 'home' else 'guestTeam') or {}
+        form = lu.get('homeFormation' if side == 'home' else 'awayFormation') or ''
+        if start or bench:
+            out[side] = {'team': str(team.get('teamName') or '').strip(),
+                         'formation': str(form).strip(),
+                         'start': start, 'bench': bench}
+    return out if len(out) > 1 else None
+
+
 def norm_fixture(fx: dict | None) -> dict | None:
     """未来赛事：两队各自接下来的比赛（日期 / 赛事 / 主客对阵）。"""
     fx = fx or {}
@@ -610,6 +672,10 @@ def fetch_one(info: dict) -> dict:
     ana = ana or {}
     info_data, i_err = soft(f'/api/front/matchInfo/v2/data/info/{hc_id}')
     info_data = info_data or {}
+    line_data, _l_err = soft(f'/api/front/matchInfo/v4/lineup/info?matchInfoId={hc_id}')
+    line_data = line_data or {}
+    news_data, _n_err = soft(f'{NEWS_LIST}{hc_id}&sportType=1&isNew=0')
+    news_data = news_data or []
 
     mi = cmp_data.get('matchInfo') or {}
     # ID 错位守卫：matches_data 的 matchId 若是体彩 ID，红彩会返回别场比赛
@@ -713,6 +779,8 @@ def fetch_one(info: dict) -> dict:
         'meeting_list': norm_meeting(info_data.get('meeting')),
         'recent': norm_recent(info_data.get('dishroad')),
         'fixture': norm_fixture(info_data.get('fixture')),
+        'lineup': norm_lineup(line_data),
+        'news': norm_news(news_data),
         'goal_dist': norm_goal_dist(cmp_data.get('goalDistList'), (hid, gid)),
         'analyse': {
             'home': clean_lines(ana.get('homeAnalyseVo')),

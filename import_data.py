@@ -528,6 +528,17 @@ def _mood_clean(raw: str, teams: tuple[str, ...] = ()) -> str:
     return "\n".join(out)
 
 
+def _simp_deep(v):
+    """递归转简体（只动字符串），并修回日本人名里保留的「乾」。"""
+    if isinstance(v, str):
+        return to_simplified(v).replace("干贵士", "乾贵士")
+    if isinstance(v, list):
+        return [_simp_deep(x) for x in v]
+    if isinstance(v, dict):
+        return {k: _simp_deep(x) for k, x in v.items()}
+    return v
+
+
 def _clean_intel(arts: list) -> list:
     """整理赛前情报：按关键影响因素分层排序，只留有正文的条目。"""
     if not arts:
@@ -1180,10 +1191,17 @@ def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
                          ("hc_goal_dist", "goal_dist"),
                          ("hc_odds", "odds"), ("hc_meeting_list", "meeting_list"),
                          ("hc_recent", "recent"), ("hc_fixture", "fixture"),
+                         ("hc_lineup", "lineup"), ("hc_news", "news"),
                          ("hc_analyse", "analyse"), ("hc_range", "range")):
             v = (hc_one or {}).get(src)
             if v and (not isinstance(v, dict) or any(v.values())):
                 extras[key] = v
+        # 上游人名/资讯标题里夹繁体（內山翔太 / 曺貴裁）一律转简体，
+        # 继承下来的旧快照也走这一层，避免历史数据把繁体带进新页面
+        if extras.get("hc_lineup"):
+            extras["hc_lineup"] = _simp_deep(extras["hc_lineup"])
+        if extras.get("hc_news"):
+            extras["hc_news"] = _simp_deep(extras["hc_news"])
         if hc_ok:
             extras["hc_at"] = str(env.get("hc_updated") or "")
     # 赛前情报：仅注入 intel 快照当天（源端每天只留当日一份，历史天靠继承保留）
@@ -1358,7 +1376,7 @@ _ONESHOT_EXTRAS = ("mood", "weather", "injuries", "referee", "form_net",
                    # 红彩数据块同属「当日抓一次」的采集字段，隔天重导会空，一并继承
                    "hc_stats", "hc_style", "hc_dish", "hc_meeting",
                    "hc_goal_dist", "hc_odds", "hc_meeting_list", "hc_recent",
-                   "hc_fixture",
+                   "hc_fixture", "hc_lineup", "hc_news",
                    "hc_analyse", "hc_range", "hc_at",
                    # 赛前情报（直播吧新闻）同为当日一次性采集，隔天重导需继承
                    "intel", "intel_at")
@@ -1390,6 +1408,9 @@ def _inherit_extras(path: Path, matches: list[dict]) -> None:
                 _h = (mm.get("home") or {}).get("name", "")
                 _a = (mm.get("away") or {}).get("name", "")
                 v = _mood_clean(to_simplified(v), (_h, _a))
+            elif k in ("hc_lineup", "hc_news"):
+                # 旧快照是转简体之前的产物（內山翔太 / 曺貴裁），继承时一并归一
+                v = _simp_deep(v)
             ex[k] = v
 
 

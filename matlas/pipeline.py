@@ -268,7 +268,8 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
             XP.render_elo(cfg, _elo, AN.schedule_difficulty(_fx_all, _elo),
                           teams=set(tm_matches)))
     L.write(cfg, "leagues/index.html",
-            XP.render_league_index(cfg, AN.league_board(ordered)))
+            XP.render_league_index(cfg, AN.league_board(ordered),
+                                   _standings_leagues, _standings_alias))
     # 完整联赛榜：四源积分按联赛聚合，一页一榜，单场页积分排名可跳入
     L.write(cfg, "standings/index.html", SP.render_standings_index(cfg, _boards))
     for _lg, _groups in _boards.items():

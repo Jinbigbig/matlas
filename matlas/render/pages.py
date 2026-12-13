@@ -471,7 +471,7 @@ def _squad_panel(m: Match) -> str:
         ["球队", "球员", "位置", "影响力", "进攻威胁", "防守参与", "状态", "疲劳"],
         rows, cls="duo sq-table",
     ))
-    return C.panel("球员情报", "".join(parts))
+    return C.panel("核心球员评分", "".join(parts))
 
 
 _MOOD_TAG = ("停赛：", "上阵成疑：", "成疑：", "受伤／缺阵：", "受伤：", "缺阵：")
@@ -497,13 +497,46 @@ def _mood_panel(m: Match) -> str:
 
 
 def _news_intel_panel(m: Match) -> str:
-    """赛前情报：直播吧公开新闻（标题+来源+摘要），按竞彩编号注入。"""
+    """新闻动态：红彩本场资讯流（标题 / 发布时间 / 评论数 / 缩略图）打头，
+    再接站内已有的直播吧情报稿（标题+来源+摘要）作补充。"""
+    red = (m.extras or {}).get("hc_news") or []
     arts = (m.extras or {}).get("intel") or []
-    if not arts:
+    if not red and not arts:
         return ""
     items = []
+    for n in red:
+        title = str(n.get("title") or "")
+        when = str(n.get("time") or "")
+        cmt = n.get("comments")
+        meta = " · ".join(x for x in (when, f"{cmt}评论" if isinstance(cmt, int) else "") if x)
+        thumb = str(n.get("img") or "")
+        pic = (f'<span class="nd-thumb"><img src="{C.esc(thumb)}?imageView&thumbnail=160y110'
+               f'&quality=85" alt="" loading="lazy"></span>') if thumb else ""
+        items.append(
+            '<div class="nd-item">'
+            f'<div class="nd-main"><p class="nd-title">{C.esc(title)}</p>'
+            f'<p class="nd-meta">{C.esc(meta)}</p></div>{pic}</div>'
+        )
+    def near_dup(a: str, b: str, n: int = 8) -> bool:
+        """标题撞车判定：任取连续 8 字相同即算同一件事（红彩稿与直播吧稿常互抄）。"""
+        if not a or not b:
+            return False
+        if a == b:
+            return True
+        grams = {b[i:i + n] for i in range(max(0, len(b) - n + 1))}
+        return any(a[i:i + n] in grams for i in range(max(0, len(a) - n + 1)))
+
+    red_titles = [str(n.get("title") or "") for n in red]
+    seen_titles = list(red_titles)
+    kept = 0
     for a in arts:
+        if kept >= 4:
+            break
         title = str(a.get("title") or "")
+        if any(near_dup(title, t) for t in seen_titles):
+            continue
+        kept += 1
+        seen_titles.append(title)
         url = str(a.get("url") or "")
         src = str(a.get("source") or "直播吧")
         text = str(a.get("text") or "")
@@ -953,9 +986,11 @@ def _range_block(hb: dict, ab: dict) -> str:
     return _hc_block(rows)
 
 
-def _rank_panel(m: Match, standings_leagues: set[str] | None = None,
-                standings_alias: dict[str, str] | None = None) -> str:
-    """积分排名：赛季总 / 同主客两套口径，对比条呈现；有整榜时给「完整榜」入口。"""
+def _rank_panel(m: Match) -> str:
+    """积分排名：赛季总 / 同主客两套口径，对比条呈现。
+
+    完整榜入口不在这里——联赛榜统一从「联赛横比」页进入。
+    """
     rg = (m.extras or {}).get("hc_range") or {}
     ht, at = rg.get("home_total") or {}, rg.get("away_total") or {}
     tabs = [
@@ -966,17 +1001,10 @@ def _rank_panel(m: Match, standings_leagues: set[str] | None = None,
     body = _hc_tabs(f"rk-{m.match_id}", tabs)
     if not body:
         return ""
-    link = ""
-    lg = (m.competition or "").strip()
-    target = (standings_alias or {}).get(lg, lg)
-    if target and (standings_leagues is None or target in standings_leagues):
-        link = (f'<div class="st-jump"><a href="../standings/{C.esc(target)}.html">'
-                f'完整榜 · {C.esc(lg)} →</a></div>')
-    return C.panel("积分排名", head + body + link)
+    return C.panel("积分排名", head + body)
 
 
-def _rank_brief_panel(m: Match, standings_leagues: set[str] | None = None,
-                      standings_alias: dict[str, str] | None = None) -> str:
+def _rank_brief_panel(m: Match) -> str:
     """积分排名整表（详情视图）：两队各出总 / 主 / 客三行，与红彩 App 同表。"""
     rg = (m.extras or {}).get("hc_range") or {}
     keys = ("_total", "_home", "_guest")
@@ -1003,13 +1031,7 @@ def _rank_brief_panel(m: Match, standings_leagues: set[str] | None = None,
                           rows, cls="rv-rank"))
     if not blocks:
         return ""
-    link = ""
-    lg = (m.competition or "").strip()
-    target = (standings_alias or {}).get(lg, lg)
-    if target and (standings_leagues is None or target in standings_leagues):
-        link = (f'<div class="st-jump"><a href="../standings/{C.esc(target)}.html">'
-                f'完整榜 · {C.esc(lg)} →</a></div>')
-    return C.panel("积分排名", "".join(blocks) + link)
+    return C.panel("积分排名", "".join(blocks))
 
 
 # 红彩口径：赢盘 / 胜场标红，输盘 / 负场标绿，走盘 / 平局标蓝
@@ -1143,6 +1165,106 @@ def _fx_date(v) -> str:
     return s or "—"
 
 
+def _lineup_panel(m: Match) -> str:
+    """球员情报：首发阵容（阵型 + 首发 + 替补），红彩 lineup 接口。"""
+    lu = (m.extras or {}).get("hc_lineup") or {}
+    if not lu:
+        return ""
+    label = "首发阵容" if lu.get("confirmed") else "预测阵容"
+    blocks = []
+    for side, team in (("home", m.home), ("away", m.away)):
+        b = lu.get(side) or {}
+        if not b:
+            continue
+        start = b.get("start") or []
+        bench = b.get("bench") or []
+        form = f' <span class="lu-form">{C.esc(b.get("formation") or "")}</span>' \
+            if b.get("formation") else ""
+        rows = []
+        for i, p in enumerate(start, 1):
+            rows.append([str(i), C.esc(p.get("no") or ""), C.esc(p.get("name") or "")])
+        body = (f'<h4 class="rv-h4">{C.esc(team.name)}{form}</h4>'
+                + C.table(["序", "号", "首发"], rows, cls="rv-t lu-t") if rows else "")
+        if bench:
+            body += ('<p class="lu-sub-h">替补</p>'
+                     + '<p class="lu-bench">'
+                     + " · ".join(f'{C.esc(p.get("no") or "")} {C.esc(p.get("name") or "")}'
+                                  for p in bench)
+                     + "</p>")
+        blocks.append(body)
+    if not blocks:
+        return ""
+    return C.panel(label, "".join(blocks))
+
+
+def _streak_panel(m: Match) -> str:
+    """球队连赢盘 / 连输盘明细：吃红彩逐场盘路结果，按连续长度分档计数。
+
+    口径说明：红彩 App 同一块用的是「近 3 年」全史窗口，接口只回近 30 场，
+    所以这里如实标成「近 30 场」，不给跨窗口的假「历史最高」。
+    """
+    rc = (m.extras or {}).get("hc_recent") or {}
+    if not rc:
+        return ""
+
+    def runs_of(sts: list[int]) -> list[tuple[str, int]]:
+        """盘路序列（旧→新）→ [(w/l, 连续长度)]。走盘不参与连胜/连负，且截断。"""
+        out: list[tuple[str, int]] = []
+        cur, n = "", 0
+        for st in sts:
+            if st == 2:
+                if cur:
+                    out.append((cur, n))
+                cur, n = "", 0
+                continue
+            t = "w" if st == 0 else "l"
+            if t == cur:
+                n += 1
+            else:
+                if cur:
+                    out.append((cur, n))
+                cur, n = t, 1
+        if cur:
+            out.append((cur, n))
+        return out
+
+    blocks = []
+    for side, team in (("home", m.home), ("guest", m.away)):
+        rows = ((rc.get(side) or {}).get("all") or {}).get("rows") or []
+        sts = [r.get("st") for r in rows]
+        sts = [x for x in sts if isinstance(x, int) and x in (0, 1, 2)]
+        if len(sts) < 5:
+            continue
+        rs = runs_of(sts[::-1])
+        if not rs:
+            continue
+        win = {n: sum(1 for t, x in rs if t == "w" and x == n) for n in {x for t, x in rs}}
+        los = {n: sum(1 for t, x in rs if t == "l" and x == n) for n in {x for t, x in rs}}
+        top = max(max(win.values() or [0]), max(los.values() or [0])) or 1
+        cur_t, cur_n = rs[-1]
+        max_w = max([x for t, x in rs if t == "w"] or [0])
+        max_l = max([x for t, x in rs if t == "l"] or [0])
+
+        def bar(v: int, tone: str) -> str:
+            px = int(round(v / top * 40))
+            return (f'<span class="rv-bar"><i class="{tone}" style="width:{px}px"></i></span>'
+                    f'<b class="rv-cnt">{v}</b>') if v else '<span class="rv-cnt">—</span>'
+
+        trs = []
+        for n in range(1, max(max(win), max(los), 1) + 1):
+            if not win.get(n) and not los.get(n):
+                continue
+            trs.append([f"连{n}", bar(win.get(n, 0), "w"), bar(los.get(n, 0), "l")])
+        cur_lab = f'当前连{"赢" if cur_t == "w" else "输"}'
+        blocks.append(
+            f'<h4 class="rv-h4">{C.esc(team.name)}（{len(sts)}场）</h4>'
+            f'<p class="rv-sum">{cur_lab}<span class="pct">{cur_n}</span>场'
+            f' · 窗口内最长连赢<span class="pct">{max_w}</span>'
+            f' · 最长连输<span class="pct">{max_l}</span></p>'
+            + C.table(["连续档", "连赢次数", "连输次数"], trs, cls="rv-t rv-streak"))
+    return C.panel("球队连赢盘/输盘明细", "".join(blocks)) if blocks else ""
+
+
 def _fixture_panel(m: Match) -> str:
     """未来赛事（详情视图）：两队各自接下来的比赛，日期 / 主客 / 间隔。"""
     fx = (m.extras or {}).get("hc_fixture") or {}
@@ -1273,8 +1395,9 @@ def _index_panel(m: Match) -> str:
 
 
 def _intel_section(m: Match) -> str:
-    """情报（对齐红彩 App）：伤停状态 → 重点关注 → 新闻动态。"""
-    return "".join(p for p in (_injury_panel(m), _analyse_panel(m), _news_intel_panel(m)) if p)
+    """情报（对齐红彩 App）：伤停状态 → 重点关注 → 新闻动态 → 球员情报。"""
+    return "".join(p for p in (_injury_panel(m), _analyse_panel(m), _news_intel_panel(m),
+                               _lineup_panel(m), _squad_panel(m)) if p)
 
 
 # 近6 / 近12 / 同主客(主场近6) / 同赛事(同联赛6) 已在「近期战绩」四档里给过，
@@ -1609,33 +1732,6 @@ def _main_pick_block(m: Match) -> str:
     )
 
 
-def _handicap_panel(m: Match) -> str:
-    """让球结论。盘口来自 Odds，结论来自 Handicap，两者缺一就不画。"""
-    h = m.handicap
-    if not h or not h.pick:
-        return ""
-    spread = ""
-    if h.spread is not None:
-        # 负值 = 主队让球，正值 = 主队受让；直接写「主让 1」比「-1」好读
-        if h.spread < 0:
-            spread = f"主让 {abs(h.spread):g}"
-        elif h.spread > 0:
-            spread = f"主受 {h.spread:g}"
-        else:
-            spread = "平手"
-    cells = []
-    if spread:
-        cells.append(("让球", spread))
-    cells.append(("结论", f'<strong>{C.esc(h.pick)}</strong>'))
-    if h.prob is not None:
-        cells.append(("概率", C.prob_tag(h.prob)))
-        cells.append(("评级", C.grade_tag(h.prob, m.confidence)))
-    if h.hit is not None:
-        cells.append(("结果", "命中" if h.hit else "未中"))
-    body = C.insight_grid(cells)
-    return C.panel("让球", body) if body else ""
-
-
 def _risk_panel(m: Match) -> str:
     r = m.risk
     if not r:
@@ -1713,13 +1809,14 @@ def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = Non
     # 一级入口：数据 / 情报。数据下再分对比与详情。
     # 对比＝两队横向对照（积分排名、核心数据、交锋、战绩、进球丢球时段）。
     compare = "".join(p for p in (
-        _rank_panel(m, standings_leagues, standings_alias), _compare_panel(m), _h2h_panel(m),
+        _rank_panel(m), _compare_panel(m), _h2h_panel(m),
         _form_panel(m), _goaldist_panel(m), _conceded_panel(m),
     ) if p)
-    # 详情＝指数分析（初盘/即时）+ 积分排名整表 + 交锋战绩逐场 + 近期战绩逐场 + 赔率走势曲线。
+    # 详情＝指数分析（初盘/即时）+ 盘路走势 + 积分排名整表 + 交锋战绩 + 近期战绩
+    #       + 连赢盘/输盘明细 + 未来赛事 + 赔率变化曲线。
     detail = "".join(p for p in (
-        _index_panel(m), _rank_brief_panel(m, standings_leagues, standings_alias),
-        _meeting_list_panel(m), _recent_list_panel(m), _fixture_panel(m),
+        _index_panel(m), _dish_panel(m), _rank_brief_panel(m),
+        _meeting_list_panel(m), _recent_list_panel(m), _streak_panel(m), _fixture_panel(m),
         _trend_panel(m),
     ) if p)
     data = _hc_tabs(f"dv-{m.match_id}", [("对比", compare), ("详情", detail)])
@@ -1740,9 +1837,6 @@ def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = Non
         # L2 数据与情报：一级「数据 / 情报」，数据下「对比 / 详情」
         views,
         # L3 其余自有板块：App 无对应分类，按原顺序接在后面
-        _squad_panel(m),        # 球员情报（核心球员评分 + 负荷）
-        _handicap_panel(m),     # 让步可信度分析
-        _dish_panel(m),         # 盘路走势（红彩 8 维度含赢盘率）
         _model_panel(m),        # 模型视角
         _charts_panel(m),       # 进球威胁度走势（有数据才画）
         _situation_panel(m),    # 形势分析（有整榜才画）

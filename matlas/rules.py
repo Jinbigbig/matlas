@@ -17,6 +17,10 @@ from matlas.t2s import _PAIRS
 # 结构化处理就全部失配。上游有繁体稿（7M 军情、港马会简报），采集端和
 # import 端都已转换，这里再兜一层 —— 万一哪天真漏了，构建直接报出来。
 _TRAD_CHARS = frozenset(_PAIRS[0::2])
+# 简繁一对多里的例外：这些字在简体语境里本来就保留（乾坤 / 日本人名 乾贵士），
+# 不能按「繁体残留」处理，否则球员名会误报。
+_TRAD_OK = frozenset("乾")
+_TRAD_CHARS = _TRAD_CHARS - _TRAD_OK
 
 
 # ---- §3.1 公开页文案红线 ----

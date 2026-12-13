@@ -398,19 +398,33 @@ def render_elo(cfg: Config, elo: dict[str, A.EloRow],
 # ---------------------------------------------------------------- 联赛横比
 
 
-def render_league_index(cfg: Config, rows: list[A.LeagueRow]) -> str:
+def render_league_index(cfg: Config, rows: list[A.LeagueRow],
+                        standings: set[str] | None = None,
+                        alias: dict[str, str] | None = None) -> str:
     base = cfg.base_url.rstrip("/")
     if not rows:
         body = f"<h1 class='page-h1'>{L.ICON_TROPHY} 联赛横比</h1>" + _empty()
         return L.page(cfg, title="联赛横比", description="各联赛进球、胜负分布与攻防节奏对比",
                       body=body, canonical=f"{base}/leagues/index.html", depth=1)
 
+    def board_of(name: str) -> str:
+        """联赛名 → 积分榜页名；没有榜页就返回空。"""
+        if not standings:
+            return ""
+        if name in standings:
+            return name
+        alt = (alias or {}).get(name, "")
+        return alt if alt in standings else ""
+
     body_rows = []
     for r in rows:
         link = f'<a href="{_e(r.name)}.html">{_e(r.name)}</a>'
+        bg = board_of(r.name)
+        jump = (f'<a href="../standings/{_e(bg)}.html">积分榜</a>' if bg else "—")
         body_rows.append(
             "<tr>"
             f'<td class="c-t">{link}</td>'
+            f'<td class="st-jump-cell">{jump}</td>'
             f"<td>{r.n}</td>"
             f'<td class="c-elo">{_f(r.goals_pg, 2)}</td>'
             f"<td>{_pct(r.home_rate, 0)}</td>"
@@ -425,11 +439,13 @@ def render_league_index(cfg: Config, rows: list[A.LeagueRow]) -> str:
         )
 
     table = _table(
-        ["联赛", "场次", "场均进球", "主胜", "平", "客胜", "大球率", "双方进球",
+        ["联赛", "完整榜", "场次", "场均进球", "主胜", "平", "客胜", "大球率", "双方进球",
          "射门", "角球", "黄牌"],
         body_rows,
     )
-    body = f"<h1 class='page-h1'>{L.ICON_TROPHY} 联赛横比</h1>" + table
+    body = (f"<h1 class='page-h1'>{L.ICON_TROPHY} 联赛横比</h1>"
+            f'<p class="page-sub">「完整榜」为该联赛积分榜页：四源积分聚合，'
+            f"队名、积分、主客分项一页看全。</p>" + table)
     return L.page(
         cfg, title="联赛横比", description="各联赛进球、胜负分布、大球与攻防节奏对比",
         body=body, canonical=f"{base}/leagues/index.html", depth=1,
