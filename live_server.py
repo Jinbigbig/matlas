@@ -286,6 +286,9 @@ def live_for(date: str, *, light: bool = False) -> dict | None:
             "code": code,
             "home": home,
             "away": away,
+            # 开赛时间（HH:MM）：右上角徽章在未开赛时显示它，对齐 App
+            "time": (str((day_by_id.get(match_id) or {}).get("kickoff") or "")[-5:]
+                     or str(fx_row.get("time") or "")),
             # 体彩状态更细（进行中 / 已完成），优先采用；缺失回退赛程源
             "status": str(ls.get("status") or fx_row.get("st") or ""),
             # 赛后补录 results_data 优先；其次赛程源；最后体彩直播比分

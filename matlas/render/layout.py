@@ -462,7 +462,7 @@ svg.trend { width: 100%; height: auto; display: block; margin-top: 0.25rem; max-
 .mc-meta .time { font-weight: 700; color: #111; }
 .mc-status { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
 .mc-live { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
-  color: #fff; white-space: nowrap; }
+  color: #fff; background: #6b7280; white-space: nowrap; }
 .mc-live.live { background: #dc2626; }
 .mc-live[hidden] { display: none; }
 .mc-conf { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
@@ -2318,7 +2318,8 @@ window.LIVE_MODE = "remote";
       var badge = c.querySelector("[data-live='status']");
       if (badge && m.status) {
         var live = m.status === "进行中";
-        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中") : m.status;
+        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中")
+          : (m.status === "未开赛" && m.time ? m.time : m.status);
         badge.className = "mc-live" + (live ? " live" : "");
         badge.hidden = false;
       }
