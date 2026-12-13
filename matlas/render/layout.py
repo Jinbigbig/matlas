@@ -1483,6 +1483,18 @@ footer.site { background: var(--bg2); border-top: 1px solid var(--rule); padding
 .hc-tabs input:nth-of-type(3):checked ~ .hc-pane.p3,
 .hc-tabs input:nth-of-type(4):checked ~ .hc-pane.p4 { display: block; }
 
+/* 单场页情报区：伤停按球队分组，各块共用「情报」一个大标题 */
+.mt-group { margin: 18px 0 0; }
+.mt-group-h { font-size: 1.05rem; font-weight: 700; margin: 0 0 10px; color: #111; }
+.mt-team { margin: 0 0 16px; }
+.mt-team:last-child { margin-bottom: 0; }
+.mt-team-h { display: flex; align-items: center; gap: 8px; margin: 0 0 8px;
+  font-size: 0.88rem; font-weight: 600; color: #111; }
+.mt-team-h img { width: 22px; height: 22px; object-fit: contain; flex: none; }
+.mt-hist { margin-top: 10px; }
+.mt-hist summary { cursor: pointer; font-size: 0.78rem; color: var(--muted); }
+.mt-hist summary:hover { color: var(--accent); }
+
 /* 胜负方块序列（比表格里的 13px 大一档，单独成行） */
 .hc-seq { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
 .hc-seq span { width: 24px; height: 24px; border-radius: 5px; display: inline-flex;

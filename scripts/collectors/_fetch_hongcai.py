@@ -308,6 +308,9 @@ def norm_injuries(rows) -> list[dict]:
         out.append({
             'name': name,
             'position': str(r.get('position') or '').strip(),
+            'shirt': str(r.get('shirtNumberStr') or r.get('shirtNumber') or '').strip(),
+            'player_id': r.get('playerId'),
+            'logo': str(r.get('logo') or '').strip(),
             'status': status,
             'state': state,
         })

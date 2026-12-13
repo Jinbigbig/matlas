@@ -181,6 +181,8 @@ class Injury:
     player: str = ""
     reason: str = ""
     status: str = ""    # out / doubt / suspended
+    shirt: str = ""     # 球衣号（红彩源才有，其余源留空）
+    position: str = ""  # 位置（后卫/中场/前锋/守门员，红彩源才有）
 
 
 @dataclass

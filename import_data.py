@@ -1000,7 +1000,9 @@ def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
             got: dict[str, list] = {}
             for key, src in (("out", out_k), ("doubtful", doubt_k), ("suspended", susp_k)):
                 got[key] = [{"name": to_simplified(str(p.get("name", "")).strip()),
-                             "reason": to_simplified(str(p.get("reason") or "").strip())}
+                             "reason": to_simplified(str(p.get("reason") or "").strip()),
+                             "shirt": str(p.get("shirt") or "").strip(),
+                             "position": to_simplified(str(p.get("position") or "").strip())}
                             for p in (rec.get(src) or [])
                             if str(p.get("name", "")).strip()]
             return got if any(got.values()) else None
@@ -1032,8 +1034,8 @@ def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
         def _hc_inj(rows) -> dict | None:
             """红彩伤停（第五源）：受伤→缺阵 / 停赛→停赛 / 其余→存疑。
 
-            红彩多给 position（位置）与 state（伤情细化），一并塞进原因列，
-            这样沿用现有四列表格即可，不必为它单开一列。
+            红彩自带 position（位置）与 shirtNumberStr（球衣号），
+            拆成独立字段，供「伤停状态」表按 球员/球衣号/位置/状态 呈现。
             """
             got: dict[str, list] = {"out": [], "doubtful": [], "suspended": []}
             for p in rows or []:
@@ -1044,24 +1046,32 @@ def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
                        "doubt": "doubtful"}.get(str(p.get("status") or ""))
                 if not key:
                     continue
-                reason = "·".join(x for x in
-                                  (to_simplified(str(p.get("position") or "").strip()),
-                                   to_simplified(str(p.get("state") or "").strip())) if x)
-                got[key].append({"name": nm, "reason": reason})
+                got[key].append({
+                    "name": nm,
+                    "reason": to_simplified(str(p.get("state") or "").strip()),
+                    "shirt": str(p.get("shirt") or "").strip(),
+                    "position": to_simplified(str(p.get("position") or "").strip()),
+                })
             return got if any(got.values()) else None
 
         merged: dict[str, dict] = {}
         for side_key, team_name in (("home", home), ("away", away)):
-            cands = [
-                _inj_norm((lu_one or {}).get(side_key)),
-                _inj_norm(inj_all.get(team_name), "out", "doubtful", "suspended")
-                if env.get("env_date") == date else None,
-                _inj_norm((hk_one or {}).get(side_key)),
-                _inj_norm(ex_all.get(team_name) or ex_all.get(TEAM_ALIAS.get(team_name, "")))
-                if ex_ok else None,
-                _hc_inj(((hc_one or {}).get("injuries") or {}).get(
-                    side_key if side_key == "home" else "guest")),
-            ]
+            # 红彩是第一源：它同时带 球衣号/位置/伤情，且队名与人名统一为大陆译名。
+            # 红彩有该队数据时整队以它为准，不再掺其他源 —— 否则同一球员会以
+            # 中文名（带号码）与拉丁名（无号码）两行并存。
+            hc = _hc_inj(((hc_one or {}).get("injuries") or {}).get(
+                side_key if side_key == "home" else "guest"))
+            if hc and any(hc.values()):
+                cands = [hc]
+            else:
+                cands = [
+                    _inj_norm((lu_one or {}).get(side_key)),
+                    _inj_norm(inj_all.get(team_name), "out", "doubtful", "suspended")
+                    if env.get("env_date") == date else None,
+                    _inj_norm((hk_one or {}).get(side_key)),
+                    _inj_norm(ex_all.get(team_name) or ex_all.get(TEAM_ALIAS.get(team_name, "")))
+                    if ex_ok else None,
+                ]
             acc = {"out": [], "doubtful": [], "suspended": []}
             for c in cands:
                 if not c:
@@ -1210,7 +1220,10 @@ def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
         for key, status in (("out", "out"), ("doubtful", "doubt"), ("suspended", "suspended")):
             for p in side.get(key) or []:
                 inj_rows.append({"team": side_key, "player": str(p.get("name", "")),
-                                 "reason": str(p.get("reason", "")), "status": status})
+                                 "reason": str(p.get("reason", "")),
+                                 "position": str(p.get("position", "")),
+                                 "shirt": str(p.get("shirt", "")),
+                                 "status": status})
     if inj_rows:
         out["injuries"] = inj_rows
     # 历史交锋：全量赛果库中两队交手记录（任意主客，按当时主客呈现），本场前最近 5 场

@@ -431,18 +431,47 @@ def _h2h_panel(m: Match) -> str:
     )
 
 
+_INJ_STATUS = {"out": ("缺阵", "tag-red"), "doubt": ("存疑", "tag-yellow"),
+               "suspended": ("停赛", "tag-red")}
+
+
 def _injury_panel(m: Match) -> str:
+    """伤停状态：按球队分组，球员 / 球衣号 / 位置 / 状态。
+
+    球衣号与位置只有红彩源带（shirt / position），整场都没有时该列不出，
+    不做占位；状态列优先写伤情原文，缺了才退回缺阵/存疑/停赛。
+    """
     if not m.injuries:
-        return C.panel(
-            "伤停与缺阵",
-            '<p class="panel-empty">本场暂无伤停与缺阵记录</p>',
-        )
-    rows = []
-    for inj in m.injuries:
-        who = m.home.name if inj.team == "home" else (m.away.name if inj.team == "away" else inj.team)
-        status = {"out": "缺阵", "doubt": "存疑", "suspended": "停赛"}.get(inj.status, inj.status)
-        rows.append([who, inj.player, inj.reason or "—", status])
-    return C.panel("伤停与缺阵", C.table(["球队", "球员", "原因", "状态"], rows))
+        return C.panel("伤停状态", '<p class="panel-empty">本场暂无伤停记录</p>')
+    has_shirt = any(i.shirt for i in m.injuries)
+    has_pos = any(i.position for i in m.injuries)
+    heads = ["球员"] + (["球衣号"] if has_shirt else []) \
+        + (["位置"] if has_pos else []) + ["状态"]
+    blocks = []
+    for side, name, logo in (("home", m.home.name, m.home.logo),
+                             ("away", m.away.name, m.away.logo)):
+        rows = []
+        for inj in m.injuries:
+            if inj.team != side:
+                continue
+            lab, cls = _INJ_STATUS.get(inj.status, (inj.status or "—", ""))
+            txt = inj.reason or lab
+            row = [inj.player]
+            if has_shirt:
+                row.append(inj.shirt or "—")
+            if has_pos:
+                row.append(inj.position or "—")
+            row.append(f'<span class="tag {cls}">{C.esc(txt)}</span>' if cls else C.esc(txt))
+            rows.append(row)
+        if not rows:
+            continue
+        pic = f'<img src="{C.esc(logo)}" alt="" loading="lazy">' if logo else ""
+        blocks.append(
+            f'<div class="mt-team"><div class="mt-team-h">{pic}'
+            f'<span>{C.esc(name)}</span></div>{C.table(heads, rows)}</div>')
+    if not blocks:
+        return C.panel("伤停状态", '<p class="panel-empty">本场暂无伤停记录</p>')
+    return C.panel("伤停状态", "".join(blocks))
 
 
 _SQ_POS = {"GK": "门将", "DF": "后卫", "MF": "中场", "FW": "前锋"}
@@ -1018,6 +1047,79 @@ def _rank_panel(m: Match) -> str:
     return C.panel("积分排名", head + body)
 
 
+def _rank_brief_panel(m: Match) -> str:
+    """积分排名简版：只出两队的位次、积分、战绩与净胜球（详情视图用）。"""
+    rg = (m.extras or {}).get("hc_range") or {}
+    ht = rg.get("home_total") or {}
+    at = rg.get("away_total") or {}
+    rows = []
+    for name, d in ((m.home.name, ht), (m.away.name, at)):
+        if not d.get("rank"):
+            continue
+        rows.append([
+            name,
+            f'{d["rank"]} 位',
+            f'{d.get("pts", "—")} 分',
+            f'{d.get("n", "—")} 场 {d.get("w", "—")}胜{d.get("d", "—")}平{d.get("l", "—")}负',
+            str(d.get("gd", "—")),
+        ])
+    if not rows:
+        return ""
+    return C.panel("积分排名", C.table(["球队", "排名", "积分", "战绩", "净胜球"], rows))
+
+
+def _index_panel(m: Match) -> str:
+    """指数分析：按玩法（胜平负 / 各让球档）列初盘与最新，全部时点折叠在后。"""
+    tk = (m.extras or {}).get("odds_ticks") or []
+    if not tk:
+        return ""
+
+    def num(v) -> str:
+        return f"{v:.2f}" if isinstance(v, (int, float)) else "—"
+
+    def when(t: dict, first: bool) -> str:
+        s = str(t.get("t") or "")
+        return "初" if first else s[5:16]
+
+    def rows_of(t: dict, first: bool) -> list[list[str]]:
+        out = []
+        if t.get("胜") is not None:
+            out.append(["胜平负", when(t, first),
+                        num(t.get("胜")), num(t.get("平")), num(t.get("负"))])
+        for rq in t.get("让球") or []:
+            h = str(rq.get("handicap", "")).strip()
+            lab = "让球 0" if h in ("0", "0.0", "+0", "-0", "") else f"让球 {h}"
+            out.append([lab, when(t, first),
+                        num(rq.get("胜")), num(rq.get("平")), num(rq.get("负"))])
+        return out
+
+    heads = ["玩法", "时间", "主胜", "平", "客胜"]
+    rows = rows_of(tk[0], True)
+    # 盘口没动过时不再重复一行「最新」，只留初盘
+    changed = len(tk) > 1 and {k: v for k, v in tk[-1].items() if k != "t"} \
+        != {k: v for k, v in tk[0].items() if k != "t"}
+    if changed:
+        rows += rows_of(tk[-1], False)
+    body = C.table(heads, rows)
+    if len(tk) > 1:
+        hist: list[list[str]] = []
+        for i, t in enumerate(tk):
+            hist += rows_of(t, i == 0)
+        body += (f'<details class="mt-hist"><summary>全部时点 {len(tk)}</summary>'
+                 + C.table(heads, hist) + "</details>")
+    return C.panel("指数分析", body)
+
+
+def _intel_section(m: Match) -> str:
+    """情报区：伤停状态 + 赛前情报 + 赛前军情 + 赛前分析，同一层级收在「情报」下。"""
+    parts = [_injury_panel(m), _news_intel_panel(m), _mood_panel(m), _analyse_panel(m)]
+    parts = [p for p in parts if p]
+    if not parts:
+        return ""
+    return ('<section class="mt-group"><h2 class="mt-group-h">情报</h2>'
+            + "".join(parts) + "</section>")
+
+
 # 近6 / 近12 / 同主客(主场近6) / 同赛事(同联赛6) 已在「近期战绩」四档里给过，
 # 这里只留它没有的口径，同一组数字不在两处出现
 _DISH_ROWS = (
@@ -1434,6 +1536,16 @@ def render_match(cfg: Config, m: Match) -> str:
     teams_row = f'<h1 class="sr-only">{C.esc(m.home.name)} vs {C.esc(m.away.name)}</h1>' + _mc_teams(m, pre="../")
     header = _mc_header(m, pre="../")
     picks = _picks(m)
+    # 对比：两队横向对照；详情：指数与市场口径（含全部时点）。
+    # 两个视图同一位置切换，默认对比，无需脚本。
+    compare = "".join(p for p in (
+        _compare_panel(m), _rank_panel(m), _h2h_panel(m),
+        _form_panel(m), _goaldist_panel(m), _conceded_panel(m),
+    ) if p)
+    detail = "".join(p for p in (
+        _index_panel(m), _rank_brief_panel(m), _odds_panel(m),
+    ) if p)
+    views = _hc_tabs(f"mv-{m.match_id}", [("对比", compare), ("详情", detail)])
     body_parts = [
         f'<div class="card card-match" data-live-match="{C.esc(m.match_id)}">',
         header,
@@ -1442,26 +1554,16 @@ def render_match(cfg: Config, m: Match) -> str:
         f'<p class="sub" style="text-align:center;margin:0">{C.esc(meta)}{sample}</p>',
         "</div>",
         "</div>",
-        # 顺序按「读者决策链」排：结论 → 基本面 → 人员 → 市场与推演 → 环境。
-        # 同一层内由整体到局部；数据表在前、文字情报在后，避免长文打断表格节奏。
+        # 顺序按「读者决策链」排：结论 → 对比/详情 → 情报 → 人员 → 推演 → 环境。
         # L1 结论层：看好谁、有多确定
         _main_pick_block(m),    # 一句话主推（有才出现）
         C.panel("综合赛果推演", picks) if picks else "",   # 四宫格：方向/比分/进球/半全场
-        _news_intel_panel(m),   # 赛前情报：公开新闻（标题+来源+摘要）
-        # L2 基本面层：谁强谁弱
-        _compare_panel(m),      # 核心数据对比（10 项场均 + 六维攻防风格雷达 + 综合总分）
-        _rank_panel(m),         # 积分排名（赛季总 / 同主客）
-        _h2h_panel(m),          # 历史交锋（胜平负大数字 + 方块 + 对比条）
-        _form_panel(m),         # 近期战绩（四档样本对比条）
-        _goaldist_panel(m),     # 进球时段分布（双柱，紧贴战绩）
-        _conceded_panel(m),     # 丢球时段分布（双柱）
-        # L3 人员层：谁能上、状态如何
-        _injury_panel(m),       # 伤停与缺阵
+        # L2 数据层：对比与详情两个视图
+        views,
+        # L3 情报层：伤停状态 + 赛前情报 + 军情 + 赛前分析，统一收在「情报」下
+        _intel_section(m),
         _squad_panel(m),        # 球员情报（核心球员评分 + 负荷）
-        _mood_panel(m),         # 赛前军情（7M 联赛稿）
-        _analyse_panel(m),      # 赛前分析（红彩短句）
-        # L4 市场与推演层：市场怎么给、模型怎么算
-        _odds_panel(m),         # 赔率数据（含时序变化）
+        # L4 市场与推演层：让步、盘路、模型
         _handicap_panel(m),     # 让步可信度分析
         _dish_panel(m),         # 盘路走势（红彩 8 维度含赢盘率）
         _model_panel(m),        # 模型视角
