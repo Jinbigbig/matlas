@@ -65,7 +65,7 @@ body:has(#fp-toggle:checked) #filter-panel { display: block; }
 .fp-row + .fp-row { margin-top: 10px; }
 .fp-label { font-size: 13px; color: #6b7280; flex: none; line-height: 28px; }
 .fp-options { display: flex; gap: 8px; flex-wrap: wrap; }
-.fp-radio { position: absolute; opacity: 0; width: 0; height: 0; }
+.fp-radio { position: fixed; top: 0; left: 0; opacity: 0; width: 1px; height: 1px; }
 .fp-opt { font-size: 13px; padding: 4px 14px; border-radius: 6px; border: 1px solid #e5e7eb;
   background: #fff; color: #4b5563; cursor: pointer; transition: all 0.15s;
   display: inline-block; text-decoration: none; }
@@ -1539,7 +1539,7 @@ footer.site { background: var(--bg2); border-top: 1px solid var(--rule); padding
 /* 纯 CSS 标签页（radio + label，无脚本） */
 .hc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px;
   position: relative; }
-.hc-tabs input { position: absolute; width: 1px; height: 1px; opacity: 0;
+.hc-tabs input { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0;
   pointer-events: none; }
 .hc-tabs label { padding: 0.32rem 0.88rem; border-radius: 999px; background: #f1f4f8;
   color: #4b5563; font-size: 0.78rem; cursor: pointer; border: 1px solid transparent;
@@ -2157,6 +2157,11 @@ _LIVE_JS = """
 // ===== 实时数据：多源择新 =====
 window.LIVE_MODE = "remote";
 (function () {
+  // 隐藏 radio 换 tab 时浏览器会把焦点元素滚进视口（全局 smooth 更放大成"自动下滑"）。
+  // 双保险：① input 固定钉在视口左上角，聚焦永不触发滚动；② mousedown 阻止聚焦。
+  document.addEventListener("mousedown", function (e) {
+    if (e.target.closest && e.target.closest(".hc-tabs label, .fp-opt")) e.preventDefault();
+  }, true);
   if (window.LIVE_MODE === "off") return;
   var HOST = location.hostname;
   var LOCAL = HOST === "127.0.0.1" || HOST === "localhost";
