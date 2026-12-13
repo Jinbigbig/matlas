@@ -74,7 +74,10 @@ def _tick_num(v) -> float | None:
 
 
 def _odds_trend(m: Match) -> str:
-    """赔率时序：11:10 初盘 / 14:00 / 19:00 三次快照，胜平负三线 + 让球。"""
+    """赔率走势曲线：11:10 初盘 / 14:00 / 19:00 各时点，胜平负三线 + 让球。
+
+    图上不带时点数值表 —— 那些数字由「指数分析」的表承载，同一批数不画两遍。
+    """
     tk = (m.extras or {}).get("odds_ticks") or []
     if not tk:
         return ""
@@ -94,104 +97,17 @@ def _odds_trend(m: Match) -> str:
         return ""
     chart = (f'<div class="chart-wide">{wide}</div>'
              f'<div class="chart-narrow">{compact}</div>')
-
-    base = pts[0]
-    rows = []
-    for i, p in enumerate(pts):
-        hcp_txt = f"{p['hcp']:+g}" if p["hcp"] is not None else "—"
-        hcp_txt = hcp_txt.replace("+0", "0")
-        cells = [f"{v:.2f}" if v is not None else "—"
-                 for v in (p["home"], p["draw"], p["away"])]
-        if i == 0:
-            rows.append([f"{p['label']} 初盘", *cells, hcp_txt, "—"])
-            continue
-        bits = []
-        for key, lab in (("home", "主胜"), ("draw", "平"), ("away", "客胜")):
-            if p[key] is not None and base[key] is not None and abs(p[key] - base[key]) >= 0.005:
-                bits.append(f"{lab} {p[key] - base[key]:+.2f}")
-        if p["hcp"] != base["hcp"]:
-            b_h = f"{base['hcp']:+g}".replace("+0", "0") if base["hcp"] is not None else "—"
-            bits.insert(0, f"让球 {b_h}→{hcp_txt}")
-        rows.append([p["label"], *cells, hcp_txt, " · ".join(bits) or "未变"])
-    table = C.table(["时点", "主胜", "平", "客胜", "让球", "较初盘"], rows)
     has_hcp = any(p["hcp"] is not None for p in pts)
-    return ('<div class="of-sec" data-live="trend"><div class="of-h">赔率变化</div>'
-            + C.odds_lines_legend(has_hcp)
-            + chart + table + "</div>")
+    return C.odds_lines_legend(has_hcp) + chart
 
 
-def _odds_panel(m: Match) -> str:
-    """赔率数据：胜平负格 + 盘口表 + 全玩法 + 时序变化曲线。"""
-    o = m.odds
-    tk = (m.extras or {}).get("odds_ticks") or []
-    of = (m.extras or {}).get("odds_full") or {}
-    # 表头数字取最新快照，与下方曲线同一口径
-    last = tk[-1] if tk else {}
-    nh, nd, na = (_tick_num(last.get("胜")), _tick_num(last.get("平")),
-                  _tick_num(last.get("负")))
-    if nh and nd and na:
-        o = replace(o, home=nh, draw=nd, away=na) if o else Odds(home=nh, draw=nd, away=na)
-    # 无基础赔率的场次，胜平负取全玩法里的 spf
-    if not (o and o.home and o.draw and o.away):
-        spf = of.get("spf") or {}
-        sh, sd, sa = (_tick_num(spf.get("胜")), _tick_num(spf.get("平")),
-                      _tick_num(spf.get("负")))
-        if sh and sd and sa:
-            o = replace(o, home=sh, draw=sd, away=sa) if o else Odds(home=sh, draw=sd, away=sa)
-    rq = ((last.get("让球") or [None])[0]
-          or (of.get("rq") or [None])[0]
-          or {})
-    hcp_val = _tick_num(rq.get("handicap"))
-    if hcp_val is not None:
-        if not o:
-            o = Odds()
-        o = replace(o, handicap=hcp_val,
-                    handicap_home=_tick_num(rq.get("胜")),
-                    handicap_away=_tick_num(rq.get("负")))
-    rq_draw = _tick_num(rq.get("平"))
-
-    body = ""
-    imp = (o.implied() or {}) if o else {}
-    grid_rows: list[tuple[str, str, str]] = []
-    if o and o.home and o.draw and o.away:
-        grid_rows = [
-            (f"{m.home.name} 胜", f"{o.home:.2f}", "win"),
-            ("平", f"{o.draw:.2f}", "draw"),
-            (f"{m.away.name} 胜", f"{o.away:.2f}", "loss"),
-        ]
-    grid = C.odds_grid(grid_rows)
-
-    rows = []
-    if o and o.home and o.draw and o.away:
-        rows.append(["胜平负", f"{o.home:.2f}", f"{o.draw:.2f}", f"{o.away:.2f}"])
-    if imp:
-        # §3.2：概率一律走 prob_tag，不裸写百分比
-        rows.append([
-            "去水概率",
-            C.prob_tag(imp["home"]),
-            C.prob_tag(imp["draw"]),
-            C.prob_tag(imp["away"]),
-        ])
-    if o and o.handicap is not None and (o.handicap_home or o.handicap_away):
-        rows.append([
-            f"让球 {o.handicap:+g}".replace("+0", "0"),
-            f"{o.handicap_home:.2f}" if o.handicap_home else "—",
-            f"{rq_draw:.2f}" if rq_draw else "—",
-            f"{o.handicap_away:.2f}" if o.handicap_away else "—",
-        ])
-    if o and o.total is not None and (o.over or o.under):
-        rows.append([
-            f"进球数 {o.total:g}",
-            f"大 {o.over:g}" if o.over else "—",
-            "—",
-            f"小 {o.under:g}" if o.under else "—",
-        ])
-    body += grid + (C.table(["市场", m.home.name, "平", m.away.name], rows) if rows else "")
-    body += _odds_trend(m)
-
-    if not body.strip():
+def _trend_panel(m: Match) -> str:
+    """赔率变化（详情视图）：走势曲线一张，可被实时接口整块替换。"""
+    inner = _odds_trend(m)
+    if not inner:
         return ""
-    return C.panel("赔率数据", body)
+    return (f'<section class="panel" data-live="trend">'
+            f'<h3>赔率变化</h3>{inner}</section>')
 
 
 # 各联赛的分区线（名次 = 分界），形势分析用它给出「关键线还差几分」
@@ -448,8 +364,7 @@ def _injury_panel(m: Match) -> str:
     heads = ["球员"] + (["球衣号"] if has_shirt else []) \
         + (["位置"] if has_pos else []) + ["状态"]
     blocks = []
-    for side, name, logo in (("home", m.home.name, m.home.logo),
-                             ("away", m.away.name, m.away.logo)):
+    for side, team in (("home", m.home), ("away", m.away)):
         rows = []
         for inj in m.injuries:
             if inj.team != side:
@@ -465,10 +380,10 @@ def _injury_panel(m: Match) -> str:
             rows.append(row)
         if not rows:
             continue
-        pic = f'<img src="{C.esc(logo)}" alt="" loading="lazy">' if logo else ""
+        pic = C.crest_img(team, cls="crest", pre="../")
         blocks.append(
             f'<div class="mt-team"><div class="mt-team-h">{pic}'
-            f'<span>{C.esc(name)}</span></div>{C.table(heads, rows)}</div>')
+            f'<span>{C.esc(team.name)}</span></div>{C.table(heads, rows)}</div>')
     if not blocks:
         return C.panel("伤停状态", '<p class="panel-empty">本场暂无伤停记录</p>')
     return C.panel("伤停状态", "".join(blocks))
@@ -931,8 +846,12 @@ def _hc_teams(m: Match) -> str:
     return f'<div class="hc-teams">{_one(m.home, "home")}{_one(m.away, "away")}</div>'
 
 
-def _hc_tabs(uid: str, tabs: list[tuple[str, str]]) -> str:
-    """纯 CSS 标签页（radio + label）。只有一个面板时直接平铺，不做壳。"""
+def _hc_tabs(uid: str, tabs: list[tuple[str, str]], top: bool = False) -> str:
+    """纯 CSS 标签页（radio + label）。只有一个面板时直接平铺，不做壳。
+
+    top=True 是单场页的一级入口（数据 / 情报），样式为整行下划线 tab；
+    二级（对比 / 详情）用默认的胶囊样式。两层都是 radio，name 不同即可嵌套。
+    """
     tabs = [(lab, html) for lab, html in tabs if html]
     if not tabs:
         return ""
@@ -945,7 +864,8 @@ def _hc_tabs(uid: str, tabs: list[tuple[str, str]]) -> str:
         head += (f'<input type="radio" name="{uid}" id="{tid}"{checked}>'
                  f'<label for="{tid}">{C.esc(label)}</label>')
         body += f'<div class="hc-pane p{i}">{html}</div>'
-    return f'<div class="hc-tabs">{head}{body}</div>'
+    cls = "hc-tabs tabs-top" if top else "hc-tabs"
+    return f'<div class="{cls}">{head}{body}</div>'
 
 
 def _hc_block(rows: list[str]) -> str:
@@ -1111,13 +1031,12 @@ def _index_panel(m: Match) -> str:
 
 
 def _intel_section(m: Match) -> str:
-    """情报区：伤停状态 + 赛前情报 + 赛前军情 + 赛前分析，同一层级收在「情报」下。"""
+    """情报：伤停状态 + 赛前情报 + 赛前军情 + 赛前分析。
+
+    外层标题由一级入口「情报」承担，这里不再重复写大标题。
+    """
     parts = [_injury_panel(m), _news_intel_panel(m), _mood_panel(m), _analyse_panel(m)]
-    parts = [p for p in parts if p]
-    if not parts:
-        return ""
-    return ('<section class="mt-group"><h2 class="mt-group-h">情报</h2>'
-            + "".join(parts) + "</section>")
+    return "".join(p for p in parts if p)
 
 
 # 近6 / 近12 / 同主客(主场近6) / 同赛事(同联赛6) 已在「近期战绩」四档里给过，
@@ -1536,16 +1455,19 @@ def render_match(cfg: Config, m: Match) -> str:
     teams_row = f'<h1 class="sr-only">{C.esc(m.home.name)} vs {C.esc(m.away.name)}</h1>' + _mc_teams(m, pre="../")
     header = _mc_header(m, pre="../")
     picks = _picks(m)
-    # 对比：两队横向对照；详情：指数与市场口径（含全部时点）。
-    # 两个视图同一位置切换，默认对比，无需脚本。
+    # 一级入口：数据 / 情报。数据下再分对比与详情。
+    # 对比＝两队横向对照（积分排名、核心数据、交锋、战绩、进球丢球时段）。
     compare = "".join(p for p in (
-        _compare_panel(m), _rank_panel(m), _h2h_panel(m),
+        _rank_panel(m), _compare_panel(m), _h2h_panel(m),
         _form_panel(m), _goaldist_panel(m), _conceded_panel(m),
     ) if p)
+    # 详情＝指数分析（玩法/时间/主胜/平/客胜）+ 积分排名整榜 + 赔率走势曲线。
     detail = "".join(p for p in (
-        _index_panel(m), _rank_brief_panel(m), _odds_panel(m),
+        _index_panel(m), _rank_brief_panel(m), _trend_panel(m),
     ) if p)
-    views = _hc_tabs(f"mv-{m.match_id}", [("对比", compare), ("详情", detail)])
+    data = _hc_tabs(f"dv-{m.match_id}", [("对比", compare), ("详情", detail)])
+    views = _hc_tabs(f"tab-{m.match_id}",
+                     [("数据", data), ("情报", _intel_section(m))], top=True)
     body_parts = [
         f'<div class="card card-match" data-live-match="{C.esc(m.match_id)}">',
         header,
@@ -1554,22 +1476,20 @@ def render_match(cfg: Config, m: Match) -> str:
         f'<p class="sub" style="text-align:center;margin:0">{C.esc(meta)}{sample}</p>',
         "</div>",
         "</div>",
-        # 顺序按「读者决策链」排：结论 → 对比/详情 → 情报 → 人员 → 推演 → 环境。
+        # 顺序按「读者决策链」排：结论 → 数据/情报 → 其余自有板块。
         # L1 结论层：看好谁、有多确定
         _main_pick_block(m),    # 一句话主推（有才出现）
         C.panel("综合赛果推演", picks) if picks else "",   # 四宫格：方向/比分/进球/半全场
-        # L2 数据层：对比与详情两个视图
+        # L2 数据与情报：一级「数据 / 情报」，数据下「对比 / 详情」
         views,
-        # L3 情报层：伤停状态 + 赛前情报 + 军情 + 赛前分析，统一收在「情报」下
-        _intel_section(m),
+        # L3 其余自有板块：App 无对应分类，按原顺序接在后面
         _squad_panel(m),        # 球员情报（核心球员评分 + 负荷）
-        # L4 市场与推演层：让步、盘路、模型
         _handicap_panel(m),     # 让步可信度分析
         _dish_panel(m),         # 盘路走势（红彩 8 维度含赢盘率）
         _model_panel(m),        # 模型视角
         _charts_panel(m),       # 进球威胁度走势（有数据才画）
         _situation_panel(m),    # 形势分析（有整榜才画）
-        # L5 环境与附注层
+        # L4 环境与附注层
         _weather_panel(m),      # 比赛地天气
         _referee_panel(m),      # 主裁判执法数据
         _reference_panel(m),    # 外部对照（有才出现）

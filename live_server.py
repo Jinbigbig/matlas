@@ -195,7 +195,7 @@ def _settle(day_m: dict | None, full: str, half: str) -> dict | None:
 
 
 def _trend_html(tk: list) -> str:
-    """服务端出图：复用 pages._odds_trend 生成完整赔率变化片段（双 SVG + 表格）。
+    """服务端出图：复用 pages._trend_panel 生成赔率走势块（双 SVG）。
 
     画图规则与静态站完全共用一份代码，前端拿到直接替换 DOM，零重画逻辑。
     """
@@ -204,7 +204,7 @@ def _trend_html(tk: list) -> str:
     try:
         from types import SimpleNamespace
         from matlas.render import pages
-        return pages._odds_trend(SimpleNamespace(extras={"odds_ticks": tk}))
+        return pages._trend_panel(SimpleNamespace(extras={"odds_ticks": tk}))
     except Exception:
         return ""
 
