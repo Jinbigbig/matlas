@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -137,6 +138,62 @@ def _tick_num(v):
         return None
 
 
+# 状态归一：各源用词不同（体彩「已结束」/ 赛程源「已完赛」），前端只认一个。
+_DONE_WORDS = ("已结束", "已完赛", "已完成", "完场")
+_SIDE_BY_LABEL = {"主胜": "主", "平": "平", "客胜": "客"}
+
+
+def _norm_status(raw: str, settled: bool) -> str:
+    s = str(raw or "").strip()
+    return "已结束" if settled or s in _DONE_WORDS else s
+
+
+def _settle(day_m: dict | None, full: str, half: str) -> dict | None:
+    """赛果与四维命中。
+
+    快照已结算的字段原样沿用（与静态页同一份口径，避免两处算法分叉）；
+    快照还没导入新赛果时，用快照里的首选预测对实时比分现算，
+    使赛果一到就点亮，不必等版本任务重建当天页。
+    """
+    if not full:
+        return None
+    rec = (day_m or {}).get("result") or {}
+    if str(rec.get("full_score") or "") == full:
+        return {
+            "score": full,
+            "half": str(rec.get("half_score") or half or ""),
+            "direction_hit": rec.get("direction_hit"),
+            "score_hit": rec.get("score_hit"),
+            "goals_hit": rec.get("goals_hit"),
+            "htft_hit": rec.get("htft_hit"),
+        }
+    out = {"score": full, "half": half or "", "direction_hit": None,
+           "score_hit": None, "goals_hit": None, "htft_hit": None}
+    m = re.match(r"(\d+)-(\d+)$", full)
+    if not m:
+        return out
+    gh, ga = int(m.group(1)), int(m.group(2))
+    side_full = "主" if gh > ga else ("客" if gh < ga else "平")
+    top: dict[str, str] = {}
+    for f in (day_m or {}).get("forecasts") or []:
+        kind = str(f.get("kind") or "")
+        if kind and kind not in top and int(f.get("rank") or 0) == 1:
+            top[kind] = str(f.get("label") or "").strip()
+    if top.get("direction"):
+        out["direction_hit"] = _SIDE_BY_LABEL.get(top["direction"]) == side_full
+    if top.get("score"):
+        out["score_hit"] = top["score"].replace(" ", "").replace(":", "-") == full
+    if top.get("goals"):
+        out["goals_hit"] = top["goals"].replace(" ", "") == f"{gh + ga}球"
+    hm = re.match(r"(\d+)-(\d+)$", half or "")
+    if top.get("htft") and hm:
+        fh, fa = int(hm.group(1)), int(hm.group(2))
+        side_half = "主" if fh > fa else ("客" if fh < fa else "平")
+        parts = [x.strip() for x in top["htft"].split("/")]
+        out["htft_hit"] = len(parts) == 2 and parts[0] == side_half and parts[1] == side_full
+    return out
+
+
 def _trend_html(tk: list) -> str:
     """服务端出图：复用 pages._odds_trend 生成完整赔率变化片段（双 SVG + 表格）。
 
@@ -192,6 +249,10 @@ def live_for(date: str, *, light: bool = False) -> dict | None:
     if not skeleton:
         return None
 
+    # 快照索引：取已结算字段与首选预测（命中口径与静态页共用一份）
+    day_by_id = {str(m.get("match_id") or ""): m
+                 for m in (day or {}).get("matches") or []}
+
     ticks_src = ((_read(ODDS_TICKS) or {}).get("ticks")) or {}
     results_src = _read(RESULTS) or {}
     full_src = ((_read(ODDS_FULL) or {}).get("data")) or {}
@@ -235,6 +296,11 @@ def live_for(date: str, *, light: bool = False) -> dict | None:
                      or str(ls.get("half") or "").replace(":", "-")),
             "odds": odds,
         }
+        # 赛果与四维命中：赛果一到即可点亮，静态页由版本任务随后追平
+        settled = _settle(day_by_id.get(match_id), item["score"], item["half"])
+        if settled:
+            item["result"] = settled
+        item["status"] = _norm_status(item["status"], bool(settled))
         # 分钟数只在体彩判定「进行中」时才有意义：直播接口的 matchMinute
         # 会滞后于竞彩状态（已结束时仍回旧分钟），挂到已结束场次会自相矛盾。
         if ls.get("minute") and ls.get("status") == "进行中":

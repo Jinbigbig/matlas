@@ -83,7 +83,9 @@ def phase(now: dt.datetime | None = None) -> dict:
     interval = INTERVAL[name]
     if name == "sleep" and upcoming:
         gap = (upcoming[0] - now - dt.timedelta(hours=4)).total_seconds()
-        interval = int(max(1800, min(interval * 6, gap)))
+        # 上限 1 小时：空转只读文件指纹，代价可忽略，
+        # 但当天最后一批赛果靠它被及时发现并入静态。
+        interval = int(max(1800, min(3600, gap)))
     return {"phase": name, "interval": interval, "active": bool(same_day),
             "next_ko": next_ko, "in_window": False}
 

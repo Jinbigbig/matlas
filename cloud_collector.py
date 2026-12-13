@@ -30,6 +30,7 @@ SYNC_AFTER_RUN = os.environ.get("MATLAS_SYNC_AFTER_RUN", "1") not in ("0", "fals
 # 容器内 PID 命名空间隔离：主进程恒为 1，文件锁会误判"已在运行"。
 # Compose 已保证单实例，容器模式跳过文件锁；宿主直跑仍保留。
 SKIP_LOCK = os.environ.get("MATLAS_SKIP_LOCK", "0") not in ("0", "false", "no")
+SQUADS_MARK = ROOT / "data" / ".squads_day"
 _sync_pending = False
 
 # 频率分层（秒）：脚本按数据变化速度分组，避免高频抓冷数据。
@@ -40,6 +41,9 @@ TICK_TASKS: list[tuple[str, str]] = [("对阵上下文", "_context")]
 
 # 活跃窗口内按 TTL 跑：网页源（体彩接口在容器内被拒，由宿主任务承担）
 TASKS: dict[int, list[tuple[str, str]]] = {
+    600: [
+        ("赛果落库", "ingest_finished_results.py"),
+    ],
     1800: [
         ("天气", "_fetch_weather.py"),
         ("赛前情报", "_fetch_intel.py"),
@@ -99,9 +103,11 @@ def log(msg: str) -> None:
 
 
 def run_task(label: str, script: str) -> None:
-    # 全部脚本在 scripts/collectors/；cwd=ROOT，脚本内相对路径（scripts/matches_data.json 等）基于此。
+    # 大部分脚本在 scripts/collectors/；少数（赛果落库）在仓库根目录。
     name = "make_today_context.py" if script == "_context" else script
     path = COLLECTORS / name
+    if not path.exists() and (ROOT / name).exists():
+        path = ROOT / name
     if not path.exists():
         log(f"跳过 {label}：脚本不存在 {path}")
         return
@@ -179,11 +185,13 @@ def _bash() -> str:
 
 
 def run_version() -> None:
-    """数据版本任务：引擎 → 导入 → 构建发布。只在有数据变化时被调用。"""
+    """数据版本任务：引擎 → 导入 → 评分注入 → 构建发布。只在有数据变化时被调用。"""
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     steps = [
         ("引擎", [str(PY), "-m", "matlas.engine.run"]),
         ("导入", [str(PY), "import_data.py"]),
+        # 评分注入必须在导入之后：导入会重写 day JSON，先注入会被抹掉
+        ("评分注入", [str(PY), "-m", "matlas.enrich_squads"]),
     ]
     if os.environ.get("MATLAS_PUBLISH", "1") not in ("0", "false", "no"):
         steps.append(("发布", [_bash(), "publish.sh"]))
@@ -217,6 +225,46 @@ def _version_stamp() -> str:
     return "|".join(parts)
 
 
+def _results_stamp() -> str:
+    """赛果库指纹：窗口外只认它，避免夜间赛果长期停在静态页外。"""
+    try:
+        return str(int((ROOT / "data" / "results_data.json").stat().st_mtime))
+    except OSError:
+        return "0"
+
+
+def maybe_fetch_squads() -> None:
+    """球员评分库每日一抓：源站每天约 03:35 重算，抓过一次当天不再抓。"""
+    today = dt.date.today().isoformat()
+    try:
+        if SQUADS_MARK.read_text(encoding="utf-8").strip() == today:
+            return
+    except OSError:
+        pass
+    t0 = time.time()
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    try:
+        p = subprocess.run(
+            [str(PY), "-m", "matlas.fetch_squads"], cwd=str(ROOT), timeout=3600,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env,
+        )
+        out = (p.stdout or b"").decode("utf-8", errors="replace").strip()
+        if p.returncode == 0:
+            log(f"完成 球员评分（{time.time() - t0:.0f}s）：{(out.splitlines() or [''])[-1][:100]}")
+            try:
+                SQUADS_MARK.write_text(today, encoding="utf-8")
+            except OSError:
+                pass
+            _mark_sync()
+        else:
+            # 部分联赛失败也会返回非 0：不写标记，下一轮重试
+            log(f"部分失败 球员评分（{time.time() - t0:.0f}s）：{out[-160:]}")
+    except subprocess.TimeoutExpired:
+        log("超时 球员评分（>3600s），已终止")
+    except Exception as e:  # noqa: BLE001
+        log(f"异常 球员评分：{type(e).__name__}: {e}")
+
+
 def loop() -> None:
     if not SKIP_LOCK and not acquire_lock():
         log("已有采集器在运行，退出")
@@ -227,6 +275,7 @@ def loop() -> None:
     next_slow = {interval: 0.0 for interval in TASKS}
     last_version = 0.0
     stamp = _version_stamp()
+    last_results = _results_stamp()
     try:
         while True:
             info = clock_phase()
@@ -236,19 +285,27 @@ def loop() -> None:
 
             # 慢任务：只在有比赛的活跃窗口跑，各自按 TTL
             if info["active"]:
+                maybe_fetch_squads()
                 for interval in sorted(TASKS):
                     if now >= next_slow[interval]:
                         for label, script in TASKS[interval]:
                             run_task(label, script)
                         next_slow[interval] = time.time() + interval
 
-            # 版本任务：赔率/赛程/赛果变了才重算，冷却 30 分钟
+            # 版本任务：赔率/赛程/赛果变了才重算，冷却 30 分钟。
+            # 窗口外（当天已无未开球比赛）只在赛果变动时补一次，
+            # 让当天最后一批赛果也能入静态，不必等下一个比赛日。
             fresh = _version_stamp()
-            if info["active"] and fresh != stamp and now - last_version >= 1800:
-                log(f"数据版本变化（{info['phase']}）→ 重算并出报")
+            res_fresh = _results_stamp()
+            due_active = info["active"] and fresh != stamp
+            due_results = res_fresh != last_results
+            if (due_active or due_results) and now - last_version >= 1800:
+                log(f"数据版本变化（{info['phase']}"
+                    f"{'·赛果' if due_results and not due_active else ''}）→ 重算并出报")
                 run_version()
                 last_version = time.time()
                 stamp = _version_stamp()
+                last_results = _results_stamp()
 
             _flush_sync()
             time.sleep(max(60, int(info["interval"])))
