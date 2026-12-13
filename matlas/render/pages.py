@@ -3529,10 +3529,10 @@ def render_features(cfg: Config) -> str:
 
 def render_me(cfg: Config, teams: list[str], leagues: list[str],
               matches: list[list]) -> str:
-    """👤我的：搜索添加关注的球队/联赛（本地留存），按关注筛选近期赛事。
+    """👤我的：个人看板。收藏比赛（实时比分跟踪）/ 浏览历史 / 关注筛选，全部本地留存。
 
-    不再把全量队名平铺成选块（几百个 chip 毫无可用性）：
-    顶部一个搜索框负责添加，已关注项单独一行可移除，下面直接给筛选结果。
+    收藏：全站比赛卡片右上角 ★ 一键收藏，「我的」页按 进行中 / 未开赛 / 已结束
+    三段聚合，接入实时接口自动刷新比分与模型命中章。
     """
     import json as _json
 
@@ -3543,20 +3543,30 @@ def render_me(cfg: Config, teams: list[str], leagues: list[str],
     )
     body = (
         f"<h1 class='page-h1'>{L.ICON_USER} 我的</h1>"
+        '<div class="me-sum" id="me-sum"></div>'
+        '<h2 class="me-h2 me-h2-row">⭐ 收藏的比赛'
+        '<button class="me-clear" id="me-star-clear" hidden>清空</button></h2>'
+        '<p class="me-hint">在任意比赛卡片右上角点 ★ 收藏；进行中的比赛自动带实时比分，'
+        '完赛后显示模型方向是否命中。</p>'
+        '<div id="me-stars"></div>'
+        '<h2 class="me-h2 me-h2-row">🕘 最近浏览'
+        '<button class="me-clear" id="me-hist-clear" hidden>清空</button></h2>'
+        '<div id="me-hist"></div>'
+        '<h2 class="me-h2">🔍 我的关注</h2>'
+        '<p class="me-hint">关注的球队出现在比赛列表时，卡片会亮金色左缘提示。</p>'
         '<div class="me-add-box">'
         '<input class="me-add-input" id="me-add-input" type="text" '
         'placeholder="搜索球队 / 联赛并添加关注，如：拜仁、英超、横滨水手" autocomplete="off">'
         '<div class="me-add-list" id="me-add-list" hidden></div>'
         "</div>"
         '<div class="me-my" id="me-my"></div>'
-        '<h2 class="me-h2">我的赛事</h2>'
-        '<p class="me-hint">按上面关注的球队 / 联赛自动筛选，只看与你有关的比赛。</p>'
+        '<h2 class="me-h2">📅 关注的赛事</h2>'
         '<div id="me-mine"></div>'
         '<script id="me-data" type="application/json">' + data_js + "</script>"
         "<script>" + _ME_JS + "</script>"
     )
     return L.page(
-        cfg, title="我的", description="关注球队与联赛，本地留存，筛选我的赛事",
+        cfg, title="我的", description="收藏比赛实时跟踪、浏览历史与关注球队赛事，本地留存",
         body=body, canonical=f"{base}/me.html", depth=0,
     )
 
@@ -3575,7 +3585,26 @@ _ME_JS = r"""
   var list = document.getElementById('me-add-list');
   var myEl = document.getElementById('me-my');
   var mineEl = document.getElementById('me-mine');
+  var starsEl = document.getElementById('me-stars');
+  var histEl = document.getElementById('me-hist');
+  var sumEl = document.getElementById('me-sum');
+  var LIVE = { map: null, at: 0 };
 
+  // ---------- 摘要卡 ----------
+  function readJSON(k, fb){ try { return JSON.parse(localStorage.getItem(k) || fb) || JSON.parse(fb); } catch(e){ return JSON.parse(fb); } }
+  function renderSum(){
+    var stars = (window.starGet ? window.starGet() : []).length;
+    var hist = readJSON('matlas_hist_v1', '[]').length;
+    var bets = readJSON('matlas_tickets_v1', '[]').length;
+    var follow = state.teams.length + state.leagues.length;
+    sumEl.innerHTML =
+      '<a class="me-sum-c" href="bets.html"><b>' + bets + '</b><span>投注记录</span></a>' +
+      '<a class="me-sum-c" href="matches.html"><b>' + stars + '</b><span>收藏比赛</span></a>' +
+      '<a class="me-sum-c" href="search.html"><b>' + follow + '</b><span>关注</span></a>' +
+      '<a class="me-sum-c" href="#me-hist"><b>' + hist + '</b><span>浏览记录</span></a>';
+  }
+
+  // ---------- 关注搜索 ----------
   function renderMy(){
     if (!state.teams.length && !state.leagues.length) {
       myEl.innerHTML = '<div class="me-empty">还没有关注。用上方搜索框添加球队或联赛，这里会保存你的关注（仅存本机浏览器）。</div>';
@@ -3590,7 +3619,6 @@ _ME_JS = r"""
     });
     myEl.innerHTML = h;
   }
-
   function renderSuggest(){
     var q = input.value.trim().toLowerCase();
     if (!q) { list.hidden = true; list.innerHTML = ''; return; }
@@ -3606,13 +3634,12 @@ _ME_JS = r"""
     }).join('');
     list.hidden = false;
   }
-
   function toggle(kind, name){
     var arr = state[kind], i = arr.indexOf(name);
     if (i >= 0) arr.splice(i, 1); else arr.push(name);
-    save(); renderMy(); renderMine(); renderSuggest();
+    save(); renderMy(); renderMine(); renderSuggest(); renderSum();
+    if (window.markFollow) window.markFollow();
   }
-
   input.addEventListener('input', renderSuggest);
   input.addEventListener('focus', renderSuggest);
   document.addEventListener('click', function(e){
@@ -3620,9 +3647,18 @@ _ME_JS = r"""
     if (sug) { toggle(sug.getAttribute('data-kind'), sug.getAttribute('data-name')); return; }
     var chip = e.target.closest('.me-chip');
     if (chip) { toggle(chip.getAttribute('data-kind'), chip.getAttribute('data-name')); return; }
+    var sx = e.target.closest('.me-sr-x');
+    if (sx) {
+      e.preventDefault(); e.stopPropagation();
+      var id = sx.getAttribute('data-star');
+      window.starSet((window.starGet() || []).filter(function(x){ return x.id !== id; }));
+      renderStars(); renderSum();
+      return;
+    }
     if (!e.target.closest('.me-add-box')) list.hidden = true;
   });
 
+  // ---------- 关注的赛事 ----------
   function renderMine(){
     if (!state.teams.length && !state.leagues.length) {
       mineEl.innerHTML = '<div class="me-empty">关注后，与你有关的比赛会出现在这里。</div>';
@@ -3643,7 +3679,135 @@ _ME_JS = r"""
     mineEl.innerHTML = h;
   }
 
-  renderMy(); renderMine();
+  // ---------- 收藏的比赛 ----------
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2);
+  }
+  function cntHm(date, time){
+    // 距开赛倒计时（今天才显示）；解析失败返回空串
+    if (date !== todayStr() || !time) return '';
+    var p = time.split(':');
+    if (p.length !== 2) return '';
+    var k = parseInt(p[0],10) * 60 + parseInt(p[1],10) - (new Date()).getHours() * 60 - (new Date()).getMinutes();
+    if (k <= 0) return '即将开赛';
+    var h = Math.floor(k / 60), m = k % 60;
+    return h > 0 ? ('距开赛 ' + h + '小时' + m + '分') : ('距开赛 ' + m + '分钟');
+  }
+  function starState(s, item){
+    var date = (s.id || '').slice(0, 10);
+    if (item) {
+      var st = item.status || '';
+      if (st.indexOf('结束') >= 0 || st.indexOf('完') >= 0) {
+        var r = item.result || null;
+        var hit = '';
+        if (r && r.direction_hit === true) hit = '<span class="hit hit-y">方向命中</span>';
+        else if (r && r.direction_hit === false) hit = '<span class="hit hit-n">未中</span>';
+        return { kind: 'done', ord: date, html:
+          '<span class="stl">已结束</span><b class="sc">' + esc(item.score || '') + '</b>' + hit };
+      }
+      if (st.indexOf('进行') >= 0) {
+        return { kind: 'live', ord: date, html:
+          '<span class="stl live">' + (item.minute ? '进行中 ' + esc(item.minute) + "'" : '进行中') +
+          '</span><b class="sc">' + esc(item.score || '') + '</b>' };
+      }
+      var c = cntHm(date, s.time || item.time || '');
+      return { kind: 'next', ord: date + ' ' + (s.time || item.time || ''), html:
+        '<span class="stl">' + (date === todayStr() ? '今天' : esc(date.slice(5))) +
+        ' ' + esc(s.time || item.time || '') + ' 开赛</span>' + (c ? '<span class="stl">' + esc(c) + '</span>' : '') };
+    }
+    if (date < todayStr()) return { kind: 'done', ord: date, html: '<span class="stl">已结束</span>' };
+    var c2 = cntHm(date, s.time);
+    return { kind: 'next', ord: date + ' ' + (s.time || ''), html:
+      '<span class="stl">' + (date === todayStr() ? '今天' : esc(date.slice(5))) +
+      ' ' + esc(s.time || '') + ' 开赛</span>' + (c2 ? '<span class="stl">' + esc(c2) + '</span>' : '') };
+  }
+  function renderStars(){
+    var stars = window.starGet ? window.starGet() : [];
+    var clearBtn = document.getElementById('me-star-clear');
+    if (clearBtn) clearBtn.hidden = !stars.length;
+    if (!stars.length) {
+      starsEl.innerHTML = '<div class="me-empty">还没有收藏。去 <a href="matches.html">比赛列表</a> 或 <a href="days/">每日归档</a>，点卡片右上角的 ★ 收藏比赛。</div>';
+      return;
+    }
+    var map = LIVE.map || {};
+    var liveK = 0, nextK = 0, doneK = 0;
+    var rows = stars.map(function(s){
+      var st = starState(s, map[s.id]);
+      if (st.kind === 'live') liveK++; else if (st.kind === 'next') nextK++; else doneK++;
+      return { s: s, st: st };
+    });
+    var order = { live: 0, next: 1, done: 2 };
+    rows.sort(function(a, b){
+      if (order[a.st.kind] !== order[b.st.kind]) return order[a.st.kind] - order[b.st.kind];
+      if (a.st.kind === 'done') return b.st.ord < a.st.ord ? -1 : 1;
+      return a.st.ord < b.st.ord ? -1 : 1;
+    });
+    var h = '';
+    if (liveK) h += '<div class="me-sr-day">🔴 进行中 · ' + liveK + '</div>';
+    if (nextK) h += '<div class="me-sr-day">⏳ 未开赛 · ' + nextK + '</div>';
+    if (doneK) h += '<div class="me-sr-day">✔ 已结束 · ' + doneK + '</div>';
+    rows.forEach(function(r){
+      var s = r.s;
+      h += '<a class="me-star-row" href="matches/' + esc(s.id) + '.html">' +
+           '<span class="me-sr-code">' + (s.code ? esc(s.code) + ' · ' : '') + esc(s.comp || '') + '</span>' +
+           '<span class="me-sr-pair">' + esc(s.home || '') + ' <em>vs</em> ' + esc(s.away || '') + '</span>' +
+           '<span class="me-sr-state">' + r.st.html + '</span>' +
+           '<i class="me-sr-x" data-star="' + esc(s.id) + '" title="取消收藏">★</i></a>';
+    });
+    starsEl.innerHTML = h;
+  }
+  // 实时刷新：接入与全站同源的实时接口（light 快照），60s 一轮
+  function refreshLive(){
+    if (!window.liveGet) return;
+    var stars = window.starGet ? window.starGet() : [];
+    if (!stars.length) { LIVE.map = {}; return; }
+    var dates = {};
+    stars.forEach(function(s){ dates[(s.id || '').slice(0, 10)] = 1; });
+    var pending = Object.keys(dates).length;
+    var merged = {};
+    Object.keys(dates).forEach(function(d){
+      window.liveGet(d, true).then(function(res){
+        pending--;
+        if (res && res.matches) res.matches.forEach(function(m){ merged[m.match_id] = m; });
+        if (pending <= 0) { LIVE.map = merged; LIVE.at = Date.now(); renderStars(); renderSum(); }
+      });
+    });
+  }
+  window.addEventListener('matlas-star', function(){ renderStars(); renderSum(); });
+  window.addEventListener('storage', function(){ renderStars(); renderSum(); renderHist(); });
+  document.getElementById('me-star-clear').addEventListener('click', function(){
+    window.starSet([]); renderStars(); renderSum();
+  });
+
+  // ---------- 浏览历史 ----------
+  function ts2d(ts){
+    var d = new Date(ts);
+    return ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2) + ' ' +
+           ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
+  }
+  function renderHist(){
+    var h = readJSON('matlas_hist_v1', '[]');
+    var clearBtn = document.getElementById('me-hist-clear');
+    if (clearBtn) clearBtn.hidden = !h.length;
+    if (!h.length) {
+      histEl.innerHTML = '<div class="me-empty">浏览过的比赛会自动留在这里（仅存本机）。</div>';
+      return;
+    }
+    histEl.innerHTML = h.slice(0, 12).map(function(x){
+      return '<a class="me-hist-row" href="matches/' + esc(x.fn || '') + '">' +
+             '<span class="me-sr-code">' + ts2d(x.ts) + '</span>' +
+             '<span class="me-sr-pair">' + esc(x.t || x.fn || '') + '</span></a>';
+    }).join('');
+  }
+  document.getElementById('me-hist-clear').addEventListener('click', function(){
+    try { localStorage.setItem('matlas_hist_v1', '[]'); } catch(e) {}
+    renderHist(); renderSum();
+  });
+
+  renderSum(); renderMy(); renderMine(); renderStars(); renderHist();
+  setTimeout(refreshLive, 1800);
+  setInterval(function(){ if (Date.now() - LIVE.at > 55000) refreshLive(); }, 60000);
 })();
 """
 

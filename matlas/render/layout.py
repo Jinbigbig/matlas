@@ -366,6 +366,42 @@ details.rev-day .review-grid { padding-top: 10px; }
 .me-mmeta b { color: var(--accent); margin-right: 8px; font-weight: 600; }
 .me-empty { padding: 30px; text-align: center; color: var(--muted); background: var(--bg2);
   border: 1px dashed var(--rule); border-radius: 10px; font-size: 0.86rem; }
+/* ---------- 我的：摘要卡 / 收藏比赛 / 浏览历史 ---------- */
+.me-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+.me-sum-c { display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: var(--bg2); border: 1px solid var(--rule); border-radius: 10px;
+  padding: 12px 4px; text-decoration: none; }
+.me-sum-c b { font-size: 1.3rem; font-weight: 800; color: var(--accent);
+  font-variant-numeric: tabular-nums; }
+.me-sum-c span { font-size: 12px; color: #6b7280; }
+a.me-sum-c:hover { border-color: #93c5fd; text-decoration: none; }
+@media (max-width: 640px) { .me-sum { gap: 7px; } .me-sum-c { padding: 10px 2px; } }
+.me-h2-row { display: flex; align-items: baseline; justify-content: space-between; }
+.me-clear { border: none; background: none; color: #9ca3af; font-size: 12px;
+  cursor: pointer; padding: 2px 4px; }
+.me-clear:hover { color: #dc2626; }
+.me-star-row, .me-hist-row { display: flex; align-items: center; gap: 10px;
+  background: var(--bg2); border: 1px solid var(--rule); border-radius: 10px;
+  padding: 10px 12px; margin: 0 0 8px; text-decoration: none; color: inherit;
+  font-size: 0.88rem; }
+a.me-star-row:hover, a.me-hist-row:hover { border-color: #93c5fd;
+  text-decoration: none; box-shadow: 0 2px 10px rgba(37, 99, 235, 0.07); }
+.me-sr-code { flex: none; width: 118px; font-size: 12px; color: #6b7280;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.me-sr-pair { flex: 1; min-width: 0; font-weight: 600; color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.me-sr-pair em { font-style: normal; color: var(--muted); font-weight: 400; padding: 0 3px; }
+.me-sr-state { flex: none; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; color: #6b7280; white-space: nowrap; }
+.me-sr-state .sc { font-size: 16px; font-weight: 800; color: var(--ink);
+  font-variant-numeric: tabular-nums; }
+.me-sr-state .stl { font-size: 12px; }
+.me-sr-state .stl.live { color: #dc2626; font-weight: 700; }
+.me-sr-x { flex: none; border: none; background: none; cursor: pointer;
+  font-size: 16px; color: #f59e0b; padding: 2px; font-style: normal; line-height: 1; }
+.me-sr-x:hover { color: #dc2626; }
+.me-sr-day { margin: 14px 0 6px; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.me-hist-row .me-sr-code { width: 84px; }
 
 /* ---------- 表格 ---------- */
 .tw { overflow-x: auto; margin: 0.75rem 0; border-radius: 8px; border: 1px solid var(--rule); }
@@ -525,6 +561,14 @@ svg.trend rect.tr-dot.tr-on { stroke: #374151; stroke-width: 1.5; }
 .mc-meta .num { color: #4b5563; background: #f3f4f6; padding: 2px 6px; border-radius: 4px;
   font-size: 12px; font-weight: 600; }
 .mc-meta .time { font-weight: 700; color: #111; }
+/* 比赛卡片：收藏星标（插入右上状态区最前，不遮挡徽章） */
+.mc-star { flex: none; width: 24px; height: 24px; margin-right: 3px;
+  border: none; background: none; cursor: pointer; font-size: 17px;
+  line-height: 1; color: #d1d5db; padding: 0; }
+.mc-star.on { color: #f59e0b; }
+.mc-star:hover { transform: scale(1.15); }
+/* 关注队的比赛：金色左缘提示 */
+.match-card.me-hit { box-shadow: inset 3px 0 0 #f59e0b; }
 .mc-status { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
 .mc-live { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
   color: #fff; background: #6b7280; white-space: nowrap; }
@@ -2325,6 +2369,8 @@ window.LIVE_MODE = "remote";
       return null;
     });
   }
+  // 暴露给「我的」页等模块复用同一套多源择新取数
+  window.liveGet = fetchLive;
   // 轮询节拍：首次延迟 1.5s 让首屏资源先加载；正常 60s 一次，连续失败 3 次后降到 5 分钟。
   function loop(fn) {
     function tick() {
@@ -2813,6 +2859,98 @@ document.addEventListener("click", function (e) {{
     svg.classList.toggle("hide-" + s.getAttribute("data-series"), off);
   }});
 }});
+// ===== 本地个人数据：收藏比赛 / 关注队高亮 / 浏览历史 =====
+var STAR_KEY = "matlas_star_v1";
+function starGet() {{
+  try {{ return JSON.parse(localStorage.getItem(STAR_KEY) || "[]") || []; }} catch (e) {{ return []; }}
+}}
+function starSet(a) {{
+  try {{ localStorage.setItem(STAR_KEY, JSON.stringify(a.slice(0, 120))); }} catch (e) {{}}
+}}
+window.starGet = starGet;
+window.starSet = starSet;
+function starHas(mid) {{
+  return starGet().some(function (x) {{ return x.id === mid; }});
+}}
+// 比赛卡片注入 ★（放在右上状态区最前，不遮挡徽章与置信度）
+function injectStars() {{
+  document.querySelectorAll(".match-card[data-live-match]").forEach(function (card) {{
+    if (card._star) return;
+    var st = card.querySelector(".mc-status");
+    if (!st) return;
+    var mid = card.getAttribute("data-live-match");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mc-star" + (starHas(mid) ? " on" : "");
+    btn.textContent = "★";
+    btn.setAttribute("aria-label", "收藏比赛");
+    btn.title = "收藏比赛（在「我的」页跟踪比分与赛果）";
+    btn.addEventListener("click", function (e) {{
+      e.preventDefault();
+      e.stopPropagation();
+      var list = starGet();
+      if (starHas(mid)) {{
+        list = list.filter(function (x) {{ return x.id !== mid; }});
+        btn.classList.remove("on");
+      }} else {{
+        var home = "", away = "";
+        var ts = card.querySelectorAll(".mc-team span");
+        if (ts[0]) home = ts[0].textContent.trim();
+        if (ts[1]) away = ts[1].textContent.trim();
+        var lg = card.querySelector(".mc-meta .league");
+        var nm = card.querySelector(".mc-meta .num");
+        var tm = card.querySelector(".mc-meta .time");
+        list.push({{
+          id: mid,
+          home: home, away: away,
+          comp: lg ? lg.textContent.trim() : "",
+          code: nm ? nm.textContent.trim() : "",
+          time: tm ? tm.textContent.trim() : "",
+          ts: Date.now()
+        }});
+        btn.classList.add("on");
+      }}
+      starSet(list);
+      window.dispatchEvent(new Event("matlas-star"));
+    }});
+    st.insertBefore(btn, st.firstChild);
+    card._star = btn;
+  }});
+  markFollow();
+}}
+function markFollow() {{
+  var f;
+  try {{ f = JSON.parse(localStorage.getItem("matlas_follow_v1") || "{{}}") || {{}}; }} catch (e) {{ f = {{}}; }}
+  var teams = f.teams || [];
+  document.querySelectorAll(".match-card:not(.me-done)").forEach(function (card) {{
+    card.classList.add("me-done");
+    if (!teams.length) return;
+    var ts = card.querySelectorAll(".mc-team span");
+    if (ts.length < 2) return;
+    var hn = ts[0].textContent.trim(), an = ts[1].textContent.trim();
+    if (teams.indexOf(hn) >= 0 || teams.indexOf(an) >= 0) card.classList.add("me-hit");
+  }});
+}}
+window.markFollow = markFollow;
+injectStars();
+window.addEventListener("storage", injectStars);
+// 浏览历史：单场页自动记录（仅存本机）
+try {{
+  if (location.pathname.indexOf("/matches/") >= 0) {{
+    var hs = [];
+    try {{ hs = JSON.parse(localStorage.getItem("matlas_hist_v1") || "[]") || []; }} catch (e) {{ hs = []; }}
+    var _mcard = document.querySelector("[data-live-match]");
+    var _mid = _mcard ? _mcard.getAttribute("data-live-match") : "";
+    var _fn = location.pathname.split("/").pop() || (_mid ? _mid + ".html" : "");
+    if (_mid && _fn) {{
+      hs = hs.filter(function (x) {{ return x.id !== _mid; }});
+      hs.unshift({{
+        id: _mid, t: (document.title.split("|")[0] || "").trim(), fn: _fn, ts: Date.now()
+      }});
+      localStorage.setItem("matlas_hist_v1", JSON.stringify(hs.slice(0, 60)));
+    }}
+  }}
+}} catch (e) {{}}
 </script>
 <script>
 {_LIVE_JS.replace("__SITE_ROOT__", pre).replace("__ICON_CHECK__", json.dumps(ICON_CHECK)).replace("__ICON_CROSS__", json.dumps(ICON_CROSS))}</script>
