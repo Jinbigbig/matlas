@@ -3065,9 +3065,9 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
     roi_box = (
         '<div class="stats-box"><h3>💰 固定注额回报</h3><div class="stats-grid">'
         + _roi_card(rec["roi"], f'胜负回报率 · {rec["roi_n"]} 场')
-        + _money_card(rec["profit"], "胜负净盈亏 · 单倍 2 元")
+        + _money_card(rec["profit"], "胜负净盈亏 · 单注")
         + _roi_card(rec["score_roi"], f'比分回报率 · {rec["score_roi_n"]} 场')
-        + _money_card(rec["score_profit"], "比分净盈亏 · 单倍 2 元")
+        + _money_card(rec["score_profit"], "比分净盈亏 · 单注")
         + "</div></div>"
     )
 

@@ -478,7 +478,7 @@ def render_record(cfg: Config, data: dict) -> str:
         f'<div class="stat-card"><div class="stat-num">{_pct(data["goals_rate"])}</div>'
         f'<div class="stat-lbl">进球数命中 {data["goals_hit"]}</div></div>'
         f'<div class="stat-card"><div class="stat-num">{_signed(data["roi"], "%") if data["roi"] is not None else "—"}</div>'
-        f'<div class="stat-lbl">胜负回报率 · 单倍 2 元 · {data["roi_n"]} 场</div></div>'
+        f'<div class="stat-lbl">胜负回报率 · 单注 · {data["roi_n"]} 场</div></div>'
         f'</div>'
     )
 
