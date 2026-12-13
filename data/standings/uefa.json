@@ -1,0 +1,51 @@
+{
+  "fetched_at": "2026-10-22T14:55:00",
+  "source": "UEFA 官方（uefa.com/uefaconferenceleague/standings/）",
+  "note": "联赛阶段 provisional 榜；本机直连 uefa.com 被拒（CDN 超时），经 WorkBuddy WebFetch 通道抓取官方页面后落盘。每日刷新走 _fetch_uefa_standings.py（失败保留本文件）。",
+  "leagues": {
+    "欧协联": {
+      "slug": "uefaconferenceleague",
+      "type": "league",
+      "groups": [
+        {"name": "联赛阶段", "teams": [
+          {"rank": 1,  "name": "Brighton",         "zh": "布莱顿",        "p": 1, "w": 1, "d": 0, "l": 0, "gf": 4, "ga": 0, "gd": 4,  "pts": 3},
+          {"rank": 2,  "name": "Copenhagen",       "zh": "哥本哈根",      "p": 1, "w": 1, "d": 0, "l": 0, "gf": 3, "ga": 0, "gd": 3,  "pts": 3},
+          {"rank": 3,  "name": "Trabzonspor",      "zh": "特拉布宗体育",  "p": 1, "w": 1, "d": 0, "l": 0, "gf": 4, "ga": 2, "gd": 2,  "pts": 3},
+          {"rank": 4,  "name": "Atalanta",         "zh": "亚特兰大",      "p": 1, "w": 1, "d": 0, "l": 0, "gf": 3, "ga": 1, "gd": 2,  "pts": 3},
+          {"rank": 5,  "name": "Mjällby",          "zh": "米亚尔比",      "p": 1, "w": 1, "d": 0, "l": 0, "gf": 2, "ga": 0, "gd": 2,  "pts": 3},
+          {"rank": 6,  "name": "Sint-Truidense",   "zh": "圣图尔登",      "p": 1, "w": 1, "d": 0, "l": 0, "gf": 2, "ga": 0, "gd": 2,  "pts": 3},
+          {"rank": 7,  "name": "Freiburg",         "zh": "弗赖堡",        "p": 1, "w": 1, "d": 0, "l": 0, "gf": 3, "ga": 2, "gd": 1,  "pts": 3},
+          {"rank": 8,  "name": "Lugano",           "zh": "卢加诺",        "p": 1, "w": 1, "d": 0, "l": 0, "gf": 3, "ga": 2, "gd": 1,  "pts": 3},
+          {"rank": 9,  "name": "Monaco",           "zh": "摩纳哥",        "p": 1, "w": 1, "d": 0, "l": 0, "gf": 2, "ga": 1, "gd": 1,  "pts": 3},
+          {"rank": 10, "name": "Brann",            "zh": "布兰",          "p": 1, "w": 1, "d": 0, "l": 0, "gf": 2, "ga": 1, "gd": 1,  "pts": 3},
+          {"rank": 11, "name": "Hajduk Split",     "zh": "哈伊杜克",      "p": 1, "w": 1, "d": 0, "l": 0, "gf": 2, "ga": 1, "gd": 1,  "pts": 3},
+          {"rank": 12, "name": "Panathinaikos",    "zh": "帕纳辛奈科斯",  "p": 1, "w": 1, "d": 0, "l": 0, "gf": 2, "ga": 1, "gd": 1,  "pts": 3},
+          {"rank": 13, "name": "Gent",             "zh": "根特",          "p": 1, "w": 1, "d": 0, "l": 0, "gf": 1, "ga": 0, "gd": 1,  "pts": 3},
+          {"rank": 14, "name": "Twente",           "zh": "特温特",        "p": 1, "w": 1, "d": 0, "l": 0, "gf": 1, "ga": 0, "gd": 1,  "pts": 3},
+          {"rank": 15, "name": "Getafe",           "zh": "赫塔费",        "p": 1, "w": 0, "d": 1, "l": 0, "gf": 1, "ga": 1, "gd": 0,  "pts": 1},
+          {"rank": 16, "name": "Kairat Almaty",    "zh": "阿拉木图凯拉特", "p": 1, "w": 0, "d": 1, "l": 0, "gf": 1, "ga": 1, "gd": 0, "pts": 1},
+          {"rank": 17, "name": "Midtjylland",      "zh": "中日德兰",      "p": 1, "w": 0, "d": 1, "l": 0, "gf": 1, "ga": 1, "gd": 0,  "pts": 1},
+          {"rank": 18, "name": "Nordsjælland",     "zh": "北西兰",        "p": 1, "w": 0, "d": 1, "l": 0, "gf": 1, "ga": 1, "gd": 0,  "pts": 1},
+          {"rank": 19, "name": "Egnatia",          "zh": "",              "p": 1, "w": 0, "d": 1, "l": 0, "gf": 1, "ga": 1, "gd": 0,  "pts": 1},
+          {"rank": 20, "name": "Hearts",           "zh": "哈茨",          "p": 1, "w": 0, "d": 1, "l": 0, "gf": 1, "ga": 1, "gd": 0,  "pts": 1},
+          {"rank": 21, "name": "Riga",             "zh": "里加",          "p": 1, "w": 0, "d": 1, "l": 0, "gf": 1, "ga": 1, "gd": 0,  "pts": 1},
+          {"rank": 22, "name": "Univ. Craiova",    "zh": "克拉约瓦大学",  "p": 1, "w": 0, "d": 1, "l": 0, "gf": 1, "ga": 1, "gd": 0,  "pts": 1},
+          {"rank": 23, "name": "Crvena Zvezda",    "zh": "贝尔格莱德红星", "p": 1, "w": 0, "d": 0, "l": 1, "gf": 2, "ga": 3, "gd": -1, "pts": 0},
+          {"rank": 24, "name": "Jablonec",         "zh": "亚布洛内茨",    "p": 1, "w": 0, "d": 0, "l": 1, "gf": 2, "ga": 3, "gd": -1, "pts": 0},
+          {"rank": 25, "name": "Ajax",             "zh": "阿贾克斯",      "p": 1, "w": 0, "d": 0, "l": 1, "gf": 1, "ga": 2, "gd": -1, "pts": 0},
+          {"rank": 26, "name": "Borac",            "zh": "",              "p": 1, "w": 0, "d": 0, "l": 1, "gf": 1, "ga": 2, "gd": -1, "pts": 0},
+          {"rank": 27, "name": "L. Red Imps",      "zh": "林肯红魔",      "p": 1, "w": 0, "d": 0, "l": 1, "gf": 1, "ga": 2, "gd": -1, "pts": 0},
+          {"rank": 28, "name": "CSKA Sofia",       "zh": "索菲亚中央陆军", "p": 1, "w": 0, "d": 0, "l": 1, "gf": 1, "ga": 2, "gd": -1, "pts": 0},
+          {"rank": 29, "name": "Aarhus",           "zh": "奥胡斯",        "p": 1, "w": 0, "d": 0, "l": 1, "gf": 0, "ga": 1, "gd": -1, "pts": 0},
+          {"rank": 30, "name": "Thun",             "zh": "图恩",          "p": 1, "w": 0, "d": 0, "l": 1, "gf": 0, "ga": 1, "gd": -1, "pts": 0},
+          {"rank": 31, "name": "KuPS Kuopio",      "zh": "库奥皮奥",      "p": 1, "w": 0, "d": 0, "l": 1, "gf": 2, "ga": 4, "gd": -2, "pts": 0},
+          {"rank": 32, "name": "Pafos",            "zh": "帕福斯",        "p": 1, "w": 0, "d": 0, "l": 1, "gf": 1, "ga": 3, "gd": -2, "pts": 0},
+          {"rank": 33, "name": "Iberia Tbilisi",   "zh": "第比利斯伊比利亚", "p": 1, "w": 0, "d": 0, "l": 1, "gf": 0, "ga": 2, "gd": -2, "pts": 0},
+          {"rank": 34, "name": "Inter Escaldes",   "zh": "",              "p": 1, "w": 0, "d": 0, "l": 1, "gf": 0, "ga": 2, "gd": -2, "pts": 0},
+          {"rank": 35, "name": "Braga",            "zh": "布拉加",        "p": 1, "w": 0, "d": 0, "l": 1, "gf": 0, "ga": 3, "gd": -3, "pts": 0},
+          {"rank": 36, "name": "Kauno Žalgiris",   "zh": "",              "p": 1, "w": 0, "d": 0, "l": 1, "gf": 0, "ga": 4, "gd": -4, "pts": 0}
+        ]}
+      ]
+    }
+  }
+}

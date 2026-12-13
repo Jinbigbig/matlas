@@ -1,8 +1,8 @@
-"""本地云采集器：常驻循环调度 matlas 自己的采集脚本，喂给本机实时服务。
+"""本地云采集器：常驻循环，按比赛时钟调度 matlas 自己的采集与出报。
 
 定位：这台机器是「本地云」——采集、计算、服务都在本机闭环，不读 jinbet。
-全部脚本在 scripts/collectors/，按数据时效性分层跑：
-  对阵上下文 5 分钟 / 天气·情报·阵容 30 分钟 / 伤停·裁判·积分榜 60 分钟。
+节奏不写死：matlas/clock.py 按当日赛程算档位（warm/hot/live/post/idle/sleep），
+循环间隔跟着档位变；慢任务在活跃窗口内按 TTL 跑，出报只在数据版本变化时跑。
 体彩源（盘口/赛程/全玩法赔率）因容器内 HTTP 567 走宿主侧 collect_lottery.py 任务。
 每个脚本独立进程 + 超时 + 异常隔离，单个失败不影响其它；单点运行锁防多开。
 
@@ -35,8 +35,11 @@ _sync_pending = False
 # 频率分层（秒）：脚本按数据变化速度分组，避免高频抓冷数据。
 # 体彩源（盘口时序/赛程赛果/全玩法赔率）容器出口被 HTTP 567 拒，走宿主侧
 # collect_lottery.py 任务；这里只调度公开网页源与对阵上下文生成。
+# 每个循环都要跑：当日对阵上下文（其它脚本据此取编号）
+TICK_TASKS: list[tuple[str, str]] = [("对阵上下文", "_context")]
+
+# 活跃窗口内按 TTL 跑：网页源（体彩接口在容器内被拒，由宿主任务承担）
 TASKS: dict[int, list[tuple[str, str]]] = {
-    300: [("对阵上下文", "_context")],  # 特殊标签：调用 make_today_context.py
     1800: [
         ("天气", "_fetch_weather.py"),
         ("赛前情报", "_fetch_intel.py"),
@@ -158,10 +161,51 @@ def once(only: str | None = None) -> None:
                 if only in script or only == label:
                     run_task(label, script)
         return
+    for label, script in TICK_TASKS:
+        run_task(label, script)
     for interval in sorted(TASKS):
         for label, script in TASKS[interval]:
             run_task(label, script)
     _flush_sync()
+
+
+def run_version() -> None:
+    """数据版本任务：引擎 → 导入 → 构建发布。只在有数据变化时被调用。"""
+    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    steps = [
+        ("引擎", [str(PY), "-m", "matlas.engine.run"]),
+        ("导入", [str(PY), "import_jinbet.py"]),
+    ]
+    if os.environ.get("MATLAS_PUBLISH", "1") not in ("0", "false", "no"):
+        steps.append(("发布", ["bash", "publish.sh"]))
+    for label, cmd in steps:
+        t0 = time.time()
+        try:
+            p = subprocess.run(cmd, cwd=str(ROOT), timeout=900, env=env,
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        except subprocess.TimeoutExpired:
+            log(f"版本任务超时 {label}")
+            return
+        out = (p.stdout or b"").decode("utf-8", errors="replace").strip()
+        tail = (out.splitlines()[-1:] or [""])[0]
+        if p.returncode != 0:
+            log(f"版本任务失败 {label}（exit={p.returncode}）：{out[-200:]}")
+            return
+        log(f"版本任务 {label} 完成（{time.time() - t0:.0f}s）：{tail[:100]}")
+        if label == "引擎":
+            _mark_sync()
+
+
+def _version_stamp() -> str:
+    """数据指纹：当日赔率与赛程的 mtime，变了才重算。"""
+    parts = []
+    for name in ("odds_full.json", "fixtures.json", "results_data.json"):
+        p = ROOT / "data" / name
+        try:
+            parts.append(f"{name}:{int(p.stat().st_mtime)}")
+        except OSError:
+            parts.append(f"{name}:0")
+    return "|".join(parts)
 
 
 def loop() -> None:
@@ -169,17 +213,36 @@ def loop() -> None:
         log("已有采集器在运行，退出")
         return
     log(f"本地云采集器启动：collectors={COLLECTORS}，python={PY}")
-    next_run = {interval: 0.0 for interval in TASKS}
+    from matlas.clock import phase as clock_phase
+
+    next_slow = {interval: 0.0 for interval in TASKS}
+    last_version = 0.0
+    stamp = _version_stamp()
     try:
         while True:
+            info = clock_phase()
             now = time.time()
-            for interval in sorted(TASKS):
-                if now >= next_run[interval]:
-                    for label, script in TASKS[interval]:
-                        run_task(label, script)
-                    next_run[interval] = time.time() + interval
+            for label, script in TICK_TASKS:
+                run_task(label, script)
+
+            # 慢任务：只在有比赛的活跃窗口跑，各自按 TTL
+            if info["active"]:
+                for interval in sorted(TASKS):
+                    if now >= next_slow[interval]:
+                        for label, script in TASKS[interval]:
+                            run_task(label, script)
+                        next_slow[interval] = time.time() + interval
+
+            # 版本任务：赔率/赛程/赛果变了才重算，冷却 30 分钟
+            fresh = _version_stamp()
+            if info["active"] and fresh != stamp and now - last_version >= 1800:
+                log(f"数据版本变化（{info['phase']}）→ 重算并出报")
+                run_version()
+                last_version = time.time()
+                stamp = _version_stamp()
+
             _flush_sync()
-            time.sleep(5)
+            time.sleep(max(60, int(info["interval"])))
     except KeyboardInterrupt:
         log("采集器收到中断，退出")
     finally:

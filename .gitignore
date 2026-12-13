@@ -83,3 +83,12 @@ data/.crest_backup/
 data/.cf_push_state.json
 # 体彩比分直播采集产物
 data/live_scores.json
+
+# 站内引擎运行时产物（标定物 platt/market_calib/strength_db 需要保留跟踪）
+data/engine/matches_data.json
+data/engine/results_history/
+data/engine/v34_state.json
+data/engine/v34_tuned.json
+data/engine/clv_log.json
+data/engine/drift_baseline.json
+data/engine/_calc_result.json

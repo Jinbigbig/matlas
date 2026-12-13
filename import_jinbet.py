@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""jinbet 历史数据 → matlas data/days/*.json 一次性导入器。
+"""本站采集数据 → matlas data/days/*.json 导入器。
 
-来源（只读）：
-  C:/Users/Jin/jinbet/predictions/{date}/pred_snapshot.json   每日预测快照
-  C:/Users/Jin/jinbet/results_history/{date}.json             赛果回填（key: {date}_{主}_{客}）
-  C:/Users/Jin/jinbet/results_data.json                      赛果回填回退源（归档缺失的日期）
+来源（全部在本仓库 data/ 下，采集器写入）：
+  data/pred/{date}.json            每日预测快照（本站在站引擎产出）
+  data/results_data.json           全量赛果库（key: {date}_{主}_{客}）
+  data/odds_data.json              竞彩全玩法赔率存档
+  data/fixtures.json               赛程（未来场次、队徽编号）
+  data/standings/{qq,fox,uefa}.json 积分榜三源
+  data/{injuries,lineups,hkjc,injuries_extra,intel,hongcai,weather,referee,match_times,odds_ticks,sporttery_standings,league_data}.json
 
 映射规则（宁缺勿错，缺的槽位留空，渲染层自动降级）：
-  code      <- id（周三001）            match_id <- {date}-{三位编号}
+  code      <- matchNumStr（周三001）    match_id <- {date}-{三位编号}
   forecasts <- prob_home/draw/away（方向 3 条）+ top_scores（比分前 6）
   odds      <- odds.胜/平/负；让球 <- rq_handicap / rq_best_pick / rq_best_odds
-  result    <- results_history 按 matchNumStr，再按（主,客）名兜底；
+  result    <- results_data.json 按 matchNumStr，再按（主,客）名兜底；
                direction_hit / score_hit 由此计算
-  其余（六维雷达 / 动量 / 近况 / 伤停）jinbet 快照没有，一律不造假留空。
+  其余（六维雷达 / 动量 / 近况 / 伤停）快照没有，一律不造假留空。
 
 用法：python import_jinbet.py [--dry-run]
 """
@@ -29,45 +32,50 @@ from pathlib import Path
 from matlas.config import write_text_safe
 from matlas.t2s import to_simplified
 
-PRED_DIR = Path("C:/Users/Jin/jinbet/predictions")
-RES_DIR = Path("C:/Users/Jin/jinbet/results_history")
-# 引擎全量赛果库（results_history 归档缺失时回退）：key = {date}_{主}_{客}
-RESULTS_DATA_JSON = Path("C:/Users/Jin/matlas/data/results_data.json")
-ODDS_JSON = Path("C:/Users/Jin/jinbet/odds_data.json")
-# 网易竞彩赛程开赛时间（jinbet/_fetch_match_times.py 抓取维护）
-MATCH_TIMES_JSON = Path("C:/Users/Jin/matlas/data/match_times.json")
-# 赛前环境（jinbet/_fetch_* 产出，缺失自动跳过）
-INJURIES_JSON = Path("C:/Users/Jin/matlas/data/injuries.json")
-LINEUPS_JSON = Path("C:/Users/Jin/matlas/data/lineups.json")
-HKJC_JSON = Path("C:/Users/Jin/matlas/data/hkjc.json")
-# 补充源：7M 联赛军情（港式中文）+ lineupstoday 联赛伤停汇总页（jinbet/_fetch_injuries_extra.py）
-INJURIES_EXTRA_JSON = Path("C:/Users/Jin/matlas/data/injuries_extra.json")
-# 盘口时序（jinbet/_fetch_odds_ticks.py 每日 11:10 / 14:00 / 19:00 三点采集）：同一场多次快照才画得出来
-ODDS_TICKS_JSON = Path("C:/Users/Jin/matlas/data/odds_ticks.json")
-# 赛程里带的主客队队徽编号，离线到站内的 assets/logo/teams/<id>.png
-CREST_DIR = Path(__file__).resolve().parent / "assets" / "logo" / "teams"
-CREST_BASE = "https://www.qiuxiaoce.com/wp-content/logo/teams"
-WEATHER_JSON = Path("C:/Users/Jin/matlas/data/weather.json")
-REFEREE_JSON = Path("C:/Users/Jin/matlas/data/referee.json")
-# 网易红彩「数据」tab（jinbet/_fetch_hongcai.py 产出）：统计/风格/裁判/天气/盘路/
-# 交锋/进球时段/赛前分析/伤停，按竞彩编号索引，与 jinbet 报告生成共用同一份
-HONGCAI_JSON = Path("C:/Users/Jin/matlas/data/hongcai.json")
-# 赛前情报（jinbet/_fetch_intel.py 产出）：直播吧公开新闻，按竞彩编号索引
-INTEL_JSON = Path("C:/Users/Jin/matlas/data/intel.json")
-_results_data_cache: dict | None = None
-OUT_DIR = Path("C:/Users/Jin/matlas/data/days")
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
 
-# ---- jinbet 侧成熟数据源（赛前信息 / 积分分析）----
-# qq_standings.json：腾讯体育积分榜（欧冠/英超/意甲/德甲/西甲），rank/p/w/d/l/pts
-STANDINGS_JSON = Path("C:/Users/Jin/jinbet/qq_standings.json")
-# fox_standings.json：fox 体育积分榜（欧罗巴/解放者杯），groups[].teams[] 分组结构
-FOX_STANDINGS_JSON = Path("C:/Users/Jin/jinbet/fox_standings.json")
-# uefa_standings.json：欧协联积分榜，同 fox 的分组结构
-UEFA_STANDINGS_JSON = Path("C:/Users/Jin/jinbet/uefa_standings.json")
+PRED_DIR = DATA / "pred"
+# 本站全量赛果库（采集器刷新）：key = {date}_{主}_{客}
+RESULTS_DATA_JSON = DATA / "results_data.json"
+ODDS_JSON = DATA / "odds_data.json"
+# 当日实时全玩法赔率（采集器每分钟刷新）：覆盖存档里的同名场次
+ODDS_LIVE_JSON = DATA / "odds_full.json"
+# 竞彩赛程开赛时间
+MATCH_TIMES_JSON = DATA / "match_times.json"
+# 赛前环境（采集器产出，缺失自动跳过）
+INJURIES_JSON = DATA / "injuries.json"
+LINEUPS_JSON = DATA / "lineups.json"
+HKJC_JSON = DATA / "hkjc.json"
+# 补充源：7M 联赛军情（港式中文）+ lineupstoday 联赛伤停汇总页
+INJURIES_EXTRA_JSON = DATA / "injuries_extra.json"
+# 盘口时序：同一场多次快照才画得出来
+ODDS_TICKS_JSON = DATA / "odds_ticks.json"
+# 赛程里带的主客队队徽编号，离线到站内的 assets/logo/teams/<id>.png
+CREST_DIR = ROOT / "assets" / "logo" / "teams"
+CREST_BASE = "https://www.qiuxiaoce.com/wp-content/logo/teams"
+WEATHER_JSON = DATA / "weather.json"
+REFEREE_JSON = DATA / "referee.json"
+# 网易红彩「数据」tab（采集器产出）：统计/风格/裁判/天气/盘路/交锋/进球时段/赛前分析/伤停
+HONGCAI_JSON = DATA / "hongcai.json"
+# 赛前情报（采集器产出）：直播吧公开新闻，按竞彩编号索引
+INTEL_JSON = DATA / "intel.json"
+_results_data_cache: dict | None = None
+OUT_DIR = DATA / "days"
+
+# ---- 积分榜四源（本站采集/迁入）----
+# qq.json：腾讯体育积分榜（欧冠/英超/意甲/德甲/西甲/法甲），rank/p/w/d/l/pts
+STANDINGS_JSON = DATA / "standings" / "qq.json"
+# fox.json：fox 体育积分榜（欧罗巴/解放者杯），groups[].teams[] 分组结构
+FOX_STANDINGS_JSON = DATA / "standings" / "fox.json"
+# uefa.json：欧协联积分榜，同 fox 的分组结构
+UEFA_STANDINGS_JSON = DATA / "standings" / "uefa.json"
 # sporttery_standings.json：体彩官方积分榜（欧国联等），分组结构 group[:].teams[]
-SPORTTERY_STANDINGS_JSON = Path("C:/Users/Jin/matlas/data/sporttery_standings.json")
-# scripts/matches_data.json：网易当日抓取，home_recent 等 gf/ga 近况序列
-MATCHES_DATA_JSON = Path("C:/Users/Jin/jinbet/scripts/matches_data.json")
+SPORTTERY_STANDINGS_JSON = DATA / "sporttery_standings.json"
+# 联赛资料（自采）：球队赛季统计
+LEAGUE_DATA_JSON = DATA / "league_data.json"
+# scripts/matches_data.json：当日抓取，home_recent 等 gf/ga 近况序列
+MATCHES_DATA_JSON = ROOT / "scripts" / "matches_data.json"
 
 # 竞彩短名 → 积分榜行键（腾讯榜全名 / fox·uefa 榜中文名）。宁缺勿错：只收已核实条目，
 # 匹配不到就不填积分。fox/uefa 的行键是中文简称（zh 字段），如「尤文」「格拉茨风暴」。
@@ -175,28 +183,51 @@ def _load_standings() -> dict[str, dict[str, dict]]:
     return out
 
 
-def _load_net_form() -> dict[str, dict]:
-    """网易当日近况 → {编号(周四001): {home_7/home_home/away_7/away_away: [gf/ga]}}。
+_form_index_cache: dict[str, list[dict]] | None = None
 
-    只取「当天」的 matches_data.json（临时文件会被每日覆盖），历史天没有存档，
-    因此只有最新一个交易日的场次带这份赛前状态，其余天留空降级。
-    """
-    try:
-        d = json.loads(MATCHES_DATA_JSON.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    out = {}
-    for m in d.get("matches") or []:
-        num = str(m.get("matchNumStr", "")).strip()
-        if not num:
+
+def _form_index() -> dict[str, list[dict]]:
+    """按队名聚合赛果（日期升序），供近期战绩序列；只看该场之前的比赛。"""
+    global _form_index_cache
+    if _form_index_cache is not None:
+        return _form_index_cache
+    idx: dict[str, list[dict]] = {}
+    for key, rec in _ensure_results_cache().items():
+        if not isinstance(rec, dict):
             continue
-        out[num] = {
-            "home_7": m.get("home_recent") or [],
-            "home_home": m.get("home_recent_home") or [],
-            "away_7": m.get("away_recent") or [],
-            "away_away": m.get("away_recent_away") or [],
-        }
-    return out
+        try:
+            gf, ga = (int(x) for x in str(rec.get("fullScore", "")).split(":"))
+        except ValueError:
+            continue
+        d, h, a = str(rec.get("date") or key.split("_", 1)[0]), str(rec.get("home", "")), str(rec.get("away", ""))
+        if not h or not a:
+            continue
+        idx.setdefault(h, []).append({"date": d, "gf": gf, "ga": ga, "home": True})
+        idx.setdefault(a, []).append({"date": d, "gf": ga, "ga": gf, "home": False})
+    for v in idx.values():
+        v.sort(key=lambda e: e["date"])
+    _form_index_cache = idx
+    return idx
+
+
+def _form_for(home: str, away: str, date: str) -> dict | None:
+    """两队在该场之前的战绩序列：近 7 场 / 同主客场近 5 场，元素为 {gf, ga}。"""
+    idx = _form_index()
+    if not idx:
+        return None
+
+    def series(team: str, cap: int, home_only: bool | None = None) -> list[dict]:
+        rows = [r for r in idx.get(team, [])
+                if r["date"] < date and (home_only is None or r["home"] is home_only)]
+        return [{"gf": r["gf"], "ga": r["ga"]} for r in rows[-cap:]]
+
+    out = {
+        "home_7": series(home, 7),
+        "home_home": series(home, 5, True),
+        "away_7": series(away, 7),
+        "away_away": series(away, 5, False),
+    }
+    return out if any(out.values()) else None
 
 
 def _f(v) -> float | None:
@@ -219,17 +250,7 @@ def _score_fmt(s: str) -> str:
 
 
 def _load_results(date: str) -> dict:
-    """当日赛果：优先 results_history/{date}.json（按日归档，历史稳定）；
-
-    归档缺失的日期（如近期尚未跑归档）回退 results_data.json —— 引擎维护的
-    全量赛果库（key: {date}_{主}_{客}，每日刷新），按日期前缀过滤出当日记录。
-    """
-    p = RES_DIR / f"{date}.json"
-    if p.exists():
-        try:
-            return json.loads(p.read_text(encoding="utf-8"))
-        except (json.JSONDecodeError, OSError):
-            pass
+    """当日赛果：本站全量赛果库 results_data.json（key: {date}_{主}_{客}），按日期前缀取。"""
     global _results_data_cache
     if _results_data_cache is None:
         try:
@@ -789,7 +810,6 @@ def _one_line_pick(confidence: str, extras: dict, top_dir: str) -> str:
 
 def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
                   standings: dict | None = None,
-                  net_form: dict | None = None,
                   odds_idx: dict | None = None,
                   times_idx: dict | None = None,
                   times_days: set | None = None,
@@ -797,7 +817,6 @@ def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
                   h2h_idx: dict | None = None,
                   crest_idx: dict | None = None) -> dict:
     standings = standings or {}
-    net_form = net_form or {}
     code = str(m.get("id", "")).strip()
     num = re.search(r"(\d+)$", code)
     match_id = f"{date}-{int(num.group(1)):03d}" if num else ""
@@ -956,9 +975,10 @@ def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
             extras["htft_half"] = htft["half"]   # 半场胜平负概率（百分数）
         if isinstance(htft.get("cells"), dict):
             extras["htft_cells"] = htft["cells"]  # 九选项概率（百分数）
-    # 网易赛前状态（仅当日场次有）：近 7 场 / 近 7 同主客场的进失球序列
-    if code in net_form:
-        extras["form_net"] = net_form[code]
+    # 赛前战绩序列：近 7 场 / 同主客场近 5 场，由本站赛果库按队名回溯
+    _fn = _form_for(home, away, date)
+    if _fn:
+        extras["form_net"] = _fn
     # 竞彩全玩法赔率快照（胜平负/让球多行/比分/总进球/半全场），赔率页与投注页用
     kickoff = ""
     if odds_idx:
@@ -1224,7 +1244,7 @@ def _load_match_times() -> tuple[set, dict]:
 
 
 def _load_odds_index() -> dict[tuple, dict]:
-    """竞彩全玩法赔率（odds_data.json，jinbet/update_odds_net.py 抓取维护）。
+    """竞彩全玩法赔率（odds_data.json，本站采集器维护）。
 
     键：(日期, 周X编号) 主键 + (日期, 主队, 客队) 回退键；值为
     {spf: 胜平负, rq: 让球多行, score: 全部比分, goals: 总进球, htft: 半全场}。
@@ -1253,6 +1273,23 @@ def _load_odds_index() -> dict[tuple, dict]:
             idx[(date, num)] = entry
         if len(names) >= 2:
             idx[(date, names[0], names[1])] = entry
+    # 当日实时全玩法赔率：{date}_{编号} → 与存档同结构，后写覆盖前写
+    try:
+        live = json.loads(ODDS_LIVE_JSON.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        live = {}
+    for key, item in (live.get("data") or {}).items():
+        date, _, num = str(key).partition("_")
+        if len(date) != 10 or not num:
+            continue
+        idx[(date, num)] = {
+            "spf": item.get("spf") or {},
+            "rq": item.get("rq") or [],
+            "score": item.get("score") or {},
+            "goals": item.get("goals") or {},
+            "htft": item.get("htft") or {},
+            "kickoff": "",
+        }
     # 夜场跨营业日：报告快照日期=生成日，竞彩营业日=次日（夜场凌晨开球），
     # 赔率 date_key 用营业日 → 补 ±1 天别名键，报告日与营业日两种口径都能对上。
     # 编号含星期（周一002 只出现在周一），±1 天不会撞到另一周的同号场次。
@@ -1425,32 +1462,28 @@ def main() -> None:
     dry = "--dry-run" in sys.argv
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     standings = _load_standings()
-    net_form = _load_net_form()
     odds_idx = _load_odds_index()
     times_days, times_idx = _load_match_times()
     env = _load_env()
     h2h_idx = _h2h_index()
     history = _history_pool()
-    fx_path = PRED_DIR.parent / "fixtures.json"
+    fx_path = DATA / "fixtures.json"
     fx_text = fx_path.read_text(encoding="utf-8") if fx_path.exists() else ""
     crest_idx = _fixture_crest_index(fx_text)
     if fx_text and not dry:
         sync_team_crests(fx_text)
     n_days = n_matches = n_results = 0
-    for d in sorted(PRED_DIR.iterdir()):
-        if len(d.name) != 10 or not d.is_dir():
-            continue
-        snap = d / "pred_snapshot.json"
-        if not snap.exists():
+    for snap in sorted(PRED_DIR.glob("*.json")):
+        if len(snap.stem) != 10:
             continue
         s = json.loads(snap.read_text(encoding="utf-8"))
-        date = str(s.get("date", d.name))
+        date = str(s.get("date", snap.stem))
         by_code, by_name = _result_index(_load_results(date))
         matches = []
         seen: set[str] = set()
         for i, m in enumerate(s.get("matches", [])):
             cm = convert_match(date, m, by_code, by_name,
-                               standings=standings, net_form=net_form,
+                               standings=standings,
                                odds_idx=odds_idx,
                                times_idx=times_idx, times_days=times_days,
                                env=env, h2h_idx=h2h_idx,
@@ -1463,7 +1496,7 @@ def main() -> None:
             matches.append(cm)
         day = {
             "date": date,
-            "note": "数据源：jinbet 每日预测快照，赛果赛后回填。",
+            "note": "数据源：本站预测快照，赛果赛后回填。",
             "matches": matches,
         }
         n_days += 1
@@ -1484,7 +1517,7 @@ def main() -> None:
             OUT_DIR.parent / "history.json",
             json.dumps(history, ensure_ascii=False) + "\n",
         )
-        # 未来赛程（jinbet _fetch_fixtures.py 产）：比赛列表页的「待分析」场次
+        # 未来赛程（本站 _fetch_fixtures.py 产）：比赛列表页的「待分析」场次
         if fx_text:
             write_text_safe(OUT_DIR.parent / "fixtures.json", fx_text)
         n_h2h = sum(
