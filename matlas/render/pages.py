@@ -271,6 +271,51 @@ def _form_pair(m: Match, key: str) -> str:
         + _pair_rows(hb, ab, _PAIR_KEYS)
 
 
+def _form_bucket(seq: list[dict]) -> dict:
+    """form_net 的逐场序列 → 一档战绩汇总（方块 + 胜平负 + 进失 + 胜率）。"""
+    w = d = l = gf = ga = 0
+    s = ""
+    for g in seq or []:
+        a, b = int(g.get("gf") or 0), int(g.get("ga") or 0)
+        gf += a
+        ga += b
+        if a > b:
+            w += 1
+            s += "W"
+        elif a == b:
+            d += 1
+            s += "D"
+        else:
+            l += 1
+            s += "L"
+    n = len(seq or [])
+    return {"n": n, "w": w, "d": d, "l": l, "gf": gf, "ga": ga,
+            "win_rate": round(w / n * 100) if n else None, "seq": s}
+
+
+def _form_fallback_pair(m: Match, hk: str, ak: str) -> str:
+    """红彩 dish 缺失时，用 form_net 序列还原一档近期战绩。"""
+    fn = (m.extras or {}).get("form_net") or {}
+    hb, ab = _form_bucket(fn.get(hk)), _form_bucket(fn.get(ak))
+    if not hb.get("n") and not ab.get("n"):
+        return ""
+    cards = ""
+    for team, b in ((m.home, hb), (m.away, ab)):
+        if not b.get("n"):
+            continue
+        cards += (
+            '<div class="fc">'
+            f'<h4>{C.esc(team.name)} 近{b["n"]}场</h4>'
+            f'{_hc_seq(b["seq"])}'
+            f'<p class="fc-sum"><span>{b["w"]}胜{b["d"]}平{b["l"]}负</span>'
+            f'<span>胜率 {_hc_fmt(b.get("win_rate"), "%")}</span></p>'
+            '</div>'
+        )
+    return (f'<div class="hc-form2">{cards}</div>' if cards else "") \
+        + _pair_rows(hb, ab, (("进球", "gf", ""), ("失球", "ga", ""),
+                              ("胜率", "win_rate", "%")))
+
+
 def _form_panel(m: Match) -> str:
     """近期战绩：红彩四档样本（近6/近12/同主客/同赛事）对比条 + 逐场明细折叠。
 
@@ -278,6 +323,14 @@ def _form_panel(m: Match) -> str:
     """
     tabs = [(lab, _form_pair(m, key)) for lab, key in _FORM_TABS]
     has_hc = any(html for _, html in tabs)
+    if not has_hc:
+        # 红彩没覆盖的联赛用 form_net 还原两档，避免整块空白
+        fb = [("近7场", _form_fallback_pair(m, "home_7", "away_7")),
+              ("同主客", _form_fallback_pair(m, "home_home", "away_away"))]
+        fb = [(lab, html) for lab, html in fb if html]
+        if fb:
+            tabs = fb
+            has_hc = True
     body = _hc_teams(m) + _hc_tabs(f"fm-{m.match_id}", tabs) if has_hc else ""
 
     detail = ""
@@ -515,7 +568,7 @@ def _news_intel_panel(m: Match) -> str:
             f'<div class="ni-text">{C.esc(text)}</div>'
             '</div>'
         )
-    return C.panel("赛前情报", '<div class="news-intel">' + "".join(items) + "</div>")
+    return C.panel("新闻动态", '<div class="news-intel">' + "".join(items) + "</div>")
 
 
 def _pct_or(v) -> str:
@@ -953,18 +1006,48 @@ def _range_block(hb: dict, ab: dict) -> str:
     return _hc_block(rows)
 
 
-def _rank_panel(m: Match) -> str:
-    """积分排名：赛季总 / 同主客两套口径，对比条呈现。"""
+def _rank_fallback(m: Match) -> tuple[dict, dict]:
+    """红彩无积分数据时，用站内整榜快照还原两队的排名/战绩/进失球。"""
+    table = (m.extras or {}).get("table") or []
+    if len(table) < 4:
+        return {}, {}
+    out = {}
+    for team in (m.home, m.away):
+        row = _table_row(table, team.name)
+        if not row:
+            continue
+        out["home" if team is m.home else "away"] = {
+            "rank": row.get("rank"), "pts": row.get("pts"), "n": row.get("p"),
+            "w": row.get("w"), "d": row.get("d"), "l": row.get("l"),
+            "gf": row.get("gf"), "ga": row.get("ga"),
+            "gd": row.get("gd"),
+        }
+    return out.get("home", {}), out.get("away", {})
+
+
+def _rank_panel(m: Match, standings_leagues: set[str] | None = None,
+                standings_alias: dict[str, str] | None = None) -> str:
+    """积分排名：赛季总 / 同主客两套口径，对比条呈现；有整榜时给「完整榜」入口。"""
     rg = (m.extras or {}).get("hc_range") or {}
+    ht, at = rg.get("home_total") or {}, rg.get("away_total") or {}
+    # 红彩没覆盖的联赛（日职/澳超等）用站内整榜快照还原，避免整块空白
+    if not ht and not at:
+        ht, at = _rank_fallback(m)
     tabs = [
-        ("总", _range_block(rg.get("home_total") or {}, rg.get("away_total") or {})),
+        ("总", _range_block(ht, at)),
         ("同主客", _range_block(rg.get("home") or {}, rg.get("away") or {})),
     ]
     head = _hc_teams(m)
     body = _hc_tabs(f"rk-{m.match_id}", tabs)
     if not body:
         return ""
-    return C.panel("积分排名", head + body)
+    link = ""
+    lg = (m.competition or "").strip()
+    target = (standings_alias or {}).get(lg, lg)
+    if target and (standings_leagues is None or target in standings_leagues):
+        link = (f'<div class="st-jump"><a href="../standings/{C.esc(target)}.html">'
+                f'完整榜 · {C.esc(lg)} →</a></div>')
+    return C.panel("积分排名", head + body + link)
 
 
 def _rank_brief_panel(m: Match) -> str:
@@ -1031,12 +1114,8 @@ def _index_panel(m: Match) -> str:
 
 
 def _intel_section(m: Match) -> str:
-    """情报：伤停状态 + 赛前情报 + 赛前军情 + 赛前分析。
-
-    外层标题由一级入口「情报」承担，这里不再重复写大标题。
-    """
-    parts = [_injury_panel(m), _news_intel_panel(m), _mood_panel(m), _analyse_panel(m)]
-    return "".join(p for p in parts if p)
+    """情报（对齐红彩 App）：重点关注 → 新闻动态 → 其余自有块折叠。"""
+    return "".join(p for p in (_analyse_panel(m), _news_intel_panel(m)) if p)
 
 
 # 近6 / 近12 / 同主客(主场近6) / 同赛事(同联赛6) 已在「近期战绩」四档里给过，
@@ -1181,21 +1260,80 @@ def _conceded_panel(m: Match) -> str:
     return C.panel("丢球时段分布", body) if body else ""
 
 
+_HL_NUM = __import__("re").compile(r"(\d+(?:\.\d+)?(?:%|场|球|个|连胜|连败)?)")
+
+
+def _focus_line(text: str) -> str:
+    """重点关注短句：数字与百分号标红，贴合红彩 App 的呈现。"""
+    esc = C.esc(text)
+    # 百分比必须走 pct 类，避免裸百分比红线
+    esc = __import__("re").sub(
+        r"(\d+(?:\.\d+)?)%", lambda m: f'<span class="pct hl-num">{m.group(1)}%</span>', esc)
+    return esc
+
+
+def _focus_fallback(m: Match) -> dict:
+    """红彩 analyse 缺阵时，用站内近期战绩与积分榜生成同口径要点。"""
+    ex = m.extras or {}
+    fn = ex.get("form_net") or {}
+    table = ex.get("table") or []
+    out = {}
+    for key, team, seq_k, home_k in (("home", m.home, "away_7", "home_home"),
+                                     ("guest", m.away, "home_7", "away_away")):
+        seq = fn.get(seq_k) or []
+        pts = []
+        for g in seq:
+            a, b = int(g.get("gf") or 0), int(g.get("ga") or 0)
+            pts.append("W" if a > b else ("D" if a == b else "L"))
+        n = len(pts)
+        if not n:
+            continue
+        lines = []
+        w = pts.count("W")
+        rate = round(w / n * 100)
+        lines.append(f"近{n}场赢球{w}场，胜率{rate}%")
+        if "W" in pts[:3]:
+            lines.append(f"近期{n}场率先得分能力不俗，{w}场赢得最终比赛")
+        streak = 0
+        for c in reversed(pts):
+            if c == "L":
+                streak += 1
+            else:
+                break
+        if streak >= 2:
+            lines.append(f"近期连续{streak}场丢球")
+        row = _table_row(table, team.name)
+        if row and row.get("rank"):
+            lines.append(f"目前联赛第 {row['rank']}，{row.get('pts', '—')} 分")
+        if seq:
+            gf = sum(int(g.get("gf") or 0) for g in seq)
+            ga = sum(int(g.get("ga") or 0) for g in seq)
+            lines.append(f"近{n}场进 {gf} 球失 {ga} 球，净胜球 {gf - ga:+d}")
+        out[key] = lines
+    return out
+
+
 def _analyse_panel(m: Match) -> str:
-    """红彩赛前分析短句（每队 2-8 条，已去 HTML 标签）。"""
+    """重点关注：红彩 analyse 短句，队徽 + 队名分组，每队一组要点。"""
     ana = (m.extras or {}).get("hc_analyse") or {}
+    if not ana.get("home") and not ana.get("guest"):
+        ana = _focus_fallback(m)
     if not ana:
         return ""
     blocks = ""
-    for key, team in (("home", m.home.name), ("guest", m.away.name)):
+    for key, team in (("home", m.home), ("guest", m.away)):
         rows = ana.get(key) or []
         if not rows:
             continue
-        lis = "".join(f"<li>{C.esc(x)}</li>" for x in rows)
-        blocks += f'<div><h3>{C.esc(team)}</h3><ul>{lis}</ul></div>'
+        lis = "".join(f"<li>{_focus_line(x)}</li>" for x in rows)
+        blocks += (
+            '<div class="fc-team">'
+            f'<h3>{C.crest_img(team, cls="crest", pre="../")}{C.esc(team.name)}</h3>'
+            f'<ul>{lis}</ul></div>'
+        )
     if not blocks:
         return ""
-    return C.panel("赛前分析", f'<div class="ana-grid">{blocks}</div>')
+    return C.panel("重点关注", f'<div class="focus-list">{blocks}</div>')
 
 
 _DIRS = (("home", "主胜"), ("draw", "平局"), ("away", "客胜"))
@@ -1439,7 +1577,8 @@ def _settled_panel(m: Match) -> str:
 
 
 
-def render_match(cfg: Config, m: Match) -> str:
+def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = None,
+                 standings_alias: dict[str, str] | None = None) -> str:
     base = cfg.base_url.rstrip("/")
     url = f"{base}/matches/{m.match_id}.html"
     title = f"{m.home.name} vs {m.away.name} · {m.competition}"
@@ -1458,7 +1597,7 @@ def render_match(cfg: Config, m: Match) -> str:
     # 一级入口：数据 / 情报。数据下再分对比与详情。
     # 对比＝两队横向对照（积分排名、核心数据、交锋、战绩、进球丢球时段）。
     compare = "".join(p for p in (
-        _rank_panel(m), _compare_panel(m), _h2h_panel(m),
+        _rank_panel(m, standings_leagues, standings_alias), _compare_panel(m), _h2h_panel(m),
         _form_panel(m), _goaldist_panel(m), _conceded_panel(m),
     ) if p)
     # 详情＝指数分析（玩法/时间/主胜/平/客胜）+ 积分排名整榜 + 赔率走势曲线。

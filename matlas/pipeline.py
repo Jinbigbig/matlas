@@ -83,6 +83,14 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
         except (json.JSONDecodeError, OSError):
             hist = []
     board = power.team_board(ordered, hist)   # 球队级六维 + 赔率/让球走势（深度页与球队页共用）
+    # 完整联赛榜：四源积分按联赛聚合，一页一榜，单场页积分排名可跳入
+    from .render import standings_pages as SP
+
+    _boards = SP._load_boards(cfg.data_dir)
+    _standings_leagues = set(_boards)
+    # 竞彩联赛名 → 积分榜页名（同源不同叫法），只用于单场页跳转，不另建重复页
+    _standings_alias = {"日职联": "日职", "美职联": "美职", "韩K联": "韩职",
+                        "日职乙": "日乙", "日联赛杯": "日职"}
     # 右栏「AI 预测」卡：最近 6 个交易日的报告预测首选（最新在前）
     ai_digest = P.build_ai_digest(ordered)
     # 未来赛程（今天+明天，竞彩在售期次）：比赛列表页里没有预测的场次靠它补全
@@ -157,7 +165,9 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
                                        dates=dates_desc, ai_digest=ai_digest))
         stats["files"] += 1
         for m in d.matches:
-            L.write(cfg, f"matches/{m.match_id}.html", P.render_match(cfg, m))
+            L.write(cfg, f"matches/{m.match_id}.html",
+                    P.render_match(cfg, m, standings_leagues=_standings_leagues,
+                                   standings_alias=_standings_alias))
             stats["files"] += 1
             stats["matches"] += 1
 
@@ -259,6 +269,10 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
                           teams=set(tm_matches)))
     L.write(cfg, "leagues/index.html",
             XP.render_league_index(cfg, AN.league_board(ordered)))
+    # 完整联赛榜：四源积分按联赛聚合，一页一榜，单场页积分排名可跳入
+    L.write(cfg, "standings/index.html", SP.render_standings_index(cfg, _boards))
+    for _lg, _groups in _boards.items():
+        L.write(cfg, f"standings/{_lg}.html", SP.render_standings_league(cfg, _lg, _groups))
     # 全量逐场 CSV：预测概率、首选结论、赛果与赔率
     import csv as _csv
     import io as _io

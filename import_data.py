@@ -181,6 +181,23 @@ def _load_standings() -> dict[str, dict[str, dict]]:
                 row = dict(t)
                 row["_group"] = g.get("name") or t.get("group") or ""
                 _merge(lg, row, t.get("name") or "")
+    # 联赛资料表（港译繁体）：补 QQ/体彩未覆盖的联赛（日职/挪超/美职等），
+    # 行键用简体 name_zh 与竞彩队名对齐；已存在的源不覆盖。
+    try:
+        d = json.loads(LEAGUE_DATA_JSON.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        d = {}
+    _LG_ALIAS = {"日职": "日职联", "美职": "美职联"}
+    for lg, v in (d.get("leagues") or {}).items():
+        lg = _LG_ALIAS.get(lg, lg)
+        from matlas.t2s import to_simplified
+
+        for t in v.get("teams") or []:
+            name = to_simplified(str(t.get("name_zh") or t.get("name") or "").strip())
+            if not name or name in (out.get(lg) or {}):
+                continue
+            row = {k: t.get(k) for k in ("rank", "p", "w", "d", "l", "gf", "ga", "gd", "pts")}
+            _merge(lg, row, name)
     return out
 
 
@@ -947,7 +964,10 @@ def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
         _filtered = {n: r for n, r in _tbl.items()
                      if not _grp or not r.get("_group") or r["_group"] == _grp} \
             if _grp else _tbl
-        _rows = [{"rank": r["rank"], "name": name, "pts": r["pts"], "p": r.get("p")}
+        _rows = [{"rank": r["rank"], "name": name, "pts": r["pts"],
+                  "p": r.get("p"), "w": r.get("w"), "d": r.get("d"),
+                  "l": r.get("l"), "gf": r.get("gf"), "ga": r.get("ga"),
+                  "gd": r.get("gd")}
                  for name, r in _filtered.items()
                  if r.get("rank") and r.get("pts") is not None]
         # 大联赛要 8 队才成榜；分组榜（体彩欧国联小组 4 队）按组放宽。
