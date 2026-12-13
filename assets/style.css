@@ -100,28 +100,20 @@ a.fp-opt.active { background: var(--accent); color: #fff; border-color: var(--ac
   text-decoration: none; transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
 a.feat-item:hover { transform: translateY(-3px); border-color: transparent;
   box-shadow: 0 10px 22px rgba(15, 23, 42, 0.10); text-decoration: none; }
-.feat-item::after { content: "进入 →"; position: absolute; left: 0; right: 0; bottom: 5px;
-  font-size: 11px; color: var(--accent); opacity: 0; transition: opacity 0.18s; }
-a.feat-item:hover::after { opacity: 1; }
 .feat-ico { width: 62%; max-width: 64px; aspect-ratio: 1 / 1; flex: none; border-radius: 24%;
   color: #fff; display: inline-flex; align-items: center; justify-content: center;
   box-shadow: 0 5px 12px rgba(15, 23, 42, 0.12); }
 .feat-ico svg { width: 52%; height: 52%; }
 .feat-name { font-weight: 700; font-size: 13px; color: var(--ink); display: block; }
-/* 八色轮换：白字渐变徽章，一眼区分不同功能 */
-.feat-c0 { background: linear-gradient(135deg, #3b82f6, #2563eb); }
-.feat-c1 { background: linear-gradient(135deg, #10b981, #059669); }
-.feat-c2 { background: linear-gradient(135deg, #f97316, #ea580c); }
-.feat-c3 { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
-.feat-c4 { background: linear-gradient(135deg, #f43f5e, #e11d48); }
-.feat-c5 { background: linear-gradient(135deg, #14b8a6, #0d9488); }
-.feat-c6 { background: linear-gradient(135deg, #6366f1, #4f46e5); }
-.feat-c7 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+/* 图标风格统一：全部同一品牌蓝渐变徽章 + 白色线性图标 */
+.feat-c0, .feat-c1, .feat-c2, .feat-c3,
+.feat-c4, .feat-c5, .feat-c6, .feat-c7 {
+  background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.feat-ico svg { stroke-width: 1.8; }
 @media (max-width: 640px) {
   .feat-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
   .feat-item { gap: 6px; padding: 6px 2px; border-radius: 12px; }
   .feat-name { font-size: 12px; }
-  .feat-item::after { display: none; }
 }
 .site-sec { margin: 26px 0 10px; padding-top: 16px; border-top: 1px dashed var(--rule); }
 .site-sec-h { font-size: 13px; font-weight: 600; color: #9ca3af; margin: 0 0 10px;
