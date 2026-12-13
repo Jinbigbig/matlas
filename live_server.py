@@ -303,7 +303,13 @@ def live_for(date: str, *, light: bool = False) -> dict | None:
         settled = _settle(day_by_id.get(match_id), item["score"], item["half"])
         if settled:
             item["result"] = settled
-        item["status"] = _norm_status(item["status"], bool(settled))
+        # 终态判定只信两个信号：源状态是终态词，或赛果库已确认同一比分。
+        # 不能拿 _settle 是否命中当终态——进行中比赛一有比分它就非空，
+        # 曾导致 003 这种直播中的场次被标成「已结束」。
+        rec_full = str(((day_by_id.get(match_id) or {}).get("result") or {})
+                       .get("full_score") or "").replace(":", "-")
+        item["status"] = _norm_status(item["status"],
+                                      bool(rec_full) and rec_full == item["score"])
         # 分钟数只在体彩判定「进行中」时才有意义：直播接口的 matchMinute
         # 会滞后于竞彩状态（已结束时仍回旧分钟），挂到已结束场次会自相矛盾。
         if ls.get("minute") and ls.get("status") == "进行中":
