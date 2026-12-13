@@ -109,7 +109,7 @@ a.fp-opt.active { background: var(--accent); color: #fff; border-color: var(--ac
 .plain-list { margin: 10px 0 0 1.2em; }
 .plain-list li { margin: 6px 0; }
 .feat-list { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; }
-.feat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+.feat-grid { display: grid; grid-template-columns: repeat(7, 1fr);
   gap: 10px; margin: 14px 0; }
 .feat-item { position: relative; display: flex; flex-direction: column; align-items: center;
   justify-content: center; gap: 7px; aspect-ratio: 1 / 1;
@@ -128,6 +128,9 @@ a.feat-item:hover { transform: translateY(-3px); border-color: transparent;
 .feat-c4, .feat-c5, .feat-c6, .feat-c7 {
   background: linear-gradient(135deg, #3b82f6, #2563eb); }
 .feat-ico svg { stroke-width: 1.8; }
+@media (max-width: 900px) {
+  .feat-grid { grid-template-columns: repeat(5, 1fr); }
+}
 @media (max-width: 640px) {
   .feat-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
   .feat-item { gap: 6px; padding: 6px 2px; border-radius: 12px; }
@@ -2159,6 +2162,20 @@ ICON_CHECK = (  # 命中：对勾
 )
 ICON_CROSS = (  # 未中：叉
     f'<svg {_ICON_ATTRS}><path d="M18 6 6 18M6 6l12 12"></path></svg>'
+)
+ICON_RESONANCE = (  # 趋势共振：两条走势线交汇
+    f'<svg {_ICON_ATTRS}><path d="M3 6l5 5 4-2 4 2 5-4"></path>'
+    '<path d="M3 18l5-5 4 2 4-2 5 4"></path></svg>'
+)
+ICON_CALC = (  # 策略回测：计算器
+    f'<svg {_ICON_ATTRS}><rect x="5" y="2.5" width="14" height="19" rx="2"></rect>'
+    '<path d="M8.5 6.5h7"></path>'
+    '<path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18.5h.01M12 18.5h.01M15.5 18.5h.01"></path></svg>'
+)
+ICON_WALLET = (  # 投注助手：钱包
+    f'<svg {_ICON_ATTRS}><path d="M20 7H5a2 2 0 0 1-2-2 2 2 0 0 1 2-2h13v4"></path>'
+    '<path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1"></path>'
+    '<circle cx="16.5" cy="13.5" r="1.3"></circle></svg>'
 )
 
 
