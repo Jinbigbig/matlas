@@ -6,7 +6,7 @@
 <title>亚运女足 赛事专题 - Matlas</title>
 <meta name="description" content="亚运女足 全部已收录场次的方向命中率与逐场分析">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/leagues/亚运女足.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797147205">
+<link rel="stylesheet" href="../assets/style.css?v=1797147783">
 <meta property="og:type" content="article">
 <meta property="og:title" content="亚运女足 赛事专题 - Matlas">
 <meta property="og:description" content="亚运女足 全部已收录场次的方向命中率与逐场分析">
@@ -290,8 +290,9 @@ window.LIVE_MODE = "remote";
         badge.className = "mc-live" + (live ? " live" : "");
         badge.hidden = false;
       }
-      // 命中印章：接口给的 result 优先（与静态页同一份口径），缺失时按比分现算。
-      var R = m.result || null;
+      // 命中印章：终场才盖（与静态页同一份口径）；接口给的 result 优先，
+      // 缺失时按比分现算。进行中比赛纵有比分也不盖，避免误导。
+      var R = (m.status === "已结束") ? (m.result || null) : null;
       var st = c.querySelector("[data-live='stamp']");
       if (st && R && typeof R.direction_hit === "boolean") {
         st.className = "prediction-stamp " + (R.direction_hit ? "stamp-red" : "stamp-black");

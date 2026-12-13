@@ -6,12 +6,12 @@
 <title>那不勒斯 vs 拉齐奥 · 意甲 - Matlas</title>
 <meta name="description" content="2026-11-08 意甲 周日006 那不勒斯 对阵 拉齐奥 的赛前量化数据与结论">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/matches/2026-11-08-006.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797147205">
+<link rel="stylesheet" href="../assets/style.css?v=1797147783">
 <meta property="og:type" content="article">
 <meta property="og:title" content="那不勒斯 vs 拉齐奥 · 意甲 - Matlas">
 <meta property="og:description" content="2026-11-08 意甲 周日006 那不勒斯 对阵 拉齐奥 的赛前量化数据与结论">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-11-08-006.html","url":"https://jinbigbig.github.io/matlas/matches/2026-11-08-006.html","headline":"那不勒斯 vs 拉齐奥 · 意甲","description":"2026-11-08 意甲 周日006 那不勒斯 对阵 拉齐奥 的赛前量化数据与结论","datePublished":"2026-12-13T15:33:26","dateModified":"2026-12-13T15:33:26","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-11-08-006.html","url":"https://jinbigbig.github.io/matlas/matches/2026-11-08-006.html","headline":"那不勒斯 vs 拉齐奥 · 意甲","description":"2026-11-08 意甲 周日006 那不勒斯 对阵 拉齐奥 的赛前量化数据与结论","datePublished":"2026-12-13T15:43:03","dateModified":"2026-12-13T15:43:03","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"那不勒斯 vs 拉齐奥","startDate":"","location":{"@type":"Place","name":"—"},"competition":"意甲","homeTeam":{"@type":"SportsTeam","name":"那不勒斯"},"awayTeam":{"@type":"SportsTeam","name":"拉齐奥"}}</script>
 </head>
 <body>
@@ -368,8 +368,9 @@ window.LIVE_MODE = "remote";
         badge.className = "mc-live" + (live ? " live" : "");
         badge.hidden = false;
       }
-      // 命中印章：接口给的 result 优先（与静态页同一份口径），缺失时按比分现算。
-      var R = m.result || null;
+      // 命中印章：终场才盖（与静态页同一份口径）；接口给的 result 优先，
+      // 缺失时按比分现算。进行中比赛纵有比分也不盖，避免误导。
+      var R = (m.status === "已结束") ? (m.result || null) : null;
       var st = c.querySelector("[data-live='stamp']");
       if (st && R && typeof R.direction_hit === "boolean") {
         st.className = "prediction-stamp " + (R.direction_hit ? "stamp-red" : "stamp-black");

@@ -6,12 +6,12 @@
 <title>奥斯 vs 瓦尔韦克 · 荷乙 - Matlas</title>
 <meta name="description" content="2026-11-06 荷乙 周五006 奥斯 对阵 瓦尔韦克 的赛前量化数据与结论">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/matches/2026-11-06-006.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797147205">
+<link rel="stylesheet" href="../assets/style.css?v=1797147783">
 <meta property="og:type" content="article">
 <meta property="og:title" content="奥斯 vs 瓦尔韦克 · 荷乙 - Matlas">
 <meta property="og:description" content="2026-11-06 荷乙 周五006 奥斯 对阵 瓦尔韦克 的赛前量化数据与结论">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-11-06-006.html","url":"https://jinbigbig.github.io/matlas/matches/2026-11-06-006.html","headline":"奥斯 vs 瓦尔韦克 · 荷乙","description":"2026-11-06 荷乙 周五006 奥斯 对阵 瓦尔韦克 的赛前量化数据与结论","datePublished":"2026-12-13T15:33:26","dateModified":"2026-12-13T15:33:26","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-11-06-006.html","url":"https://jinbigbig.github.io/matlas/matches/2026-11-06-006.html","headline":"奥斯 vs 瓦尔韦克 · 荷乙","description":"2026-11-06 荷乙 周五006 奥斯 对阵 瓦尔韦克 的赛前量化数据与结论","datePublished":"2026-12-13T15:43:03","dateModified":"2026-12-13T15:43:03","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"奥斯 vs 瓦尔韦克","startDate":"","location":{"@type":"Place","name":"—"},"competition":"荷乙","homeTeam":{"@type":"SportsTeam","name":"奥斯"},"awayTeam":{"@type":"SportsTeam","name":"瓦尔韦克"}}</script>
 </head>
 <body>
@@ -368,8 +368,9 @@ window.LIVE_MODE = "remote";
         badge.className = "mc-live" + (live ? " live" : "");
         badge.hidden = false;
       }
-      // 命中印章：接口给的 result 优先（与静态页同一份口径），缺失时按比分现算。
-      var R = m.result || null;
+      // 命中印章：终场才盖（与静态页同一份口径）；接口给的 result 优先，
+      // 缺失时按比分现算。进行中比赛纵有比分也不盖，避免误导。
+      var R = (m.status === "已结束") ? (m.result || null) : null;
       var st = c.querySelector("[data-live='stamp']");
       if (st && R && typeof R.direction_hit === "boolean") {
         st.className = "prediction-stamp " + (R.direction_hit ? "stamp-red" : "stamp-black");
