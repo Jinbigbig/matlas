@@ -1586,6 +1586,9 @@ footer.site { background: var(--bg2); border-top: 1px solid var(--rule); padding
 .hc-tabs input:nth-of-type(2):checked ~ .hc-pane.p2,
 .hc-tabs input:nth-of-type(3):checked ~ .hc-pane.p3,
 .hc-tabs input:nth-of-type(4):checked ~ .hc-pane.p4 { display: block; }
+/* 单场页二级胶囊（对比 / 详情）：收小一档，与上方一级 tab 的下划线留出空隙 */
+.hc-tabs.tabs-top .hc-tabs { margin: 12px 0 12px; }
+.hc-tabs.tabs-top .hc-tabs > label { padding: 0.2rem 0.62rem; font-size: 0.72rem; }
 
 /* 一级入口（数据 / 情报）：整行下划线 tab；二级（对比 / 详情）仍是胶囊。
    子选择器限定，避免顶层规则命中内层 label。 */
