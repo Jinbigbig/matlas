@@ -590,28 +590,13 @@ def render_alert(cfg: Config, data: dict) -> str:
 
 
 # ---------------------------------------------------------------- 数据健康
-def _health_status_cell(status: str) -> str:
-    """数据源状态的语义色：正常=绿，缺失/异常=红，其余（滞后/陈旧）=橙。
-
-    修正此前误用 up/down（涨跌色）导致“正常显示红色、故障显示绿色”的反转。
-    """
-    s = status or ""
-    if s == "正常":
-        cls = "src-st-ok"
-    elif any(k in s for k in ("缺失", "异常", "失败", "超时", "过期", "错误", "无数据")):
-        cls = "src-st-bad"
-    else:
-        cls = "src-st-warn"
-    return f'<span class="{cls}">{_e(s)}</span>'
-
-
 def render_health(cfg: Config, data: dict) -> str:
     base = cfg.base_url.rstrip("/")
     rows = "".join(
         f"<tr><td>{_e(r['label'])}</td><td>{_e(r['file'])}</td>"
         f"<td>{_e(r['detail'])}</td>"
         f"<td>{_e(r['mtime'])}</td>"
-        f"<td>{_health_status_cell(r['status'])}</td></tr>"
+        f"<td>{'<span class=up>' + _e(r['status']) + '</span>' if r['status'] == '正常' else '<span class=down>' + _e(r['status']) + '</span>'}</td></tr>"
         for r in data["rows"]
     )
     cards = (
