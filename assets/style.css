@@ -292,6 +292,21 @@ h1.match-teams { justify-content: center; gap: 1rem; margin: 0.5rem 0 0.25rem; }
   border-radius: 8px; font-size: 0.82rem; color: #374151; text-decoration: none; }
 .review-link:hover { border-color: #93c5fd; color: var(--accent); text-decoration: none; }
 @media (max-width: 640px) { .review-grid { grid-template-columns: 1fr; } }
+/* 赛事文章索引：按日折叠，默认只展开最近一天 */
+details.rev-day { margin: 12px 0; }
+details.rev-day > summary { list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; padding: 10px 2px;
+  font-size: 0.95rem; font-weight: 700; color: var(--ink);
+  border-bottom: 1px solid var(--rule); user-select: none; }
+details.rev-day > summary::-webkit-details-marker { display: none; }
+.rev-cnt { font-size: 0.74rem; font-weight: 500; color: #9ca3af; }
+details.rev-day > summary::after { content: ""; flex: none; margin-left: auto;
+  width: 7px; height: 7px; border-right: 2px solid #9ca3af;
+  border-bottom: 2px solid #9ca3af; transform: rotate(-45deg); transition: transform 0.15s; }
+details.rev-day[open] > summary::after { transform: rotate(45deg); }
+details.rev-day > summary:hover { color: var(--accent); }
+details.rev-day > summary:hover::after { border-color: var(--accent); }
+details.rev-day .review-grid { padding-top: 10px; }
 /* ---------- 我的：搜索添加关注 + 筛选我的赛事 ---------- */
 .me-add-box { position: relative; max-width: 520px; margin: 14px 0 10px; }
 .me-add-input { width: 100%; padding: 11px 14px; border: 1px solid var(--rule); border-radius: 10px;
