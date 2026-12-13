@@ -238,9 +238,14 @@ def _safe_write(path: Path, obj) -> None:
     path.write_text(raw, encoding="utf-8")
 
 
+# 计划任务经 pythonw 运行（无控制台），子进程若不显式隐藏会各自弹出黑窗
+_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
 def _git_pub(args: list[str]) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(PUB)] + args, cwd=str(ROOT),
-                          capture_output=True, text=True)
+                          capture_output=True, text=True,
+                          creationflags=_NO_WINDOW)
 
 
 def window_dates(days: int) -> list[str]:

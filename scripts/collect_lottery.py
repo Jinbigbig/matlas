@@ -21,6 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 COLLECTORS = ROOT / "scripts" / "collectors"
 PY = Path(sys.executable)
+# 计划任务经 pythonw 运行（无控制台），子进程若不显式隐藏会各自弹出黑窗
+_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 TASKS = {
     "ticks": ("盘口时序", "_fetch_odds_ticks.py"),
     "fixtures": ("赛程赛果", "_fetch_fixtures.py"),
@@ -38,6 +40,7 @@ def run(key: str) -> bool:
         p = subprocess.run(
             [str(PY), str(path)], cwd=str(ROOT), timeout=180,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            creationflags=_NO_WINDOW,
         )
         out = (p.stdout or b"").decode("utf-8", errors="replace").strip()
         tail = out.splitlines()[-1:] or [""]
@@ -117,7 +120,8 @@ def run_version() -> bool:
         t0 = time.time()
         try:
             p = subprocess.run(cmd, cwd=str(ROOT), timeout=1800,
-                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                               creationflags=_NO_WINDOW)
         except subprocess.TimeoutExpired:
             print(f"[version] {label}: 超时")
             return False
@@ -150,6 +154,7 @@ def main() -> int:
         run_ctx = subprocess.run(
             [str(PY), str(COLLECTORS / "make_today_context.py")],
             cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            creationflags=_NO_WINDOW,
         )
         print("[lottery] 上下文: " + (run_ctx.stdout or b"").decode("utf-8", errors="replace").strip()[-120:])
     if args.only == "all" and version_due():

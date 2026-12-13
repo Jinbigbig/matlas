@@ -3518,7 +3518,11 @@ def render_features(cfg: Config) -> str:
 
 def render_me(cfg: Config, teams: list[str], leagues: list[str],
               matches: list[list]) -> str:
-    """👤我的：关注球队与联赛，本地留存，筛选我的赛事。"""
+    """👤我的：搜索添加关注的球队/联赛（本地留存），按关注筛选近期赛事。
+
+    不再把全量队名平铺成选块（几百个 chip 毫无可用性）：
+    顶部一个搜索框负责添加，已关注项单独一行可移除，下面直接给筛选结果。
+    """
     import json as _json
 
     base = cfg.base_url.rstrip("/")
@@ -3528,14 +3532,15 @@ def render_me(cfg: Config, teams: list[str], leagues: list[str],
     )
     body = (
         f"<h1 class='page-h1'>{L.ICON_USER} 我的</h1>"
-        '<div class="me-tabs">'
-        '<button class="me-tab active" data-tab="teams">球队</button>'
-        '<button class="me-tab" data-tab="leagues">联赛</button>'
-        '<button class="me-tab" data-tab="mine">我的赛事</button>'
+        '<div class="me-add-box">'
+        '<input class="me-add-input" id="me-add-input" type="text" '
+        'placeholder="搜索球队 / 联赛并添加关注，如：拜仁、英超、横滨水手" autocomplete="off">'
+        '<div class="me-add-list" id="me-add-list" hidden></div>'
         "</div>"
-        '<div class="me-panel" id="me-panel-teams"><div class="me-picker" id="me-teams"></div></div>'
-        '<div class="me-panel" id="me-panel-leagues" hidden><div class="me-picker" id="me-leagues"></div></div>'
-        '<div class="me-panel" id="me-panel-mine" hidden><div class="me-picker" id="me-mine"></div></div>'
+        '<div class="me-my" id="me-my"></div>'
+        '<h2 class="me-h2">我的赛事</h2>'
+        '<p class="me-hint">按上面关注的球队 / 联赛自动筛选，只看与你有关的比赛。</p>'
+        '<div id="me-mine"></div>'
         '<script id="me-data" type="application/json">' + data_js + "</script>"
         "<script>" + _ME_JS + "</script>"
     )
@@ -3555,56 +3560,79 @@ _ME_JS = r"""
   state.leagues = Array.isArray(state.leagues) ? state.leagues : [];
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function chips(el, list, kind){
-    var h = '';
-    list.forEach(function(name){
-      var on = state[kind].indexOf(name) >= 0;
-      h += '<button class="me-chip' + (on?' on':'') + '" data-kind="' + kind + '" data-name="' + esc(name) + '">' + esc(name) + '</button>';
-    });
-    el.innerHTML = h;
-  }
-  chips(document.getElementById('me-teams'), DATA.teams, 'teams');
-  chips(document.getElementById('me-leagues'), DATA.leagues, 'leagues');
-  function toggle(btn){
-    var kind = btn.getAttribute('data-kind'), name = btn.getAttribute('data-name');
-    var arr = state[kind], i = arr.indexOf(name);
-    if (i >= 0) { arr.splice(i,1); btn.classList.remove('on'); }
-    else { arr.push(name); btn.classList.add('on'); }
-    save();
-  }
-  document.addEventListener('click', function(e){
-    var b = e.target.closest('.me-chip');
-    if (b) { toggle(b); if (!document.getElementById('me-panel-mine').hidden) renderMine(); return; }
-    var t = e.target.closest('.me-tab');
-    if (t) {
-      document.querySelectorAll('.me-tab').forEach(function(x){x.classList.remove('active');});
-      t.classList.add('active');
-      var k = t.getAttribute('data-tab');
-      ['teams','leagues','mine'].forEach(function(x){
-        document.getElementById('me-panel-' + x).hidden = (x !== k);
-      });
-      if (k === 'mine') renderMine();
-    }
-  });
-  function renderMine(){
-    var el = document.getElementById('me-mine');
+  var input = document.getElementById('me-add-input');
+  var list = document.getElementById('me-add-list');
+  var myEl = document.getElementById('me-my');
+  var mineEl = document.getElementById('me-mine');
+
+  function renderMy(){
     if (!state.teams.length && !state.leagues.length) {
-      el.innerHTML = '<div class="me-empty">暂无关注</div>'; return;
+      myEl.innerHTML = '<div class="me-empty">还没有关注。用上方搜索框添加球队或联赛，这里会保存你的关注（仅存本机浏览器）。</div>';
+      return;
+    }
+    var h = '';
+    state.teams.forEach(function(n){
+      h += '<span class="me-chip on" data-kind="teams" data-name="' + esc(n) + '">' + esc(n) + '<i class="me-x" title="取消关注">×</i></span>';
+    });
+    state.leagues.forEach(function(n){
+      h += '<span class="me-chip lg on" data-kind="leagues" data-name="' + esc(n) + '">' + esc(n) + '<i class="me-x" title="取消关注">×</i></span>';
+    });
+    myEl.innerHTML = h;
+  }
+
+  function renderSuggest(){
+    var q = input.value.trim().toLowerCase();
+    if (!q) { list.hidden = true; list.innerHTML = ''; return; }
+    var hits = [];
+    DATA.leagues.forEach(function(n){ if (n.toLowerCase().indexOf(q) >= 0) hits.push(['leagues', n]); });
+    DATA.teams.forEach(function(n){ if (n.toLowerCase().indexOf(q) >= 0) hits.push(['teams', n]); });
+    hits = hits.slice(0, 8);
+    if (!hits.length) { list.hidden = true; list.innerHTML = ''; return; }
+    list.innerHTML = hits.map(function(x){
+      var on = state[x[0]].indexOf(x[1]) >= 0;
+      return '<button class="me-sug' + (on ? ' on' : '') + '" data-kind="' + x[0] + '" data-name="' + esc(x[1]) + '">' +
+             esc(x[1]) + '<em>' + (x[0] === 'leagues' ? '联赛' : '球队') + (on ? ' · 已关注' : '') + '</em></button>';
+    }).join('');
+    list.hidden = false;
+  }
+
+  function toggle(kind, name){
+    var arr = state[kind], i = arr.indexOf(name);
+    if (i >= 0) arr.splice(i, 1); else arr.push(name);
+    save(); renderMy(); renderMine(); renderSuggest();
+  }
+
+  input.addEventListener('input', renderSuggest);
+  input.addEventListener('focus', renderSuggest);
+  document.addEventListener('click', function(e){
+    var sug = e.target.closest('.me-sug');
+    if (sug) { toggle(sug.getAttribute('data-kind'), sug.getAttribute('data-name')); return; }
+    var chip = e.target.closest('.me-chip');
+    if (chip) { toggle(chip.getAttribute('data-kind'), chip.getAttribute('data-name')); return; }
+    if (!e.target.closest('.me-add-box')) list.hidden = true;
+  });
+
+  function renderMine(){
+    if (!state.teams.length && !state.leagues.length) {
+      mineEl.innerHTML = '<div class="me-empty">关注后，与你有关的比赛会出现在这里。</div>';
+      return;
     }
     var rows = DATA.matches.filter(function(m){
       return state.teams.indexOf(m[3]) >= 0 || state.teams.indexOf(m[4]) >= 0 ||
              state.leagues.indexOf(m[2]) >= 0;
     }).slice(0, 120);
-    if (!rows.length) { el.innerHTML = '<div class="me-empty">暂无比赛</div>'; return; }
-    var h = '';
+    if (!rows.length) { mineEl.innerHTML = '<div class="me-empty">近期没有你关注的比赛。</div>'; return; }
+    var h = '', lastDate = '';
     rows.forEach(function(m){
+      if (m[0] !== lastDate) { h += '<div class="me-day">' + esc(m[0]) + '</div>'; lastDate = m[0]; }
       h += '<a class="me-match" href="matches/' + esc(m[5]) + '.html">' +
-           '<span class="me-mdate">' + esc(m[0]) + '</span>' +
-           '<span class="me-mpair">' + esc(m[3]) + ' vs ' + esc(m[4]) + '</span>' +
-           '<span class="me-mlg">' + esc(m[2]) + '</span></a>';
+           '<span class="me-mpair">' + esc(m[3]) + ' <em>vs</em> ' + esc(m[4]) + '</span>' +
+           '<span class="me-mmeta"><b>' + esc(m[2]) + '</b>' + (m[1] ? esc(m[1]) : '') + '</span></a>';
     });
-    el.innerHTML = h;
+    mineEl.innerHTML = h;
   }
+
+  renderMy(); renderMine();
 })();
 """
 
