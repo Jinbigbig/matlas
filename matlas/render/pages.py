@@ -879,17 +879,19 @@ def _hc_teams(m: Match) -> str:
     return f'<div class="hc-teams">{_one(m.home, "home")}{_one(m.away, "away")}</div>'
 
 
-def _hc_tabs(uid: str, tabs: list[tuple[str, str]], top: bool = False) -> str:
+def _hc_tabs(uid: str, tabs: list[tuple[str, str]], top: bool = False,
+             lead: str = "") -> str:
     """纯 CSS 标签页（radio + label）。只有一个面板时直接平铺，不做壳。
 
     top=True 是单场页的一级入口（数据 / 情报），样式为整行下划线 tab；
     二级（对比 / 详情）用默认的胶囊样式。两层都是 radio，name 不同即可嵌套。
+    lead 给一行标题（如「广岛三箭（30场）」），与胶囊同一行、靠左占位。
     """
     tabs = [(lab, html) for lab, html in tabs if html]
     if not tabs:
         return ""
     if len(tabs) == 1:
-        return tabs[0][1]
+        return lead + tabs[0][1]
     head, body = "", ""
     for i, (label, html) in enumerate(tabs, 1):
         tid = f"{uid}-{i}"
@@ -897,8 +899,8 @@ def _hc_tabs(uid: str, tabs: list[tuple[str, str]], top: bool = False) -> str:
         head += (f'<input type="radio" name="{uid}" id="{tid}"{checked}>'
                  f'<label for="{tid}">{C.esc(label)}</label>')
         body += f'<div class="hc-pane p{i}">{html}</div>'
-    cls = "hc-tabs tabs-top" if top else "hc-tabs"
-    return f'<div class="{cls}">{head}{body}</div>'
+    cls = "hc-tabs tabs-top" if top else ("hc-tabs rv-tabs" if lead else "hc-tabs")
+    return f'<div class="{cls}">{head}{lead}{body}</div>'
 
 
 def _hc_block(rows: list[str]) -> str:
@@ -1289,9 +1291,11 @@ def _fixture_panel(m: Match) -> str:
                 _rv_team(av, av == team.name, "w"),
                 f"{gap}天" if isinstance(gap, int) else "—",
             ])
-        blocks.append(f'<h4 class="rv-h4">{C.esc(got.get("team") or team.name)}'
-                      f'（{len(rows)}场）</h4>' + C.table(heads, trs, cls="rv-t"))
-    return C.panel("未来赛事", "".join(blocks)) if blocks else ""
+        blocks.append(
+            f'<div class="rv-col"><h4 class="rv-h4">{C.esc(got.get("team") or team.name)}'
+            f'（{len(rows)}场）</h4>' + C.table(heads, trs, cls="rv-t") + "</div>")
+    return (C.panel("未来赛事", f'<div class="rv-two">{"".join(blocks)}</div>')
+            if blocks else "")
 
 
 def _recent_list_panel(m: Match) -> str:
@@ -1318,11 +1322,13 @@ def _recent_list_panel(m: Match) -> str:
                 _RV_HEAD, _rv_rows(rows, tid, team.name), cls="rv-t")
 
         body = _hc_tabs(f"rv-{m.match_id}-{side}",
-                        [("全部", pane(allv)), ("主场", pane(teamv))])
+                        [("全部", pane(allv)), ("主场", pane(teamv))],
+                        lead=f'<h4 class="rv-h4">{C.esc(team.name)}（{n}场）</h4>')
         if not body:
             continue
-        blocks.append(f'<h4 class="rv-h4">{C.esc(team.name)}（{n}场）</h4>{body}')
-    return C.panel("近期战绩", "".join(blocks)) if blocks else ""
+        blocks.append(f'<div class="rv-col">{body}</div>')
+    return (C.panel("近期战绩", f'<div class="rv-two">{"".join(blocks)}</div>')
+            if blocks else "")
 
 
 def _index_panel(m: Match) -> str:
@@ -3429,19 +3435,19 @@ def render_features(cfg: Config) -> str:
     """
     base = cfg.base_url.rstrip("/")
     items = [
-        (L.ICON_SPORTS, "每日赛事前瞻", "每日 AI 报告列表，逐日归档可回溯", "preview/"),
+        (L.ICON_SPORTS, "赛事前瞻", "每日 AI 报告列表，逐日归档可回溯", "preview/"),
         (L.ICON_ARCHIVE, "历史归档", "逐日归档，历史结论可回溯比对", "days/"),
         (L.ICON_SPORTS, "比赛列表", "按日浏览全部赛事，方向与比分旁边就是赛果", "matches.html"),
         (L.ICON_SEARCH, "站内搜索", "按队名、联赛、编号检索历史赛事", "search.html"),
         (L.ICON_ACTIVITY, "深度数据", "各联赛球队六维战力、赔率与让球走势", "depth/"),
-        (L.ICON_TREND, "赔率", "竞彩赔率快照按日浏览，完赛对照高亮，附模型与市场分歧", "odds.html"),
+        (L.ICON_TREND, "赔率数据", "竞彩赔率快照按日浏览，完赛对照高亮，附模型与市场分歧", "odds.html"),
         (L.ICON_FILTER, "指标筛选", "按主胜概率、场均进失、射门转换率、大球率筛赛事", "screen.html"),
         (L.ICON_ACTIVITY, "趋势共振", "双方近五场走势对照：共振上行、共振下行、强弱分化", "trends.html"),
         (L.ICON_TARGET, "小众精选", "非主流联赛中冷门判定概率偏高的场次", "niche.html"),
         (L.ICON_TARGET, "策略回测", "五类赛前信号的注单数、命中率与回报率", "strategy.html"),
         (L.ICON_SHIELD, "Elo 评级", "全量赛果迭代的球队实力评级与未来赛程难度", "elo.html"),
         (L.ICON_TROPHY, "联赛横比", "各联赛进球、胜负分布、大球与攻防节奏横比", "leagues/"),
-        (L.ICON_CPU, "投注", "投注记录本地留存，赛果自动结算与盈亏统计", "bets.html"),
+        (L.ICON_CPU, "投注助手", "投注记录本地留存，赛果自动结算与盈亏统计", "bets.html"),
         (L.ICON_DOC, "赛事文章", "逐场赛前前瞻与赛后复盘，可独立索引", "review/"),
     ]
     cards = "".join(
