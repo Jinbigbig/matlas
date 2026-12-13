@@ -21,6 +21,7 @@ PUB="$ROOT/.publish"
 PUSH=1
 SKIP_BUILD="${SKIP_BUILD:-0}"
 GH_BASE="${GH_BASE:-https://jinbigbig.github.io/matlas}"
+CF_BASE="${CF_BASE:-https://www.matlas.top}"
 [ "${1:-}" = "--no-push" ] && PUSH=0
 
 cd "$ROOT"
@@ -47,6 +48,25 @@ else
     mv "$ROOT/_site_gh" "${TMPDIR:-/tmp}/matlas-gh-$(date +%Y%m%d-%H%M%S)-$$" 2>/dev/null || true
   fi
   cp -r "$ROOT/_site" "$ROOT/_site_gh"
+  # 复用 CF 产物：只把绝对 canonical / og / sitemap 域名换成 GH_BASE。
+  # 等价于 build.py --base-url "$GH_BASE"，但省掉一整轮构建（约 2.5 分钟）。
+  "$PY" - "$ROOT/_site_gh" "$CF_BASE" "$GH_BASE" <<'PYEOF'
+import pathlib
+import sys
+root, cf, gh = pathlib.Path(sys.argv[1]), sys.argv[2].rstrip('/'), sys.argv[3].rstrip('/')
+n = 0
+for p in root.rglob('*'):
+    if not p.is_file() or p.suffix not in ('.html', '.xml', '.txt', '.json'):
+        continue
+    try:
+        s = p.read_text(encoding='utf-8')
+        if cf in s:
+            p.write_text(s.replace(cf, gh), encoding='utf-8')
+            n += 1
+    except (OSError, UnicodeError):
+        pass
+print(f'       canonical → {gh}（{n} 个文件）')
+PYEOF
   # SKIP_BUILD 时 _site 可能残留旧 CF 快照，移走它，GH 快照只由固化逻辑写 .publish
   if [ -d "$ROOT/_site_gh/data/live" ]; then
     mv "$ROOT/_site_gh/data/live" "${TMPDIR:-/tmp}/matlas-gh-live-$(date +%Y%m%d-%H%M%S)-$$" 2>/dev/null || true

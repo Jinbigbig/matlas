@@ -194,13 +194,21 @@ def render_news_index(cfg: Config, ordered: list[Day]) -> str:
 def write_all(cfg: Config, ordered: list[Day]) -> int:
     """生成全部资讯详情页 + 索引，返回写出文件数。"""
     n = 0
+    keep = {"index.html"}
     for d in ordered:
         for m in d.matches:
             news = (m.extras or {}).get("hc_news") or []
             for x in news:
                 others = [y for y in news if y is not x]
-                L.write(cfg, f"news/{news_slug(m, x)}.html",
-                        render_news_page(cfg, m, x, others))
+                name = f"{news_slug(m, x)}.html"
+                L.write(cfg, f"news/{name}", render_news_page(cfg, m, x, others))
+                keep.add(name)
                 n += 1
     L.write(cfg, "news/index.html", render_news_index(cfg, ordered))
+    # 增量构建不清空产物目录：清掉资讯流已下架、却还留着旧口径的孤儿详情页
+    out = cfg.out_dir / "news"
+    if out.is_dir():
+        for p in out.glob("*.html"):
+            if p.name not in keep:
+                p.unlink(missing_ok=True)
     return n + 1

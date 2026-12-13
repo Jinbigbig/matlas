@@ -534,6 +534,11 @@ svg.trend { width: 100%; height: auto; display: block; margin-top: 0.25rem; max-
 .nw-cover img { display: block; width: 100%; height: auto; }
 .nw-note { margin: 0 0 14px; padding: 10px 12px; border-radius: 6px;
   background: var(--gray-50); color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
+.nw-body { margin: 0 0 14px; font-size: 0.96rem; line-height: 1.95; color: #222; }
+.nw-p { margin: 0 0 1.05em; text-align: justify; }
+.nw-h2 { margin: 1.35em 0 0.7em; font-size: 1.02rem; font-weight: 700;
+  color: #111; border-left: 3px solid var(--accent); padding-left: 10px; }
+.nw-src { margin: 0 0 14px; font-size: 0.76rem; color: var(--muted); }
 .nw-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .nw-btn { display: inline-block; padding: 0.48rem 1rem; border-radius: 6px;
   background: var(--accent); color: #fff; font-size: 0.82rem; text-decoration: none; }
