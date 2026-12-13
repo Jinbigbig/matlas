@@ -1465,6 +1465,16 @@ footer.site { background: var(--bg2); border-top: 1px solid var(--rule); padding
 .hc-tabs input:nth-of-type(3):checked ~ .hc-pane.p3,
 .hc-tabs input:nth-of-type(4):checked ~ .hc-pane.p4 { display: block; }
 
+/* 一级入口（数据 / 情报）：整行下划线 tab；二级（对比 / 详情）仍是胶囊。
+   子选择器限定，避免顶层规则命中内层 label。 */
+.hc-tabs.tabs-top { gap: 0; margin: 0 0 16px; border-bottom: 1px solid #e5e9f0; }
+.hc-tabs.tabs-top > label { flex: 1 1 0; text-align: center; padding: 0.62rem 0;
+  font-size: 0.95rem; font-weight: 600; background: none; border-radius: 0;
+  border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: #4b5563; }
+.hc-tabs.tabs-top > label:hover { background: none; color: var(--accent); }
+.hc-tabs.tabs-top > input:checked + label { background: none; color: var(--accent);
+  border-bottom-color: var(--accent); font-weight: 700; }
+
 /* 单场页情报区：伤停按球队分组，各块共用「情报」一个大标题 */
 .mt-group { margin: 18px 0 0; }
 .mt-group-h { font-size: 1.05rem; font-weight: 700; margin: 0 0 10px; color: #111; }
