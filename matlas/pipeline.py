@@ -310,6 +310,11 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
             _n_articles += 1
     stats["files"] += 2 + _n_articles
 
+    # 新闻动态详情页：红彩资讯流每条一个可点开的站内页（另出索引）
+    from .render import news_pages as NP
+
+    stats["files"] += NP.write_all(cfg, ordered)
+
     # 4. 联赛 / 球队专题页（卡片上的联赛名、球队名可点跳转；数据随导入自动生长）
     for lg, ms in sorted(lg_matches.items()):
         L.write(cfg, f"leagues/{lg}.html", P.render_league(cfg, lg, ms, _dir_stats(ms)))

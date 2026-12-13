@@ -382,11 +382,12 @@ def _injury_panel(m: Match) -> str:
             continue
         pic = C.crest_img(team, cls="crest", pre="../")
         blocks.append(
-            f'<div class="mt-team"><div class="mt-team-h">{pic}'
+            f'<div class="rv-col mt-team"><div class="mt-team-h">{pic}'
             f'<span>{C.esc(team.name)}</span></div>{C.table(heads, rows)}</div>')
     if not blocks:
         return C.panel("伤停状态", '<p class="panel-empty">本场暂无伤停记录</p>')
-    return C.panel("伤停状态", "".join(blocks))
+    # 移动端上下排（与原样一致）；网页端两队并排两列
+    return C.panel("伤停状态", f'<div class="rv-two">{"".join(blocks)}</div>')
 
 
 _SQ_POS = {"GK": "门将", "DF": "后卫", "MF": "中场", "FW": "前锋"}
@@ -512,9 +513,14 @@ def _news_intel_panel(m: Match) -> str:
         thumb = str(n.get("img") or "")
         pic = (f'<span class="nd-thumb"><img src="{C.esc(thumb)}?imageView&thumbnail=160y110'
                f'&quality=85" alt="" loading="lazy"></span>') if thumb else ""
+        # 站内详情页：标题与缩略图都可点，正文口径见 news_pages.py
+        url = f"../news/{m.match_id}-{n.get('id')}.html" if n.get("id") else ""
+        head = (f'<a href="{C.esc(url)}">{C.esc(title)}</a>' if url else C.esc(title))
+        if url:
+            pic = f'<a href="{C.esc(url)}" aria-label="查看该条资讯">{pic}</a>'
         items.append(
             '<div class="nd-item">'
-            f'<div class="nd-main"><p class="nd-title">{C.esc(title)}</p>'
+            f'<div class="nd-main"><p class="nd-title">{head}</p>'
             f'<p class="nd-meta">{C.esc(meta)}</p></div>{pic}</div>'
         )
     def near_dup(a: str, b: str, n: int = 8) -> bool:
@@ -880,7 +886,7 @@ def _hc_teams(m: Match) -> str:
 
 
 def _hc_tabs(uid: str, tabs: list[tuple[str, str]], top: bool = False,
-             lead: str = "") -> str:
+             lead: str = "", extra: str = "") -> str:
     """纯 CSS 标签页（radio + label）。只有一个面板时直接平铺，不做壳。
 
     top=True 是单场页的一级入口（数据 / 情报），样式为整行下划线 tab；
@@ -900,6 +906,8 @@ def _hc_tabs(uid: str, tabs: list[tuple[str, str]], top: bool = False,
                  f'<label for="{tid}">{C.esc(label)}</label>')
         body += f'<div class="hc-pane p{i}">{html}</div>'
     cls = "hc-tabs tabs-top" if top else ("hc-tabs rv-tabs" if lead else "hc-tabs")
+    if extra:
+        cls += f" {extra}"
     return f'<div class="{cls}">{head}{lead}{body}</div>'
 
 
@@ -1140,20 +1148,23 @@ def _meeting_list_panel(m: Match) -> str:
     if not ml:
         return ""
 
-    def block(key: str) -> str:
+    def block(key: str, tag: str) -> str:
         b = ml.get(key) or {}
         rows = b.get("rows") or []
         if not rows:
             return ""
         c = b.get("c") or {}
         n = c.get("n") if isinstance(c.get("n"), int) else len(rows)
-        head = (f'<p class="rv-vs">{C.esc(m.home.name)} VS {C.esc(m.away.name)}'
-                f'（{n}场）</p>')
+        head = (f'<p class="rv-vs"><span class="rv-tag">{C.esc(tag)}</span>'
+                f'{C.esc(m.home.name)} VS {C.esc(m.away.name)}（{n}场）</p>')
         tid = _rv_team_id(rows, m.home.name)
         return head + _rv_counts(c) + C.table(
             _RV_HEAD, _rv_rows(rows, tid, m.home.name), cls="rv-t")
 
-    body = _hc_tabs(f"mtt-{m.match_id}", [("全部", block("all")), ("主场", block("home"))])
+    # 移动端仍是「全部 / 主场」胶囊；网页端由 CSS 拆成左右两列同时显示
+    body = _hc_tabs(f"mtt-{m.match_id}",
+                    [("全部", block("all", "全部")), ("主场", block("home", "主场"))],
+                    extra="rv-split")
     return C.panel("交锋战绩", body) if body else ""
 
 
@@ -1259,12 +1270,14 @@ def _streak_panel(m: Match) -> str:
             trs.append([f"连{n}", bar(win.get(n, 0), "w"), bar(los.get(n, 0), "l")])
         cur_lab = f'当前连{"赢" if cur_t == "w" else "输"}'
         blocks.append(
-            f'<h4 class="rv-h4">{C.esc(team.name)}（{len(sts)}场）</h4>'
+            f'<div class="rv-col"><h4 class="rv-h4">{C.esc(team.name)}（{len(sts)}场）</h4>'
             f'<p class="rv-sum">{cur_lab}<span class="pct">{cur_n}</span>场'
             f' · 窗口内最长连赢<span class="pct">{max_w}</span>'
             f' · 最长连输<span class="pct">{max_l}</span></p>'
-            + C.table(["连续档", "连赢次数", "连输次数"], trs, cls="rv-t rv-streak"))
-    return C.panel("球队连赢盘/输盘明细", "".join(blocks)) if blocks else ""
+            + C.table(["连续档", "连赢次数", "连输次数"], trs, cls="rv-t rv-streak")
+            + "</div>")
+    return (C.panel("球队连赢盘/输盘明细", f'<div class="rv-two">{"".join(blocks)}</div>')
+            if blocks else "")
 
 
 def _fixture_panel(m: Match) -> str:
