@@ -484,6 +484,10 @@ svg.trend { width: 100%; height: auto; display: block; margin-top: 0.25rem; max-
   color: #fff; background: #6b7280; white-space: nowrap; }
 .mc-live.live { background: #dc2626; }
 .mc-live[hidden] { display: none; }
+/* 数据源健康语义色：正常=绿 / 滞后=橙 / 缺失异常=红（不用涨跌色） */
+.src-st-ok { color: #059669; font-weight: 600; }
+.src-st-warn { color: #d97706; font-weight: 600; }
+.src-st-bad { color: #dc2626; font-weight: 600; }
 .mc-conf { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
   color: #fff; background: #6b7280; white-space: nowrap; }
 .mc-conf.high { background: #dc2626; }
