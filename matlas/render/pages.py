@@ -3491,9 +3491,9 @@ def render_features(cfg: Config) -> str:
     ]
     cards = "".join(
         f'<a class="feat-item" href="{url}" title="{C.esc(desc)}">'
-        f'<span class="feat-ico">{ico}</span>'
+        f'<span class="feat-ico feat-c{i % 8}">{ico}</span>'
         f'<span class="feat-name">{name}</span></a>'
-        for ico, name, desc, url in items
+        for i, (ico, name, desc, url) in enumerate(items)
     )
     subs = [
         ("数据健康", "各数据源新鲜度、规模与完赛回填覆盖", "health.html"),
