@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import html
+import json
 import math
 import re
 from typing import Sequence
@@ -737,7 +738,14 @@ def odds_lines_svg(points: Sequence[dict], *, w: int = 1000, h: int = 250) -> st
     def y_hcp(v: float) -> float:
         return pad_t + ih * (1 - (v - hmin) / (hmax - hmin))
 
-    parts = [f'<svg class="trend" viewBox="0 0 {w} {h}" role="img" aria-label="赔率时序变化">']
+    # 交互数据：悬停浮层与图例切换由全局 JS 读取 data-pts
+    pts_json = esc(json.dumps([
+        {"label": p.get("label", ""), "home": p.get("home"), "draw": p.get("draw"),
+         "away": p.get("away"), "hcp": p.get("hcp")}
+        for p in points
+    ], ensure_ascii=False))
+    parts = [f'<svg class="trend" data-pts="{pts_json}" viewBox="0 0 {w} {h}" '
+             'role="img" aria-label="赔率时序变化">']
     for frac in (0.0, 0.5, 1.0):
         y = pad_t + ih * frac
         parts.append(f'<line x1="{pad_l}" y1="{y:.1f}" x2="{w - pad_r}" y2="{y:.1f}" '
@@ -758,10 +766,11 @@ def odds_lines_svg(points: Sequence[dict], *, w: int = 1000, h: int = 250) -> st
                if isinstance(p.get("hcp"), (int, float))]
         if len(seq) >= 2:
             d = " ".join(f"{px:.1f},{py:.1f}" for px, py in seq)
-            parts.append(f'<polyline points="{d}" fill="none" stroke="#6b7280" stroke-width="1.6" '
-                         'stroke-dasharray="5 4"/>')
-        for px, py in seq:
-            parts.append(f'<rect x="{px - 3:.1f}" y="{py - 3:.1f}" width="6" height="6" fill="#6b7280"/>')
+            parts.append(f'<polyline class="tr-series tr-hcp" points="{d}" fill="none" '
+                         'stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4"/>')
+        for i, (px, py) in enumerate(seq):
+            parts.append(f'<rect class="tr-dot tr-hcp" data-i="{i}" x="{px - 3:.1f}" '
+                         f'y="{py - 3:.1f}" width="6" height="6" fill="#6b7280"/>')
 
     for key, _lab, color in ODDS_SERIES:
         seq = [(x(i), y_price(p[key]), p[key]) for i, p in enumerate(points)
@@ -770,9 +779,11 @@ def odds_lines_svg(points: Sequence[dict], *, w: int = 1000, h: int = 250) -> st
             continue
         if len(seq) >= 2:
             d = " ".join(f"{px:.1f},{py:.1f}" for px, py, _ in seq)
-            parts.append(f'<polyline points="{d}" fill="none" stroke="{color}" stroke-width="2"/>')
-        for px, py, v in seq:
-            parts.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3.4" fill="#ffffff" '
+            parts.append(f'<polyline class="tr-series tr-{key}" points="{d}" fill="none" '
+                         f'stroke="{color}" stroke-width="2"/>')
+        for i, (px, py, v) in enumerate(seq):
+            parts.append(f'<circle class="tr-dot tr-{key}" data-i="{i}" cx="{px:.1f}" '
+                         f'cy="{py:.1f}" r="3.4" fill="#ffffff" '
                          f'stroke="{color}" stroke-width="2"/>')
             if n <= 3:
                 parts.append(f'<text x="{px:.1f}" y="{py - 9:.1f}" text-anchor="middle" '
@@ -789,10 +800,11 @@ def odds_lines_svg(points: Sequence[dict], *, w: int = 1000, h: int = 250) -> st
 
 
 def odds_lines_legend(has_hcp: bool = True) -> str:
-    """胜平负 + 让球的图例条（与 odds_lines_svg 同一套配色）。"""
-    items = [f'<span><i style="background:{c}"></i>{esc(lab)}</span>' for _k, lab, c in ODDS_SERIES]
+    """胜平负 + 让球的图例条（与 odds_lines_svg 同一套配色，可点击切换系列显隐）。"""
+    items = [f'<span data-series="{k}"><i style="background:{c}"></i>{esc(lab)}</span>'
+             for k, lab, c in ODDS_SERIES]
     if has_hcp:
-        items.append('<span><i style="background:#6b7280"></i>让球</span>')
+        items.append('<span data-series="hcp"><i style="background:#6b7280"></i>让球</span>')
     return '<div class="legend">' + "".join(items) + "</div>"
 
 

@@ -469,6 +469,20 @@ svg.radar, svg.mom { width: 100%; height: auto; display: block; margin-top: 0.25
 svg.radar { max-width: 460px; }
 svg.mom { max-width: 100%; }
 svg.trend { width: 100%; height: auto; display: block; margin-top: 0.25rem; max-width: 100%; }
+/* 赔率走势交互：悬停竖线 + 浮层；图例点击切换系列显隐 */
+.legend span[data-series] { cursor: pointer; user-select: none; }
+.legend span.off { opacity: 0.35; }
+svg.trend.hide-home .tr-home, svg.trend.hide-draw .tr-draw,
+svg.trend.hide-away .tr-away, svg.trend.hide-hcp .tr-hcp { display: none; }
+svg.trend circle.tr-dot.tr-on { r: 5.5px; }
+svg.trend rect.tr-dot.tr-on { stroke: #374151; stroke-width: 1.5; }
+.tr-tip { position: absolute; z-index: 6; pointer-events: none; font-size: 12px;
+  background: rgba(17, 24, 39, 0.92); color: #f9fafb; border-radius: 8px;
+  padding: 6px 10px; white-space: nowrap; line-height: 1.7;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
+.tr-tip b { font-weight: 700; margin-right: 8px; }
+.tr-tip .tl { display: inline-flex; align-items: center; gap: 4px; margin-right: 9px; }
+.tr-tip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .chart-narrow { display: none; }
 @media (max-width: 768px) { .chart-wide { display: none; } .chart-narrow { display: block; } }
 
@@ -2699,6 +2713,100 @@ document.addEventListener("change", function (e) {{
   if (e.target && e.target.name === "aid") aiSyncArrows();
 }});
 aiSyncArrows();
+// 赔率走势图交互：悬停出竖线与数值浮层；图例点击切换系列显隐。
+// 事件委托到 document，实时接口整块替换面板后无需重绑。
+var trLast = null;
+function trCleanup(svg) {{
+  if (!svg || !svg._tr) return;
+  svg._tr.line.style.display = "none";
+  svg._tr.tip.hidden = true;
+  svg.querySelectorAll(".tr-dot.tr-on").forEach(function (el) {{ el.classList.remove("tr-on"); }});
+}}
+function trInit(svg) {{
+  var pts;
+  try {{ pts = JSON.parse(svg.getAttribute("data-pts")); }} catch (e) {{ pts = null; }}
+  if (!pts || !pts.length) return null;
+  var NS = "http://www.w3.org/2000/svg";
+  var vb = svg.viewBox.baseVal;
+  var padL = 48, padR = 46, padT = 18, padB = 30;
+  var st = {{
+    pts: pts, padL: padL, iw: vb.width - padL - padR, w: vb.width, h: vb.height
+  }};
+  var line = document.createElementNS(NS, "line");
+  line.setAttribute("y1", padT);
+  line.setAttribute("y2", vb.height - padB);
+  line.setAttribute("stroke", "#94a3b8");
+  line.setAttribute("stroke-width", "1");
+  line.setAttribute("stroke-dasharray", "3 3");
+  line.style.display = "none";
+  svg.appendChild(line);
+  var tip = document.createElement("div");
+  tip.className = "tr-tip";
+  tip.hidden = true;
+  var wrap = svg.parentElement;
+  if (getComputedStyle(wrap).position === "static") wrap.style.position = "relative";
+  wrap.appendChild(tip);
+  st.line = line;
+  st.tip = tip;
+  svg._tr = st;
+  return st;
+}}
+document.addEventListener("mousemove", function (e) {{
+  var svg = e.target.closest ? e.target.closest("svg.trend[data-pts]") : null;
+  if (trLast && trLast !== svg) {{ trCleanup(trLast); trLast = null; }}
+  if (!svg) return;
+  trLast = svg;
+  var st = svg._tr || trInit(svg);
+  if (!st) return;
+  var r = svg.getBoundingClientRect();
+  if (!r.width) return;
+  var n = st.pts.length;
+  var rx = (e.clientX - r.left) / r.width * st.w;
+  var t = n > 1 ? (rx - st.padL) / st.iw * (n - 1) : 0;
+  var i = Math.max(0, Math.min(n - 1, Math.round(t)));
+  var px = st.padL + (n > 1 ? st.iw * i / (n - 1) : st.iw / 2);
+  st.line.setAttribute("x1", px);
+  st.line.setAttribute("x2", px);
+  st.line.style.display = "";
+  svg.querySelectorAll(".tr-dot").forEach(function (el) {{
+    el.classList.toggle("tr-on", el.getAttribute("data-i") === String(i));
+  }});
+  var p = st.pts[i];
+  var rows = ["<b>" + p.label + "</b>"];
+  [["home", "主胜", "#10b981"], ["draw", "平", "#f59e0b"], ["away", "客胜", "#dc2626"], ["hcp", "让球", "#9ca3af"]].forEach(function (it) {{
+    var v = p[it[0]];
+    if (v === null || v === undefined) return;
+    var txt = it[0] === "hcp" ? (v > 0 ? "+" + v : String(v)) : v.toFixed(2);
+    rows.push("<span class='tl'><i style='background:" + it[2] + "'></i>" + it[1] + " " + txt + "</span>");
+  }});
+  var tip = st.tip;
+  tip.innerHTML = rows.join("");
+  tip.hidden = false;
+  var wr = svg.parentElement.getBoundingClientRect();
+  var lx = px / st.w * wr.width;
+  var left = lx + 12;
+  if (left + tip.offsetWidth > wr.width - 4) left = lx - tip.offsetWidth - 12;
+  tip.style.left = Math.max(4, left) + "px";
+  tip.style.top = "6px";
+}});
+document.addEventListener("mouseout", function (e) {{
+  if (!trLast) return;
+  var svg = e.target.closest ? e.target.closest("svg.trend[data-pts]") : null;
+  if (svg === trLast && (!e.relatedTarget || !svg.contains(e.relatedTarget))) {{
+    trCleanup(trLast);
+    trLast = null;
+  }}
+}});
+document.addEventListener("click", function (e) {{
+  var s = e.target.closest(".legend span[data-series]");
+  if (!s) return;
+  e.preventDefault();
+  var off = s.classList.toggle("off");
+  var box = s.closest(".legend").parentElement;
+  box.querySelectorAll("svg.trend[data-pts]").forEach(function (svg) {{
+    svg.classList.toggle("hide-" + s.getAttribute("data-series"), off);
+  }});
+}});
 </script>
 <script>
 {_LIVE_JS.replace("__SITE_ROOT__", pre).replace("__ICON_CHECK__", json.dumps(ICON_CHECK)).replace("__ICON_CROSS__", json.dumps(ICON_CROSS))}</script>
