@@ -41,7 +41,7 @@ body {
 a { color: var(--accent2); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
-main.wrap { flex: 1 0 auto; padding-bottom: 2.5rem; }
+main.wrap { flex: 1 0 auto; width: 100%; padding-bottom: 2.5rem; }
 footer.site { margin-top: auto; }
 /* 只给读屏和搜索引擎的文本（视觉标题用 mc-teams 表达） */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
