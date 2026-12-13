@@ -17,11 +17,14 @@ body {
   background: var(--bg); color: var(--ink); line-height: 1.7; min-height: 100vh;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
     Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 15px;
+  /* sticky footer：内容不足一屏时页脚贴住视口底部，不在页脚下方留大片背景空白 */
+  display: flex; flex-direction: column;
 }
 a { color: var(--accent2); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
-main.wrap { padding-bottom: 2.5rem; }
+main.wrap { flex: 1 0 auto; padding-bottom: 2.5rem; }
+footer.site { margin-top: auto; }
 /* 只给读屏和搜索引擎的文本（视觉标题用 mc-teams 表达） */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
