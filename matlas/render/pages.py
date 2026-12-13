@@ -2690,11 +2690,10 @@ def _pv_wd(date: str) -> str:
 def render_preview_index(cfg: Config, ordered: list[Day]) -> str:
     """📅 每日赛事前瞻（独立模块 preview/）：**列表页**。
 
-    只做 AI 报告入口列表：每日一条（日期 / 星期 / 场次 / 覆盖联赛）。
-    报告页为 jinbet 已发布的 predictions 页，本页不复刻报告内容。
+    每天一张卡片：日期 / 星期 / 场次 / 覆盖联赛，点开进站内当日报
+    （preview/YYYY-MM-DD.html，六大板块成页留档）。
     """
     base = cfg.base_url.rstrip("/")
-    ext = "https://jinbigbig.github.io/jinbet/predictions"
     days = [d for d in reversed(ordered) if d.matches]
 
     # 按年→月分组，<details> 原生展开收起；最新年/月默认展开
@@ -2705,11 +2704,11 @@ def render_preview_index(cfg: Config, ordered: list[Day]) -> str:
                 lgs.append(m.competition)
         lg_txt = "、".join(lgs[:3]) + ("等" if len(lgs) > 3 else "")
         return (
-            f'<a class="pv-day" href="{ext}/{d.date}/" target="_blank" rel="noopener">'
+            f'<a class="pv-day" href="{d.date}.html">'
             f'<span class="pv-d">{d.date}</span><span class="pv-w">{_pv_wd(d.date)}</span>'
             f'<span class="pv-n">共 {len(d.matches)} 场</span>'
             f'<span class="pv-lg">{C.esc(lg_txt)}</span>'
-            f'<span class="pv-go">打开 AI 报告 ↗</span></a>'
+            f'<span class="pv-go">打开 AI 报告</span></a>'
         )
 
     years: dict[str, dict[str, list[Day]]] = {}
@@ -2745,169 +2744,6 @@ def render_preview_index(cfg: Config, ordered: list[Day]) -> str:
         cfg, title="每日赛事前瞻",
         description="每日赛事前瞻列表：AI 报告逐日归档，方向、比分、总进球首选与信心分层",
         body=body, canonical=f"{base}/preview/", depth=1,
-    )
-
-
-def render_preview_day(cfg: Config, d: Day, prev: Day | None = None) -> str:
-    """📅 单日 AI 报告页（preview/YYYY-MM-DD.html，独立静态页存进项目）。
-
-    打开方式与 jinbet predictions 一致：列表页点开日期 → 当日报告成页留档。
-    内容：当日总览表（按编号排序）+ 重点场次主推 + 前日回顾 + 免责声明；
-    前瞻只含赛前可得信息（forecasts / main_pick / confidence），回顾用已回填赛果。
-    """
-    base = cfg.base_url.rstrip("/")
-    ms = sorted(d.matches, key=_pv_sort_key)
-    n = len(ms)
-    lgs = sorted({m.competition for m in ms if m.competition})
-
-    def fc(m: Match, kind: str) -> str:
-        fs = m.forecasts_of(kind)
-        if not fs:
-            return "—"
-        return f'{C.esc(fs[0].label)} <i><span class="pct">{fs[0].prob * 100:.0f}%</span></i>'
-
-    rows = []
-    for m in ms:
-        rows.append(
-            "<tr>"
-            f"<td><b>{C.esc(m.code)}</b><span class='pv-lg2'>{C.esc(m.competition)}</span></td>"
-            f"<td class='pv-tm'>{C.esc((m.kickoff or '')[-5:] or '—')}</td>"
-            f"<td><a class='team-link' href='../matches/{m.match_id}.html'>"
-            f"<b>{C.esc(m.home.name)}</b> vs <b>{C.esc(m.away.name)}</b></a></td>"
-            f"<td>{fc(m, 'direction')}</td><td>{fc(m, 'score')}</td><td>{fc(m, 'goals')}</td>"
-            f"<td><span class='pv-conf pv-c-{m.confidence}'>{C.esc(m.confidence_label)}</span></td>"
-            "</tr>"
-        )
-    overview = (
-        '<div class="bets-twrap"><table class="bets-table pv-table"><thead><tr>'
-        "<th>编号 · 联赛</th><th>开赛</th><th>对阵</th><th>方向首选</th>"
-        "<th>比分首选</th><th>总进球</th><th>信心</th>"
-        "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>"
-    )
-
-    hot = [m for m in ms if m.main_pick or m.confidence == "high"]
-    hot_cards = ""
-    for m in hot:
-        hl = m.headline
-        titles = {"direction": "方向", "score": "比分", "goals": "进球", "htft": "半全场"}
-        chips = "".join(
-            f'<span class="pv-chip"><b>{t}</b>{C.esc(hl[k].label)} <i><span class="pct">{hl[k].prob * 100:.0f}%</span></i></span>'
-            for k, t in titles.items() if hl.get(k)
-        )
-        hot_cards += (
-            '<div class="pv-hot">'
-            f'<div class="pv-hot-h"><span class="nb-code">{C.esc(m.code)}</span>'
-            f'<span class="pv-hot-vs"><b>{C.esc(m.home.name)}</b> <i>VS</i> <b>{C.esc(m.away.name)}</b></span>'
-            f'<span class="pv-conf pv-c-{m.confidence}">{C.esc(m.confidence_label)}</span>'
-            f'<a class="pv-more" href="../matches/{m.match_id}.html">完整分析 →</a></div>'
-            + (f'<p class="pv-pick">{C.esc(m.main_pick)}</p>' if m.main_pick else "")
-            + (f'<div class="pv-chips">{chips}</div>' if chips else "")
-            + "</div>"
-        )
-
-    # ---- 赛前环境：伤停 / 天气 / 裁判（当日快照，import 按 date 防错配）----
-    env_cards = ""
-    for m in ms:
-        ex = m.extras or {}
-        lines: list[str] = []
-        w = ex.get("weather")
-        if w:
-            grade = {"ok": "✅ 适宜", "watch": "⚠️ 需留意", "bad": "🌧 恶劣"}.get(w.get("grade"), "")
-            lines.append(
-                f'🌤 天气 · {C.esc(w.get("city", ""))} {w.get("t_min")}~{w.get("t_max")}℃ · '
-                f'降雨 <span class="pct">{w.get("pop")}%</span> · 风速 {w.get("wind")}km/h {grade}')
-        r = ex.get("referee")
-        if r:
-            stat = ""
-            if r.get("h") is not None:
-                stat = (f'近20场主队 {r["h"]}胜{r["d"]}平{r["a"]}负 · '
-                        f'黄牌 {r.get("yellow", "?")} · 红牌 {r.get("red", "?")} · 点球 {r.get("pen", "?")}')
-            lines.append(
-                f'🟨 裁判 · {C.esc(r["ref"])}（{C.esc(r.get("nation") or "")}'
-                + (f'{r["age"]}岁' if r.get("age") else "") + f'）{stat}')
-        inj = ex.get("injuries")
-        if inj:
-            def _names(side: dict | None) -> str:
-                if not side:
-                    return ""
-                ppl = [f'{p.get("name", "")}（{p.get("reason", "")}）'.replace("（）", "")
-                       for p in (side.get("out") or []) + (side.get("doubtful") or [])]
-                return "、".join(ppl)
-            hn, an = _names(inj.get("home")), _names(inj.get("away"))
-            if hn or an:
-                parts = []
-                if hn:
-                    parts.append(f'{C.esc(m.home.name)}：{C.esc(hn)}')
-                if an:
-                    parts.append(f'{C.esc(m.away.name)}：{C.esc(an)}')
-                lines.append("🏥 伤停 · " + "；".join(parts))
-        if lines:
-            env_cards += (
-                '<div class="pv-env">'
-                f'<div class="pv-env-h"><span class="nb-code">{C.esc(m.code)}</span>'
-                f'<span class="pv-env-vs"><b>{C.esc(m.home.name)}</b> <i>VS</i> <b>{C.esc(m.away.name)}</b></span></div>'
-                + "".join(f'<div class="pv-env-row">{x}</div>' for x in lines)
-                + "</div>"
-            )
-    env_box = ""
-    if env_cards:
-        env_box = (
-            '<h2 class="pv-h2">🧭 赛前环境（伤停 / 天气 / 裁判）</h2>'
-            f'<div class="pv-envs">{env_cards}</div>'
-        )
-
-    review = ""
-    if prev:
-        pms = sorted(prev.matches, key=_pv_sort_key)
-
-        def mk(x: bool | None) -> str:
-            if x is None:
-                return ""
-            return ' <b class="hit-y">✓</b>' if x else ' <b class="hit-n">✗</b>'
-
-        rrows = []
-        for m in pms:
-            r = m.result
-            if not (r and r.full_score):
-                continue
-            d1 = m.forecasts_of("direction")
-            s1 = m.forecasts_of("score")
-            rrows.append(
-                "<tr>"
-                f"<td><b>{C.esc(m.code)}</b><span class='pv-lg2'>{C.esc(m.competition)}</span></td>"
-                f"<td>{C.esc(m.home.name)} vs {C.esc(m.away.name)}</td>"
-                f"<td>{C.esc(d1[0].label) if d1 else '—'}{mk(r.direction_hit)}</td>"
-                f"<td>{C.esc(s1[0].label) if s1 else '—'}{mk(r.score_hit)}</td>"
-                f"<td class='pv-act'>{C.esc(r.full_score)}</td>"
-                "</tr>"
-            )
-        if rrows:
-            done = sum(1 for m in pms if m.result and m.result.full_score)
-            hit = sum(1 for m in pms if m.result and m.result.direction_hit)
-            review = (
-                f'<h2 class="pv-h2">📅 前日回顾（{prev.date} 落地 {done} 场 · 方向命中 {hit}）</h2>'
-                '<div class="bets-twrap"><table class="bets-table pv-table"><thead><tr>'
-                "<th>编号 · 联赛</th><th>对阵</th><th>方向首选</th><th>比分首选</th><th>实际</th>"
-                "</tr></thead><tbody>" + "".join(rrows) + "</tbody></table></div>"
-            )
-
-    body = (
-        f"<h1 class='page-h1'>{L.ICON_ARCHIVE} {d.date} 赛事前瞻报告</h1>"
-        '<a class="pv-back" href="index.html">← 返回前瞻列表</a>'
-        '<div class="pv-head">'
-        f'<span class="pv-w">{_pv_wd(d.date)}</span>'
-        f"<span>{n} 场比赛 · {len(lgs)} 项赛事（{'、'.join(lgs[:4])}{'等' if len(lgs) > 4 else ''}）</span>"
-        "</div>"
-        f'<h2 class="pv-h2">🎯 当日前瞻总览（{n} 场，按编号排序）</h2>'
-        + overview
-        + env_box
-        + (f'<h2 class="pv-h2">📌 重点场次（{len(hot)} 场）</h2>' + hot_cards if hot_cards else "")
-        + review
-    )
-    return L.page(
-        cfg, title=f"{d.date} 赛事前瞻报告",
-        description=f"{d.date} 竞彩赛事前瞻报告：{n} 场比赛方向、比分、总进球首选与信心分层，附前日复盘",
-        body=body, canonical=f"{base}/preview/{d.date}.html", depth=1,
     )
 
 

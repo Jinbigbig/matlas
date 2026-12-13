@@ -942,6 +942,11 @@ def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
               "quad_top", "prob_home", "prob_draw", "prob_away"):
         if m.get(k) is not None:
             extras[k] = m[k]
+    # 报告明细三件套：让球盘各档概率与 EV、大比分观察、冷门风险明细。
+    # 上游 2026-12-13 起写入快照；更早的快照没有这三项，报告页对应表格自动省略。
+    for k in ("rq", "big", "upset"):
+        if m.get(k):
+            extras[k] = m[k]
     if m.get("data_n"):
         extras["data_n"] = m["data_n"]
     if m.get("headline"):

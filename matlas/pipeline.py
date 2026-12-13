@@ -227,6 +227,15 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     L.write(cfg, "odds.html", P.render_odds(cfg, ordered))
     L.write(cfg, "bets.html", P.render_bets(cfg, ordered))
     L.write(cfg, "preview/index.html", P.render_preview_index(cfg, ordered))
+    # 单日 AI 报告页：一天一页留档（六大板块 + 前日验证），列表页点日期进入。
+    from .render import report_pages as RP
+
+    for _i, _d in enumerate(ordered):
+        _prev = ordered[_i - 1] if _i else None
+        if not _d.matches:
+            continue
+        L.write(cfg, f"preview/{_d.date}.html", RP.render_report_day(cfg, _d, _prev))
+        stats["files"] += 1
     L.write(cfg, "depth/index.html", P.render_depth(cfg, ordered, board))
     L.write(cfg, "matches.html", P.render_matches(cfg, ordered, fixtures, board))
     L.write(cfg, "features.html", P.render_features(cfg))
