@@ -30,6 +30,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from matlas.config import write_text_safe
+from matlas import crest_map
 from matlas.t2s import to_simplified
 
 ROOT = Path(__file__).resolve().parent
@@ -1202,6 +1203,9 @@ def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
         (home, away, TEAM_ALIAS.get(home, ""), TEAM_ALIAS.get(away, "")),
     ) or _one_line_pick(confidence, extras, top_dir)
     crest_h, crest_a = _crest_path(crest_idx or {}, date, home, away)
+    # 赛程源没带编号的场次（竞彩未开售、小联赛、杯赛），走自动补图落下的持久映射
+    crest_h = crest_h or crest_map.path_for(home)
+    crest_a = crest_a or crest_map.path_for(away)
     if crest_h:
         out["home"]["logo"] = crest_h
     if crest_a:

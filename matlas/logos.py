@@ -11,6 +11,8 @@ from __future__ import annotations
 import functools
 from pathlib import Path
 
+from . import crest_map
+
 TEAM_CREST: dict[str, str] = {
     "AC奥卢": "2077",
     "AC米兰": "489",
@@ -770,12 +772,14 @@ def crest_url(name: str) -> str:
 
     不拼域名：页面分布在 /、/days/、/matches/ 不同深度，绝对地址在本地
     预览必 404；相对路径由渲染层按页深补 ../ 前缀，本地与线上同构。
-    无映射时返回空串（调用方退化为首字占位圆）。
+    静态编号表没有的队，走自动补图落下的持久映射；都没有返回空串
+    （调用方退化为首字占位圆）。
     """
-    tid = TEAM_CREST.get((name or "").strip())
-    if not tid:
-        return ""
-    return f"assets/logo/teams/{tid}.png"
+    key = (name or "").strip()
+    tid = TEAM_CREST.get(key)
+    if tid:
+        return f"assets/logo/teams/{tid}.png"
+    return crest_map.path_for(key)
 
 
 def apply(days) -> int:

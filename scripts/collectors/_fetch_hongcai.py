@@ -134,6 +134,11 @@ def hc_ids() -> dict[str, dict]:
                 'matchInfoId': int(mid),
                 'home': str((x.get('homeTeam') or {}).get('teamName') or ''),
                 'away': str((x.get('guestTeam') or {}).get('teamName') or ''),
+                # 赛程接口自带的球队对象是队徽最全的一处（含网易图标地址）
+                'teams': {
+                    'home': team_obj(x.get('homeTeam')),
+                    'guest': team_obj(x.get('guestTeam')),
+                },
             }
     return out
 
@@ -329,6 +334,50 @@ def clean_lines(rows) -> list[str]:
     return out
 
 
+def crest_sync(matches: dict) -> None:
+    """把本场次的队徽落成本地素材与持久映射（网易图标优先）。
+
+    只在采到数据时跑；失败只打印，不影响 hongcai.json 本身。
+    """
+    rows = []
+    for got in (matches or {}).values():
+        for side in ('home', 'guest'):
+            t = (got.get('teams') or {}).get(side) or {}
+            if not (t.get('name') or t.get('full')):
+                continue
+            for nm in (t.get('name'), t.get('full')):
+                if nm:
+                    rows.append({'name': nm, 'icon': t.get('icon'), 'en': t.get('en')})
+    if not rows:
+        return
+    try:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from matlas import crest_map
+        r = crest_map.fill(rows)
+        # 顺带回扫近几天的页面：漏掉的队只要别名或赛程源能对上，这里自动补
+        s = crest_map.sweep()
+        if s.get('ok'):
+            print(f'[队徽] 回扫补录 {s["ok"]} 队')
+        msg = f'[队徽] 命中 {r["ok"]} 队'
+        if r['fail']:
+            msg += f'，待补 {len(set(r["fail"]))} 队（下轮自动重试）'
+        print(msg + ' / ' + crest_map.stats())
+    except Exception as e:  # noqa: BLE001 - 队徽非关键路径
+        print(f'[队徽] 补图跳过: {e}', file=sys.stderr)
+
+
+def team_obj(x) -> dict:
+    """红彩球队对象 → 队徽补图要用的最小字段（名称/英文名/图标地址）。"""
+    x = x or {}
+    return {
+        'name': str(x.get('teamName') or x.get('fullName') or '').strip(),
+        'full': str(x.get('fullName') or '').strip(),
+        'en': str(x.get('teamEnName') or '').strip(),
+        'icon': str(x.get('teamIcon') or '').strip(),
+    }
+
+
 def fetch_one(info: dict) -> dict:
     """采一场：数据对比 + 赛前分析。info 来自 matches_data.json 的单场。"""
     hc_id = int(info['matchId'])
@@ -445,6 +494,11 @@ def fetch_one(info: dict) -> dict:
             'home': norm_injuries(ana.get('homeInjure')),
             'guest': norm_injuries(ana.get('guestInjure')),
         },
+        # 队徽补图用：红彩自带网易图标地址与英文名，赛程源没编号时靠它兜底
+        'teams': info.get('hc_teams') or {
+            'home': team_obj(mi.get('homeMatchTeam') or ana.get('homeTeam')),
+            'guest': team_obj(mi.get('guestMatchTeam') or ana.get('guestTeam')),
+        },
     }
     if a_err:
         out['_warn'] = f'赛前分析缺失: {a_err}'
@@ -485,6 +539,7 @@ def load_schedule(day: str | None) -> list[dict]:
             row = ids.get(num)
             if row:
                 m['matchId'] = str(row['matchInfoId'])
+                m['hc_teams'] = row.get('teams')
                 hit += 1
             else:
                 miss += 1
@@ -545,6 +600,7 @@ def main() -> None:
         json.dump(payload, f, ensure_ascii=False, indent=1)
     print(f'\n已写入 {OUT}：{len(matches)}/{len(sched)} 场'
           + (f'，缺失 {len(miss)} 场' if miss else ''))
+    crest_sync(matches)
     if args.raw:
         with open(args.raw, 'w', encoding='utf-8') as f:
             json.dump(raw_all, f, ensure_ascii=False, indent=1)
