@@ -6,7 +6,7 @@
 <title>格里马尔多8球领跑马竞射手榜，将首次对阵青训母队瓦伦西亚 - Matlas</title>
 <meta name="description" content="格里马尔多8球领跑马竞射手榜，将首次对阵青训母队瓦伦西亚｜马竞 vs 巴伦西亚">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/news/2026-12-13-006-112053.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797145403">
+<link rel="stylesheet" href="../assets/style.css?v=1797147205">
 <meta property="og:type" content="article">
 <meta property="og:title" content="格里马尔多8球领跑马竞射手榜，将首次对阵青训母队瓦伦西亚 - Matlas">
 <meta property="og:description" content="格里马尔多8球领跑马竞射手榜，将首次对阵青训母队瓦伦西亚｜马竞 vs 巴伦西亚">
@@ -285,7 +285,8 @@ window.LIVE_MODE = "remote";
       var badge = c.querySelector("[data-live='status']");
       if (badge && m.status) {
         var live = m.status === "进行中";
-        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中") : m.status;
+        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中")
+          : (m.status === "未开赛" && m.time ? m.time : m.status);
         badge.className = "mc-live" + (live ? " live" : "");
         badge.hidden = false;
       }

@@ -6,7 +6,7 @@
 <title>浦和主帅曹贵裁：天皇杯出局难免失落，战川崎拒绝被动 - Matlas</title>
 <meta name="description" content="浦和主帅曹贵裁：天皇杯出局难免失落，战川崎拒绝被动｜浦和红钻 vs 川崎前锋">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/news/2026-12-13-003-111859.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797145403">
+<link rel="stylesheet" href="../assets/style.css?v=1797147205">
 <meta property="og:type" content="article">
 <meta property="og:title" content="浦和主帅曹贵裁：天皇杯出局难免失落，战川崎拒绝被动 - Matlas">
 <meta property="og:description" content="浦和主帅曹贵裁：天皇杯出局难免失落，战川崎拒绝被动｜浦和红钻 vs 川崎前锋">
@@ -285,7 +285,8 @@ window.LIVE_MODE = "remote";
       var badge = c.querySelector("[data-live='status']");
       if (badge && m.status) {
         var live = m.status === "进行中";
-        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中") : m.status;
+        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中")
+          : (m.status === "未开赛" && m.time ? m.time : m.status);
         badge.className = "mc-live" + (live ? " live" : "");
         badge.hidden = false;
       }

@@ -6,7 +6,7 @@
 <title>美因茨周日（当地时间）主场迎弗赖堡，蒂茨连续两轮破门冲三连胜 - Matlas</title>
 <meta name="description" content="美因茨周日（当地时间）主场迎弗赖堡，蒂茨连续两轮破门冲三连胜｜美因茨 vs 弗赖堡">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/news/2026-12-13-011-112195.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797145403">
+<link rel="stylesheet" href="../assets/style.css?v=1797147205">
 <meta property="og:type" content="article">
 <meta property="og:title" content="美因茨周日（当地时间）主场迎弗赖堡，蒂茨连续两轮破门冲三连胜 - Matlas">
 <meta property="og:description" content="美因茨周日（当地时间）主场迎弗赖堡，蒂茨连续两轮破门冲三连胜｜美因茨 vs 弗赖堡">
@@ -285,7 +285,8 @@ window.LIVE_MODE = "remote";
       var badge = c.querySelector("[data-live='status']");
       if (badge && m.status) {
         var live = m.status === "进行中";
-        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中") : m.status;
+        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中")
+          : (m.status === "未开赛" && m.time ? m.time : m.status);
         badge.className = "mc-live" + (live ? " live" : "");
         badge.hidden = false;
       }

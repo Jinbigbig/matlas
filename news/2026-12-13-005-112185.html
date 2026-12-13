@@ -6,7 +6,7 @@
 <title>拉齐奥罗马德比仅DAZN直播，扎卡尼：期待球迷重回奥林匹克 - Matlas</title>
 <meta name="description" content="拉齐奥罗马德比仅DAZN直播，扎卡尼：期待球迷重回奥林匹克｜拉齐奥 vs 罗马">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/news/2026-12-13-005-112185.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797145403">
+<link rel="stylesheet" href="../assets/style.css?v=1797147205">
 <meta property="og:type" content="article">
 <meta property="og:title" content="拉齐奥罗马德比仅DAZN直播，扎卡尼：期待球迷重回奥林匹克 - Matlas">
 <meta property="og:description" content="拉齐奥罗马德比仅DAZN直播，扎卡尼：期待球迷重回奥林匹克｜拉齐奥 vs 罗马">
@@ -285,7 +285,8 @@ window.LIVE_MODE = "remote";
       var badge = c.querySelector("[data-live='status']");
       if (badge && m.status) {
         var live = m.status === "进行中";
-        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中") : m.status;
+        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中")
+          : (m.status === "未开赛" && m.time ? m.time : m.status);
         badge.className = "mc-live" + (live ? " live" : "");
         badge.hidden = false;
       }
