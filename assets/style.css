@@ -1499,6 +1499,58 @@ footer.site { background: var(--bg2); border-top: 1px solid var(--rule); padding
 .mt-hist summary { cursor: pointer; font-size: 0.78rem; color: var(--muted); }
 .mt-hist summary:hover { color: var(--accent); }
 
+/* 详情视图四块（指数分析 / 积分排名 / 交锋战绩 / 近期战绩）：红彩 App 口径
+   —— 赢盘与胜场标红、输盘与负场标绿、走盘与平局标蓝，对手队名恒灰。 */
+.panel-ix > h3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rv-tools { margin-left: auto; display: inline-flex; align-items: center; gap: 12px;
+  font-size: 0.78rem; font-weight: 500; }
+.rv-tools a { color: var(--accent); }
+.rv-bet { border: 1px solid #fecaca; background: #fff1f2; color: #dc2626 !important;
+  padding: 1px 9px; border-radius: 20px; }
+.rv-ix { width: 100%; border-collapse: collapse; font-size: 0.8rem;
+  font-variant-numeric: tabular-nums; }
+.rv-ix th { font-weight: 500; color: var(--muted); font-size: 0.74rem;
+  padding: 6px 4px; background: var(--gray-50); }
+.rv-ix td { padding: 7px 4px; text-align: center; border-bottom: 1px solid var(--rule); }
+.rv-ix .rv-play { color: var(--muted); font-size: 0.75rem; line-height: 1.5;
+  border-right: 1px solid var(--rule); background: var(--gray-50); }
+.rv-ix .rv-play b { display: block; color: #111; font-size: 0.82rem; }
+.rv-ix td.up { color: #dc2626; }
+.rv-ix td.down { color: #10b981; }
+.rv-ix .rv-hh td { text-align: left; color: #374151; font-weight: 600;
+  background: var(--gray-50); padding-top: 9px; }
+.rv-ix tr.rv-hh + tr .rv-tm { padding-left: 12px; }
+.rv-h4 { margin: 16px 0 8px; font-size: 0.86rem; font-weight: 700; color: #111;
+  text-transform: none; letter-spacing: 0; }
+.rv-h4:first-child { margin-top: 0; }
+.rv-sum { display: flex; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted);
+  margin: 0 0 8px; }
+.rv-sum span { padding: 0 9px; border-left: 1px solid var(--rule); }
+.rv-sum span:first-child { padding-left: 0; border-left: 0; }
+.rv-sum .pct { background: none; padding: 0; font-size: inherit; }
+.rv-sum .pct.red { color: #dc2626; }
+.rv-vs { margin: 2px 0 6px; font-size: 0.86rem; font-weight: 700; color: #111; }
+.rv-t th, .rv-t td { text-align: center; }
+.rv-t th:first-child, .rv-t td:first-child { text-align: left; }
+.rv-t td { font-size: 0.8rem; }
+.rv-dc, .rv-sc { display: flex; flex-direction: column; line-height: 1.35; }
+.rv-dc b { font-weight: 500; color: #374151; }
+.rv-dc i, .rv-sc i { font-style: normal; font-size: 0.7rem; color: var(--muted); }
+.rv-sc b { font-weight: 700; }
+.rv-tm { color: var(--muted); white-space: nowrap; }
+.rv-w { color: #dc2626; }
+.rv-l { color: #10b981; }
+.rv-d { color: #2563eb; }
+.rv-o { color: var(--muted); }
+.rv-rank th, .rv-rank td { text-align: center; }
+.rv-rank th:first-child, .rv-rank td:first-child { text-align: left; }
+.rv-rank td:first-child { color: var(--muted); }
+@media (max-width: 640px) {
+  .rv-ix, .rv-t { font-size: 0.74rem; }
+  .rv-ix th, .rv-ix td, .rv-t th, .rv-t td { padding: 6px 2px; }
+  .rv-dc i, .rv-sc i { font-size: 0.66rem; }
+}
+
 /* 胜负方块序列（比表格里的 13px 大一档，单独成行） */
 .hc-seq { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
 .hc-seq span { width: 24px; height: 24px; border-radius: 5px; display: inline-flex;
