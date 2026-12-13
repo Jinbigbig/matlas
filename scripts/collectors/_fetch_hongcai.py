@@ -112,34 +112,131 @@ def soft(path: str):
 
 
 SFC_LIST = '/api/web/matchInfo/getMatchSFCList/v2'
+SFC_LIST_WAP = '/api/wap/matchInfo/v4/getMatchSFCList'
+FOCUS_LIST = '/api/wap/matchInfo/v4/getUserFocusMatch/0/50'
+MATCH_INFO_LIST = '/api/wap/matchInfo/v4/getMatchInfoList/1'
+IDS_CACHE = str(_pathlib.Path(__file__).resolve().parent / 'hc_ids_cache.json')
+# 红彩 matchInfoId 分段：欧洲联赛 548xxxxx、亚洲/澳超等 557xxxxx。
+# 竞彩停售或未进在售接口的场次（如日职）只能按队名从这些段里反查。
+ID_SCAN_SEGS = (range(5480000, 5486000, 100), range(5570000, 5576000, 100))
 
 
-def hc_ids() -> dict[str, dict]:
-    """红彩官方当日赛程 → {竞彩编号: {matchInfoId, home, away}}。
+def _row_of(x: dict) -> dict:
+    """红彩赛程/详情记录 → {matchInfoId, home, away, teams}。"""
+    return {
+        'matchInfoId': int(x.get('matchInfoId')),
+        'home': str((x.get('homeTeam') or {}).get('teamName') or ''),
+        'away': str((x.get('guestTeam') or {}).get('teamName') or ''),
+        'teams': {
+            'home': team_obj(x.get('homeTeam')),
+            'guest': team_obj(x.get('guestTeam')),
+        },
+    }
 
-    红彩有自己的赛程接口且自带 jcNum（竞彩编号），按编号严格对应取
-    matchInfoId——不依赖上下文侧的任何 ID 传递，杜绝 ID 空间错位。
+
+def _scan_ids_by_team(sched: list[dict], missing_nums: set[str]) -> dict[str, dict]:
+    """按队名从 ID 段反查缺失场次的 matchInfoId。
+
+    红彩的 getMatchSFCList 只覆盖竞彩在售场次，已开赛/停售的日职等不在其中；
+    getUserFocusMatch 只给少量精选。对仍缺的场次，用批量详情接口扫 ID 段，
+    以「主客队名同时命中」为判据（jcNum 会跨日期撞号，不能只靠编号）。
     """
-    try:
-        rows = api(SFC_LIST) or []
-    except Exception as e:  # noqa: BLE001
-        print(f'⚠️ 红彩赛程接口失败: {e}，退回上下文 matchId', file=sys.stderr)
+    want = {}
+    for m in sched:
+        num = str(m.get('matchNumStr') or '').strip()
+        if num in missing_nums:
+            home = str(m.get('homeTeamName') or m.get('homeTeam') or m.get('home') or '').strip()
+            away = str(m.get('awayTeamName') or m.get('awayTeam') or m.get('away') or '').strip()
+            want[num] = (home, away)
+    if not want:
         return {}
     out: dict[str, dict] = {}
-    for x in rows:
-        num = str(x.get('jcNum') or '').strip()
-        mid = x.get('matchInfoId')
-        if num and mid:
-            out[num] = {
-                'matchInfoId': int(mid),
-                'home': str((x.get('homeTeam') or {}).get('teamName') or ''),
-                'away': str((x.get('guestTeam') or {}).get('teamName') or ''),
-                # 赛程接口自带的球队对象是队徽最全的一处（含网易图标地址）
-                'teams': {
-                    'home': team_obj(x.get('homeTeam')),
-                    'guest': team_obj(x.get('guestTeam')),
-                },
-            }
+    for seg in ID_SCAN_SEGS:
+        for start in seg:
+            ids = ','.join(str(i) for i in range(start, start + 100))
+            try:
+                rows = api(f'{MATCH_INFO_LIST}?matchInfoIds={ids}', tries=1) or []
+            except Exception:  # noqa: BLE001 - 扫描段内大量空号，失败即跳过
+                continue
+            for x in rows:
+                h = str((x.get('homeTeam') or {}).get('teamName') or '')
+                a = str((x.get('guestTeam') or {}).get('teamName') or '')
+                jc = str(x.get('jcNum') or '').strip()
+                for num, (wh, wa) in list(want.items()):
+                    if num in out:
+                        continue
+                    # 队名双向包含（简称/全称），并且红彩自带编号与竞彩编号一致
+                    pair = lambda s, w: bool(w and s and (w in s or s in w))
+                    if pair(h, wh) and pair(a, wa) and (not jc or jc == num):
+                        out[num] = _row_of(x)
+            if len(out) == len(want):
+                return out
+            time.sleep(0.08)
+    return out
+
+
+def hc_ids(day: str = '') -> dict[str, dict]:
+    """红彩当日全部竞彩场次 → {竞彩编号: {matchInfoId, home, away, teams}}。
+
+    三源合并保证 20 场全覆盖：
+      1) getMatchSFCList（web + wap）——竞彩在售场次，自带 jcNum
+      2) getUserFocusMatch——精选/关注场次（含部分日职）
+      3) 按队名扫描 ID 段——停售/未收录场次的兜底
+    扫描结果按日期缓存，避免每日重复扫 12000 个 ID。
+    """
+    out: dict[str, dict] = {}
+
+    def _absorb(rows):
+        for x in rows or []:
+            num = str(x.get('jcNum') or '').strip()
+            mid = x.get('matchInfoId')
+            if num and mid:
+                out[num] = _row_of(x)
+
+    for path in (SFC_LIST, SFC_LIST_WAP):
+        try:
+            _absorb(api(path) or [])
+        except Exception as e:  # noqa: BLE001
+            print(f'⚠️ 红彩赛程接口失败 {path}: {e}', file=sys.stderr)
+    try:
+        focus = api(FOCUS_LIST) or {}
+        _absorb((focus.get('hotList') if isinstance(focus, dict) else None) or [])
+    except Exception as e:  # noqa: BLE001
+        print(f'⚠️ 红彩关注赛程失败: {e}', file=sys.stderr)
+
+    # 用当日赛程名单算出仍缺编号，按队名扫描补齐
+    try:
+        with open(MATCHES, encoding='utf-8') as f:
+            sched = [m for m in (json.load(f) or {}).get('matches', [])
+                     if str(m.get('matchNumStr') or '').strip()]
+    except Exception:  # noqa: BLE001
+        sched = []
+    missing = {str(m['matchNumStr']).strip() for m in sched} - set(out)
+
+    cache_key = day or _sched_day()
+    cache = {}
+    if cache_key:
+        try:
+            with open(IDS_CACHE, encoding='utf-8') as f:
+                cache = json.load(f) or {}
+        except Exception:  # noqa: BLE001
+            pass
+    cached = (cache.get(cache_key) or {}) if cache_key else {}
+    for num in list(missing):
+        if num in cached and cached[num].get('matchInfoId'):
+            out[num] = cached[num]
+            missing.discard(num)
+
+    if missing:
+        scanned = _scan_ids_by_team(sched, missing)
+        out.update(scanned)
+        if scanned and cache_key:
+            cache.setdefault(cache_key, {}).update(scanned)
+            try:
+                with open(IDS_CACHE, 'w', encoding='utf-8') as f:
+                    json.dump(cache, f, ensure_ascii=False, indent=1)
+            except Exception:  # noqa: BLE001
+                pass
     return out
 
 
@@ -322,6 +419,109 @@ def norm_injuries(rows) -> list[dict]:
     return out
 
 
+def _odds_rows(lst) -> list[dict]:
+    """初盘 / 变盘明细 → [{t: 毫秒时间戳, o: [主胜, 平, 客胜]}]，按时间升序。"""
+    out = []
+    for it in lst or []:
+        if not isinstance(it, dict):
+            continue
+        items = it.get('playItemList') or []
+        odds = [num((x or {}).get('odds')) for x in items]
+        if len(odds) < 3 or any(o is None for o in odds[:3]):
+            continue
+        out.append({'t': int(it.get('updateTimeLong') or 0), 'o': odds[:3]})
+    out.sort(key=lambda r: r['t'])
+    return out
+
+
+def norm_odds(oa: dict | None) -> dict | None:
+    """指数分析：让球（HHDA）与让球 0（HDA）两档，各带初盘到即时的全部时点。"""
+    oa = oa or {}
+    hh, hd = _odds_rows(oa.get('hhdaDetailList')), _odds_rows(oa.get('hdaDetailList'))
+    out = {}
+    if hh:
+        rows = [r for r in (oa.get('hhdaDetailList') or []) if isinstance(r, dict)]
+        out['hhda'] = {
+            'concede': str((rows[-1] if rows else {}).get('concede') or '').strip(),
+            'rows': hh,
+        }
+    if hd:
+        rows = [r for r in (oa.get('hdaDetailList') or []) if isinstance(r, dict)]
+        out['hda'] = {
+            'concede': str((rows[-1] if rows else {}).get('concede') or '0').strip() or '0',
+            'rows': hd,
+        }
+    return out or None
+
+
+def norm_count(v) -> dict | None:
+    """交锋 / 战绩汇总桶：场次 + 胜平负 + 进失 + 三项比率。"""
+    if not isinstance(v, dict) or not num(v.get('matchNum')):
+        return None
+    return {
+        'n': num(v.get('matchNum')),
+        'w': num(v.get('winNum')) or 0,
+        'd': num(v.get('dogfallNum')) or 0,
+        'l': num(v.get('loserNum')) or 0,
+        'gf': num(v.get('goalNum')),
+        'ga': num(v.get('ballverlustNum')),
+        'plate': pct100(v.get('winPlateRate')),
+        'win': pct100(v.get('winGameRate')),
+        'big': pct100(v.get('bigGameRate')),
+    }
+
+
+def norm_rows(lst, cap: int = 30) -> list[dict]:
+    """逐场明细：日期 / 赛事 / 主客队与比分 / 半场 / 让球盘 / 盘路结果。"""
+    out = []
+    for x in (lst or [])[:cap]:
+        if not isinstance(x, dict):
+            continue
+        out.append({
+            'd': str(x.get('matchTime') or '').strip(),
+            'lg': str(x.get('leagueMatchName') or '').strip(),
+            'h': str(x.get('homeName') or x.get('homeTeamName') or '').strip(),
+            'hid': num(x.get('homeId')),
+            'hs': num(x.get('homeScore')),
+            'g': str(x.get('guestName') or x.get('guesteTeamName') or '').strip(),
+            'gid': num(x.get('guestId')),
+            'gs': num(x.get('guestScore')),
+            'half': str(x.get('halfScore') or '').strip(),
+            'hc': num(x.get('handicap')),
+            'st': num(x.get('status')),
+        })
+    return out
+
+
+def norm_meeting(mt: dict | None) -> dict | None:
+    """交锋战绩：全部 / 主场两套口径，各带汇总与逐场表。"""
+    mt = mt or {}
+    out = {}
+    for key, ck, lk in (('all', 'allMeetingCountVo', 'allMeetingList'),
+                        ('home', 'homeMeetingCountVo', 'homeMeetingList')):
+        c, rows = norm_count(mt.get(ck)), norm_rows(mt.get(lk))
+        if c or rows:
+            out[key] = {'c': c, 'rows': rows}
+    return out or None
+
+
+def norm_recent(dr: dict | None) -> dict | None:
+    """近期战绩（disroad）：主客队各一套，全部赛事里再分全部 / 主场。"""
+    dr = dr or {}
+    out = {}
+    for side, key in (('home', 'homeMatchInfo'), ('guest', 'guestMatchInfo')):
+        blk = dr.get(key) or {}
+        got = {}
+        for scope, ck, lk in (('all', 'allDishCountVo', 'allMatchList'),
+                              ('team', 'teamDishCountVo', 'teamMatchList')):
+            c, rows = norm_count(blk.get(ck)), norm_rows(blk.get(lk))
+            if c or rows:
+                got[scope] = {'c': c, 'rows': rows}
+        if got:
+            out[side] = got
+    return out or None
+
+
 def clean_lines(rows) -> list[str]:
     """赛前分析短句：去 HTML 标签、去空行、去重。"""
     out, seen = [], set()
@@ -387,6 +587,8 @@ def fetch_one(info: dict) -> dict:
     cmp_data = cmp_data or {}
     ana, a_err = soft(f'/api/front/matchInfo/v5/analyse/{hc_id}')
     ana = ana or {}
+    info_data, i_err = soft(f'/api/front/matchInfo/v2/data/info/{hc_id}')
+    info_data = info_data or {}
 
     mi = cmp_data.get('matchInfo') or {}
     # ID 错位守卫：matches_data 的 matchId 若是体彩 ID，红彩会返回别场比赛
@@ -485,6 +687,10 @@ def fetch_one(info: dict) -> dict:
         'weather': weather,
         'dish': norm_stat_list(cmp_data.get('dishList'), (hid, gid)),
         'meeting': norm_stat_list(cmp_data.get('meetingList'), (hid, gid)),
+        # 详情视图三块：指数分析（初盘/即时全部时点）、交锋逐场、近期战绩逐场
+        'odds': norm_odds(info_data.get('oddsAnalyse')),
+        'meeting_list': norm_meeting(info_data.get('meeting')),
+        'recent': norm_recent(info_data.get('dishroad')),
         'goal_dist': norm_goal_dist(cmp_data.get('goalDistList'), (hid, gid)),
         'analyse': {
             'home': clean_lines(ana.get('homeAnalyseVo')),
@@ -531,7 +737,7 @@ def load_schedule(day: str | None) -> list[dict]:
               f'仍按文件内容采集', file=sys.stderr)
     sched = [m for m in (d.get('matches') or []) if str(m.get('matchNumStr') or '').strip()]
     # 红彩官方赛程按编号校准 matchId（红彩 matchInfoId 与任何外部 ID 空间都不同）
-    ids = hc_ids()
+    ids = hc_ids(day or '')
     if ids:
         hit = miss = 0
         for m in sched:
@@ -540,6 +746,11 @@ def load_schedule(day: str | None) -> list[dict]:
             if row:
                 m['matchId'] = str(row['matchInfoId'])
                 m['hc_teams'] = row.get('teams')
+                # 用红彩赛程的官方队名覆盖，保证 fetch_one 的错位守卫拿到正确队名
+                if row.get('home'):
+                    m['home'] = row['home']
+                if row.get('away'):
+                    m['away'] = row['away']
                 hit += 1
             else:
                 miss += 1

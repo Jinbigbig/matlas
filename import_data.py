@@ -1178,6 +1178,8 @@ def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
         for key, src in (("hc_stats", "stats"), ("hc_style", "style"),
                          ("hc_dish", "dish"), ("hc_meeting", "meeting"),
                          ("hc_goal_dist", "goal_dist"),
+                         ("hc_odds", "odds"), ("hc_meeting_list", "meeting_list"),
+                         ("hc_recent", "recent"),
                          ("hc_analyse", "analyse"), ("hc_range", "range")):
             v = (hc_one or {}).get(src)
             if v and (not isinstance(v, dict) or any(v.values())):
@@ -1355,7 +1357,8 @@ def _load_odds_index() -> dict[tuple, dict]:
 _ONESHOT_EXTRAS = ("mood", "weather", "injuries", "referee", "form_net",
                    # 红彩数据块同属「当日抓一次」的采集字段，隔天重导会空，一并继承
                    "hc_stats", "hc_style", "hc_dish", "hc_meeting",
-                   "hc_goal_dist", "hc_analyse", "hc_range", "hc_at",
+                   "hc_goal_dist", "hc_odds", "hc_meeting_list", "hc_recent",
+                   "hc_analyse", "hc_range", "hc_at",
                    # 赛前情报（直播吧新闻）同为当日一次性采集，隔天重导需继承
                    "intel", "intel_at")
 

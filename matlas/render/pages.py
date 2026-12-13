@@ -271,51 +271,6 @@ def _form_pair(m: Match, key: str) -> str:
         + _pair_rows(hb, ab, _PAIR_KEYS)
 
 
-def _form_bucket(seq: list[dict]) -> dict:
-    """form_net 的逐场序列 → 一档战绩汇总（方块 + 胜平负 + 进失 + 胜率）。"""
-    w = d = l = gf = ga = 0
-    s = ""
-    for g in seq or []:
-        a, b = int(g.get("gf") or 0), int(g.get("ga") or 0)
-        gf += a
-        ga += b
-        if a > b:
-            w += 1
-            s += "W"
-        elif a == b:
-            d += 1
-            s += "D"
-        else:
-            l += 1
-            s += "L"
-    n = len(seq or [])
-    return {"n": n, "w": w, "d": d, "l": l, "gf": gf, "ga": ga,
-            "win_rate": round(w / n * 100) if n else None, "seq": s}
-
-
-def _form_fallback_pair(m: Match, hk: str, ak: str) -> str:
-    """红彩 dish 缺失时，用 form_net 序列还原一档近期战绩。"""
-    fn = (m.extras or {}).get("form_net") or {}
-    hb, ab = _form_bucket(fn.get(hk)), _form_bucket(fn.get(ak))
-    if not hb.get("n") and not ab.get("n"):
-        return ""
-    cards = ""
-    for team, b in ((m.home, hb), (m.away, ab)):
-        if not b.get("n"):
-            continue
-        cards += (
-            '<div class="fc">'
-            f'<h4>{C.esc(team.name)} 近{b["n"]}场</h4>'
-            f'{_hc_seq(b["seq"])}'
-            f'<p class="fc-sum"><span>{b["w"]}胜{b["d"]}平{b["l"]}负</span>'
-            f'<span>胜率 {_hc_fmt(b.get("win_rate"), "%")}</span></p>'
-            '</div>'
-        )
-    return (f'<div class="hc-form2">{cards}</div>' if cards else "") \
-        + _pair_rows(hb, ab, (("进球", "gf", ""), ("失球", "ga", ""),
-                              ("胜率", "win_rate", "%")))
-
-
 def _form_panel(m: Match) -> str:
     """近期战绩：红彩四档样本（近6/近12/同主客/同赛事）对比条 + 逐场明细折叠。
 
@@ -323,14 +278,6 @@ def _form_panel(m: Match) -> str:
     """
     tabs = [(lab, _form_pair(m, key)) for lab, key in _FORM_TABS]
     has_hc = any(html for _, html in tabs)
-    if not has_hc:
-        # 红彩没覆盖的联赛用 form_net 还原两档，避免整块空白
-        fb = [("近7场", _form_fallback_pair(m, "home_7", "away_7")),
-              ("同主客", _form_fallback_pair(m, "home_home", "away_away"))]
-        fb = [(lab, html) for lab, html in fb if html]
-        if fb:
-            tabs = fb
-            has_hc = True
     body = _hc_teams(m) + _hc_tabs(f"fm-{m.match_id}", tabs) if has_hc else ""
 
     detail = ""
@@ -1006,33 +953,11 @@ def _range_block(hb: dict, ab: dict) -> str:
     return _hc_block(rows)
 
 
-def _rank_fallback(m: Match) -> tuple[dict, dict]:
-    """红彩无积分数据时，用站内整榜快照还原两队的排名/战绩/进失球。"""
-    table = (m.extras or {}).get("table") or []
-    if len(table) < 4:
-        return {}, {}
-    out = {}
-    for team in (m.home, m.away):
-        row = _table_row(table, team.name)
-        if not row:
-            continue
-        out["home" if team is m.home else "away"] = {
-            "rank": row.get("rank"), "pts": row.get("pts"), "n": row.get("p"),
-            "w": row.get("w"), "d": row.get("d"), "l": row.get("l"),
-            "gf": row.get("gf"), "ga": row.get("ga"),
-            "gd": row.get("gd"),
-        }
-    return out.get("home", {}), out.get("away", {})
-
-
 def _rank_panel(m: Match, standings_leagues: set[str] | None = None,
                 standings_alias: dict[str, str] | None = None) -> str:
     """积分排名：赛季总 / 同主客两套口径，对比条呈现；有整榜时给「完整榜」入口。"""
     rg = (m.extras or {}).get("hc_range") or {}
     ht, at = rg.get("home_total") or {}, rg.get("away_total") or {}
-    # 红彩没覆盖的联赛（日职/澳超等）用站内整榜快照还原，避免整块空白
-    if not ht and not at:
-        ht, at = _rank_fallback(m)
     tabs = [
         ("总", _range_block(ht, at)),
         ("同主客", _range_block(rg.get("home") or {}, rg.get("away") or {})),
@@ -1050,72 +975,267 @@ def _rank_panel(m: Match, standings_leagues: set[str] | None = None,
     return C.panel("积分排名", head + body + link)
 
 
-def _rank_brief_panel(m: Match) -> str:
-    """积分排名简版：只出两队的位次、积分、战绩与净胜球（详情视图用）。"""
+def _rank_brief_panel(m: Match, standings_leagues: set[str] | None = None,
+                      standings_alias: dict[str, str] | None = None) -> str:
+    """积分排名整表（详情视图）：两队各出总 / 主 / 客三行，与红彩 App 同表。"""
     rg = (m.extras or {}).get("hc_range") or {}
-    ht = rg.get("home_total") or {}
-    at = rg.get("away_total") or {}
-    rows = []
-    for name, d in ((m.home.name, ht), (m.away.name, at)):
-        if not d.get("rank"):
-            continue
-        rows.append([
-            name,
-            f'{d["rank"]} 位',
-            f'{d.get("pts", "—")} 分',
-            f'{d.get("n", "—")} 场 {d.get("w", "—")}胜{d.get("d", "—")}平{d.get("l", "—")}负',
-            str(d.get("gd", "—")),
-        ])
-    if not rows:
+    keys = ("_total", "_home", "_guest")
+
+    def s(v) -> str:
+        return "—" if v is None else str(v)
+
+    blocks = []
+    for team, side in ((m.home, "home"), (m.away, "away")):
+        rows = []
+        for lab, suffix in zip(("总", "主", "客"), keys):
+            d = rg.get(side + suffix) or {}
+            if not d:
+                continue
+            rows.append([
+                lab, s(d.get("rank")), s(d.get("pts")), s(d.get("n")),
+                f'{s(d.get("w"))}/{s(d.get("d"))}/{s(d.get("l"))}',
+                f'{s(d.get("gf"))}/{s(d.get("ga"))}',
+            ])
+        if rows:
+            blocks.append(
+                f'<h4 class="rv-h4">{C.esc(team.name)}</h4>'
+                + C.table(["全场", "排名", "积分", "场次", "胜/平/负", "进/失"],
+                          rows, cls="rv-rank"))
+    if not blocks:
         return ""
-    return C.panel("积分排名", C.table(["球队", "排名", "积分", "战绩", "净胜球"], rows))
+    link = ""
+    lg = (m.competition or "").strip()
+    target = (standings_alias or {}).get(lg, lg)
+    if target and (standings_leagues is None or target in standings_leagues):
+        link = (f'<div class="st-jump"><a href="../standings/{C.esc(target)}.html">'
+                f'完整榜 · {C.esc(lg)} →</a></div>')
+    return C.panel("积分排名", "".join(blocks) + link)
+
+
+# 红彩口径：赢盘 / 胜场标红，输盘 / 负场标绿，走盘 / 平局标蓝
+_PAN_TONE = {0: ("赢", "rv-w"), 1: ("输", "rv-l"), 2: ("走", "rv-d")}
+_RES_TONE = {"w": "rv-w", "d": "rv-d", "l": "rv-l"}
+
+
+def _rv_num(v) -> str:
+    """让球盘数值：0.25 / -0.5 / 0 这类，去掉多余的尾零。"""
+    return f"{v:g}" if isinstance(v, (int, float)) else "—"
+
+
+def _rv_date(d: str) -> str:
+    """'25-06-14' → '2025.06.14'。"""
+    p = str(d or "").split("-")
+    return f"20{p[0]}.{p[1]}.{p[2]}" if len(p) == 3 and all(p) else "—"
+
+
+def _rv_side(r: dict, team_id, team_name: str) -> str:
+    """分析对象在本场是主队还是客队：ID 优先，缺 ID 时退回队名。"""
+    if isinstance(team_id, (int, float)) and r.get("hid") == team_id:
+        return "home"
+    if isinstance(team_id, (int, float)) and r.get("gid") == team_id:
+        return "guest"
+    if r.get("h") == team_name:
+        return "home"
+    if r.get("g") == team_name:
+        return "guest"
+    return ""
+
+
+def _rv_team_id(rows: list[dict], name: str):
+    for r in rows:
+        if r.get("h") == name:
+            return r.get("hid")
+        if r.get("g") == name:
+            return r.get("gid")
+    return None
+
+
+def _rv_team(name: str, mine: bool, tone: str) -> str:
+    """队名单元格：分析对象按赛果上色，对手恒灰。"""
+    cls = _RES_TONE.get(tone, "") if mine else "rv-o"
+    return f'<span class="{cls}">{C.esc(name)}</span>' if cls else str(name or "")
+
+
+def _rv_rows(rows: list[dict], team_id, team_name: str) -> list[list[str]]:
+    """逐场明细 → 赛事日期 / 主队 / 比分（含半场）/ 客队 / 盘路。"""
+    out = []
+    for r in rows:
+        hs, gs = r.get("hs"), r.get("gs")
+        side = _rv_side(r, team_id, team_name)
+        tone = ""
+        if isinstance(hs, (int, float)) and isinstance(gs, (int, float)):
+            if hs == gs:
+                tone = "d"
+            elif side == "home":
+                tone = "w" if hs > gs else "l"
+            elif side == "guest":
+                tone = "w" if gs > hs else "l"
+        date = (f'<span class="rv-dc"><b>{_rv_date(r.get("d"))}</b>'
+                f'<i>{C.esc(r.get("lg") or "")}</i></span>')
+        score = (f'<b>{hs if hs is not None else "—"}:'
+                 f'{gs if gs is not None else "—"}</b>')
+        half = str(r.get("half") or "").replace("-", ":")
+        if half:
+            score += f'<i>半{half}</i>'
+        pan = "—"
+        st = r.get("st")
+        if isinstance(st, int) and st in _PAN_TONE:
+            txt, cls = _PAN_TONE[st]
+            pan = f'<span class="{cls}">{_rv_num(r.get("hc"))}{txt}</span>'
+        out.append([
+            date,
+            _rv_team(r.get("h") or "", side == "home", tone),
+            f'<span class="rv-sc">{score}</span>',
+            _rv_team(r.get("g") or "", side == "guest", tone),
+            pan,
+        ])
+    return out
+
+
+_RV_HEAD = ["赛事日期", "主队", "比分", "客队", "盘路"]
+
+
+def _rv_counts(c: dict | None) -> str:
+    """交锋 / 战绩的汇总行：胜平负 · 进失球 · 赢盘率 · 胜率 · 大球率。"""
+    if not c:
+        return ""
+    parts = [f'{c.get("w", 0)}胜{c.get("d", 0)}平{c.get("l", 0)}负']
+    if c.get("gf") is not None or c.get("ga") is not None:
+        parts.append(f'进{c.get("gf", "—")}球失{c.get("ga", "—")}球')
+    for label, key in (("赢盘率", "plate"), ("胜率", "win"), ("大球率", "big")):
+        if isinstance(c.get(key), (int, float)):
+            # 红彩只把赢盘率 / 胜率标红，大球率留灰
+            cls = "pct flat red" if key != "big" else "pct flat"
+            parts.append(f'{label}<span class="{cls}">{c[key]}%</span>')
+    return '<p class="rv-sum">' + "".join(f"<span>{p}</span>" for p in parts) + "</p>"
+
+
+def _meeting_list_panel(m: Match) -> str:
+    """交锋战绩（详情视图）：全部 / 主场两套口径，各带汇总与逐场表。"""
+    ml = (m.extras or {}).get("hc_meeting_list") or {}
+    if not ml:
+        return ""
+
+    def block(key: str) -> str:
+        b = ml.get(key) or {}
+        rows = b.get("rows") or []
+        if not rows:
+            return ""
+        c = b.get("c") or {}
+        n = c.get("n") if isinstance(c.get("n"), int) else len(rows)
+        head = (f'<p class="rv-vs">{C.esc(m.home.name)} VS {C.esc(m.away.name)}'
+                f'（{n}场）</p>')
+        tid = _rv_team_id(rows, m.home.name)
+        return head + _rv_counts(c) + C.table(
+            _RV_HEAD, _rv_rows(rows, tid, m.home.name), cls="rv-t")
+
+    body = _hc_tabs(f"mtt-{m.match_id}", [("全部", block("all")), ("主场", block("home"))])
+    return C.panel("交锋战绩", body) if body else ""
+
+
+def _recent_list_panel(m: Match) -> str:
+    """近期战绩（详情视图）：两队各出最近 30 场汇总与逐场表，分全部 / 主场。"""
+    rc = (m.extras or {}).get("hc_recent") or {}
+    if not rc:
+        return ""
+    blocks = []
+    for side, team in (("home", m.home), ("guest", m.away)):
+        got = rc.get(side) or {}
+        allv = got.get("all") or {}
+        teamv = got.get("team") or {}
+        if not allv and not teamv:
+            continue
+        rows_all = allv.get("rows") or []
+        tid = _rv_team_id(rows_all, team.name)
+        n = (allv.get("c") or {}).get("n") or len(rows_all)
+
+        def pane(b: dict) -> str:
+            rows = b.get("rows") or []
+            if not rows:
+                return ""
+            return _rv_counts(b.get("c")) + C.table(
+                _RV_HEAD, _rv_rows(rows, tid, team.name), cls="rv-t")
+
+        body = _hc_tabs(f"rv-{m.match_id}-{side}",
+                        [("全部", pane(allv)), ("主场", pane(teamv))])
+        if not body:
+            continue
+        blocks.append(f'<h4 class="rv-h4">{C.esc(team.name)}（{n}场）</h4>{body}')
+    return C.panel("近期战绩", "".join(blocks)) if blocks else ""
 
 
 def _index_panel(m: Match) -> str:
-    """指数分析：按玩法（胜平负 / 各让球档）列初盘与最新，全部时点折叠在后。"""
-    tk = (m.extras or {}).get("odds_ticks") or []
-    if not tk:
+    """指数分析：让球 / 让球 0 两档，初盘与即时并列，全部时点折叠在后。"""
+    ox = (m.extras or {}).get("hc_odds") or {}
+    if not ox:
         return ""
 
-    def num(v) -> str:
-        return f"{v:.2f}" if isinstance(v, (int, float)) else "—"
+    def clock(t: int) -> str:
+        try:
+            return dt.datetime.fromtimestamp(int(t) / 1000).strftime("%m-%d %H:%M")
+        except (TypeError, ValueError, OSError, OverflowError):
+            return "—"
 
-    def when(t: dict, first: bool) -> str:
-        s = str(t.get("t") or "")
-        return "初" if first else s[5:16]
-
-    def rows_of(t: dict, first: bool) -> list[list[str]]:
+    def trs(rows: list[dict], limit: bool) -> list[str]:
+        show = rows if not limit or len(rows) <= 2 else [rows[0], rows[-1]]
         out = []
-        if t.get("胜") is not None:
-            out.append(["胜平负", when(t, first),
-                        num(t.get("胜")), num(t.get("平")), num(t.get("负"))])
-        for rq in t.get("让球") or []:
-            h = str(rq.get("handicap", "")).strip()
-            lab = "让球 0" if h in ("0", "0.0", "+0", "-0", "") else f"让球 {h}"
-            out.append([lab, when(t, first),
-                        num(rq.get("胜")), num(rq.get("平")), num(rq.get("负"))])
+        for i, r in enumerate(show):
+            prev = show[i - 1] if i else None
+            when = "初" if i == 0 else ("即时" if i == len(show) - 1 else clock(r.get("t")))
+            cells = []
+            for j, v in enumerate(r.get("o") or []):
+                cls = ""
+                pv = (prev or {}).get("o") or []
+                if j < len(pv) and isinstance(pv[j], (int, float)) \
+                        and isinstance(v, (int, float)):
+                    cls = ' class="up"' if v > pv[j] else (
+                        ' class="down"' if v < pv[j] else "")
+                cells.append(f'<td{cls}>{v:.2f}</td>' if isinstance(v, (int, float))
+                             else "<td>—</td>")
+            out.append(f'<tr><td class="rv-tm">{when}</td>{"".join(cells)}</tr>')
         return out
 
-    heads = ["玩法", "时间", "主胜", "平", "客胜"]
-    rows = rows_of(tk[0], True)
-    # 盘口没动过时不再重复一行「最新」，只留初盘
-    changed = len(tk) > 1 and {k: v for k, v in tk[-1].items() if k != "t"} \
-        != {k: v for k, v in tk[0].items() if k != "t"}
-    if changed:
-        rows += rows_of(tk[-1], False)
-    body = C.table(heads, rows)
-    if len(tk) > 1:
-        hist: list[list[str]] = []
-        for i, t in enumerate(tk):
-            hist += rows_of(t, i == 0)
-        body += (f'<details class="mt-hist"><summary>全部时点 {len(tk)}</summary>'
-                 + C.table(heads, hist) + "</details>")
-    return C.panel("指数分析", body)
+    def group(label: str, handicap: str, rows: list[dict]) -> str:
+        if not rows:
+            return ""
+        first = trs(rows, True)
+        cells = f'<td class="rv-play" rowspan="{len(first)}">{label}<b>{handicap}</b></td>'
+        first[0] = first[0].replace("<tr>", f"<tr>{cells}", 1)
+        return f'<tbody class="rv-g">{"".join(first)}</tbody>'
+
+    head = ('<thead><tr><th>玩法</th><th>时间</th><th>主胜</th><th>平</th>'
+            '<th>客胜</th></tr></thead>')
+    groups = (group("让球", str((ox.get("hhda") or {}).get("concede") or ""),
+                    (ox.get("hhda") or {}).get("rows") or [])
+              + group("让球", str((ox.get("hda") or {}).get("concede") or "0"),
+                      (ox.get("hda") or {}).get("rows") or []))
+    if not groups:
+        return ""
+    body = f'<div class="tw"><table class="rv-ix">{head}{groups}</table></div>'
+    # 全部时点：初盘到即时的每一次变动
+    hist = ""
+    for key, label in (("hhda", "让球"), ("hda", "让球")):
+        rows = (ox.get(key) or {}).get("rows") or []
+        if len(rows) < 2:
+            continue
+        tr = "".join(trs(rows, False))
+        hc = C.esc(str((ox.get(key) or {}).get("concede") or ""))
+        hist += f'<tr class="rv-hh"><td colspan="5">{label} {hc}</td></tr>{tr}'
+    if hist:
+        body += (f'<details class="mt-hist" id="ix-{C.esc(m.match_id)}">'
+                 f'<summary>全部时点</summary>'
+                 f'<div class="tw"><table class="rv-ix">'
+                 f'<thead><tr><th>时间</th><th>主胜</th><th>平</th><th>客胜</th></tr>'
+                 f'</thead><tbody>{hist}</tbody></table></div></details>')
+    tools = ('<span class="rv-tools">'
+             f'<a href="#ix-{C.esc(m.match_id)}">查看变动历史</a>'
+             '<a class="rv-bet" href="../bets.html">投注助手</a></span>')
+    return (f'<section class="panel panel-ix"><h3>指数分析{tools}</h3>{body}</section>')
 
 
 def _intel_section(m: Match) -> str:
-    """情报（对齐红彩 App）：重点关注 → 新闻动态 → 其余自有块折叠。"""
-    return "".join(p for p in (_analyse_panel(m), _news_intel_panel(m)) if p)
+    """情报（对齐红彩 App）：伤停状态 → 重点关注 → 新闻动态。"""
+    return "".join(p for p in (_injury_panel(m), _analyse_panel(m), _news_intel_panel(m)) if p)
 
 
 # 近6 / 近12 / 同主客(主场近6) / 同赛事(同联赛6) 已在「近期战绩」四档里给过，
@@ -1272,52 +1392,9 @@ def _focus_line(text: str) -> str:
     return esc
 
 
-def _focus_fallback(m: Match) -> dict:
-    """红彩 analyse 缺阵时，用站内近期战绩与积分榜生成同口径要点。"""
-    ex = m.extras or {}
-    fn = ex.get("form_net") or {}
-    table = ex.get("table") or []
-    out = {}
-    for key, team, seq_k, home_k in (("home", m.home, "away_7", "home_home"),
-                                     ("guest", m.away, "home_7", "away_away")):
-        seq = fn.get(seq_k) or []
-        pts = []
-        for g in seq:
-            a, b = int(g.get("gf") or 0), int(g.get("ga") or 0)
-            pts.append("W" if a > b else ("D" if a == b else "L"))
-        n = len(pts)
-        if not n:
-            continue
-        lines = []
-        w = pts.count("W")
-        rate = round(w / n * 100)
-        lines.append(f"近{n}场赢球{w}场，胜率{rate}%")
-        if "W" in pts[:3]:
-            lines.append(f"近期{n}场率先得分能力不俗，{w}场赢得最终比赛")
-        streak = 0
-        for c in reversed(pts):
-            if c == "L":
-                streak += 1
-            else:
-                break
-        if streak >= 2:
-            lines.append(f"近期连续{streak}场丢球")
-        row = _table_row(table, team.name)
-        if row and row.get("rank"):
-            lines.append(f"目前联赛第 {row['rank']}，{row.get('pts', '—')} 分")
-        if seq:
-            gf = sum(int(g.get("gf") or 0) for g in seq)
-            ga = sum(int(g.get("ga") or 0) for g in seq)
-            lines.append(f"近{n}场进 {gf} 球失 {ga} 球，净胜球 {gf - ga:+d}")
-        out[key] = lines
-    return out
-
-
 def _analyse_panel(m: Match) -> str:
     """重点关注：红彩 analyse 短句，队徽 + 队名分组，每队一组要点。"""
     ana = (m.extras or {}).get("hc_analyse") or {}
-    if not ana.get("home") and not ana.get("guest"):
-        ana = _focus_fallback(m)
     if not ana:
         return ""
     blocks = ""
@@ -1600,9 +1677,10 @@ def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = Non
         _rank_panel(m, standings_leagues, standings_alias), _compare_panel(m), _h2h_panel(m),
         _form_panel(m), _goaldist_panel(m), _conceded_panel(m),
     ) if p)
-    # 详情＝指数分析（玩法/时间/主胜/平/客胜）+ 积分排名整榜 + 赔率走势曲线。
+    # 详情＝指数分析（初盘/即时）+ 积分排名整表 + 交锋战绩逐场 + 近期战绩逐场 + 赔率走势曲线。
     detail = "".join(p for p in (
-        _index_panel(m), _rank_brief_panel(m), _trend_panel(m),
+        _index_panel(m), _rank_brief_panel(m, standings_leagues, standings_alias),
+        _meeting_list_panel(m), _recent_list_panel(m), _trend_panel(m),
     ) if p)
     data = _hc_tabs(f"dv-{m.match_id}", [("对比", compare), ("详情", detail)])
     views = _hc_tabs(f"tab-{m.match_id}",
