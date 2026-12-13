@@ -1556,6 +1556,7 @@ footer.site { background: var(--bg2); border-top: 1px solid var(--rule); padding
 .rv-dc i, .rv-sc i { font-style: normal; font-size: 0.7rem; color: var(--muted); }
 .rv-sc b { font-weight: 700; }
 .rv-tm { color: var(--muted); white-space: nowrap; }
+.rv-vsx { color: var(--muted); font-size: 0.74rem; }
 .rv-w { color: #dc2626; }
 .rv-l { color: #10b981; }
 .rv-d { color: #2563eb; }

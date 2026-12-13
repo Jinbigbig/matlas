@@ -1133,6 +1133,45 @@ def _meeting_list_panel(m: Match) -> str:
     return C.panel("交锋战绩", body) if body else ""
 
 
+def _fx_date(v) -> str:
+    """红彩未来赛事的日期是 26-12-19 这种两位年，展示成 2026.12.19。"""
+    s = str(v or "").strip()
+    parts = s.split("-")
+    if len(parts) == 3:
+        y = f"20{parts[0]}" if len(parts[0]) == 2 else parts[0]
+        return f"{y}.{parts[1]}.{parts[2]}"
+    return s or "—"
+
+
+def _fixture_panel(m: Match) -> str:
+    """未来赛事（详情视图）：两队各自接下来的比赛，日期 / 主客 / 间隔。"""
+    fx = (m.extras or {}).get("hc_fixture") or {}
+    if not fx:
+        return ""
+    heads = ["赛事日期", "主队", "", "客队", "间隔"]
+    blocks = []
+    for side, team in (("home", m.home), ("guest", m.away)):
+        got = fx.get(side) or {}
+        rows = got.get("rows") or []
+        if not rows:
+            continue
+        trs = []
+        for r in rows:
+            hv, av = str(r.get("home") or ""), str(r.get("away") or "")
+            gap = r.get("interval")
+            trs.append([
+                f'<span class="rv-dc"><b>{_fx_date(r.get("date"))}</b>'
+                f'<i>{C.esc(r.get("league") or "")}</i></span>',
+                _rv_team(hv, hv == team.name, "w"),
+                '<span class="rv-vsx">vs</span>',
+                _rv_team(av, av == team.name, "w"),
+                f"{gap}天" if isinstance(gap, int) else "—",
+            ])
+        blocks.append(f'<h4 class="rv-h4">{C.esc(got.get("team") or team.name)}'
+                      f'（{len(rows)}场）</h4>' + C.table(heads, trs, cls="rv-t"))
+    return C.panel("未来赛事", "".join(blocks)) if blocks else ""
+
+
 def _recent_list_panel(m: Match) -> str:
     """近期战绩（详情视图）：两队各出最近 30 场汇总与逐场表，分全部 / 主场。"""
     rc = (m.extras or {}).get("hc_recent") or {}
@@ -1680,7 +1719,8 @@ def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = Non
     # 详情＝指数分析（初盘/即时）+ 积分排名整表 + 交锋战绩逐场 + 近期战绩逐场 + 赔率走势曲线。
     detail = "".join(p for p in (
         _index_panel(m), _rank_brief_panel(m, standings_leagues, standings_alias),
-        _meeting_list_panel(m), _recent_list_panel(m), _trend_panel(m),
+        _meeting_list_panel(m), _recent_list_panel(m), _fixture_panel(m),
+        _trend_panel(m),
     ) if p)
     data = _hc_tabs(f"dv-{m.match_id}", [("对比", compare), ("详情", detail)])
     views = _hc_tabs(f"tab-{m.match_id}",

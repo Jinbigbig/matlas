@@ -522,6 +522,27 @@ def norm_recent(dr: dict | None) -> dict | None:
     return out or None
 
 
+def norm_fixture(fx: dict | None) -> dict | None:
+    """未来赛事：两队各自接下来的比赛（日期 / 赛事 / 主客对阵）。"""
+    fx = fx or {}
+    out = {}
+    for side, key in (('home', 'homeTeam'), ('guest', 'guestTeam')):
+        blk = fx.get(key) or {}
+        rows = []
+        for x in (blk.get('appTeamFixtureDetailDtoList') or []):
+            rows.append({
+                'date': str(x.get('date') or ''),
+                'league': str(x.get('leagueMatchName') or ''),
+                'home': str(x.get('homeTeamName') or ''),
+                'away': str(x.get('guesteTeamName') or ''),
+                'interval': x.get('timeInterval'),
+            })
+        rows.sort(key=lambda r: r['date'])
+        if rows:
+            out[side] = {'team': str(blk.get('teamName') or ''), 'rows': rows}
+    return out or None
+
+
 def clean_lines(rows) -> list[str]:
     """赛前分析短句：去 HTML 标签、去空行、去重。"""
     out, seen = [], set()
@@ -691,6 +712,7 @@ def fetch_one(info: dict) -> dict:
         'odds': norm_odds(info_data.get('oddsAnalyse')),
         'meeting_list': norm_meeting(info_data.get('meeting')),
         'recent': norm_recent(info_data.get('dishroad')),
+        'fixture': norm_fixture(info_data.get('fixture')),
         'goal_dist': norm_goal_dist(cmp_data.get('goalDistList'), (hid, gid)),
         'analyse': {
             'home': clean_lines(ana.get('homeAnalyseVo')),
