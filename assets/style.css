@@ -1533,6 +1533,19 @@ footer.site { background: var(--bg2); border-top: 1px solid var(--rule); padding
 .rv-h4 { margin: 16px 0 8px; font-size: 0.86rem; font-weight: 700; color: #111;
   text-transform: none; letter-spacing: 0; }
 .rv-h4:first-child { margin-top: 0; }
+/* 近期战绩 / 未来赛事：两队并排两列，窄屏收成一列 */
+.rv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px;
+  align-items: start; }
+.rv-two > .rv-col { min-width: 0; }
+.rv-two > .rv-col > .rv-h4 { margin-top: 0; }
+@media (max-width: 860px) {
+  .rv-two { grid-template-columns: 1fr; gap: 16px; }
+  .rv-two > .rv-col + .rv-col { padding-top: 4px; }
+}
+/* 队名与「全部 / 主场」同一行：标题占位靠左，胶囊靠右 */
+.hc-tabs.rv-tabs { align-items: center; margin: 0 0 8px; gap: 6px; }
+.hc-tabs.rv-tabs > .rv-h4 { order: -1; flex: 1 1 auto; margin: 0; min-width: 0; }
+.hc-tabs.rv-tabs > label { padding: 0.2rem 0.62rem; font-size: 0.72rem; }
 .rv-sum { display: flex; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted);
   margin: 0 0 8px; }
 .rv-sum span { padding: 0 9px; border-left: 1px solid var(--rule); }
