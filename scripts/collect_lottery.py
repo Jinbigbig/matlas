@@ -52,7 +52,7 @@ def run(key: str) -> bool:
 
 
 STATE = ROOT / "data" / ".version_state.json"
-COOLDOWN = int(os.environ.get("MATLAS_VERSION_COOLDOWN", "3600"))
+COOLDOWN = int(os.environ.get("MATLAS_VERSION_COOLDOWN", "1800"))
 
 
 def _stamp() -> str:
@@ -64,6 +64,13 @@ def _stamp() -> str:
         except OSError:
             parts.append(f"{name}:0")
     return "|".join(parts)
+
+
+def _results_mtime() -> str:
+    try:
+        return str(int((ROOT / "data" / "results_data.json").stat().st_mtime))
+    except OSError:
+        return "0"
 
 
 def _bash() -> str:
@@ -79,17 +86,23 @@ def version_due() -> bool:
     import json
     import time
     try:
-        sys.path.insert(0, str(ROOT))
-        from matlas.clock import phase
-        if not phase()["active"]:
-            return False
-    except Exception:  # noqa: BLE001
-        pass
-    try:
         st = json.loads(STATE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         st = {}
-    return _stamp() != st.get("stamp") and time.time() - float(st.get("at") or 0) >= COOLDOWN
+    if _stamp() == st.get("stamp"):
+        return False
+    if time.time() - float(st.get("at") or 0) < COOLDOWN:
+        return False
+    # 窗口外（当天已无未开球比赛）只放行赛果变动，避免当天最后几场
+    # 赛果拖到下一个比赛日才入静态。
+    try:
+        sys.path.insert(0, str(ROOT))
+        from matlas.clock import phase
+        if not phase()["active"] and _results_mtime() == st.get("results"):
+            return False
+    except Exception:  # noqa: BLE001
+        pass
+    return True
 
 
 def run_version() -> bool:
@@ -114,7 +127,8 @@ def run_version() -> bool:
             print(f"[version] {label} 失败（exit={p.returncode}）: {out[-200:]}")
             return False
         print(f"[version] {label} 完成（{time.time() - t0:.0f}s）: {tail[:100]}")
-    STATE.write_text(json.dumps({"stamp": _stamp(), "at": time.time()}, ensure_ascii=False),
+    STATE.write_text(json.dumps({"stamp": _stamp(), "results": _results_mtime(),
+                                 "at": time.time()}, ensure_ascii=False),
                      encoding="utf-8")
     return True
 

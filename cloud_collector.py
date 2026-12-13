@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -193,7 +194,9 @@ def run_version() -> None:
         # 评分注入必须在导入之后：导入会重写 day JSON，先注入会被抹掉
         ("评分注入", [str(PY), "-m", "matlas.enrich_squads"]),
     ]
-    if os.environ.get("MATLAS_PUBLISH", "1") not in ("0", "false", "no"):
+    # 发布需要 git：容器镜像没装，产物由宿主的 collect_lottery 统一构建发布。
+    if (os.environ.get("MATLAS_PUBLISH", "1") not in ("0", "false", "no")
+            and shutil.which("git")):
         steps.append(("发布", [_bash(), "publish.sh"]))
     for label, cmd in steps:
         t0 = time.time()
