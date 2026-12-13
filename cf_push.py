@@ -335,6 +335,17 @@ def push_all(*, only_date: str | None = None, days: int = 3) -> bool:
         _save_state(st)
         return False
     ok = all(results)
+    # 比赛日 GH 快照节流刷新：GH 站没有 /api/live，前端只读同域静态快照，
+    # 若只在当日全部终态后固化（freeze_snapshot），比赛进行中 GH 站比分
+    # 永远停在开赛前。按 GH Pages 每小时构建上限约 10 次做 360s 节流；
+    # 内容无变化时 push_gh_snapshot 内部会跳过提交，不占构建额度。
+    if ok and not only_date:
+        try:
+            if time.time() - float(st.get("last_gh_snapshot") or 0) >= 360 \
+                    and push_gh_snapshot(days=days):
+                st["last_gh_snapshot"] = time.time()
+        except Exception as ex:  # noqa: BLE001
+            print(f"[gh-snapshot] 本轮异常：{ex}", file=sys.stderr)
     # 当日赛事全部终态后固化一次唯一静态快照（GH 那份）。失败只告警，不影响 KV 推送结果。
     if ok and not only_date:
         try:
