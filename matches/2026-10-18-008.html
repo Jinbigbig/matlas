@@ -6,12 +6,12 @@
 <title>库奥皮奥 vs 瓦萨 · 芬超 - Matlas</title>
 <meta name="description" content="2026-10-18 芬超 周日008 库奥皮奥 对阵 瓦萨 的赛前量化数据与结论">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/matches/2026-10-18-008.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797154421">
+<link rel="stylesheet" href="../assets/style.css?v=1797161360">
 <meta property="og:type" content="article">
 <meta property="og:title" content="库奥皮奥 vs 瓦萨 · 芬超 - Matlas">
 <meta property="og:description" content="2026-10-18 芬超 周日008 库奥皮奥 对阵 瓦萨 的赛前量化数据与结论">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-10-18-008.html","url":"https://jinbigbig.github.io/matlas/matches/2026-10-18-008.html","headline":"库奥皮奥 vs 瓦萨 · 芬超","description":"2026-10-18 芬超 周日008 库奥皮奥 对阵 瓦萨 的赛前量化数据与结论","datePublished":"2026-12-13T17:33:42","dateModified":"2026-12-13T17:33:42","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-10-18-008.html","url":"https://jinbigbig.github.io/matlas/matches/2026-10-18-008.html","headline":"库奥皮奥 vs 瓦萨 · 芬超","description":"2026-10-18 芬超 周日008 库奥皮奥 对阵 瓦萨 的赛前量化数据与结论","datePublished":"2026-12-13T19:29:20","dateModified":"2026-12-13T19:29:20","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"库奥皮奥 vs 瓦萨","startDate":"","location":{"@type":"Place","name":"—"},"competition":"芬超","homeTeam":{"@type":"SportsTeam","name":"库奥皮奥"},"awayTeam":{"@type":"SportsTeam","name":"瓦萨"}}</script>
 </head>
 <body>
@@ -368,8 +368,7 @@ window.LIVE_MODE = "remote";
       var badge = c.querySelector("[data-live='status']");
       if (badge && m.status) {
         var live = m.status === "进行中";
-        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中")
-          : (m.status === "未开赛" && m.time ? m.time : m.status);
+        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中") : m.status;
         badge.className = "mc-live" + (live ? " live" : "");
         badge.hidden = false;
       }

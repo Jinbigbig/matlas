@@ -6,7 +6,7 @@
 <title>2026-12-12 AI 报告 - Matlas</title>
 <meta name="description" content="2026-12-12 竞彩赛事 AI 报告：20 场方向、比分、总进球与半全场首选，含市场分歧、让球偏差、冷门风险与串关组合">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/preview/2026-12-12.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797154421">
+<link rel="stylesheet" href="../assets/style.css?v=1797161360">
 <meta property="og:type" content="article">
 <meta property="og:title" content="2026-12-12 AI 报告 - Matlas">
 <meta property="og:description" content="2026-12-12 竞彩赛事 AI 报告：20 场方向、比分、总进球与半全场首选，含市场分歧、让球偏差、冷门风险与串关组合">
@@ -290,8 +290,7 @@ window.LIVE_MODE = "remote";
       var badge = c.querySelector("[data-live='status']");
       if (badge && m.status) {
         var live = m.status === "进行中";
-        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中")
-          : (m.status === "未开赛" && m.time ? m.time : m.status);
+        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中") : m.status;
         badge.className = "mc-live" + (live ? " live" : "");
         badge.hidden = false;
       }

@@ -6,7 +6,7 @@
 <title>Elo 评级 - Matlas</title>
 <meta name="description" content="全量赛果迭代的球队实力评级与未来赛程对手强度">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/elo.html">
-<link rel="stylesheet" href="assets/style.css?v=1797154421">
+<link rel="stylesheet" href="assets/style.css?v=1797161360">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Elo 评级 - Matlas">
 <meta property="og:description" content="全量赛果迭代的球队实力评级与未来赛程对手强度">
@@ -290,8 +290,7 @@ window.LIVE_MODE = "remote";
       var badge = c.querySelector("[data-live='status']");
       if (badge && m.status) {
         var live = m.status === "进行中";
-        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中")
-          : (m.status === "未开赛" && m.time ? m.time : m.status);
+        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中") : m.status;
         badge.className = "mc-live" + (live ? " live" : "");
         badge.hidden = false;
       }
