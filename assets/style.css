@@ -1396,6 +1396,18 @@ footer.site { background: var(--bg2); border-top: 1px solid var(--rule); padding
 }
 
 /* 赛前分析：两队短句并列 */
+/* 情报页：重点关注 / 新闻动态 */
+.focus-list { display: grid; gap: 12px; }
+.fc-team { background: #f8fafc; border-radius: 10px; overflow: hidden; }
+.fc-team h3 { display: flex; align-items: center; gap: 9px; margin: 0;
+  padding: 11px 14px; background: #f1f3f6; font-size: 0.92rem; }
+.fc-team h3 .crest { width: 24px; height: 24px; object-fit: contain; flex: none; }
+.fc-team ul { margin: 0; padding: 11px 14px 11px 30px; }
+.fc-team li { font-size: 0.86rem; line-height: 1.9; color: #374151; }
+.fc-team li + li { margin-top: 2px; }
+.hl-num { color: #e0392f; font-weight: 600; padding: 0; font-size: inherit; background: none; }
+.news-intel .ni-title a { font-weight: 600; }
+
 .ana-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
 .ana-grid h3 { margin: 0 0 6px; }
 .ana-grid ul { margin: 0; padding-left: 1.05em; }
@@ -1757,6 +1769,27 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
   .wx-temp { font-size: 1.6rem; }
   .ref-t th, .ref-t td { padding: 0.4rem 0.3rem; font-size: 0.74rem; }
 }
+
+/* ---------- 完整联赛榜 ---------- */
+.st-jump { margin-top: 12px; text-align: right; font-size: 0.82rem; }
+.st-jump a { color: var(--accent); }
+.st-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 18px; }
+.st-chip { padding: 5px 12px; border: 1px solid #e5e7eb; border-radius: 16px;
+  font-size: 0.82rem; color: #374151; background: #fff; }
+.st-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.st-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.st-card { display: flex; flex-direction: column; gap: 4px; padding: 14px;
+  background: #fff; border: 1px solid #eef0f3; border-radius: 10px; }
+.st-card b { color: #111; font-size: 0.94rem; }
+.st-card span { color: #9ca3af; font-size: 0.76rem; }
+.st-card:hover { border-color: var(--accent); text-decoration: none; }
+.st-title { font-size: 1.15rem; margin: 8px 0 4px; }
+.st-title span { font-size: 0.8rem; font-weight: 400; color: #9ca3af; }
+.st-back { margin-bottom: 12px; font-size: 0.82rem; }
+.st-back a { color: var(--accent); }
+.st-group { font-size: 0.98rem; margin: 16px 0 8px; padding-left: 8px; border-left: 3px solid var(--accent); }
+.st-tbl td.c-rk { color: #9ca3af; width: 44px; }
+.st-tbl td.c-pts { font-weight: 700; color: #111; }
 
 /* ---------- 分析页：指标筛选 / 趋势共振 / 策略回测 / Elo / 联赛横比 ---------- */
 .an-tbl th { white-space: nowrap; }
