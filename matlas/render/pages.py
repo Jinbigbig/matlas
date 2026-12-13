@@ -3051,12 +3051,24 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
         _cls = "pct up" if _n > 0 else ("pct down" if _n < 0 else "pct")
         _sign = "+" if _n > 0 else ""
         roi_txt = f'<span class="{_cls}">{_sign}{_n:.1f}%</span>'
+    profit_txt = "—"
+    if rec["profit"] is not None:
+        _p = rec["profit"]
+        _cls = "pct up" if _p > 0 else ("pct down" if _p < 0 else "pct")
+        _sign = "+" if _p > 0 else ""
+        profit_txt = f'<span class="{_cls}">{_sign}{_p:.1f}</span>'
+    bet_rate = (rec["bets_hit"] / rec["roi_n"] * 100) if rec["roi_n"] else None
+    bet_rate_txt = f"{bet_rate:.1f}%" if bet_rate is not None else "—"
     roi_box = (
         '<div class="stats-box"><h3>💰 固定注额回报</h3><div class="stats-grid">'
         f'<div class="stat-card"><div class="stat-num">{roi_txt}</div>'
         f'<div class="stat-lbl">回报率 · {rec["roi_n"]} 场</div></div>'
-        f'<div class="stat-card"><div class="stat-num">{rec["profit"]}</div>'
+        f'<div class="stat-card"><div class="stat-num">{profit_txt}</div>'
         '<div class="stat-lbl">净盈亏 · 每场 1 注</div></div>'
+        f'<div class="stat-card"><div class="pct stat-num">{rec["roi_n"]}</div>'
+        '<div class="stat-lbl">结算注单 · 有赔率场次</div></div>'
+        f'<div class="stat-card"><div class="pct stat-num">{bet_rate_txt}</div>'
+        f'<div class="stat-lbl">注单命中 · {rec["bets_hit"]} 中</div></div>'
         "</div></div>"
     )
 

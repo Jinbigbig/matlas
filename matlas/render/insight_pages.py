@@ -753,17 +753,24 @@ def render_article(cfg: Config, m, board: dict | None = None) -> str:
 
 
 def render_review_index(cfg: Config, days: list[Day]) -> str:
-    """文章索引：按日期倒序列出全部赛前前瞻 / 赛后复盘。"""
+    """文章索引：按日期倒序折叠列出全部赛前前瞻 / 赛后复盘，默认只展开最近一天。"""
     base = cfg.base_url.rstrip("/")
+    ordered = sorted(days, key=lambda x: x.date, reverse=True)
     groups = []
-    for d in sorted(days, key=lambda x: x.date, reverse=True):
+    for i, d in enumerate(ordered):
         links = "".join(
             f'<a class="review-link" href="{_e(m.match_id)}.html">'
             f'{_e(m.code)} {_e(m.home.name)} vs {_e(m.away.name)}'
             f'{" · 复盘" if (m.result and m.result.full_score) else ""}</a>'
             for m in d.matches
         )
-        groups.append(f'<section class="ins-sec"><h2>{_e(d.date)}</h2><div class="review-grid">{links}</div></section>')
+        cnt = len(d.matches)
+        open_attr = " open" if i == 0 else ""
+        groups.append(
+            f'<details class="rev-day"{open_attr}>'
+            f'<summary>{_e(d.date)}<span class="rev-cnt">{cnt} 篇</span></summary>'
+            f'<div class="review-grid">{links}</div></details>'
+        )
     n = sum(len(d.matches) for d in days)
     body = (
         f"<h1 class='page-h1'>{L.ICON_DOC} 赛事文章</h1>"

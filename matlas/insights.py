@@ -38,6 +38,7 @@ def track_record(days: list[Day]) -> dict:
     """战绩公示：方向/比分/进球命中率 + 固定注额回报，按信心档与联赛拆分。"""
     total = dir_hit = score_hit = goals_hit = 0
     roi_n = 0
+    bets_hit = 0
     profit = 0.0
     conf: dict[str, list[int]] = {}
     league: dict[str, list] = {}
@@ -76,6 +77,7 @@ def track_record(days: list[Day]) -> dict:
                     roi_n += 1
                     if hit:
                         payout = price - 1.0
+                        bets_hit += 1
                     profit += payout - 1.0
                 except (ValueError, KeyError, TypeError):
                     pass
@@ -128,7 +130,7 @@ def track_record(days: list[Day]) -> dict:
         "score_hit": score_hit, "score_rate": _rate(score_hit, total),
         "goals_hit": goals_hit, "goals_rate": _rate(goals_hit, total),
         "roi_n": roi_n, "roi": round(profit / roi_n * 100, 1) if roi_n else None,
-        "profit": round(profit, 1),
+        "profit": round(profit, 1), "bets_hit": bets_hit,
         "confs": conf_rows, "leagues": league_rows, "daily": day_rows,
         "recent": recent[-200:][::-1],
     }
