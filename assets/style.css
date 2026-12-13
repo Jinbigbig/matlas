@@ -91,8 +91,8 @@ a.fp-opt.active { background: var(--accent); color: #fff; border-color: var(--ac
 .plain-list { margin: 10px 0 0 1.2em; }
 .plain-list li { margin: 6px 0; }
 .feat-list { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; }
-.feat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-  max-width: 440px; margin: 14px 0; }
+.feat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px; margin: 14px 0; }
 .feat-item { position: relative; display: flex; flex-direction: column; align-items: center;
   justify-content: center; gap: 7px; aspect-ratio: 1 / 1;
   background: linear-gradient(180deg, var(--bg2), var(--gray-50));
@@ -118,7 +118,7 @@ a.feat-item:hover::after { opacity: 1; }
 .feat-c6 { background: linear-gradient(135deg, #6366f1, #4f46e5); }
 .feat-c7 { background: linear-gradient(135deg, #f59e0b, #d97706); }
 @media (max-width: 640px) {
-  .feat-grid { gap: 7px; }
+  .feat-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
   .feat-item { gap: 6px; padding: 6px 2px; border-radius: 12px; }
   .feat-name { font-size: 12px; }
   .feat-item::after { display: none; }
@@ -2032,4 +2032,77 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
   .trk-grid { grid-template-columns: repeat(3, 1fr); }
   .scr-panel { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
   .an-tbl.scr-tbl { min-width: 940px; }
+}
+
+/* ============================================================
+   视觉精修层（Polish layer）
+   —— 纯追加，靠层叠顺序覆盖前文规则；不删除/改动任何既有结构、
+      也不触碰 JS 依赖的类名（.date-cal / #fp-toggle / .nb-* / .mc-live /
+      localStorage 投注 / 轮询 / data-goto），实时数据链路零改动。
+   ============================================================ */
+:root {
+  /* 提高次要文字对比度：原 --muted(#6b7280) 铺在白底上偏淡 */
+  --muted: #4b5563; --text-muted: #4b5563; --faint: #6b7280;
+  /* 收敛高饱和噪音用的柔和底色 */
+  --accent-soft: #eef4ff; --accent-soft2: #dbeafe;
+}
+
+/* 1) 页脚沉底：短页面不再出现“没加载完”的巨大灰空白 */
+body { display: flex; flex-direction: column; }
+main.wrap { flex: 1 0 auto; }
+
+/* 2) 表格可读性：斑马纹 + 呼吸 + 等宽数字 + 主数据加深 + 表头更实 */
+.tw tbody tr:nth-child(even),
+.tbl-wrap tbody tr:nth-child(even),
+.bets-table tbody tr:nth-child(even) { background: var(--gray-50); }
+.tw tbody td, .tbl-wrap tbody td { padding: .62rem .8rem; font-variant-numeric: tabular-nums; }
+.tw tbody td:not(:first-child),
+.tbl-wrap tbody td:not(:first-child),
+.bets-table td:not(:first-child) { color: var(--ink); }
+thead th { color: var(--gray-700); }
+/* 高密度看盘表：数值列右对齐（仅限确认数值多的类，避免误伤名称列） */
+.scr-tbl td:not(:first-child), .scr-tbl th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.ref-table td:not(:first-child) { text-align: right; }
+
+/* 3) 辅助/占位灰文字统一提亮到 --faint，去掉“几乎看不见” */
+.stat-lbl, .panel-hint, .sub, .note-line, .art-meta, .ins-sec .sub,
+.bar-label, .bets-foot, .lt-meta, .nb-count, .nb-time, .trk-r,
+.st-card span, .st-title span, .card-picks, .ranking-empty { color: var(--faint); }
+.me-empty, .panel-empty, .nb-bk-empty { color: var(--faint); }
+.search-input::placeholder { color: var(--faint); opacity: 1; }
+
+/* 4) 置信度药丸降噪：首页右上不再是红/橙“警告灯”抢占队名焦点 */
+.mc-conf { font-weight: 600; letter-spacing: 0; }
+.mc-conf.high   { background: #e7f0ff; color: #1d4ed8; }   /* 高把握 = 品牌蓝，非危险红 */
+.mc-conf.medium { background: #fdf0dd; color: #b45309; }
+.mc-conf.low    { background: #eef2f7; color: #475569; }
+.mc-conf.cold   { background: #f1ecfe; color: #6d28d9; }
+/* .mc-live 的红色（进行中）保留——那是语义正确且用户熟悉的直播标识，不动 */
+
+/* 5) 功能页八色方块 → 统一浅蓝品牌底 + 线性图标，消除彩虹噪音 */
+.feat-c0, .feat-c1, .feat-c2, .feat-c3,
+.feat-c4, .feat-c5, .feat-c6, .feat-c7 {
+  background: var(--accent-soft); color: var(--accent); box-shadow: none; }
+.feat-ico svg { stroke-width: 1.7; }
+a.feat-item:hover .feat-ico { background: var(--accent-soft2); }
+
+/* 6) 首页 Top 榜：条形按名次分档上色（红/橙/金/蓝），告别全绿视觉疲劳 */
+.rank-bar { border-radius: 999px; }
+.ranking-item:nth-child(1) .rank-bar { background: linear-gradient(90deg,#f87171,#dc2626); }
+.ranking-item:nth-child(2) .rank-bar { background: linear-gradient(90deg,#fb923c,#ea580c); }
+.ranking-item:nth-child(3) .rank-bar { background: linear-gradient(90deg,#fcd34d,#d97706); }
+.ranking-item:nth-child(n+4) .rank-bar { background: linear-gradient(90deg,#93c5fd,#2563eb); }
+.rank-bar-wrap { border-radius: 999px; }
+
+/* 7) 数据源健康：语义色修正（正常=绿 / 滞后=橙 / 缺失=红），配合模板改动 */
+.src-st-ok { color: #059669; font-weight: 600; }
+.src-st-warn { color: #d97706; font-weight: 600; }
+.src-st-bad { color: #dc2626; font-weight: 600; }
+
+/* 8) 移动端：密集网格纵向堆叠，避免溢出与挤压 */
+@media (max-width: 640px) {
+  .odds-grid { grid-template-columns: 1fr; }
+  .stats-grid, .stats-main, .bets-stats { grid-template-columns: repeat(2, 1fr); }
+  .insight-grid { grid-template-columns: 1fr; }
+  .feat-grid { grid-template-columns: repeat(3, 1fr); }
 }
