@@ -109,21 +109,21 @@ a.fp-opt.active { background: var(--accent); color: #fff; border-color: var(--ac
 .plain-list { margin: 10px 0 0 1.2em; }
 .plain-list li { margin: 6px 0; }
 .feat-list { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; }
-.feat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 14px 0; }
+.feat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0; }
 .feat-item { display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 14px; aspect-ratio: 1 / 0.85; background: linear-gradient(180deg, #ffffff, #f7f9fc);
-  border: 1px solid #eef1f6; border-radius: 14px; padding: 14px 8px; text-align: center;
+  gap: 10px; aspect-ratio: 1 / 0.82; background: linear-gradient(180deg, #ffffff, #f7f9fc);
+  border: 1px solid #eef1f6; border-radius: 14px; padding: 8px 4px; text-align: center;
   text-decoration: none; transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
 a.feat-item:hover { transform: translateY(-3px); border-color: transparent;
   box-shadow: 0 10px 22px rgba(15, 23, 42, 0.10); text-decoration: none; }
 .feat-item::after { content: "进入 →"; font-size: 12px; color: var(--accent);
   opacity: 0; margin-top: -4px; transition: opacity 0.18s; }
 a.feat-item:hover::after { opacity: 1; }
-.feat-ico { width: 62px; height: 62px; flex: none; border-radius: 18px; color: #fff;
-  display: inline-flex; align-items: center; justify-content: center;
+.feat-ico { width: 72%; max-width: 84px; aspect-ratio: 1 / 1; flex: none; border-radius: 24%;
+  color: #fff; display: inline-flex; align-items: center; justify-content: center;
   box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12); }
-.feat-ico svg { width: 32px; height: 32px; }
-.feat-name { font-weight: 700; font-size: 15px; color: #1f2937; display: block; }
+.feat-ico svg { width: 52%; height: 52%; }
+.feat-name { font-weight: 700; font-size: 14px; color: #1f2937; display: block; }
 /* 八色轮换：白字渐变徽章，一眼区分不同功能 */
 .feat-c0 { background: linear-gradient(135deg, #3b82f6, #2563eb); }
 .feat-c1 { background: linear-gradient(135deg, #10b981, #059669); }
@@ -134,10 +134,8 @@ a.feat-item:hover::after { opacity: 1; }
 .feat-c6 { background: linear-gradient(135deg, #6366f1, #4f46e5); }
 .feat-c7 { background: linear-gradient(135deg, #f59e0b, #d97706); }
 @media (max-width: 640px) {
-  .feat-grid { gap: 8px; }
-  .feat-item { gap: 9px; padding: 10px 4px; border-radius: 12px; }
-  .feat-ico { width: 48px; height: 48px; border-radius: 14px; box-shadow: 0 4px 10px rgba(15,23,42,.10); }
-  .feat-ico svg { width: 25px; height: 25px; }
+  .feat-grid { gap: 7px; }
+  .feat-item { gap: 6px; padding: 6px 2px; border-radius: 12px; }
   .feat-name { font-size: 12px; }
   .feat-item::after { display: none; }
 }
