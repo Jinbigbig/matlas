@@ -974,6 +974,90 @@ html { scroll-behavior: smooth; }
   border-radius: 14px; padding: 4px 10px; }
 .pv-chip b { color: #6b7280; font-weight: 600; margin-right: 4px; }
 .pv-chip i { font-style: normal; color: #9ca3af; }
+/* ---------- AI 报告页（preview/YYYY-MM-DD.html）---------- */
+.rp-h2 { font-size: 16px; font-weight: 800; color: #111; margin: 24px 0 12px;
+  padding-left: 10px; border-left: 3px solid var(--accent); line-height: 1.3; }
+.rp-h3 { font-size: 14px; font-weight: 700; color: #111; margin: 16px 0 8px; }
+.rp-h3 i { font-style: normal; font-weight: 400; font-size: 11.5px; color: #9ca3af; margin-left: 6px; }
+.rp-sub { font-size: 12px; color: #6b7280; margin: -4px 0 8px; }
+.rp-tblwrap { margin-bottom: 8px; }
+.rp-tbl { table-layout: auto; }
+.rp-tbl td, .rp-tbl th { font-size: 12px; white-space: nowrap; }
+.rp-duo td:first-child { text-align: left; color: #6b7280; }
+.rp-tbl tr.rp-hl td { background: #fef2f2; font-weight: 700; }
+.rp-line { font-size: 12.5px; color: #374151; line-height: 1.7; margin: 6px 0 0; }
+.rp-lb { font-weight: 600; color: #374151; }.rp-vs { color: #111; text-decoration: none; }
+.rp-vs b { font-weight: 700; }
+.rp-vs i { font-style: normal; color: #94a3b8; font-size: 11px; margin: 0 5px; }
+.rp-vs:hover b { color: var(--accent); }
+/* 一、总览 */
+.rp-tbl .pv-lg2 { display: block; font-size: 10.5px; color: #9ca3af; font-weight: 400; }
+/* 二、市场信心指数 */
+.rp-cfs { display: flex; flex-direction: column; gap: 8px; }
+.rp-cf { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  padding: 10px 14px; }
+.rp-cf-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.rp-cf-h em { font-style: normal; font-size: 11.5px; font-weight: 700; color: #dc2626; }
+.rp-cf-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.rp-k { font-size: 11.5px; color: #6b7280; width: 30px; flex: none; }
+.rp-v { font-size: 11.5px; color: #374151; margin-left: auto; white-space: nowrap; }
+.rp-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden;
+  background: #f1f5f9; flex: 1 1 auto; min-width: 120px; }
+.rp-bar i { display: block; height: 100%; }
+.rp-b-h { background: #dc2626; }
+.rp-b-d { background: #d97706; }
+.rp-b-a { background: #2563eb; }
+.rp-legend { display: flex; gap: 14px; font-size: 11.5px; color: #6b7280; margin-bottom: 8px; }
+.rp-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; }
+.rp-cf-note { font-size: 12px; color: #374151; margin-top: 6px; }
+/* 三、逐场深度 */
+.rp-m { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  padding: 12px 14px; margin-bottom: 10px; }
+.rp-m-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 12px; color: #6b7280; }
+.rp-m-h em { font-style: normal; font-weight: 700; color: #dc2626; }
+.rp-m-tm { font-family: 'SFMono-Regular', Consolas, monospace; color: #ef4444; font-weight: 700; }
+.rp-more { margin-left: auto; font-size: 12px; color: var(--accent); text-decoration: none; }
+.rp-m-vs { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0 6px; }
+.rp-m-vs .rp-vs b { font-size: 15px; }
+.rp-quad { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.rp-kvs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.rp-kv { font-size: 11.5px; color: #374151; background: #f8f9fc; border: 1px solid #eef0f4;
+  border-radius: 14px; padding: 3px 9px; }
+.rp-kv i { font-style: normal; color: #9ca3af; margin-right: 4px; }
+.rp-fold { border-top: 1px dashed #eef0f4; margin-top: 8px; }
+.rp-fold summary { cursor: pointer; font-size: 12px; color: var(--accent);
+  padding: 8px 0 2px; list-style: none; }
+.rp-fold summary::-webkit-details-marker { display: none; }
+.rp-fold summary::before { content: "▸ "; }
+.rp-fold[open] summary::before { content: "▾ "; }
+.rp-fold summary i { font-style: normal; color: #9ca3af; font-size: 11px; }
+.rp-blks { padding: 6px 0 2px; }
+.rp-blk { margin-bottom: 12px; }
+.rp-blk h4 { font-size: 12.5px; font-weight: 700; color: #111; margin: 0 0 6px; }
+.rp-bh-hint { font-weight: 400; font-size: 11px; color: #9ca3af; margin-left: 6px; }
+.rp-seq { display: inline-flex; gap: 2px; }
+.rp-seq i { font-style: normal; font-size: 10px; width: 15px; height: 15px; line-height: 15px;
+  text-align: center; border-radius: 3px; }
+.rp-injs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+.rp-inj { background: #f8fafc; border-radius: 8px; padding: 8px 10px; }
+.rp-inj b { font-size: 12px; color: #111; }
+.rp-inj-r { font-size: 12px; color: #374151; line-height: 1.7; margin-top: 3px; }
+.rp-inj-k { font-size: 11px; color: #9ca3af; margin-right: 5px; }
+.rp-intel-item { padding: 6px 0; border-bottom: 1px dashed #eef0f4; }
+.rp-intel-item:last-child { border-bottom: none; }
+.rp-intel-t { font-size: 12.5px; font-weight: 600; color: #111; line-height: 1.6; }
+.rp-intel-t a { color: #111; text-decoration: none; }
+.rp-intel-t a:hover { color: var(--accent); }
+.rp-intel-s { font-size: 11px; color: #9ca3af; font-weight: 400; }
+.rp-intel-p { font-size: 12px; color: #6b7280; line-height: 1.7; margin-top: 2px; }
+/* 五、联赛形势 */
+.rp-lg { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  padding: 12px 14px; margin-bottom: 10px; }
+.rp-sits { list-style: none; margin: 4px 0 0; padding: 0; }
+.rp-sits li { font-size: 12.5px; color: #374151; line-height: 1.9; }
+.rp-sits li em { font-style: normal; font-weight: 700; color: #dc2626; margin-right: 6px; }
+.rp-sit { color: #6b7280; margin-left: 8px; }
 .bk-combos { background: #fafbfc; border: 1px solid #eef0f4; border-radius: 10px;
   padding: 10px 12px; font-size: 12px; color: #374151; max-height: 300px; overflow-y: auto; }
 .bk-combos b { display: block; margin-bottom: 6px; color: #111; }
