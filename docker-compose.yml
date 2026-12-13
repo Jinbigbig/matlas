@@ -29,6 +29,7 @@ services:
     environment:
       MATLAS_PG_DSN: postgresql://${PG_USER:-matlas}:${PG_PASSWORD:-matlas}@postgres:5432/${PG_DATABASE:-matlas}
       PYTHONIOENCODING: utf-8
+      TZ: Asia/Shanghai
     volumes:
       - ${MATLAS_ROOT:-.}:/app
     ports:
@@ -49,6 +50,7 @@ services:
       MATLAS_SYNC_AFTER_RUN: "1"
       MATLAS_SKIP_LOCK: "1"
       PYTHONIOENCODING: utf-8
+      TZ: Asia/Shanghai
     volumes:
       - ${MATLAS_ROOT:-.}:/app
     command: python cloud_collector.py
