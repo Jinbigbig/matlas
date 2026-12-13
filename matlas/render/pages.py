@@ -3487,17 +3487,17 @@ def render_features(cfg: Config) -> str:
     base = cfg.base_url.rstrip("/")
     items = [
         (L.ICON_SPORTS, "赛事前瞻", "每日 AI 报告列表，逐日归档可回溯", "preview/"),
-        (L.ICON_ARCHIVE, "历史归档", "逐日归档，历史结论可回溯比对", "days/"),
         (L.ICON_CALENDAR, "比赛列表", "按日浏览全部赛事，方向与比分旁边就是赛果", "matches.html"),
-        (L.ICON_SEARCH, "站内搜索", "按队名、联赛、编号检索历史赛事", "search.html"),
+        (L.ICON_ARCHIVE, "历史归档", "逐日归档，历史结论可回溯比对", "days/"),
         (L.ICON_ACTIVITY, "深度数据", "各联赛球队六维战力、赔率与让球走势", "depth/"),
         (L.ICON_TREND, "赔率数据", "竞彩赔率快照按日浏览，完赛对照高亮，附模型与市场分歧", "odds.html"),
         (L.ICON_FILTER, "指标筛选", "按主胜概率、场均进失、射门转换率、大球率筛赛事", "screen.html"),
+        (L.ICON_SEARCH, "站内搜索", "按队名、联赛、编号检索历史赛事", "search.html"),
         (L.ICON_RESONANCE, "趋势共振", "双方近五场走势对照：共振上行、共振下行、强弱分化", "trends.html"),
-        (L.ICON_TARGET, "小众精选", "非主流联赛中冷门判定概率偏高的场次", "niche.html"),
-        (L.ICON_CALC, "策略回测", "五类赛前信号的注单数、命中率与回报率", "strategy.html"),
         (L.ICON_SHIELD, "Elo 评级", "全量赛果迭代的球队实力评级与未来赛程难度", "elo.html"),
         (L.ICON_TROPHY, "联赛横比", "各联赛进球、胜负分布、大球与攻防节奏横比", "leagues/"),
+        (L.ICON_TARGET, "小众精选", "非主流联赛中冷门判定概率偏高的场次", "niche.html"),
+        (L.ICON_CALC, "策略回测", "五类赛前信号的注单数、命中率与回报率", "strategy.html"),
         (L.ICON_WALLET, "投注助手", "投注记录本地留存，赛果自动结算与盈亏统计", "bets.html"),
         (L.ICON_DOC, "赛事文章", "逐场赛前前瞻与赛后复盘，可独立索引", "review/"),
     ]
