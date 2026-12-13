@@ -532,8 +532,28 @@ def _news_intel_panel(m: Match) -> str:
         grams = {b[i:i + n] for i in range(max(0, len(b) - n + 1))}
         return any(a[i:i + n] in grams for i in range(max(0, len(a) - n + 1)))
 
+    def _core(s: str) -> str:
+        """摘要正文去掉固定套话：开头「30秒看懂」、结尾「看球直达…」。"""
+        s = re.sub(r"[\s，。：:、·；;！!?？\-—「」『』（）()\"'“”]", "", str(s or ""))
+        s = re.sub(r"^30秒看懂", "", s)
+        return s.split("看球直达")[0]
+
+    def _grams(s: str, n: int = 6) -> set:
+        """内容级去重用的 n-gram 集（基于去套话后的正文）。"""
+        s = _core(s)
+        return {s[i:i + n] for i in range(max(0, len(s) - n + 1))}
+
+    # 懂球帝摘要稿常与红彩资讯流讲同一件事，标题措辞却完全不同（8 字都撞不上）。
+    # 跨源比对取宽：红彩标题+正文开头与情报稿标题+摘要任取连续 6 字相同即视为重复；
+    # 摘要稿之间取严（8 字）且去模板，避免同一件事换个说法反复出现。
+    red_grams: set = set()
+    for n_ in red:
+        red_grams |= _grams(n_.get("title"))
+        red_grams |= _grams((n_.get("content") or "")[:400])
+
     red_titles = [str(n.get("title") or "") for n in red]
     seen_titles = list(red_titles)
+    seen_grams: set = set()
     kept = 0
     for a in arts:
         if kept >= 4:
@@ -541,8 +561,14 @@ def _news_intel_panel(m: Match) -> str:
         title = str(a.get("title") or "")
         if any(near_dup(title, t) for t in seen_titles):
             continue
+        if (_grams(title) | _grams(a.get("text"))) & red_grams:
+            continue
+        ag8 = _grams(title, 8) | _grams(a.get("text"), 8)
+        if ag8 & seen_grams:
+            continue
         kept += 1
         seen_titles.append(title)
+        seen_grams |= ag8
         url = str(a.get("url") or "")
         src = str(a.get("source") or "直播吧")
         text = str(a.get("text") or "")
