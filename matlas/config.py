@@ -83,7 +83,7 @@ def write_text_safe(p: Path, content: str) -> None:
     （含安全删除钩子拦截）就原样重试写入，不把异常升级成构建中断。
     """
     try:
-        p.write_text(content, encoding="utf-8")
+        p.write_text(content, encoding="utf-8", newline="\n")
         return
     except PermissionError:
         pass
@@ -91,4 +91,4 @@ def write_text_safe(p: Path, content: str) -> None:
         p.unlink()
     except Exception:
         pass
-    p.write_text(content, encoding="utf-8")
+    p.write_text(content, encoding="utf-8", newline="\n")

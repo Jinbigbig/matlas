@@ -169,15 +169,24 @@ def once(only: str | None = None) -> None:
     _flush_sync()
 
 
+def _bash() -> str:
+    """Windows 上 python 里的 "bash" 可能是 WSL，优先用 Git 自带 bash。"""
+    import shutil
+    for c in (r"C://Program Files//Git//bin//bash.exe", r"C://Program Files (x86)//Git//bin//bash.exe"):
+        if os.path.exists(c):
+            return c
+    return shutil.which("bash") or "bash"
+
+
 def run_version() -> None:
     """数据版本任务：引擎 → 导入 → 构建发布。只在有数据变化时被调用。"""
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     steps = [
         ("引擎", [str(PY), "-m", "matlas.engine.run"]),
-        ("导入", [str(PY), "import_jinbet.py"]),
+        ("导入", [str(PY), "import_data.py"]),
     ]
     if os.environ.get("MATLAS_PUBLISH", "1") not in ("0", "false", "no"):
-        steps.append(("发布", ["bash", "publish.sh"]))
+        steps.append(("发布", [_bash(), "publish.sh"]))
     for label, cmd in steps:
         t0 = time.time()
         try:

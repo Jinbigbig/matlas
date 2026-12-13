@@ -4,7 +4,7 @@
 """球小策队徽库全量镜像 → assets/logo/teams/
 
 一次性任务：按编号区间扫描源站 wp-content/logo/teams/<id>.png，
-存在的全部离线到本地。此后 import_jinbet.sync_team_crests() 的
+存在的全部离线到本地。此后 import_data.sync_team_crests() 的
 按需增量只会在极少数新编号出现时触发（本地没有才抓）。
 
   · 只新建不覆盖，可随时中断重跑（续扫）。

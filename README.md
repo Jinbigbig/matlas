@@ -2,18 +2,20 @@
 
 **Matlas（Match Atlas · 赛图）** —— 足球赛事量化图谱，纯静态发布层。
 
-源码与 jinbet **完全分离**：
+采集、计算、发布都在本仓库完成：
 
 ```
-jinbet  →  负责「算」：V3.4 引擎、Platt 校准、Brier_opt / Kalman
-Matlas  →  负责「发」：per-match 落地页、留档核验、llms.txt / sitemap / Schema.org
-           ↑ 两者唯一的耦合是数据契约（models.py），不互相 import
+data/（自采 JSON）
+  ↓  matlas/engine    V3.4 引擎、Platt 校准、Brier_opt / Kalman → data/pred/
+  ↓  import_data      预测 / 赛果 / 积分 / 盘口 → data/days/
+  ↓  build             per-match 落地页、留档核验、llms.txt / sitemap / Schema.org
 ```
 
 ## 快速开始
 
 ```bash
-python import_jinbet.py         # 从 jinbet 导入预测/赛果/积分/盘口 → data/days/
+python -m matlas.engine.run     # 引擎：装配输入 → 计算 → data/pred/{date}.json
+python import_data.py           # 预测/赛果/积分/盘口 → data/days/
 python -m matlas.fetch_squads   # 抓球员评分 → data/squads/
 python -m matlas.enrich_squads  # 把评分注入近 3 天比赛的 squad 字段
 python build.py                 # 构建 data/days 下全部交易日 → _site/
@@ -65,14 +67,15 @@ git worktree add .publish gh-pages   # 建产物工作树
 
 ## 数据来源
 
-数据经 `import_jinbet.py` 从 jinbet 项目导入（可重复执行，幂等）：
+`import_data.py` 读取站内数据（可重复执行，幂等）：
 
 | 源 | 内容 |
 | --- | --- |
-| `predictions/{date}/pred_snapshot.json` | 预测快照：方向/比分/进球/半全场、λ、冷门、让球结论 |
-| `results_history/{date}.json`（缺失时回退 `results_data.json`） | 赛果回填：半场/全场比分与各维命中 |
-| `qq_standings.json` + `fox_standings.json` + `uefa_standings.json` | 积分榜：五联赛 + 欧罗巴/解放者杯/欧协联 |
-| `scripts/matches_data.json` | 当日网易赛前近况（gf/ga 序列）与盘口 |
+| `data/pred/{date}.json` | 预测快照：方向/比分/进球/半全场、λ、冷门、让球、大比分 |
+| `data/results_data.json` | 赛果：半场/全场比分，兼算近期战绩与历史交锋 |
+| `data/odds_data.json` + `data/odds_full.json` | 竞彩全玩法赔率（存档 + 当日实时） |
+| `data/standings/{qq,fox,uefa}.json` + `sporttery_standings.json` | 积分榜四源 |
+| `data/{injuries,lineups,hkjc,injuries_extra,intel,hongcai,weather,referee,fixtures}.json` | 赛前环境与赛程 |
 
 队徽库离线自球小策公开队徽库（`assets/logo/teams/`，按编号引用），映射表见 `matlas/logos.py`。
 
@@ -108,9 +111,11 @@ git worktree add .publish gh-pages   # 建产物工作树
 matlas/
 ├── SLOTS.md          槽位登记表（由 matlas/slots.py 生成）
 ├── build.py          构建入口
-├── import_jinbet.py  jinbet 数据导入（预测/赛果/积分/盘口）
+├── import_data.py    站内数据导入（预测/赛果/积分/盘口）
 ├── publish.sh        发布脚本（strict 构建 → .publish → 推送 gh-pages）
 ├── matlas/
+│   ├── engine/       预测引擎：输入装配 / 计算内核 / 赛果归档 / 运行入口
+│   ├── clock.py      比赛时钟：按赛程算采集与出报节奏
 │   ├── models.py     数据契约 ← 唯一对外接口
 │   ├── rules.py      红线自检
 │   ├── logos.py      队名 → 队徽编号映射
@@ -121,5 +126,7 @@ matlas/
 │   └── render/       布局 / 组件 / 页面
 ├── assets/logo/      队徽与赛事徽章（离线快照）
 ├── data/days/        每日数据（git 留档）
+├── data/pred/        预测快照（git 留档）
+├── data/engine/      引擎标定物 + 赛果日归档
 └── _site/            构建产物（gitignored）
 ```

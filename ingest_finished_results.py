@@ -1,11 +1,11 @@
 """实时赛果录入：把体彩直播里「已结束」但赛果库缺的场次补进赛果库。
 
-背景：赛果库 results_data.json 由 jinbet 上午补录，当晚结束的比赛要等次日
+背景：赛果库 results_data.json 由日间采集补录，当晚结束的比赛要等次日
 才有赛果，导致 matlas 卡片的四维命中标签（方向/比分/进球/半全场）当晚不亮。
 直播接口 live_scores.json 已有全场/半场比分与状态，本脚本据此直接补录，
-再走 import_jinbet → build → publish，命中判定沿用既有口径，不改前端。
+再走 import_data → build → publish，命中判定沿用既有口径，不改前端。
 
-录入字段与 jinbet 赛果库一致：fullScore / halfScore / winFlag 等。
+录入字段与赛果库一致：fullScore / halfScore / winFlag 等。
 只补「直播已结束且赛果库尚无」的场次，幂等；不覆盖已有赛果。
 
 用法：
@@ -36,7 +36,7 @@ def _read(path: Path):
 
 
 def _win_flag(full: str) -> str:
-    """H/D/A：由全场比分推导，与 jinbet 赛果库 winFlag 同口径。"""
+    """H/D/A：由全场比分推导，与赛果库 winFlag 同口径。"""
     try:
         h, a = (int(x) for x in full.replace(":", "-").split("-")[:2])
     except (ValueError, TypeError):

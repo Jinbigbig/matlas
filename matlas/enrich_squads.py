@@ -1,6 +1,6 @@
 """把 `data/squads/` 里的球员评分注入每日比赛 JSON 的 `squad` 字段。
 
-为什么要单独一步、而不是塞进 `import_jinbet.py`：
+为什么要单独一步、而不是塞进 `import_data.py`：
 - import 是**有损**的（会按上游重写整份 day JSON），今天注入的字段明天就没了；
 - 评分源每天凌晨更新一次，与 import 的生命周期不同，分开跑更好控。
 

@@ -433,7 +433,7 @@ def _write_json(path, obj):
 def backfill(days=8):
     """回填最近 N 个交易日 days 存档里缺 weather 的场次（按比赛日取历史天气）。
 
-    写回 days 的 extras.weather；import_jinbet 的 _inherit_extras 会继承该字段，
+    写回 days 的 extras.weather；import_data 的 _inherit_extras 会继承该字段，
     后续重跑 import 不会清空。只补缺、不覆盖已有数据。
     """
     cache = load_geo()

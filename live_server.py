@@ -89,7 +89,7 @@ def _read(path: Path):
 
 
 def _name_match(a: str | None, b: str | None) -> bool:
-    """队名双向包含匹配（竞彩简称 ↔ 原始全/简称），与 import_jinbet 同口径。"""
+    """队名双向包含匹配（竞彩简称 ↔ 原始全/简称），与 import_data 同口径。"""
     return bool(a and b and len(a) >= 2 and len(b) >= 2 and (a in b or b in a))
 
 

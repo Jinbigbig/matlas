@@ -1,14 +1,19 @@
-"""宿主侧体彩源采集入口：盘口时序 + 赛程赛果 + 比分直播，写 matlas/data/。
+"""宿主侧采集与出报入口：盘口时序 + 赛程赛果 + 比分直播，写 matlas/data/。
 
 容器内访问体彩接口 webapi.sporttery.cn 一律 HTTP 567（出口 IP 被拒），
 故这几个脚本由宿主计划任务调度（走 127.0.0.1:65053 代理）。
 全玩法赔率仍由 scripts/fetch_odds_full.py 单独任务采集。
 
+采完顺带判一次「数据版本」：赔率/赛程/赛果变了且距上次出报超过冷却时间，
+就跑引擎 → 导入 → 构建发布（冷却默认 1 小时，MATLAS_VERSION_COOLDOWN 可改）。
+
 用法：python scripts/collect_lottery.py [--only ticks|fixtures|live]
+      python scripts/collect_lottery.py --version     # 只判版本并出报
 """
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -46,10 +51,81 @@ def run(key: str) -> bool:
         return False
 
 
+STATE = ROOT / "data" / ".version_state.json"
+COOLDOWN = int(os.environ.get("MATLAS_VERSION_COOLDOWN", "3600"))
+
+
+def _stamp() -> str:
+    parts = []
+    for name in ("odds_full.json", "fixtures.json", "results_data.json", "odds_ticks.json"):
+        f = ROOT / "data" / name
+        try:
+            parts.append(f"{name}:{int(f.stat().st_mtime)}")
+        except OSError:
+            parts.append(f"{name}:0")
+    return "|".join(parts)
+
+
+def _bash() -> str:
+    """Windows 上 python 里的 "bash" 可能是 WSL，优先用 Git 自带 bash。"""
+    import shutil
+    for c in (r"C://Program Files//Git//bin//bash.exe", r"C://Program Files (x86)//Git//bin//bash.exe"):
+        if os.path.exists(c):
+            return c
+    return shutil.which("bash") or "bash"
+
+
+def version_due() -> bool:
+    import json
+    import time
+    try:
+        sys.path.insert(0, str(ROOT))
+        from matlas.clock import phase
+        if not phase()["active"]:
+            return False
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        st = json.loads(STATE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        st = {}
+    return _stamp() != st.get("stamp") and time.time() - float(st.get("at") or 0) >= COOLDOWN
+
+
+def run_version() -> bool:
+    import json
+    import time
+    steps = [
+        ("引擎", [str(PY), "-m", "matlas.engine.run"]),
+        ("导入", [str(PY), "import_data.py"]),
+        ("发布", [_bash(), "publish.sh"]),
+    ]
+    for label, cmd in steps:
+        t0 = time.time()
+        try:
+            p = subprocess.run(cmd, cwd=str(ROOT), timeout=1800,
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        except subprocess.TimeoutExpired:
+            print(f"[version] {label}: 超时")
+            return False
+        out = (p.stdout or b"").decode("utf-8", errors="replace").strip()
+        tail = (out.splitlines() or [""])[-1]
+        if p.returncode != 0:
+            print(f"[version] {label} 失败（exit={p.returncode}）: {out[-200:]}")
+            return False
+        print(f"[version] {label} 完成（{time.time() - t0:.0f}s）: {tail[:100]}")
+    STATE.write_text(json.dumps({"stamp": _stamp(), "at": time.time()}, ensure_ascii=False),
+                     encoding="utf-8")
+    return True
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="matlas 宿主体彩源采集")
     ap.add_argument("--only", choices=list(TASKS) + ["all"], default="all")
+    ap.add_argument("--version", action="store_true", help="只判数据版本并出报")
     args = ap.parse_args()
+    if args.version:
+        return 0 if (version_due() and run_version()) else 1
     keys = list(TASKS) if args.only == "all" else [args.only]
     ok = 0
     for k in keys:
@@ -62,6 +138,8 @@ def main() -> int:
             cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         )
         print("[lottery] 上下文: " + (run_ctx.stdout or b"").decode("utf-8", errors="replace").strip()[-120:])
+    if args.only == "all" and version_due():
+        run_version()
     return 0 if ok else 1
 
 

@@ -74,7 +74,7 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     ranking = P.compute_ranking(ordered)
     team_ranking = P.compute_team_ranking(ordered)
     dates_desc = [d.date for d in reversed(ordered)]  # 筛选面板时间行：最新在前
-    # 全量历史赛果（jinbet 3534 场，2025-12 起）：深度页的场次/进失球/近期状态用真实总量
+    # 全量历史赛果（站内 3534 场，2025-12 起）：深度页的场次/进失球/近期状态用真实总量
     hist: list = []
     _hp = cfg.data_dir / "history.json"
     if _hp.exists():

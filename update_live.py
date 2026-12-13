@@ -47,7 +47,7 @@ def collect(only: str) -> bool:
 def rebuild_and_publish() -> bool:
     """有新增赛果时：import 回填命中 → 构建 → 发布两站页面（快照最后单独写）。"""
     for label, cmd in (
-        ("import", [str(PY), str(ROOT / "import_jinbet.py")]),
+        ("import", [str(PY), str(ROOT / "import_data.py")]),
         ("build", [str(PY), str(ROOT / "build.py"), "--strict"]),
     ):
         t0 = time.time()

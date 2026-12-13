@@ -60,7 +60,7 @@ def _pct(raw: float, pool: list[float], *, lower_better: bool = False) -> float:
 def compute(days: list[Day], history: list[dict] | None = None) -> int:
     """按时间序遍历全部场次，为每场计算 metrics_home/away 与 momentum。返回出图场次数。
 
-    history：jinbet 全量赛果库（import 写出 data/history.json），补充
+    history：站内全量赛果库（import 写出 data/history.json），补充
     站内收录期之外的先例样本；与站内场次按 (日期, 主, 客) 去重。
     """
     hist: dict[str, list] = defaultdict(list)   # 队名 -> [(日期, 联赛, 进球, 失球, 去水胜率)]
@@ -230,7 +230,7 @@ def _same_team(a: str | None, b: str | None) -> bool:
 def team_board(days: list[Day], history: list[dict] | None = None) -> dict[str, dict]:
     """按球队聚合：最新六维 + 全量真实战绩 + 站内赔率/让球走势。
 
-    history：jinbet 全量赛果库（data/history.json）。场次、进失球、近期状态按
+    history：站内全量赛果库（data/history.json）。场次、进失球、近期状态按
     「站内 + 历史」全量统计——这些都是已完赛的真实结果，不该只算站内收录的那几周。
     六维取该队最后一次站内出场的战力（compute 已把 history 并入滚动窗口）；
     赔率与让球只有站内场次有，走势仍按站内。

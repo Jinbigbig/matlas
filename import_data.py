@@ -17,7 +17,7 @@
                direction_hit / score_hit 由此计算
   其余（六维雷达 / 动量 / 近况 / 伤停）快照没有，一律不造假留空。
 
-用法：python import_jinbet.py [--dry-run]
+用法：python import_data.py [--dry-run]
 """
 from __future__ import annotations
 
