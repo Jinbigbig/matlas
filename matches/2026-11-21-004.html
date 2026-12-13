@@ -6,12 +6,12 @@
 <title>布里斯班 vs 悉尼FC · 澳超 - Matlas</title>
 <meta name="description" content="2026-11-21 澳超 周六004 布里斯班 对阵 悉尼FC 的赛前量化数据与结论">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/matches/2026-11-21-004.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797173875">
+<link rel="stylesheet" href="../assets/style.css?v=1797174683">
 <meta property="og:type" content="article">
 <meta property="og:title" content="布里斯班 vs 悉尼FC · 澳超 - Matlas">
 <meta property="og:description" content="2026-11-21 澳超 周六004 布里斯班 对阵 悉尼FC 的赛前量化数据与结论">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-11-21-004.html","url":"https://jinbigbig.github.io/matlas/matches/2026-11-21-004.html","headline":"布里斯班 vs 悉尼FC · 澳超","description":"2026-11-21 澳超 周六004 布里斯班 对阵 悉尼FC 的赛前量化数据与结论","datePublished":"2026-12-13T22:57:56","dateModified":"2026-12-13T22:57:56","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-11-21-004.html","url":"https://jinbigbig.github.io/matlas/matches/2026-11-21-004.html","headline":"布里斯班 vs 悉尼FC · 澳超","description":"2026-11-21 澳超 周六004 布里斯班 对阵 悉尼FC 的赛前量化数据与结论","datePublished":"2026-12-13T23:11:23","dateModified":"2026-12-13T23:11:23","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"布里斯班 vs 悉尼FC","startDate":"","location":{"@type":"Place","name":"—"},"competition":"澳超","homeTeam":{"@type":"SportsTeam","name":"布里斯班"},"awayTeam":{"@type":"SportsTeam","name":"悉尼FC"}}</script>
 </head>
 <body>
@@ -290,6 +290,98 @@ document.addEventListener("click", function (e) {
     svg.classList.toggle("hide-" + s.getAttribute("data-series"), off);
   });
 });
+// ===== 本地个人数据：收藏比赛 / 关注队高亮 / 浏览历史 =====
+var STAR_KEY = "matlas_star_v1";
+function starGet() {
+  try { return JSON.parse(localStorage.getItem(STAR_KEY) || "[]") || []; } catch (e) { return []; }
+}
+function starSet(a) {
+  try { localStorage.setItem(STAR_KEY, JSON.stringify(a.slice(0, 120))); } catch (e) {}
+}
+window.starGet = starGet;
+window.starSet = starSet;
+function starHas(mid) {
+  return starGet().some(function (x) { return x.id === mid; });
+}
+// 比赛卡片注入 ★（放在右上状态区最前，不遮挡徽章与置信度）
+function injectStars() {
+  document.querySelectorAll(".match-card[data-live-match]").forEach(function (card) {
+    if (card._star) return;
+    var st = card.querySelector(".mc-status");
+    if (!st) return;
+    var mid = card.getAttribute("data-live-match");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mc-star" + (starHas(mid) ? " on" : "");
+    btn.textContent = "★";
+    btn.setAttribute("aria-label", "收藏比赛");
+    btn.title = "收藏比赛（在「我的」页跟踪比分与赛果）";
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var list = starGet();
+      if (starHas(mid)) {
+        list = list.filter(function (x) { return x.id !== mid; });
+        btn.classList.remove("on");
+      } else {
+        var home = "", away = "";
+        var ts = card.querySelectorAll(".mc-team span");
+        if (ts[0]) home = ts[0].textContent.trim();
+        if (ts[1]) away = ts[1].textContent.trim();
+        var lg = card.querySelector(".mc-meta .league");
+        var nm = card.querySelector(".mc-meta .num");
+        var tm = card.querySelector(".mc-meta .time");
+        list.push({
+          id: mid,
+          home: home, away: away,
+          comp: lg ? lg.textContent.trim() : "",
+          code: nm ? nm.textContent.trim() : "",
+          time: tm ? tm.textContent.trim() : "",
+          ts: Date.now()
+        });
+        btn.classList.add("on");
+      }
+      starSet(list);
+      window.dispatchEvent(new Event("matlas-star"));
+    });
+    st.insertBefore(btn, st.firstChild);
+    card._star = btn;
+  });
+  markFollow();
+}
+function markFollow() {
+  var f;
+  try { f = JSON.parse(localStorage.getItem("matlas_follow_v1") || "{}") || {}; } catch (e) { f = {}; }
+  var teams = f.teams || [];
+  document.querySelectorAll(".match-card:not(.me-done)").forEach(function (card) {
+    card.classList.add("me-done");
+    if (!teams.length) return;
+    var ts = card.querySelectorAll(".mc-team span");
+    if (ts.length < 2) return;
+    var hn = ts[0].textContent.trim(), an = ts[1].textContent.trim();
+    if (teams.indexOf(hn) >= 0 || teams.indexOf(an) >= 0) card.classList.add("me-hit");
+  });
+}
+window.markFollow = markFollow;
+injectStars();
+window.addEventListener("storage", injectStars);
+// 浏览历史：单场页自动记录（仅存本机）
+try {
+  if (location.pathname.indexOf("/matches/") >= 0) {
+    var hs = [];
+    try { hs = JSON.parse(localStorage.getItem("matlas_hist_v1") || "[]") || []; } catch (e) { hs = []; }
+    var _mcard = document.querySelector("[data-live-match]");
+    var _mid = _mcard ? _mcard.getAttribute("data-live-match") : "";
+    var _fn = location.pathname.split("/").pop() || (_mid ? _mid + ".html" : "");
+    if (_mid && _fn) {
+      hs = hs.filter(function (x) { return x.id !== _mid; });
+      hs.unshift({
+        id: _mid, t: (document.title.split("|")[0] || "").trim(), fn: _fn, ts: Date.now()
+      });
+      localStorage.setItem("matlas_hist_v1", JSON.stringify(hs.slice(0, 60)));
+    }
+  }
+} catch (e) {}
 </script>
 <script>
 
@@ -375,6 +467,8 @@ window.LIVE_MODE = "remote";
       return null;
     });
   }
+  // 暴露给「我的」页等模块复用同一套多源择新取数
+  window.liveGet = fetchLive;
   // 轮询节拍：首次延迟 1.5s 让首屏资源先加载；正常 60s 一次，连续失败 3 次后降到 5 分钟。
   function loop(fn) {
     function tick() {

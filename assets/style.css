@@ -348,6 +348,42 @@ details.rev-day .review-grid { padding-top: 10px; }
 .me-mmeta b { color: var(--accent); margin-right: 8px; font-weight: 600; }
 .me-empty { padding: 30px; text-align: center; color: var(--muted); background: var(--bg2);
   border: 1px dashed var(--rule); border-radius: 10px; font-size: 0.86rem; }
+/* ---------- 我的：摘要卡 / 收藏比赛 / 浏览历史 ---------- */
+.me-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+.me-sum-c { display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: var(--bg2); border: 1px solid var(--rule); border-radius: 10px;
+  padding: 12px 4px; text-decoration: none; }
+.me-sum-c b { font-size: 1.3rem; font-weight: 800; color: var(--accent);
+  font-variant-numeric: tabular-nums; }
+.me-sum-c span { font-size: 12px; color: #6b7280; }
+a.me-sum-c:hover { border-color: #93c5fd; text-decoration: none; }
+@media (max-width: 640px) { .me-sum { gap: 7px; } .me-sum-c { padding: 10px 2px; } }
+.me-h2-row { display: flex; align-items: baseline; justify-content: space-between; }
+.me-clear { border: none; background: none; color: #9ca3af; font-size: 12px;
+  cursor: pointer; padding: 2px 4px; }
+.me-clear:hover { color: #dc2626; }
+.me-star-row, .me-hist-row { display: flex; align-items: center; gap: 10px;
+  background: var(--bg2); border: 1px solid var(--rule); border-radius: 10px;
+  padding: 10px 12px; margin: 0 0 8px; text-decoration: none; color: inherit;
+  font-size: 0.88rem; }
+a.me-star-row:hover, a.me-hist-row:hover { border-color: #93c5fd;
+  text-decoration: none; box-shadow: 0 2px 10px rgba(37, 99, 235, 0.07); }
+.me-sr-code { flex: none; width: 118px; font-size: 12px; color: #6b7280;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.me-sr-pair { flex: 1; min-width: 0; font-weight: 600; color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.me-sr-pair em { font-style: normal; color: var(--muted); font-weight: 400; padding: 0 3px; }
+.me-sr-state { flex: none; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; color: #6b7280; white-space: nowrap; }
+.me-sr-state .sc { font-size: 16px; font-weight: 800; color: var(--ink);
+  font-variant-numeric: tabular-nums; }
+.me-sr-state .stl { font-size: 12px; }
+.me-sr-state .stl.live { color: #dc2626; font-weight: 700; }
+.me-sr-x { flex: none; border: none; background: none; cursor: pointer;
+  font-size: 16px; color: #f59e0b; padding: 2px; font-style: normal; line-height: 1; }
+.me-sr-x:hover { color: #dc2626; }
+.me-sr-day { margin: 14px 0 6px; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.me-hist-row .me-sr-code { width: 84px; }
 
 /* ---------- 表格 ---------- */
 .tw { overflow-x: auto; margin: 0.75rem 0; border-radius: 8px; border: 1px solid var(--rule); }
@@ -507,6 +543,14 @@ svg.trend rect.tr-dot.tr-on { stroke: #374151; stroke-width: 1.5; }
 .mc-meta .num { color: #4b5563; background: #f3f4f6; padding: 2px 6px; border-radius: 4px;
   font-size: 12px; font-weight: 600; }
 .mc-meta .time { font-weight: 700; color: #111; }
+/* 比赛卡片：收藏星标（插入右上状态区最前，不遮挡徽章） */
+.mc-star { flex: none; width: 24px; height: 24px; margin-right: 3px;
+  border: none; background: none; cursor: pointer; font-size: 17px;
+  line-height: 1; color: #d1d5db; padding: 0; }
+.mc-star.on { color: #f59e0b; }
+.mc-star:hover { transform: scale(1.15); }
+/* 关注队的比赛：金色左缘提示 */
+.match-card.me-hit { box-shadow: inset 3px 0 0 #f59e0b; }
 .mc-status { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
 .mc-live { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;
   color: #fff; background: #6b7280; white-space: nowrap; }
