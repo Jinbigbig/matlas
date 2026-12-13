@@ -40,6 +40,8 @@ def track_record(days: list[Day]) -> dict:
     roi_n = 0
     bets_hit = 0
     profit = 0.0
+    s_roi_n = 0
+    s_profit = 0.0
     conf: dict[str, list[int]] = {}
     league: dict[str, list] = {}
     day_map: dict[str, list] = {}
@@ -76,11 +78,34 @@ def track_record(days: list[Day]) -> dict:
                     price = float(odds[field])
                     roi_n += 1
                     if hit:
-                        payout = price - 1.0
+                        payout = (price - 1.0) * 2.0  # 单倍 2 元
                         bets_hit += 1
-                    profit += payout - 1.0
+                    profit += payout - 2.0  # 未中损失本金 2 元
                 except (ValueError, KeyError, TypeError):
                     pass
+
+            # 比分注：单倍 2 元，命中按比分赔率返还（36 种比分 + 胜/平/负其他）
+            spick = next((f for f in (m.forecasts or []) if f.kind == "score" and f.rank == 1), None)
+            s_odds = ((m.extras or {}).get("odds_full") or {}).get("score") or {}
+            if spick and s_odds:
+                s_key = str(r.full_score).replace(" ", "").replace("-", ":")
+                price_s = s_odds.get(s_key)
+                if not price_s:
+                    try:
+                        hg_s, ag_s = (int(x) for x in str(r.full_score).replace(" ", "").split("-")[:2])
+                        other = "胜其他" if hg_s > ag_s else ("平其他" if hg_s == ag_s else "负其他")
+                        price_s = s_odds.get(other)
+                    except ValueError:
+                        price_s = None
+                if price_s:
+                    try:
+                        s_roi_n += 1
+                        if r.score_hit:
+                            s_profit += (float(price_s) - 1.0) * 2.0
+                        else:
+                            s_profit -= 2.0
+                    except (ValueError, TypeError):
+                        pass
 
             cl = conf.setdefault(m.confidence or "none", [0, 0])
             cl[0] += 1
@@ -129,8 +154,11 @@ def track_record(days: list[Day]) -> dict:
         "total": total, "dir_hit": dir_hit, "dir_rate": _rate(dir_hit, total),
         "score_hit": score_hit, "score_rate": _rate(score_hit, total),
         "goals_hit": goals_hit, "goals_rate": _rate(goals_hit, total),
-        "roi_n": roi_n, "roi": round(profit / roi_n * 100, 1) if roi_n else None,
+        "roi_n": roi_n, "roi": round(profit / (roi_n * 2) * 100, 1) if roi_n else None,
         "profit": round(profit, 1), "bets_hit": bets_hit,
+        "score_roi_n": s_roi_n,
+        "score_roi": round(s_profit / (s_roi_n * 2) * 100, 1) if s_roi_n else None,
+        "score_profit": round(s_profit, 1),
         "confs": conf_rows, "leagues": league_rows, "daily": day_rows,
         "recent": recent[-200:][::-1],
     }

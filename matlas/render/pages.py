@@ -2769,11 +2769,10 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
     dim_cards = ""
     for name, zh in dims:
         h, n = _dim(name)
-        acc_txt = f'<span class="pct">{h / n * 100:.1f}%</span>' if n else "—"
+        acc_txt = f'<span class="pct flat">{h / n * 100:.1f}%</span>' if n else "—"
         dim_cards += (
-            f'<div class="dim-card"><div class="dim-name">{zh}</div>'
-            f'<div class="dim-acc">{acc_txt}</div>'
-            f'<div class="dim-n">命中 {h} / {n} 场</div></div>'
+            f'<div class="stat-card"><div class="stat-num">{acc_txt}</div>'
+            f'<div class="stat-lbl">{zh} · 命中 {h}/{n} 场</div></div>'
         )
 
     # ---- 近 10 个有结算样本的交易日走势（方向命中率）----
@@ -3045,31 +3044,31 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
         )
         + "</div>"
     )
-    roi_txt = "—"
-    if rec["roi"] is not None:
-        _n = rec["roi"]
-        _cls = "pct up" if _n > 0 else ("pct down" if _n < 0 else "pct")
-        _sign = "+" if _n > 0 else ""
-        roi_txt = f'<span class="{_cls}">{_sign}{_n:.1f}%</span>'
-    profit_txt = "—"
-    if rec["profit"] is not None:
-        _p = rec["profit"]
-        _cls = "pct up" if _p > 0 else ("pct down" if _p < 0 else "pct")
-        _sign = "+" if _p > 0 else ""
-        profit_txt = f'<span class="{_cls}">{_sign}{_p:.1f}</span>'
-    bet_rate = (rec["bets_hit"] / rec["roi_n"] * 100) if rec["roi_n"] else None
-    bet_rate_txt = f"{bet_rate:.1f}%" if bet_rate is not None else "—"
+    def _roi_card(val: float | None, lbl: str) -> str:
+        """统一按前两个块样式：涨跌着色的大数字 + 灰色小标签。"""
+        if val is None:
+            return ('<div class="stat-card"><div class="stat-num">—</div>'
+                    f'<div class="stat-lbl">{lbl}</div></div>')
+        _cls = "pct up" if val > 0 else ("pct down" if val < 0 else "pct flat")
+        _sign = "+" if val > 0 else ""
+        return (f'<div class="stat-card"><div class="stat-num"><span class="{_cls}">'
+                f'{_sign}{val:.1f}%</span></div>'
+                f'<div class="stat-lbl">{lbl}</div></div>')
+
+    def _money_card(val: float, lbl: str) -> str:
+        _cls = "pct up" if val > 0 else ("pct down" if val < 0 else "pct flat")
+        _sign = "+" if val > 0 else ""
+        return (f'<div class="stat-card"><div class="stat-num"><span class="{_cls}">'
+                f'{_sign}{val:.1f}</span></div>'
+                f'<div class="stat-lbl">{lbl}</div></div>')
+
     roi_box = (
         '<div class="stats-box"><h3>💰 固定注额回报</h3><div class="stats-grid">'
-        f'<div class="stat-card"><div class="stat-num">{roi_txt}</div>'
-        f'<div class="stat-lbl">回报率 · {rec["roi_n"]} 场</div></div>'
-        f'<div class="stat-card"><div class="stat-num">{profit_txt}</div>'
-        '<div class="stat-lbl">净盈亏 · 每场 1 注</div></div>'
-        f'<div class="stat-card"><div class="pct stat-num">{rec["roi_n"]}</div>'
-        '<div class="stat-lbl">结算注单 · 有赔率场次</div></div>'
-        f'<div class="stat-card"><div class="pct stat-num">{bet_rate_txt}</div>'
-        f'<div class="stat-lbl">注单命中 · {rec["bets_hit"]} 中</div></div>'
-        "</div></div>"
+        + _roi_card(rec["roi"], f'胜负回报率 · {rec["roi_n"]} 场')
+        + _money_card(rec["profit"], "胜负净盈亏 · 单倍 2 元")
+        + _roi_card(rec["score_roi"], f'比分回报率 · {rec["score_roi_n"]} 场')
+        + _money_card(rec["score_profit"], "比分净盈亏 · 单倍 2 元")
+        + "</div></div>"
     )
 
     body = (
