@@ -6,12 +6,12 @@
 <title>皇家社会 vs 莱万特 赛后复盘 2026-10-25 - Matlas</title>
 <meta name="description" content="西甲 皇家社会 vs 莱万特 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/review/2026-10-25-024.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797149909">
+<link rel="stylesheet" href="../assets/style.css?v=1797151006">
 <meta property="og:type" content="article">
 <meta property="og:title" content="皇家社会 vs 莱万特 赛后复盘 2026-10-25 - Matlas">
 <meta property="og:description" content="西甲 皇家社会 vs 莱万特 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-10-25-024.html","url":"https://jinbigbig.github.io/matlas/review/2026-10-25-024.html","headline":"皇家社会 vs 莱万特 赛后复盘 2026-10-25","description":"西甲 皇家社会 vs 莱万特 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-13T16:18:30","dateModified":"2026-12-13T16:18:30","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-10-25-024.html","url":"https://jinbigbig.github.io/matlas/review/2026-10-25-024.html","headline":"皇家社会 vs 莱万特 赛后复盘 2026-10-25","description":"西甲 皇家社会 vs 莱万特 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-13T16:36:47","dateModified":"2026-12-13T16:36:47","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"皇家社会 vs 莱万特","startDate":"","location":{"@type":"Place","name":"—"},"competition":"西甲","homeTeam":{"@type":"SportsTeam","name":"皇家社会"},"awayTeam":{"@type":"SportsTeam","name":"莱万特"}}</script>
 </head>
 <body>
@@ -125,6 +125,11 @@ aiSyncArrows();
 // ===== 实时数据：多源择新 =====
 window.LIVE_MODE = "remote";
 (function () {
+  // 隐藏 radio 换 tab 时浏览器会把焦点元素滚进视口（全局 smooth 更放大成"自动下滑"）。
+  // 双保险：① input 固定钉在视口左上角，聚焦永不触发滚动；② mousedown 阻止聚焦。
+  document.addEventListener("mousedown", function (e) {
+    if (e.target.closest && e.target.closest(".hc-tabs label, .fp-opt")) e.preventDefault();
+  }, true);
   if (window.LIVE_MODE === "off") return;
   var HOST = location.hostname;
   var LOCAL = HOST === "127.0.0.1" || HOST === "localhost";

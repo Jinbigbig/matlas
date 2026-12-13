@@ -6,12 +6,12 @@
 <title>曼谷港务 vs 北京国安 · 亚冠精英 - Matlas</title>
 <meta name="description" content="2026-11-03 亚冠精英 周二003 曼谷港务 对阵 北京国安 的赛前量化数据与结论">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/matches/2026-11-03-003.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797149909">
+<link rel="stylesheet" href="../assets/style.css?v=1797151006">
 <meta property="og:type" content="article">
 <meta property="og:title" content="曼谷港务 vs 北京国安 · 亚冠精英 - Matlas">
 <meta property="og:description" content="2026-11-03 亚冠精英 周二003 曼谷港务 对阵 北京国安 的赛前量化数据与结论">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-11-03-003.html","url":"https://jinbigbig.github.io/matlas/matches/2026-11-03-003.html","headline":"曼谷港务 vs 北京国安 · 亚冠精英","description":"2026-11-03 亚冠精英 周二003 曼谷港务 对阵 北京国安 的赛前量化数据与结论","datePublished":"2026-12-13T16:18:30","dateModified":"2026-12-13T16:18:30","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-11-03-003.html","url":"https://jinbigbig.github.io/matlas/matches/2026-11-03-003.html","headline":"曼谷港务 vs 北京国安 · 亚冠精英","description":"2026-11-03 亚冠精英 周二003 曼谷港务 对阵 北京国安 的赛前量化数据与结论","datePublished":"2026-12-13T16:36:47","dateModified":"2026-12-13T16:36:47","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"曼谷港务 vs 北京国安","startDate":"","location":{"@type":"Place","name":"—"},"competition":"亚冠精英","homeTeam":{"@type":"SportsTeam","name":"曼谷港务"},"awayTeam":{"@type":"SportsTeam","name":"北京国安"}}</script>
 </head>
 <body>
@@ -202,6 +202,11 @@ aiSyncArrows();
 // ===== 实时数据：多源择新 =====
 window.LIVE_MODE = "remote";
 (function () {
+  // 隐藏 radio 换 tab 时浏览器会把焦点元素滚进视口（全局 smooth 更放大成"自动下滑"）。
+  // 双保险：① input 固定钉在视口左上角，聚焦永不触发滚动；② mousedown 阻止聚焦。
+  document.addEventListener("mousedown", function (e) {
+    if (e.target.closest && e.target.closest(".hc-tabs label, .fp-opt")) e.preventDefault();
+  }, true);
   if (window.LIVE_MODE === "off") return;
   var HOST = location.hostname;
   var LOCAL = HOST === "127.0.0.1" || HOST === "localhost";
