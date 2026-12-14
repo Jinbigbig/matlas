@@ -6,7 +6,7 @@
 <title>2026-12-10 AI 报告 - Matlas</title>
 <meta name="description" content="2026-12-10 竞彩赛事 AI 报告：10 场方向、比分、总进球与半全场首选，含市场分歧、让球偏差、冷门风险与串关组合">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/preview/2026-12-10.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797229398">
+<link rel="stylesheet" href="../assets/style.css?v=1797233289">
 <meta property="og:type" content="article">
 <meta property="og:title" content="2026-12-10 AI 报告 - Matlas">
 <meta property="og:description" content="2026-12-10 竞彩赛事 AI 报告：10 场方向、比分、总进球与半全场首选，含市场分歧、让球偏差、冷门风险与串关组合">
@@ -181,7 +181,7 @@ document.addEventListener("mousemove", function (e) {
   });
   var p = st.pts[i];
   var rows = ["<b>" + p.label + "</b>"];
-  [["home", "主胜", "#10b981"], ["draw", "平", "#f59e0b"], ["away", "客胜", "#dc2626"], ["hcp", "让球", "#9ca3af"]].forEach(function (it) {
+  [["home", "主胜", "#00985f"], ["draw", "平", "#f59e0b"], ["away", "客胜", "#dc2626"], ["hcp", "让球", "#9ca3af"]].forEach(function (it) {
     var v = p[it[0]];
     if (v === null || v === undefined) return;
     var txt = it[0] === "hcp" ? (v > 0 ? "+" + v : String(v)) : v.toFixed(2);

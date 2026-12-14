@@ -6,7 +6,7 @@
 <title>赔率 - Matlas</title>
 <meta name="description" content="竞彩全玩法赔率快照、模型与市场分歧：胜平负、让球、比分、总进球、半全场，完赛对照高亮">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/odds.html">
-<link rel="stylesheet" href="assets/style.css?v=1797229398">
+<link rel="stylesheet" href="assets/style.css?v=1797233289">
 <meta property="og:type" content="article">
 <meta property="og:title" content="赔率 - Matlas">
 <meta property="og:description" content="竞彩全玩法赔率快照、模型与市场分歧：胜平负、让球、比分、总进球、半全场，完赛对照高亮">
@@ -300,7 +300,7 @@ document.addEventListener("mousemove", function (e) {
   });
   var p = st.pts[i];
   var rows = ["<b>" + p.label + "</b>"];
-  [["home", "主胜", "#10b981"], ["draw", "平", "#f59e0b"], ["away", "客胜", "#dc2626"], ["hcp", "让球", "#9ca3af"]].forEach(function (it) {
+  [["home", "主胜", "#00985f"], ["draw", "平", "#f59e0b"], ["away", "客胜", "#dc2626"], ["hcp", "让球", "#9ca3af"]].forEach(function (it) {
     var v = p[it[0]];
     if (v === null || v === undefined) return;
     var txt = it[0] === "hcp" ? (v > 0 ? "+" + v : String(v)) : v.toFixed(2);
