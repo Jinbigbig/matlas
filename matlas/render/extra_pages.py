@@ -10,6 +10,7 @@ import html
 from typing import Any
 
 from .. import analytics as A
+from .. import logos
 from ..config import Config
 from . import layout as L
 
@@ -416,37 +417,27 @@ def render_league_index(cfg: Config, rows: list[A.LeagueRow],
         alt = (alias or {}).get(name, "")
         return alt if alt in standings else ""
 
-    body_rows = []
+    # FotMob 风格「所有联赛」：白色圆角卡 + 联赛网格（徽章 + 名称 + 场次 + 场均进球），
+    # 点卡片进联赛专题页；卡片下沿小字给出大球率便于横比。
+    cards = []
     for r in rows:
-        link = f'<a href="{_e(r.name)}.html">{_e(r.name)}</a>'
-        bg = board_of(r.name)
-        jump = (f'<a href="../standings/{_e(bg)}.html">积分榜</a>' if bg else "—")
-        body_rows.append(
-            "<tr>"
-            f'<td class="c-t">{link}</td>'
-            f'<td class="st-jump-cell">{jump}</td>'
-            f"<td>{r.n}</td>"
-            f'<td class="c-elo">{_f(r.goals_pg, 2)}</td>'
-            f"<td>{_pct(r.home_rate, 0)}</td>"
-            f"<td>{_pct(r.draw_rate, 0)}</td>"
-            f"<td>{_pct(r.away_rate, 0)}</td>"
-            f"<td>{_pct(r.over3_rate, 0)}</td>"
-            f"<td>{_pct(r.btts_rate, 0)}</td>"
-            f"<td>{_f(r.shots_avg)}</td>"
-            f"<td>{_f(r.corners_avg)}</td>"
-            f"<td>{_f(r.yellow_avg, 2)}</td>"
-            "</tr>"
+        crest = logos.league_crest_url(r.name)
+        ic = (f'<img src="{_e(crest)}" alt="" loading="lazy">' if crest
+              else f'<span class="lgx-ph">{_e(r.name[:1])}</span>')
+        home_rate = (r.home_w / r.n * 100) if r.n else 0
+        cards.append(
+            f'<a class="lgx-card" href="{_e(r.name)}.html">'
+            f'<span class="lgx-top">{ic}<b>{_e(r.name)}</b></span>'
+            f'<span class="lgx-sub">{r.n} 场 · 场均 {_f(r.goals_pg, 2)} 球</span>'
+            f'<span class="lgx-foot">大球率 {_pct(r.over3_rate, 0)}</span>'
+            "</a>"
         )
-
-    table = _table(
-        ["联赛", "完整榜", "场次", "场均进球", "主胜", "平", "客胜", "大球率", "双方进球",
-         "射门", "角球", "黄牌"],
-        body_rows,
+    body = (
+        f"<h1 class='page-h1'>{L.ICON_TROPHY} 所有联赛</h1>"
+        '<p class="page-sub">按已收录场次排序，点联赛查看积分榜、赛程与逐场分析。</p>'
+        '<div class="lgx-grid">' + "".join(cards) + "</div>"
     )
-    body = (f"<h1 class='page-h1'>{L.ICON_TROPHY} 联赛横比</h1>"
-            f'<p class="page-sub">「完整榜」为该联赛积分榜页：四源积分聚合，'
-            f"队名、积分、主客分项一页看全。</p>" + table)
     return L.page(
-        cfg, title="联赛横比", description="各联赛进球、胜负分布、大球与攻防节奏对比",
+        cfg, title="所有联赛", description="全部联赛一览：场均进球、大球率与场次，点击进入联赛专题",
         body=body, canonical=f"{base}/leagues/index.html", depth=1,
     )

@@ -181,12 +181,12 @@ header.site .wrap { position: relative; z-index: 1;
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 15px; font-weight: 800; letter-spacing: -0.03em; flex: none; }
 .brand span { font-weight: 400; color: #9f9f9f; font-size: 0.72rem; margin-left: 2px; }
-nav.site { margin-left: auto; display: flex; align-items: center; gap: 0.35rem;
-  font-size: 0.86rem; }
-nav.site a { color: #4b5563; padding: 6px 10px; border-radius: 8px; white-space: nowrap;
-  display: inline-flex; align-items: center; gap: 5px; }
-nav.site a svg { flex: none; }
-nav.site a:hover { color: var(--accent); background: #f0f7f4; text-decoration: none; }
+nav.site { margin-left: auto; display: flex; align-items: center; gap: 0.5rem;
+  font-size: 15px; }
+nav.site a { color: #222; padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+nav.site a svg { flex: none; color: #717171; width: 18px; height: 18px; }
+nav.site a:hover { color: #222; background: #f5f5f5; text-decoration: none; }
 nav.site a.is-btn, nav.site a.is-icon, nav.site label.is-icon { border: none; }
 nav.site label.is-icon { display: inline-flex; align-items: center; cursor: pointer; color: #4b5563; padding: 6px 9px; }
 /* 回顶部：滚过一屏后出现，右下角悬浮（对方同款交互） */
@@ -200,14 +200,44 @@ nav.site label.is-icon { display: inline-flex; align-items: center; cursor: poin
 nav.site label.is-icon:hover { color: var(--accent); background: #f0f7f4; }
 /* 顶部搜索框：FotMob 药丸样式，常驻导航最右侧（浅灰底 #f0f0f0 / radius 23px） */
 .nav-search-form { position: relative; display: flex; align-items: center; margin-left: 8px; }
-.nav-search-form svg { position: absolute; left: 13px; width: 16px; height: 16px;
-  color: #717171; pointer-events: none; }
-.nav-search-input { width: 220px; height: 40px; border: 0; outline: none;
-  background: #f0f0f0; border-radius: 23px; padding: 0 18px 0 40px;
+.nav-search-form > svg { position: absolute; left: 13px; width: 16px; height: 16px;
+  color: #717171; pointer-events: none; z-index: 1; }
+.nav-search-input { width: 240px; height: 40px; border: 0; outline: none;
+  background: #f0f0f0; border-radius: 23px; padding: 0 56px 0 40px;
   font-family: inherit; font-size: 14px; color: #222; }
 .nav-search-input::placeholder { color: #717171; }
 .nav-search-input:focus { background: #eaeaea; box-shadow: 0 0 0 2px #d8ebe1; }
-@media (max-width: 900px) { .nav-search-input { width: 150px; } }
+.nav-kbd { position: absolute; right: 13px; font-size: 11px; color: #9f9f9f;
+  pointer-events: none; }
+/* FotMob 风格搜索下拉：分类标签 + 联想结果列表 */
+.nav-search-panel { position: absolute; top: 48px; right: 0; width: 420px; max-width: 92vw;
+  background: #fff; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.16);
+  padding: 12px; z-index: 200; }
+.nav-search-panel[hidden] { display: none; }
+.nsp-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.nsp-tab { border: 1px solid #ededed; background: #fff; border-radius: 999px;
+  padding: 6px 14px; font-size: 13px; font-family: inherit; color: #383838; cursor: pointer; }
+.nsp-tab:hover { background: #f5f5f5; }
+.nsp-tab.active { background: #222; color: #fff; border-color: #222; }
+.nsp-body { max-height: 380px; overflow-y: auto; }
+.nsp-group { font-size: 12px; color: #9f9f9f; padding: 8px 6px 4px; font-weight: 600; }
+.nsp-item { display: flex !important; align-items: center; gap: 10px; padding: 9px 8px;
+  border-radius: 10px; text-decoration: none; color: #222; width: 100%; box-sizing: border-box; }
+.nsp-item:hover { background: #f5f5f5; text-decoration: none; }
+.nsp-item img { width: 28px; height: 28px; object-fit: contain; flex: none; border-radius: 50%; }
+.nsp-item-ph { width: 28px; height: 28px; border-radius: 50%; background: #f0f0f0; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: #9f9f9f; }
+.nsp-item .nsp-main { flex: 1; min-width: 0; }
+.nsp-item .nsp-main b { display: block; font-size: 14px; font-weight: 500;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nsp-item .nsp-main small { color: #9f9f9f; font-size: 12px; }
+.nsp-score { font-size: 14px; font-weight: 700; color: #222; }
+.nsp-empty { padding: 24px 8px; text-align: center; color: #9f9f9f; font-size: 13px; }
+.nsp-all { display: block; text-align: center; padding: 12px; margin-top: 6px;
+  border-top: 1px solid #f5f5f5; color: #00985f; font-size: 13px; text-decoration: none; }
+.nsp-all:hover { background: #fafafa; text-decoration: none; }
+@media (max-width: 900px) { .nav-search-input { width: 180px; }
+  .nav-search-panel { width: 360px; } }
 @media (max-width: 640px) { .nav-search-form { display: none; } }
 /* 「功能」下拉菜单：悬停/键盘聚焦展开，收纳赔率与投注（盘口 / 记录本） */
 .nav-drop { position: relative; }
@@ -2240,6 +2270,24 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
   .ref-t th, .ref-t td { padding: 0.4rem 0.3rem; font-size: 0.74rem; }
 }
 
+/* 所有联赛聚合页：FotMob 风格白色圆角卡 + 联赛网格 */
+.lgx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px; margin-top: 14px; }
+.lgx-card { display: flex; flex-direction: column; gap: 6px; background: #fff;
+  border-radius: 16px; padding: 16px; text-decoration: none; color: #222;
+  transition: transform 0.12s, box-shadow 0.12s; }
+.lgx-card:hover { text-decoration: none; transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.lgx-top { display: flex; align-items: center; gap: 10px; }
+.lgx-top img { width: 32px; height: 32px; object-fit: contain; flex: none; border-radius: 50%; }
+.lgx-ph { width: 32px; height: 32px; border-radius: 50%; background: #f0f0f0; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; color: #9f9f9f; font-size: 15px; }
+.lgx-top b { font-size: 15px; font-weight: 700; color: #222;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lgx-sub { font-size: 12px; color: #717171; }
+.lgx-foot { font-size: 12px; color: #9f9f9f; margin-top: 4px;
+  padding-top: 8px; border-top: 1px solid #f5f5f5; }
+
 /* ---------- 完整联赛榜 ---------- */
 .st-jump { margin-top: 12px; text-align: right; font-size: 0.82rem; }
 .st-jump a { color: var(--accent); }
@@ -2797,7 +2845,110 @@ window.LIVE_MODE = "remote";
       if (byDate[d]) pollDate(d, byDate[d]);
     });
   });
-  loop(pollList);
+    loop(pollList);
+})();
+"""
+
+# 顶部栏实时联想搜索：异步加载 data/search_index.json，分类联想，Ctrl+K 聚焦。
+# 保留 search.html 作为完整检索兜底。
+_SEARCH_JS = """
+(function () {
+  var ROOT = "__SITE_ROOT__";
+  var inp = document.getElementById("nav-q");
+  var panel = document.getElementById("nav-search-panel");
+  if (!inp || !panel) return;
+  var body = document.getElementById("nsp-body");
+  var idx = null, cat = "all", loading = false;
+
+  function load(cb) {
+    if (idx) { cb(); return; }
+    if (loading) return;
+    loading = true;
+    var u = ROOT + "data/search_index.json?v=" + Date.now();
+    fetch(u).then(function (r) { return r.json(); })
+      .then(function (d) { idx = d || {teams:[],leagues:[],matches:[]}; loading = false; cb(); })
+      .catch(function () { idx = {teams:[],leagues:[],matches:[]}; loading = false; cb(); });
+  }
+  function row(item, sub, score) {
+    var ic = item.ic
+      ? '<img src="' + ROOT + item.ic + '" alt="" loading="lazy">'
+      : '<span class="nsp-item-ph">' + (item.n || "?").slice(0, 1) + "</span>";
+    return '<a class="nsp-item" href="' + ROOT + item.u + '">' + ic
+      + '<span class="nsp-main"><b>' + item.n + "</b>"
+      + (sub ? "<small>" + sub + "</small>" : "") + "</span>"
+      + (score ? '<span class="nsp-score">' + score + "</span>" : "") + "</a>";
+  }
+  function render() {
+    if (!idx) return;
+    var q = (inp.value || "").trim().toLowerCase();
+    var groups = [];
+    var groupsDef = [
+      ["teams", "球队", idx.teams || []],
+      ["leagues", "联赛", idx.leagues || []],
+      ["matches", "比赛", idx.matches || []]
+    ];
+    if (!q) {
+      // 无输入：显示最近比赛（前 6）
+      var recent = (idx.matches || []).slice(0, 6);
+      if (recent.length) {
+        groups.push('<div class="nsp-group">最近比赛</div>'
+          + recent.map(function (m) {
+              return row({n: m.h + " vs " + m.a, u: m.u, ic: ""}, m.d + " · " + m.lg);
+            }).join(""));
+      }
+    } else {
+      groupsDef.forEach(function (g) {
+        if (cat !== "all" && cat !== g[0]) return;
+        var key = g[0] === "matches" ? null : "n";
+        var hit = (g[2] || []).filter(function (x) {
+          if (g[0] === "matches") {
+            return (x.h + " " + x.a + " " + x.lg).toLowerCase().indexOf(q) !== -1;
+          }
+          return (x.n || "").toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 8);
+        if (!hit.length) return;
+        var rows = hit.map(function (x) {
+          if (g[0] === "matches") {
+            return row({n: x.h + " vs " + x.a, u: x.u, ic: ""}, x.d + " · " + x.lg);
+          }
+          return row(x, "");
+        });
+        groups.push('<div class="nsp-group">' + g[1] + "</div>" + rows.join(""));
+      });
+    }
+    body.innerHTML = groups.join("") || '<div class="nsp-empty">没有匹配结果</div>';
+  }
+  function open() { load(render); panel.hidden = false; }
+  function close() { panel.hidden = true; }
+
+  inp.addEventListener("focus", open);
+  inp.addEventListener("input", function () { load(render); });
+  inp.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { close(); inp.blur(); }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var first = body.querySelector(".nsp-item");
+      if (first) location.href = first.href;
+      else location.href = ROOT + "search.html?q=" + encodeURIComponent(inp.value);
+    }
+  });
+  document.querySelectorAll(".nsp-tab").forEach(function (b) {
+    b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".nsp-tab").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      cat = b.getAttribute("data-cat");
+      render();
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".nav-search-form")) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault(); inp.focus(); inp.select(); open();
+    }
+  });
 })();
 """
 
@@ -2867,10 +3018,22 @@ def page(
     <a href="{pre}data.html">{ICON_DATA}数据</a>
     <a href="{pre}features.html">{ICON_FUNCT}功能</a>
     <a href="{pre}me.html">{ICON_USER}我的</a>
-    <form class="nav-search-form" action="{pre}search.html" method="get" role="search">
+    <div class="nav-search-form" role="search">
       {ICON_SEARCH}
-      <input class="nav-search-input" name="q" type="search" placeholder="Search" aria-label="搜索" required>
-    </form>
+      <input class="nav-search-input" id="nav-q" type="text" placeholder="Search"
+             aria-label="搜索" autocomplete="off" spellcheck="false">
+      <span class="nav-kbd" aria-hidden="true">Ctrl K</span>
+      <div class="nav-search-panel" id="nav-search-panel" hidden>
+        <div class="nsp-tabs">
+          <button type="button" class="nsp-tab active" data-cat="all">全部</button>
+          <button type="button" class="nsp-tab" data-cat="teams">球队</button>
+          <button type="button" class="nsp-tab" data-cat="leagues">联赛</button>
+          <button type="button" class="nsp-tab" data-cat="matches">比赛</button>
+        </div>
+        <div class="nsp-body" id="nsp-body"></div>
+        <a class="nsp-all" href="{pre}search.html">查看全部搜索结果 →</a>
+      </div>
+    </div>
   </nav>
 </div></header>
 <main class="wrap">
@@ -3149,6 +3312,8 @@ try {{
 </script>
 <script>
 {_LIVE_JS.replace("__SITE_ROOT__", pre).replace("__ICON_CHECK__", json.dumps(ICON_CHECK)).replace("__ICON_CROSS__", json.dumps(ICON_CROSS))}</script>
+<script>
+{_SEARCH_JS.replace("__SITE_ROOT__", pre)}</script>
 </body>
 </html>
 """

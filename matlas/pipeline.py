@@ -88,9 +88,9 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
 
     _boards = SP._load_boards(cfg.data_dir)
     _standings_leagues = set(_boards)
-    # 竞彩联赛名 → 积分榜页名（同源不同叫法），只用于单场页跳转，不另建重复页
+    # 竞彩联赛名 → 积分榜页名（同源不同叫法），单场页跳转与联赛专题页积分榜共用
     _standings_alias = {"日职联": "日职", "美职联": "美职", "韩K联": "韩职",
-                        "日职乙": "日乙", "日联赛杯": "日职"}
+                        "日职乙": "日乙", "日联赛杯": "日职", "沙特联": "沙职"}
     # 右栏「AI 预测」卡：最近 6 个交易日的报告预测首选（最新在前）
     ai_digest = P.build_ai_digest(ordered)
     # 未来赛程（今天+明天，竞彩在售期次）：比赛列表页里没有预测的场次靠它补全
@@ -292,6 +292,23 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     ]
     L.write(cfg, "me.html", P.render_me(cfg, _me_teams, _me_leagues, _me_matches))
     L.write(cfg, "search.html", P.render_search(cfg, ordered))
+
+    # 顶部栏实时联想搜索索引：球队/联赛去重 + 最近比赛，供全站搜索下拉异步加载。
+    import json as _json
+    _search_teams = sorted({n for n in tm_matches if n})
+    _search_leagues = sorted(lg_matches)
+    _search_matches = [
+        [d.date, m.competition or "", m.home.name, m.away.name, m.match_id]
+        for d in ordered for m in d.matches
+    ][-400:]  # 最近 400 场足够联想，避免索引过大
+    _search_index = {
+        "teams": [{"n": n, "u": f"teams/{n}.html"} for n in _search_teams],
+        "leagues": [{"n": n, "u": f"leagues/{n}.html"} for n in _search_leagues],
+        "matches": [{"d": r[0][5:].replace("-", "/"), "lg": r[1], "h": r[2], "a": r[3],
+                     "u": f"matches/{r[4]}.html"} for r in reversed(_search_matches)],
+    }
+    L.write(cfg, "data/search_index.json",
+            _json.dumps(_search_index, ensure_ascii=False, separators=(",", ":")))
 
     # 洞察页：数据健康（战绩/信心档/ROI 已并入 data.html，模型分歧已并入 odds.html）
     from . import insights
