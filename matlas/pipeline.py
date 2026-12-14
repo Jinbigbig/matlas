@@ -317,7 +317,13 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
 
     # 4. 联赛 / 球队专题页（卡片上的联赛名、球队名可点跳转；数据随导入自动生长）
     for lg, ms in sorted(lg_matches.items()):
-        L.write(cfg, f"leagues/{lg}.html", P.render_league(cfg, lg, ms, _dir_stats(ms)))
+        # 竞彩联赛名 → 积分榜数据名（同源不同叫法），供联赛页积分榜表使用
+        _lg_board = _boards.get(lg)
+        if _lg_board is None:
+            _bk = _standings_alias.get(lg)
+            _lg_board = _boards.get(_bk) if _bk else None
+        L.write(cfg, f"leagues/{lg}.html",
+                P.render_league(cfg, lg, ms, _dir_stats(ms), board=_lg_board))
         stats["files"] += 1
     for tm, ms in sorted(tm_matches.items()):
         if not tm:

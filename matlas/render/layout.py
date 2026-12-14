@@ -18,6 +18,14 @@ _CSS_VER = str(int(time.time()))
 _CSS = """
 /* 视觉基准：FotMob（fotmob.com）——浅灰底 #fafafa、白色圆角卡（16px）、
    主文字 #222 / 次文字 #717171、品牌绿 #00985f、负向红 #dd3636，极简扁平。 */
+/* 字体：FotMob 自托管 walsheim（400/500/700），中文回退到系统中文字体。
+   @font-face 的 url 相对样式表位置（assets/style.css）解析，故 fonts/ 即可。 */
+@font-face { font-family: 'walsheim'; font-style: normal; font-weight: 400;
+  font-display: swap; src: url('fonts/walsheim-400.woff2') format('woff2'); }
+@font-face { font-family: 'walsheim'; font-style: normal; font-weight: 500;
+  font-display: swap; src: url('fonts/walsheim-500.woff2') format('woff2'); }
+@font-face { font-family: 'walsheim'; font-style: normal; font-weight: 700;
+  font-display: swap; src: url('fonts/walsheim-700.woff2') format('woff2'); }
 :root {
   --bg: #fafafa; --bg2: #ffffff; --ink: #222222; --muted: #717171; --rule: #ededed;
   --accent: #00985f; --accent2: #00985f; --accent3: #f59e0b;
@@ -33,14 +41,14 @@ _CSS = """
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   background: var(--bg); color: var(--ink); line-height: 1.7; min-height: 100vh;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
-    Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 15px;
+  font-family: 'walsheim', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 15px;
   /* sticky footer：内容不足一屏时页脚贴住视口底部，不在页脚下方留大片背景空白 */
   display: flex; flex-direction: column;
 }
 a { color: var(--accent2); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
 main.wrap { flex: 1 0 auto; width: 100%; padding-bottom: 2.5rem; }
 footer.site { margin-top: auto; }
 /* 只给读屏和搜索引擎的文本（视觉标题用 mc-teams 表达） */
@@ -161,7 +169,7 @@ a.site-lnk:hover { border-color: #e5e7eb; text-decoration: none; }
 /* ---------- 页头：白底 + 左 logo + 右上功能按钮，同 qiuxiaoce 的 header ---------- */
 header.site {
   background: #fff; color: var(--ink); position: relative; z-index: 99;
-  padding: 14px 0; margin-bottom: 18px;
+  padding: 18px 0; margin-bottom: 18px;
   box-shadow: 0 1px 0 rgba(0,0,0,0.04);
 }
 header.site .wrap { position: relative; z-index: 1;
@@ -190,6 +198,17 @@ nav.site label.is-icon { display: inline-flex; align-items: center; cursor: poin
 .back-top:hover { color: var(--accent); border-color: #cfe8dc; }
 @media (max-width: 768px) { .back-top { right: 14px; bottom: 76px; } }
 nav.site label.is-icon:hover { color: var(--accent); background: #f0f7f4; }
+/* 顶部搜索框：FotMob 药丸样式，常驻导航最右侧（浅灰底 #f0f0f0 / radius 23px） */
+.nav-search-form { position: relative; display: flex; align-items: center; margin-left: 8px; }
+.nav-search-form svg { position: absolute; left: 13px; width: 16px; height: 16px;
+  color: #717171; pointer-events: none; }
+.nav-search-input { width: 220px; height: 40px; border: 0; outline: none;
+  background: #f0f0f0; border-radius: 23px; padding: 0 18px 0 40px;
+  font-family: inherit; font-size: 14px; color: #222; }
+.nav-search-input::placeholder { color: #717171; }
+.nav-search-input:focus { background: #eaeaea; box-shadow: 0 0 0 2px #d8ebe1; }
+@media (max-width: 900px) { .nav-search-input { width: 150px; } }
+@media (max-width: 640px) { .nav-search-form { display: none; } }
 /* 「功能」下拉菜单：悬停/键盘聚焦展开，收纳赔率与投注（盘口 / 记录本） */
 .nav-drop { position: relative; }
 .nav-drop .nav-menu { display: none; position: absolute; top: 100%; right: 0;
@@ -202,17 +221,12 @@ nav.site label.is-icon:hover { color: var(--accent); background: #f0f7f4; }
 .nav-menu a svg { width: 14px; height: 14px; flex: none; color: #94a3b8; }
 .nav-menu a:hover { background: #f1f5f9; color: var(--accent); text-decoration: none; }
 .nav-menu a:hover svg { color: var(--accent); }
-/* 搜索滑出层：checkbox hack，零 JS（对齐 qiuxiaoce 的 .site-search） */
-.ss-toggle { position: absolute; opacity: 0; width: 0; height: 0; }
-.site-search { display: none; background: #fff; border-bottom: 1px solid var(--rule);
-  padding: 14px 0; }
-body:has(.ss-toggle:checked) .site-search { display: block; }
-.site-search-form { display: flex; gap: 8px; }
+/* 站内搜索页 / 我的页复用的输入框与按钮（顶部栏药丸搜索见 .nav-search-form） */
 .search-input { flex: 1; border: 1px solid var(--rule); border-radius: 8px;
-  padding: 9px 14px; font-size: 14px; outline: none; }
+  padding: 9px 14px; font-size: 14px; outline: none; font-family: inherit; }
 .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #e6f4ee; }
 .search-btn { border: none; background: var(--accent); color: #fff; border-radius: 8px;
-  padding: 0 18px; cursor: pointer; display: inline-flex; align-items: center; }
+  padding: 0 18px; cursor: pointer; display: inline-flex; align-items: center; font-family: inherit; }
 .search-btn:hover { background: #007a4b; }
 .search-quick { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
 .sq-chip { font-size: 13px; color: #374151; background: #fff; border: 1px solid var(--rule);
@@ -1366,6 +1380,86 @@ html { scroll-behavior: smooth; }
   .nb-basket { width: 100%; position: static; }
 }
 
+/* ================= FotMob 风格联赛专题页 =================
+   白色头部（徽章+名称+国家/赛季+操作）/ 纯 CSS Tab 导航 / 两栏主体：
+   左积分榜表（队徽+名次色条+近况）/ 右统计卡；下方紧凑赛程。 */
+.lg-page { display: flex; flex-direction: column; gap: 12px; }
+.lg-hero { background: #fff; border-radius: 16px; padding: 18px 20px; }
+.lg-hero-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.lg-hero-crest { width: 48px; height: 48px; object-fit: contain; flex: none; }
+.lg-hero-ph { width: 48px; height: 48px; border-radius: 12px; background: #f5f5f5;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 700; color: #9f9f9f; flex: none; }
+.lg-hero-title { font-size: 23px; font-weight: 700; color: #222; line-height: 1.25; }
+.lg-hero-sub { font-size: 14px; color: #717171; margin-top: 2px; }
+.lg-hero-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lg-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+  border: 1px solid #ededed; border-radius: 999px; font-size: 13px; color: #383838;
+  background: #fff; white-space: nowrap; text-decoration: none; }
+.lg-pill:hover { background: #f5f5f5; text-decoration: none; }
+.lg-follow { background: #222; color: #fff; border-color: #222; }
+.lg-follow:hover { background: #383838; color: #fff; }
+.lg-badge { display: inline-flex; align-items: center; gap: 5px; background: #f0f7f4;
+  color: #00985f; border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 600; }
+
+/* Tab 导航：纯 CSS radio，点击不触发滚动（radio fixed 隐藏） */
+.lg-tabs { background: #fff; border-radius: 16px; overflow: hidden; }
+.lg-tabs > input { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; }
+.lg-tabbar { display: flex; gap: 26px; padding: 0 20px; border-bottom: 1px solid #ededed; }
+.lg-tabbar label { padding: 14px 0 13px; font-size: 15px; font-weight: 500; color: #717171;
+  cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.lg-tabbar label:hover { color: #222; }
+.lg-tabs > input:nth-of-type(1):checked ~ .lg-tabbar label:nth-of-type(1),
+.lg-tabs > input:nth-of-type(2):checked ~ .lg-tabbar label:nth-of-type(2),
+.lg-tabs > input:nth-of-type(3):checked ~ .lg-tabbar label:nth-of-type(3),
+.lg-tabs > input:nth-of-type(4):checked ~ .lg-tabbar label:nth-of-type(4) {
+  color: #222; font-weight: 700; border-bottom-color: #222; }
+.lg-pane { display: none; padding: 16px 20px 20px; }
+.lg-tabs > input:nth-of-type(1):checked ~ .lg-pane.p1,
+.lg-tabs > input:nth-of-type(2):checked ~ .lg-pane.p2,
+.lg-tabs > input:nth-of-type(3):checked ~ .lg-pane.p3,
+.lg-tabs > input:nth-of-type(4):checked ~ .lg-pane.p4 { display: block; }
+.lg-focus:focus-visible + label { outline: 2px solid #00985f; outline-offset: 2px; }
+
+/* 两栏主体 */
+.lg-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.lg-card { background: #fff; border-radius: 16px; overflow: hidden; }
+.lg-card-hd { font-size: 15px; font-weight: 700; color: #222; padding: 14px 16px; }
+.lg-empty { padding: 30px 16px; text-align: center; color: #9f9f9f; font-size: 14px; }
+
+/* 积分榜表：FotMob 紧凑版 */
+.lg-tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.lg-tbl th { font-size: 11px; font-weight: 500; color: #9f9f9f; text-align: center;
+  padding: 9px 4px; border-bottom: 1px solid #ededed; white-space: nowrap; }
+.lg-tbl td { padding: 9px 4px; text-align: center; border-bottom: 1px solid #f5f5f5; color: #383838; }
+.lg-tbl tr:last-child td { border-bottom: none; }
+.lg-tbl tbody tr:hover { background: #fafafa; }
+.lg-tbl .c-rk { width: 34px; position: relative; color: #717171; font-weight: 600; }
+.lg-tbl .c-rk i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 0 2px 2px 0; }
+.lg-tbl .c-team { text-align: left; min-width: 150px; }
+.lg-tbl .c-team a { display: inline-flex; align-items: center; gap: 8px; color: #222;
+  font-weight: 500; text-decoration: none; white-space: nowrap; }
+.lg-tbl .c-team a > span:last-child, .lg-tbl .c-team a { white-space: nowrap; }
+.lg-tbl .c-team a:hover { text-decoration: none; color: #00985f; }
+.lg-tbl .c-team img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+.lg-tbl .c-team .lg-ph { width: 20px; height: 20px; border-radius: 50%; background: #f5f5f5;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 10px; color: #9f9f9f; }
+.lg-tbl .c-pts { font-weight: 700; color: #222; }
+.lg-tbl .c-gd { color: #717171; }
+/* 近况 W/D/L 小方块 */
+.lg-form { display: inline-flex; gap: 2px; }
+.lg-form i { width: 17px; height: 17px; border-radius: 3px; font-style: normal; font-size: 10px;
+  font-weight: 700; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.lg-form i.w { background: #00985f; } .lg-form i.d { background: #bdbdbd; } .lg-form i.l { background: #dd3636; }
+/* 统计小卡 */
+.lg-stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 16px 16px; }
+.lg-stat { background: #fafafa; border-radius: 12px; padding: 12px; text-align: center; }
+.lg-stat b { font-size: 20px; font-weight: 700; color: #222; display: block; line-height: 1.2; }
+.lg-stat span { font-size: 12px; color: #717171; }
+.lg-note { padding: 12px 16px; font-size: 12px; color: #9f9f9f; line-height: 1.6; }
+@media (max-width: 900px) { .lg-grid { grid-template-columns: 1fr; }
+  .lg-tabbar { gap: 18px; overflow-x: auto; } }
+
 /* ---------- 联赛 / 球队专题页：头部对齐对方 .lt-header（徽章 + 标题 + 统计） ---------- */
 .lt-header { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   padding: 22px 24px; display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
@@ -1386,23 +1480,33 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 /* ================= FotMob 风格首页 =================
    三栏：左「顶级联赛」导航 / 中按联赛分组的紧凑比赛行 / 右新闻图文列表。
    只作用于 .fm-home，不影响其他页面沿用的 .cards / .match-card。 */
-.fm-home { display: grid; grid-template-columns: 208px minmax(0,1fr) 320px; gap: 14px;
+.fm-home { display: grid; grid-template-columns: 240px minmax(0,1fr) 320px; gap: 16px;
   align-items: start; margin-top: 4px; }
-.fm-col { background: #fff; border-radius: 16px; overflow: hidden; }
-.fm-sec-title { font-size: 14px; font-weight: 700; color: #222; padding: 16px 16px 10px; }
-.fm-nav-item { display: flex; align-items: center; gap: 9px; padding: 8px 16px;
-  font-size: 13px; color: #383838; text-decoration: none; }
+.fm-col { background: transparent; }
+.fm-col.fm-col-main, .fm-col.fm-col-news { background: #fff; border-radius: 16px; overflow: hidden; }
+/* 左栏：Top leagues 与 All leagues 各自独立白卡（对齐 FotMob） */
+.fm-nav-group { background: #fff; border-radius: 16px; overflow: hidden; }
+.fm-nav-group + .fm-nav-group { margin-top: 12px; }
+.fm-sec-title { font-size: 14px; font-weight: 700; color: #000; padding: 16px 20px 10px; }
+.fm-nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 20px;
+  font-size: 14px; font-weight: 400; color: #222; text-decoration: none; }
 .fm-nav-item:hover { background: #f5f5f5; text-decoration: none; }
-.fm-nav-item img { width: 20px; height: 20px; object-fit: contain; flex: none; }
-.fm-nav-more { margin: 10px 16px 16px; padding: 8px 12px; background: #f5f5f5;
-  border-radius: 10px; text-align: center; font-size: 13px; color: #222; font-weight: 600;
-  text-decoration: none; display: block; }
-.fm-nav-more:hover { background: #ededed; text-decoration: none; }
+.fm-nav-item img { width: 20px; height: 20px; object-fit: contain; flex: none; border-radius: 50%; }
+.fm-nav-all { padding: 16px 20px; }
+.fm-nav-more { font-size: 16px; font-weight: 500; color: #222; text-decoration: none;
+  display: flex; align-items: center; justify-content: space-between; }
+.fm-nav-more span { color: #9f9f9f; font-size: 14px; }
+.fm-nav-more:hover { text-decoration: none; color: #00985f; }
 
 /* 中间：日期/筛选条 + 按联赛分组 */
 .fm-toolbar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; }
 .fm-day { flex: 1; text-align: center; font-size: 14px; font-weight: 700; color: #222;
-  display: flex; align-items: center; justify-content: center; gap: 12px; }
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  position: relative; cursor: pointer; border-radius: 8px; padding: 4px 0; }
+.fm-day:hover { background: #f5f5f5; }
+/* 透明日历控件覆盖整个日期条：点日期任意处唤出原生日历，选完吸附跳转 */
+.fm-day .date-cal { position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; cursor: pointer; max-width: none; border: 0; padding: 0; }
 .fm-day a { color: #9f9f9f; font-size: 15px; text-decoration: none; padding: 4px 8px; }
 .fm-day a:hover { color: #222; }
 .fm-arrow { width: 30px; height: 30px; border-radius: 50%; background: #f5f5f5;
@@ -1427,7 +1531,8 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-row .mc-live { padding: 2px 5px; font-size: 10px; }
 .fm-row .fm-side { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0;
   justify-content: flex-end; }
-.fm-row .fm-side.away { flex-direction: row-reverse; text-align: right; justify-content: flex-end; }
+/* 外侧队名、内侧队徽：客队 DOM 已是「徽→名」，无需 row-reverse，整体靠右即名在外 */
+.fm-row .fm-side.away { text-align: right; justify-content: flex-end; }
 .fm-row .fm-side img { width: 22px; height: 22px; object-fit: contain; flex: none; }
 .fm-row .fm-side span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   color: #222; font-weight: 500; }
@@ -2553,18 +2658,25 @@ window.LIVE_MODE = "remote";
       }
       // 状态徽章：进行中显示分钟数；已结束不再标「已结束」——右上角 ✔/✘ 印章已经说明结果，
       // 只有算不出印章（无预测/无比分）时才退回显示状态兜底。
+      // 未开赛不显示徽章：直接露出静态开赛时间（fm-state），对齐 FotMob 与用户口径。
       var badge = c.querySelector("[data-live='status']");
       if (badge && m.status) {
         var live = m.status === "进行中";
-        if (live || m.status !== "已结束") {
-          badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中") : m.status;
-          badge.className = "mc-live" + (live ? " live" : "");
+        var pending = ["未开赛", "待开赛", "未开始", ""].indexOf(m.status) >= 0;
+        if (live) {
+          badge.textContent = m.minute ? m.minute + "'" : "进行中";
+          badge.className = "mc-live live";
           badge.hidden = false;
-        } else if (!stampShown) {
-          badge.textContent = "已结束";
-          badge.className = "mc-live";
-          badge.hidden = false;
+        } else if (m.status === "已结束") {
+          if (!stampShown) {
+            badge.textContent = "已结束";
+            badge.className = "mc-live";
+            badge.hidden = false;
+          } else {
+            badge.hidden = true;
+          }
         } else {
+          // 未开赛/未知状态：隐藏徽章，静态开赛时间照常显示
           badge.hidden = true;
         }
       }
@@ -2748,7 +2860,6 @@ def page(
 {_jsonld(jsonld or [])}
 </head>
 <body>
-<input type="checkbox" id="ss-toggle" class="ss-toggle" aria-hidden="true">
 <header class="site"><div class="wrap">
   <div class="brand"><span class="brand-mark">M</span>{C.esc(cfg.site_name)}<span>{C.esc(cfg.site_tagline)}</span></div>
   <nav class="site">
@@ -2756,15 +2867,12 @@ def page(
     <a href="{pre}data.html">{ICON_DATA}数据</a>
     <a href="{pre}features.html">{ICON_FUNCT}功能</a>
     <a href="{pre}me.html">{ICON_USER}我的</a>
-    <label class="is-icon nav-search" for="ss-toggle" aria-label="搜索">{ICON_SEARCH}</label>
+    <form class="nav-search-form" action="{pre}search.html" method="get" role="search">
+      {ICON_SEARCH}
+      <input class="nav-search-input" name="q" type="search" placeholder="Search" aria-label="搜索" required>
+    </form>
   </nav>
 </div></header>
-<div class="site-search"><div class="wrap">
-  <form class="site-search-form" action="{pre}search.html" method="get">
-    <input class="search-input" name="q" type="text" placeholder="输入关键字" required>
-    <button class="search-btn" type="submit" aria-label="搜索">{ICON_SEARCH}</button>
-  </form>
-</div></div>
 <main class="wrap">
 {body}
 </main>

@@ -2429,6 +2429,7 @@ def _fm_match_row(m: Match, pre: str = "") -> str:
         date_txt = ""
     time_txt = m.kickoff[-5:] if m.kickoff else ""
     finished = bool(m.result and m.result.full_score)
+    # 未开赛直接显示开赛时间（红色强调）；进行中/已结束由实时徽章接管。
     live_cls = "live" if (m.result is None and time_txt) else ""
     if finished:
         state, score = "完", C.esc(m.result.full_score)
@@ -2442,9 +2443,11 @@ def _fm_match_row(m: Match, pre: str = "") -> str:
     def side(t, away=False) -> str:
         link = f'{pre}{_tm_href(t.name)}'
         cls = "fm-side away" if away else "fm-side"
-        return (f'<span class="{cls}" data-goto="{C.esc(link)}">'
-                f'{C.crest_img(t, cls="fm-crest", pre=pre)}'
-                f'<span>{C.esc(t.name)}</span></span>')
+        crest = C.crest_img(t, cls="fm-crest", pre=pre)
+        name = f'<span>{C.esc(t.name)}</span>'
+        # FotMob：外侧队名、内侧队徽——主队「名→徽」，客队「徽→名」，队徽都贴比分。
+        inner = (crest + name) if away else (name + crest)
+        return f'<span class="{cls}" data-goto="{C.esc(link)}">{inner}</span>'
 
     return (
         f'<a class="fm-row" href="{url}" data-live-card="{C.esc(m.match_id)}">'
@@ -2492,14 +2495,18 @@ def _fm_news_col(ms: list[Match], pre: str = "") -> str:
 
 
 def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
-                  dates: list[str] | None = None) -> str:
-    """首页 FotMob 三栏：顶级联赛导航 / 分组比赛行 / 新闻图文。"""
+                  dates: list[str] | None = None, pre: str = "") -> str:
+    """FotMob 三栏：顶级联赛导航 / 分组比赛行 / 新闻图文。
+
+    pre 供 days/ 归档页复用（传 "../"），使链接深度与主页同构。
+    """
     base = cfg.base_url.rstrip("/")
-    pre = ""
     leagues = sorted({m.competition for m in ms if m.competition})
 
-    # 左：顶级联赛导航（取前 10 个联赛，配联赛徽标）
-    nav = '<div class="fm-col fm-col-nav"><div class="fm-sec-title">顶级联赛</div>'
+    # 左：顶级联赛导航（取前 10 个联赛，配联赛徽标）——FotMob：Top leagues 卡
+    # 与 All leagues 按钮各自独立成卡。
+    nav = '<div class="fm-col fm-col-nav"><div class="fm-nav-group">'
+    nav += '<div class="fm-sec-title">顶级联赛</div>'
     shown = 0
     for lg in leagues:
         if shown >= 10:
@@ -2509,7 +2516,10 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
             '<img src="assets/logo/competitions/leagues/1.png" alt="" loading="lazy">')
         nav += f'<a class="fm-nav-item" href="{pre}leagues/{C.esc(lg)}.html">{ic}{C.esc(lg)}</a>'
         shown += 1
-    nav += f'<a class="fm-nav-more" href="{pre}leagues/">所有联赛 ▾</a></div>'
+    nav += '</div>'
+    nav += (f'<div class="fm-nav-group fm-nav-all">'
+            f'<a class="fm-nav-more" href="{pre}leagues/">所有联赛 <span>▾</span></a></div>')
+    nav += '</div>'
 
     # 中：日期条 + 按联赛分组的比赛行
     date_lab = f"{int(day.date[5:7])}月{int(day.date[8:10])}日"
@@ -2523,10 +2533,11 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
         return (f'<a class="fm-arrow" href="{pre}days/{d}.html" aria-label="{label}">{icon}</a>'
                 if d else f'<span class="fm-arrow" aria-hidden="true">{icon}</span>')
 
+    cal = _date_input(dates, day.date, "jump", pre=pre) if dates else ""
     toolbar = (
         '<div class="fm-toolbar">'
         f'{arrow(prev_d, "前一天", L.ICON_CHEV_L)}'
-        f'<div class="fm-day">{L.ICON_CALENDAR} {date_lab} <span>({len(ms)}场)</span></div>'
+        f'<div class="fm-day">{L.ICON_CALENDAR} {date_lab} <span>({len(ms)}场)</span>{cal}</div>'
         f'{arrow(next_d, "后一天", L.ICON_CHEV_R)}'
         "</div>"
     )
@@ -2675,14 +2686,11 @@ def render_day(cfg: Config, day: Day, *, is_today: bool = False, rel: str = "",
             + _fm_home_body(cfg, day, ms, dates=dates)
         )
     else:
+        # 归档子页：与主页同构的 FotMob 三栏（紧凑比赛行 + 实时比分 + 新闻），
+        # 顶部保留一条日期/筛选导航，点比赛行进详情看预测与实时数据。
         body = (
             f'<h1 class="sr-only">{C.esc(h1)}</h1>'
-            f'<div class="v4-layout">{main_col}'
-            '<aside class="right-sidebar-new">'
-            f'{_ranking_card(ranking or [], pre="../")}'
-            f'{_ranking_card(team_ranking or [], pre="../", kind="team")}'
-            "</aside>"
-            "</div>"
+            + _fm_home_body(cfg, day, ms, dates=dates, pre="../")
         )
     jsonld = [
         _graph(cfg, {
@@ -4941,32 +4949,206 @@ def _lt_header(name: str, *, logo: str, meta: str, ph_char: str = "") -> str:
     )
 
 
-def render_league(cfg: Config, league: str, matches: list[Match],
-                  stats: tuple[int, int] | None = None) -> str:
-    """联赛专题页：头部（徽章+标题+统计）+ 该联赛全部已收录场次列表。
+def _lg_form(team_name: str, matches: list[Match]) -> str:
+    """从已收录赛果推导某队最近 5 场 W/D/L（旧在前→新在后），渲染小方块。"""
+    played = []
+    for m in matches:
+        if not (m.result and m.result.full_score):
+            continue
+        try:
+            hs, as_ = (int(x) for x in re.split(r"[-:]", m.result.full_score)[:2])
+        except (ValueError, TypeError):
+            continue
+        if m.home.name == team_name:
+            played.append((m.day, "w" if hs > as_ else ("d" if hs == as_ else "l")))
+        elif m.away.name == team_name:
+            played.append((m.day, "w" if as_ > hs else ("d" if hs == as_ else "l")))
+    played.sort(key=lambda x: x[0])
+    last = played[-5:]
+    if not last:
+        return ""
+    zh = {"w": "胜", "d": "平", "l": "负"}
+    return '<span class="lg-form" aria-label="近况">' + "".join(
+        f'<i class="{r}" title="{zh[r]}">{zh[r][0]}</i>' for _, r in last
+    ) + "</span>"
 
-    框架对齐对方 league-topic 页；列表与命中统计是我们自己的增量内容。
+
+def _lg_standings_table(groups: dict[str, list[dict]], matches: list[Match]) -> str:
+    """FotMob 紧凑积分榜：名次色条 / 队徽 / 队名 / 场胜平负 / 进失净 / 积分 / 近况。"""
+    merged: dict[str, dict] = {}
+    for rows in groups.values():
+        for r in rows:
+            name = str(r.get("name") or "").strip()
+            if not name:
+                continue
+            cur = merged.setdefault(name, {})
+            # 优先补全更全的字段（qq 组无进失球，fox/uefa 组有）
+            for k in ("rank", "p", "w", "d", "l", "gf", "ga", "gd", "pts"):
+                if r.get(k) is not None and (cur.get(k) is None):
+                    cur[k] = r[k]
+            cur["name"] = name
+    if not merged:
+        return ""
+    rows = sorted(merged.values(), key=lambda r: (r.get("rank") is None, r.get("rank") or 999))
+    n = len(rows)
+
+    def fmt(x, sign: bool = False) -> str:
+        if x is None or x == "":
+            return "—"
+        try:
+            f = float(x)
+            iv = int(f)
+            s = str(iv) if f == iv else f"{f:g}"
+            return ("+" + s) if (sign and f > 0) else s
+        except (TypeError, ValueError):
+            return C.esc(x)
+
+    head = ["#", "球队", "场", "胜", "平", "负", "进", "失", "净", "积分", "近况"]
+    body = []
+    for idx, r in enumerate(rows):
+        rank = idx + 1
+        # 名次左侧色条：欧冠区(前4)蓝 / 欧联区(5)橙 / 降级区(末3)红
+        bar = ""
+        if rank <= 4:
+            bar = "background:#2563eb"
+        elif rank == 5:
+            bar = "background:#f59e0b"
+        elif rank > n - 3:
+            bar = "background:#dd3636"
+        bar_html = f'<i style="{bar}"></i>' if bar else ""
+        name = r["name"]
+        crest = logos.crest_url(name)
+        ic = (f'<img src="../{C.esc(crest)}" alt="" loading="lazy">' if crest
+              else f'<span class="lg-ph">{C.esc(name[:1])}</span>')
+        team = (
+            f'<a href="../teams/{C.esc(name)}.html">{ic}{C.esc(name)}</a>'
+        )
+        gf = fmt(r.get("gf"))
+        ga = fmt(r.get("ga"))
+        gd_v = r.get("gd")
+        if gd_v is None and r.get("gf") is not None and r.get("ga") is not None:
+            try:
+                gd_v = float(r["gf"]) - float(r["ga"])
+            except (TypeError, ValueError):
+                gd_v = None
+        gd = fmt(gd_v, sign=True)
+        pts = fmt(r.get("pts"))
+        body.append(
+            "<tr>"
+            f'<td class="c-rk">{bar_html}{rank}</td>'
+            f'<td class="c-team">{team}</td>'
+            + "".join(f"<td>{fmt(r.get(k))}</td>" for k in ("p", "w", "d", "l"))
+            + f"<td>{gf}</td><td>{ga}</td><td class=\"c-gd\">{gd}</td>"
+            f'<td class="c-pts">{pts}</td>'
+            f'<td>{_lg_form(name, matches)}</td>'
+            "</tr>"
+        )
+    return (
+        '<div class="lg-card"><div class="lg-card-hd">积分榜</div>'
+        '<div style="overflow-x:auto"><table class="lg-tbl">'
+        + "<thead><tr>" + "".join(f"<th>{h}</th>" for h in head) + "</tr></thead>"
+        + "<tbody>" + "".join(body) + "</tbody></table></div></div>"
+    )
+
+
+def render_league(cfg: Config, league: str, matches: list[Match],
+                  stats: tuple[int, int] | None = None,
+                  board: dict[str, list[dict]] | None = None) -> str:
+    """联赛专题页：FotMob 风格头部 + Tab(概览/积分榜/赛程/数据) + 积分榜与赛程。
+
+    - 头部：队徽 + 联赛名 + 已收录统计 + 操作胶囊
+    - 概览：积分榜 + 联赛数据小卡
+    - 积分榜：四源聚合紧凑表（队徽/名次色条/近况）
+    - 赛程：该联赛全部已收录场次的紧凑比赛行
+    - 数据：命中率/结算进度等汇总
     """
     base = cfg.base_url.rstrip("/")
     ordered = sorted(matches, key=lambda m: (m.day, m.code or ""), reverse=True)
-    cards = "".join(_card(cfg, m, pre="../") for m in ordered[:60]) or (
-        '<p class="sub">该联赛暂无已收录场次。</p>'
-    )
     hit, total = stats or (0, 0)
     acc = (hit / total * 100) if total else 0.0
-    meta = (
-        f"已收录 <b>{len(matches)}</b> 场 · 已结算 <b>{total}</b> 场 · "
-        f'方向命中 <span class="pct"><b>{acc:.1f}%</b></span>'
-        if total
-        else f"已收录 <b>{len(matches)}</b> 场 · 赛果回填后自动统计命中率"
-    )
     logo = logos.league_crest_url(league)
+    crest = (f'<img class="lg-hero-crest" src="../{C.esc(logo)}" alt="{C.esc(league)}徽标" loading="lazy">'
+             if logo else f'<div class="lg-hero-ph">{C.esc(league[:1])}</div>')
+    hero = (
+        '<div class="lg-hero"><div class="lg-hero-top">'
+        f"{crest}"
+        f'<div><div class="lg-hero-title">{C.esc(league)}</div>'
+        f'<div class="lg-hero-sub">赛事专题 · 已收录 {len(matches)} 场'
+        + (f" · 已结算 {total} 场" if total else "")
+        + "</div></div>"
+        '<div class="lg-hero-actions">'
+        + (f'<span class="lg-badge">方向命中 <span class="pct"><b>{acc:.1f}%</b></span></span>'
+           if total else "")
+        + '<a class="lg-pill" href="index.html">全部联赛</a>'
+        '<a class="lg-pill lg-follow" href="../standings/index.html">积分榜</a>'
+        "</div></div></div>"
+    )
+
+    # Tab 1 概览：积分榜 + 数据小卡
+    table = _lg_standings_table(board or {}, matches) if board else ""
+    settled = [m for m in ordered if m.result and m.result.full_score]
+    upcoming = [m for m in ordered if not (m.result and m.result.full_score)]
+    data_cards = (
+        '<div class="lg-card"><div class="lg-card-hd">数据概览</div>'
+        '<div class="lg-stat-row">'
+        f'<div class="lg-stat"><b>{len(matches)}</b><span>已收录场次</span></div>'
+        f'<div class="lg-stat"><b>{len(settled)}</b><span>已结算场次</span></div>'
+        f'<div class="lg-stat"><b>{len(upcoming)}</b><span>待开赛场次</span></div>'
+        f'<div class="lg-stat"><b><span class="pct">{acc:.1f}%</span></b><span>方向命中率</span></div>'
+        "</div>"
+        '<div class="lg-note">方向命中率为已结算场次中模型首选方向与实际赛果一致的占比；'
+        "赛果回填后自动更新。</div></div>"
+    )
+    if table:
+        overview = (
+            '<div class="lg-grid">' + table
+            + '<div class="lg-card"><div class="lg-card-hd">赛季数据</div>'
+            '<div class="lg-stat-row">'
+            f'<div class="lg-stat"><b>{len(settled)}</b><span>已结算</span></div>'
+            f'<div class="lg-stat"><b>{len(upcoming)}</b><span>待开赛</span></div>'
+            f'<div class="lg-stat"><b><span class="pct">{acc:.1f}%</span></b><span>方向命中</span></div>'
+            f'<div class="lg-stat"><b>{len(matches)}</b><span>总场次</span></div>'
+            "</div>"
+            '<div class="lg-note">命中率基于已结算场次，赛果回填后自动更新。</div>'
+            "</div></div>"
+        )
+    else:
+        overview = '<div class="lg-grid">' + data_cards + "</div>"
+
+    # Tab 2 积分榜
+    table_pane = table or '<div class="lg-empty">该联赛暂无积分榜数据。</div>'
+
+    # Tab 3 赛程：紧凑比赛行（按日期倒序）
+    rows = "".join(_fm_match_row(m, pre="../") for m in ordered[:80])
+    fixtures = ('<div class="fm-col fm-col-main">' + rows + "</div>") if rows else (
+        '<div class="lg-empty">该联赛暂无已收录场次。</div>'
+    )
+
+    # Tab 4 数据
+    data_pane = data_cards
+
     body = (
-        _lt_header(league, logo=logo, meta=meta)
-        + f'<div class="cards">{cards}</div>'
+        '<div class="lg-page">'
+        + hero
+        + '<div class="lg-tabs">'
+        '<input type="radio" name="lg-tab" class="lg-focus" id="lg-t1" checked>'
+        '<input type="radio" name="lg-tab" class="lg-focus" id="lg-t2">'
+        '<input type="radio" name="lg-tab" class="lg-focus" id="lg-t3">'
+        '<input type="radio" name="lg-tab" class="lg-focus" id="lg-t4">'
+        '<div class="lg-tabbar">'
+        '<label for="lg-t1">概览</label>'
+        '<label for="lg-t2">积分榜</label>'
+        '<label for="lg-t3">赛程</label>'
+        '<label for="lg-t4">数据</label>'
+        "</div>"
+        '<div class="lg-pane p1">' + overview + "</div>"
+        '<div class="lg-pane p2">' + table_pane + "</div>"
+        '<div class="lg-pane p3">' + fixtures + "</div>"
+        '<div class="lg-pane p4">' + data_pane + "</div>"
+        "</div></div>"
     )
     return L.page(
-        cfg, title=f"{league} 赛事专题", description=f"{league} 全部已收录场次的方向命中率与逐场分析",
+        cfg, title=f"{league} 赛事专题", description=f"{league} 积分榜、赛程与方向命中率",
         body=body, canonical=f"{base}/leagues/{league}.html", depth=1,
     )
 
