@@ -6,12 +6,12 @@
 <title>帕尔马 vs 罗马 · 意甲 - Matlas</title>
 <meta name="description" content="2026-11-21 意甲 周六018 帕尔马 对阵 罗马 的赛前量化数据与结论">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/matches/2026-11-21-018.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797238538">
+<link rel="stylesheet" href="../assets/style.css?v=1797239295">
 <meta property="og:type" content="article">
 <meta property="og:title" content="帕尔马 vs 罗马 · 意甲 - Matlas">
 <meta property="og:description" content="2026-11-21 意甲 周六018 帕尔马 对阵 罗马 的赛前量化数据与结论">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-11-21-018.html","url":"https://jinbigbig.github.io/matlas/matches/2026-11-21-018.html","headline":"帕尔马 vs 罗马 · 意甲","description":"2026-11-21 意甲 周六018 帕尔马 对阵 罗马 的赛前量化数据与结论","datePublished":"2026-12-14T16:55:38","dateModified":"2026-12-14T16:55:38","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-11-21-018.html","url":"https://jinbigbig.github.io/matlas/matches/2026-11-21-018.html","headline":"帕尔马 vs 罗马 · 意甲","description":"2026-11-21 意甲 周六018 帕尔马 对阵 罗马 的赛前量化数据与结论","datePublished":"2026-12-14T17:08:15","dateModified":"2026-12-14T17:08:15","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"帕尔马 vs 罗马","startDate":"","location":{"@type":"Place","name":"—"},"competition":"意甲","homeTeam":{"@type":"SportsTeam","name":"帕尔马"},"awayTeam":{"@type":"SportsTeam","name":"罗马"}}</script>
 </head>
 <body>
@@ -595,13 +595,8 @@ window.LIVE_MODE = "remote";
           badge.className = "mc-live live";
           badge.hidden = false;
         } else if (m.status === "已结束") {
-          if (!stampShown) {
-            badge.textContent = "已结束";
-            badge.className = "mc-live";
-            badge.hidden = false;
-          } else {
-            badge.hidden = true;
-          }
+          // 已结束不显示任何状态字样：比分即结果，印章说明命中。
+          badge.hidden = true;
         } else {
           // 未开赛/未知状态：隐藏徽章，静态开赛时间照常显示
           badge.hidden = true;

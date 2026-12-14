@@ -6,7 +6,7 @@
 <title>欧国联 积分榜 - Matlas</title>
 <meta name="description" content="欧国联完整积分榜">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/standings/欧国联.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797238538">
+<link rel="stylesheet" href="../assets/style.css?v=1797239295">
 <meta property="og:type" content="article">
 <meta property="og:title" content="欧国联 积分榜 - Matlas">
 <meta property="og:description" content="欧国联完整积分榜">
@@ -517,13 +517,8 @@ window.LIVE_MODE = "remote";
           badge.className = "mc-live live";
           badge.hidden = false;
         } else if (m.status === "已结束") {
-          if (!stampShown) {
-            badge.textContent = "已结束";
-            badge.className = "mc-live";
-            badge.hidden = false;
-          } else {
-            badge.hidden = true;
-          }
+          // 已结束不显示任何状态字样：比分即结果，印章说明命中。
+          badge.hidden = true;
         } else {
           // 未开赛/未知状态：隐藏徽章，静态开赛时间照常显示
           badge.hidden = true;
