@@ -1630,7 +1630,6 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-list-count { font-weight: 400; color: #9f9f9f; font-size: 13px; }
 .fm-list-arrow { flex: none; font-size: 14px; color: #9f9f9f; cursor: pointer;
   transition: transform .15s; }
-.fm-list-fold-toggle:not(:checked) ~ .fm-list-head-bar .fm-list-arrow { transform: rotate(180deg); }
 .fm-list-fold-toggle:not(:checked) ~ .fm-list-body { display: none; }
 /* 透明日历控件覆盖整个日期条：点日期任意处唤出原生日历，选完吸附跳转 */
 .fm-day .date-cal { position: absolute; inset: 0; width: 100%; height: 100%;
@@ -1689,6 +1688,23 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 /* 实时徽章出现时隐藏静态开赛时间（JS 会显示 data-live=status 的 mc-live） */
 .fm-row:has(.mc-live:not([hidden])) .fm-state { display: none; }
 .fm-row .mc-live { padding: 2px 6px; font-size: 11px; }
+/* 灰头 + 白身圆角卡：灰头显示联赛徽 / 联赛名 / 编号 / 开赛时间，右侧实时或印章 */
+.fm-card-head { display: flex; align-items: center; gap: 7px; min-height: 34px;
+  padding: 7px 13px; background: #f2f2f2; border-bottom: 1px solid #ededed; }
+.fm-card-head .fm-card-lg { width: 17px; height: 17px; object-fit: contain; flex: none; }
+.fm-card-head .fm-card-lgname { font-size: 12.5px; font-weight: 700; color: #222;
+  font-family: 'Microsoft YaHei', '微软雅黑', sans-serif; }
+.fm-card-head .fm-card-code { font-size: 12.5px; color: #4b4b4b; font-weight: 600; }
+.fm-card-head .fm-card-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.fm-card-head .fm-card-time { font-size: 12.5px; font-weight: 600; color: #9f9f9f; }
+.fm-card-head .fm-card-time.live { color: #dd3636; }
+.fm-card-head .mc-live { padding: 2px 6px; font-size: 11px; }
+/* 实时徽章出现时隐藏灰头里的静态开赛时间 */
+.fm-card-head:has(.mc-live:not([hidden])) .fm-card-time { display: none; }
+.fm-card-head .prediction-stamp { width: 20px; height: 20px; font-size: 12px; }
+/* 半场比分收进主比分同一行的小字，避免撑高整行导致比分与队名错位 */
+.fm-row .fm-score .fm-half { display: inline-block; margin-left: 3px; font-size: 11px;
+  color: #9f9f9f; font-weight: 400; vertical-align: 1px; }
 .fm-row .fm-side { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0;
   justify-content: flex-end; }
 /* 外侧队名、内侧队徽：客队 DOM「徽→名」，内容靠左紧贴比分（对齐 FotMob） */
@@ -1710,19 +1726,22 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   background: #e5352b; transform: rotate(-8deg); box-shadow: 0 0 0 .5px rgba(0,0,0,.06); }
 /* 有红牌方块时比分行略下移，避免重叠 */
 .fm-row .fm-score:has(.fm-redcards) { padding-top: 5px; }
-/* 星标：真实收藏按钮，浮在整行右侧；关注后变金色实心（复用 matlas_star_v1） */
+/* 星标：真实收藏按钮，落在灰头右侧；关注后变金色实心（复用 matlas_star_v1） */
 .fm-match { position: relative; background: #fff; border-radius: 14px;
-  margin-bottom: 10px; overflow: hidden; }
-.fm-match .fm-row { border-bottom: none; padding-right: 36px; }
-.fm-match .fm-star { position: absolute; right: 12px; top: 12px; z-index: 2;
-  color: #d5d5d5; font-size: 17px; cursor: pointer; line-height: 1; }
+  margin-bottom: 10px; overflow: hidden; transition: background .12s; }
+/* 鼠标选中整卡高亮灰（对齐 FotMob hover） */
+.fm-match:hover { background: #f2f2f2; }
+.fm-match:hover .fm-card-head { background: #ececec; }
+.fm-match .fm-row { border-bottom: none; padding-right: 14px; }
+.fm-match .fm-star { color: #c9c9c9; font-size: 16px; cursor: pointer; line-height: 1;
+  flex: none; }
 .fm-match .fm-star:hover, .fm-match .fm-star.on { color: #e8a400; }
 /* 仅赛程、无分析报告的场次：编号淡灰，开赛时间仍按未开赛红色 */
 .fm-row.fm-pending .fm-code { color: #b0b0b0; }
 .fm-row.fm-pending .fm-state.live { color: #dd3636; }
-/* FotMob 行内补回旧 days 预测信息：四维标签 + 左下重点 + 右下天气/红牌 */
-.fm-pred { padding: 0 14px 11px 55px; }
-.fm-pred .mc-tags { display: flex; justify-content: flex-start; gap: 8px; margin-top: 0;
+/* FotMob 行内补回旧 days 预测信息：四维标签居中 + 左下重点 + 右下天气 */
+.fm-pred { padding: 0 14px 11px; }
+.fm-pred .mc-tags { display: flex; justify-content: center; gap: 8px; margin-top: 0;
   flex-wrap: wrap; }
 .fm-pred .mc-tag { flex: none; text-align: center;
   font-size: 12.5px; padding: 4px 10px; }
@@ -2121,6 +2140,10 @@ footer.site { background: var(--bg2); border-top: 1px solid var(--rule); padding
 .hc-tabs.tabs-top > label:hover { background: none; color: var(--accent); }
 .hc-tabs.tabs-top > input:checked + label { background: none; color: var(--accent);
   border-bottom-color: var(--accent); font-weight: 700; }
+/* 赛中 / 赛后才呈现的标签：未开赛隐藏其 label（默认选中「数据」，用户点不到这些标签，
+   其面板自然不会显示）；比赛开始后由前端给主区加 .stage-started 放开。 */
+.hc-tabs.tabs-top > label.fm-live-tab { display: none; }
+.fm-match-main.stage-started .hc-tabs.tabs-top > label.fm-live-tab { display: block; }
 
 /* 单场页情报区：伤停按球队分组，各块共用「情报」一个大标题 */
 .mt-group { margin: 18px 0 0; }
@@ -2890,11 +2913,21 @@ window.LIVE_MODE = "remote";
           var rcHtml = "";
           var rcEl = sc.querySelector(".fm-redcards");
           if (rcEl) rcHtml = rcEl.outerHTML;
-          sc.innerHTML = rcHtml + '<div class="main">' + m.score + '</div>'
-            + (m.half ? '<div class="sub">(' + m.half + ')</div>' : '');
+          // 单场 hero 大比分仍用 .main/.sub 两行；列表卡只写一行 + 半场小字。
+          sc.innerHTML = rcHtml + (card.classList.contains("fm-mh")
+            ? '<div class="main">' + m.score + '</div>'
+              + (m.half ? '<div class="sub">(' + m.half + ')</div>' : '')
+            : m.score + (m.half ? '<small class="fm-half">' + m.half + '</small>' : ''));
         }
         var tr = card.querySelector("[data-live='trend']");
         if (tr && m.trend_html) tr.outerHTML = m.trend_html;
+        // 比赛开始（进行中 / 已结束）后放开「实况/阵容/技术统计」等赛中标签。
+        var main = document.querySelector(".fm-match-main");
+        if (main && main.getAttribute("data-stage") !== "done"
+            && (m.status === "进行中" || m.status === "已结束")) {
+          main.classList.add("stage-started");
+          main.setAttribute("data-stage", "done");
+        }
       });
     }
     loop(pollSingle);
@@ -2914,11 +2947,12 @@ window.LIVE_MODE = "remote";
       var sc = c.querySelector("[data-live='score']");
       if (sc && m.score) {
         // 保留比分上方的当场红牌方块（ESPN 赛后数据），实时替换只换比分数字。
+        // 列表卡比分与队名同一行；半场比分收成同行小字，不再用 .sub 撑高整行。
         var rcHtml = "";
         var rcEl = sc.querySelector(".fm-redcards");
         if (rcEl) rcHtml = rcEl.outerHTML;
-        sc.innerHTML = rcHtml + '<div class="main">' + m.score + '</div>'
-          + (m.half ? '<div class="sub">(' + m.half + ')</div>' : '');
+        sc.innerHTML = rcHtml + m.score
+          + (m.half ? '<small class="fm-half">' + m.half + '</small>' : '');
       }
       // 命中印章：终场才盖（与静态页同一份口径）；接口给的 result 优先，
       // 缺失时按比分现算。进行中比赛纵有比分也不盖，避免误导。
