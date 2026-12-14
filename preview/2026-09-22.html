@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/preview/2026-09-22.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797257723">
+<link rel="stylesheet" href="../assets/style.css?v=1797259783">
 <meta property="og:type" content="article">
 <meta property="og:title" content="2026-09-22 AI 报告 - Matlas">
 <meta property="og:description" content="2026-09-22 竞彩赛事 AI 报告：4 场方向、比分、总进球与半全场首选，含市场分歧、让球偏差、冷门风险与串关组合">
@@ -379,6 +379,64 @@ window.addEventListener("matlas-star", function () { initFmStars(); applyFavFilt
 window.addEventListener("storage", function () { initFmStars(); applyFavFilter(); });
 initFmStars();
 applyFavFilter();
+// 列表头「＋关注」：一键收藏 / 取消收藏下方全部比赛（复用 matlas_star_v1）
+(function () {
+  var btn = document.querySelector(".fm-list-follow");
+  if (!btn) return;
+  function rows() { return [].slice.call(document.querySelectorAll(".fm-list-body .fm-star")); }
+  function ids() { return rows().map(function (b) { return b.getAttribute("data-star-mid") || ""; }).filter(Boolean); }
+  function sync() {
+    var all = ids(), have = starGet().map(function (x) { return x.id; });
+    var allOn = all.length > 0 && all.every(function (id) { return have.indexOf(id) >= 0; });
+    btn.classList.toggle("on", allOn);
+    btn.textContent = allOn ? "✓" : "＋";
+    btn.title = allOn ? "取消关注当日全部赛事" : "关注当日全部赛事";
+  }
+  btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    var all = ids(), have = starGet();
+    var on = all.length > 0 && all.every(function (id) { return have.some(function (x) { return x.id === id; }); });
+    if (on) {
+      have = have.filter(function (x) { return all.indexOf(x.id) < 0; });
+    } else {
+      rows().forEach(function (b) {
+        var mid = b.getAttribute("data-star-mid") || "";
+        if (!mid || have.some(function (x) { return x.id === mid; })) return;
+        have.push({
+          id: mid,
+          home: b.getAttribute("data-home") || "", away: b.getAttribute("data-away") || "",
+          comp: b.getAttribute("data-comp") || "", code: b.getAttribute("data-code") || "",
+          time: b.getAttribute("data-time") || "", ts: Date.now()
+        });
+      });
+    }
+    starSet(have);
+    window.dispatchEvent(new Event("matlas-star"));
+    sync();
+  });
+  sync();
+  window.addEventListener("storage", sync);
+})();
+// 积分榜轮播：左右箭头根据当前选中项动态指向上/下一张（首尾循环）
+(function () {
+  [].slice.call(document.querySelectorAll(".fm-st-carousel")).forEach(function (box) {
+    var radios = [].slice.call(box.querySelectorAll(".fm-st-radio"));
+    var prev = box.querySelector(".fm-st-prev");
+    var next = box.querySelector(".fm-st-next");
+    if (radios.length < 2 || !prev || !next) return;
+    function current() {
+      for (var i = 0; i < radios.length; i++) if (radios[i].checked) return i;
+      return 0;
+    }
+    function sync() {
+      var i = current(), n = radios.length;
+      prev.setAttribute("for", radios[(i - 1 + n) % n].id);
+      next.setAttribute("for", radios[(i + 1) % n].id);
+    }
+    radios.forEach(function (r) { r.addEventListener("change", sync); });
+    sync();
+  });
+})();
 // 浏览历史：单场页自动记录（仅存本机）
 try {
   if (location.pathname.indexOf("/matches/") >= 0) {

@@ -8,12 +8,12 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/matches/2026-09-06-022.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797257723">
+<link rel="stylesheet" href="../assets/style.css?v=1797259783">
 <meta property="og:type" content="article">
 <meta property="og:title" content="马赛 vs 巴黎FC · 法甲 - Matlas">
 <meta property="og:description" content="2026-09-06 法甲 周日022 马赛 对阵 巴黎FC 的赛前量化数据与结论">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-09-06-022.html","url":"https://jinbigbig.github.io/matlas/matches/2026-09-06-022.html","headline":"马赛 vs 巴黎FC · 法甲","description":"2026-09-06 法甲 周日022 马赛 对阵 巴黎FC 的赛前量化数据与结论","datePublished":"2026-12-14T22:15:24","dateModified":"2026-12-14T22:15:24","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-09-06-022.html","url":"https://jinbigbig.github.io/matlas/matches/2026-09-06-022.html","headline":"马赛 vs 巴黎FC · 法甲","description":"2026-09-06 法甲 周日022 马赛 对阵 巴黎FC 的赛前量化数据与结论","datePublished":"2026-12-14T22:49:44","dateModified":"2026-12-14T22:49:44","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"马赛 vs 巴黎FC","startDate":"","location":{"@type":"Place","name":"—"},"competition":"法甲","homeTeam":{"@type":"SportsTeam","name":"马赛"},"awayTeam":{"@type":"SportsTeam","name":"巴黎FC"}}</script>
 </head>
 <body>
@@ -457,6 +457,64 @@ window.addEventListener("matlas-star", function () { initFmStars(); applyFavFilt
 window.addEventListener("storage", function () { initFmStars(); applyFavFilter(); });
 initFmStars();
 applyFavFilter();
+// 列表头「＋关注」：一键收藏 / 取消收藏下方全部比赛（复用 matlas_star_v1）
+(function () {
+  var btn = document.querySelector(".fm-list-follow");
+  if (!btn) return;
+  function rows() { return [].slice.call(document.querySelectorAll(".fm-list-body .fm-star")); }
+  function ids() { return rows().map(function (b) { return b.getAttribute("data-star-mid") || ""; }).filter(Boolean); }
+  function sync() {
+    var all = ids(), have = starGet().map(function (x) { return x.id; });
+    var allOn = all.length > 0 && all.every(function (id) { return have.indexOf(id) >= 0; });
+    btn.classList.toggle("on", allOn);
+    btn.textContent = allOn ? "✓" : "＋";
+    btn.title = allOn ? "取消关注当日全部赛事" : "关注当日全部赛事";
+  }
+  btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    var all = ids(), have = starGet();
+    var on = all.length > 0 && all.every(function (id) { return have.some(function (x) { return x.id === id; }); });
+    if (on) {
+      have = have.filter(function (x) { return all.indexOf(x.id) < 0; });
+    } else {
+      rows().forEach(function (b) {
+        var mid = b.getAttribute("data-star-mid") || "";
+        if (!mid || have.some(function (x) { return x.id === mid; })) return;
+        have.push({
+          id: mid,
+          home: b.getAttribute("data-home") || "", away: b.getAttribute("data-away") || "",
+          comp: b.getAttribute("data-comp") || "", code: b.getAttribute("data-code") || "",
+          time: b.getAttribute("data-time") || "", ts: Date.now()
+        });
+      });
+    }
+    starSet(have);
+    window.dispatchEvent(new Event("matlas-star"));
+    sync();
+  });
+  sync();
+  window.addEventListener("storage", sync);
+})();
+// 积分榜轮播：左右箭头根据当前选中项动态指向上/下一张（首尾循环）
+(function () {
+  [].slice.call(document.querySelectorAll(".fm-st-carousel")).forEach(function (box) {
+    var radios = [].slice.call(box.querySelectorAll(".fm-st-radio"));
+    var prev = box.querySelector(".fm-st-prev");
+    var next = box.querySelector(".fm-st-next");
+    if (radios.length < 2 || !prev || !next) return;
+    function current() {
+      for (var i = 0; i < radios.length; i++) if (radios[i].checked) return i;
+      return 0;
+    }
+    function sync() {
+      var i = current(), n = radios.length;
+      prev.setAttribute("for", radios[(i - 1 + n) % n].id);
+      next.setAttribute("for", radios[(i + 1) % n].id);
+    }
+    radios.forEach(function (r) { r.addEventListener("change", sync); });
+    sync();
+  });
+})();
 // 浏览历史：单场页自动记录（仅存本机）
 try {
   if (location.pathname.indexOf("/matches/") >= 0) {
