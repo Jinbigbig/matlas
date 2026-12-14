@@ -2429,10 +2429,11 @@ def _fm_match_row(m: Match, pre: str = "") -> str:
         date_txt = ""
     time_txt = m.kickoff[-5:] if m.kickoff else ""
     finished = bool(m.result and m.result.full_score)
-    # 未开赛直接显示开赛时间（红色强调）；进行中/已结束由实时徽章接管。
+    # 未开赛直接显示开赛时间（红色强调）；进行中由实时徽章接管。
+    # 已结束不再显示「完/已结束」字样：比分本身就是结果，右侧 ✔/✘ 印章已说明命中。
     live_cls = "live" if (m.result is None and time_txt) else ""
     if finished:
-        state, score = "完", C.esc(m.result.full_score)
+        state, score = "", C.esc(m.result.full_score)
     else:
         state, score = time_txt[:5], "VS"
     half = ""

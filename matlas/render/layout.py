@@ -1580,8 +1580,8 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-row .mc-live { padding: 2px 5px; font-size: 10px; }
 .fm-row .fm-side { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0;
   justify-content: flex-end; }
-/* 外侧队名、内侧队徽：客队 DOM 已是「徽→名」，无需 row-reverse，整体靠右即名在外 */
-.fm-row .fm-side.away { text-align: right; justify-content: flex-end; }
+/* 外侧队名、内侧队徽：客队 DOM「徽→名」，内容靠左紧贴比分（对齐 FotMob） */
+.fm-row .fm-side.away { text-align: left; justify-content: flex-start; }
 .fm-row .fm-side img { width: 22px; height: 22px; object-fit: contain; flex: none; }
 .fm-row .fm-side span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   color: #222; font-weight: 500; }
@@ -2735,13 +2735,8 @@ window.LIVE_MODE = "remote";
           badge.className = "mc-live live";
           badge.hidden = false;
         } else if (m.status === "已结束") {
-          if (!stampShown) {
-            badge.textContent = "已结束";
-            badge.className = "mc-live";
-            badge.hidden = false;
-          } else {
-            badge.hidden = true;
-          }
+          // 已结束不显示任何状态字样：比分即结果，印章说明命中。
+          badge.hidden = true;
         } else {
           // 未开赛/未知状态：隐藏徽章，静态开赛时间照常显示
           badge.hidden = true;
