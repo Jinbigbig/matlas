@@ -2066,8 +2066,22 @@ def _mc_teams(m: Match, pre: str = "") -> str:
     else:
         top = '<div class="vs">VS</div>'
         sub = "0-0"
+    # 当场红牌方块（比分上方，主左客右）；在 mc-score 里复用同一套红牌标记
+    rc = (m.extras or {}).get("red_cards") or {}
+    red_html = ""
+    try:
+        rh_, ra_ = int(rc.get("home") or 0), int(rc.get("away") or 0)
+    except (TypeError, ValueError):
+        rh_ = ra_ = 0
+    if rh_ > 0 or ra_ > 0:
+        def _bar(n: int) -> str:
+            return "".join('<i class="fm-rc-bar"></i>' for _ in range(min(n, 5)))
+        red_html = ('<span class="fm-redcards" title="当场红牌">'
+                    f'<span class="fm-rc-side home">{_bar(rh_)}</span>'
+                    f'<span class="fm-rc-side away">{_bar(ra_)}</span></span>')
     score = (
         '<div class="mc-score" data-live="score">'
+        + red_html
         + top
         + (f'<div class="sub">({sub})</div>' if sub else "")
         + "</div>"
@@ -2592,6 +2606,31 @@ def _ai_card(digest: list[tuple], pre: str = "") -> str:
     )
 
 
+def _red_cards_html(m: Match) -> str:
+    """历史比分上方的当场红牌方块（FotMob 样式）。
+
+    数据来自 ESPN 赛后事件（m.extras['red_cards']），只有真实赛后数据才显示。
+    主队红牌方块在比分左侧上方，客队在右侧上方；几张牌几个红色小竖条。
+    无数据或无红牌时不渲染，保持比分区干净。
+    """
+    rc = (m.extras or {}).get("red_cards") or {}
+    try:
+        h, a = int(rc.get("home") or 0), int(rc.get("away") or 0)
+    except (TypeError, ValueError):
+        return ""
+    if h <= 0 and a <= 0:
+        return ""
+    def bars(n: int) -> str:
+        return "".join('<i class="fm-rc-bar"></i>' for _ in range(min(n, 5)))
+    return (
+        '<span class="fm-redcards" title="当场红牌 主 '
+        f'{h} · 客 {a}">'
+        f'<span class="fm-rc-side home">{bars(h)}</span>'
+        f'<span class="fm-rc-side away">{bars(a)}</span>'
+        "</span>"
+    )
+
+
 def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False) -> str:
     """FotMob 风格紧凑比赛行：编号 | 状态 | 主队徽+名 | 比分 | 客队名+徽。
 
@@ -2642,27 +2681,13 @@ def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False) -> str:
         fl = ('<div class="mc-footer-left"><span class="mc-highlight-icon">💡</span>'
               f'<span class="mc-highlight-text">{_focus_line(focus)}</span></div>')
     weather = _mc_weather(m)
-    hc = ((m.extras or {}).get("hc_stats") or {})
-    rh, ra = (hc.get("home") or {}), (hc.get("away") or {})
 
-    def red_num(v) -> str:
-        try:
-            return f"{float(v):.2f}"
-        except (TypeError, ValueError):
-            return "—"
-
-    red_chip = ""
-    if rh.get("red") is not None or ra.get("red") is not None:
-        # 页脚一行放不下「队名+数值」，压成 主/客 短标，队名放进 title 供悬停查看。
-        red_chip = ('<span class="fm-red-chip" title="场均红牌 '
-                    f'{C.esc(m.home.name)} {red_num(rh.get("red"))} · '
-                    f'{C.esc(m.away.name)} {red_num(ra.get("red"))}">红牌 '
-                    f'{red_num(rh.get("red"))}/{red_num(ra.get("red"))}</span>')
+    # 红牌改为比分上方的当场红牌方块（ESPN 赛后数据）；右下角不再显示赛前场均红牌。
     pred_parts = ""
     if tags:
         pred_parts += f'<div class="fm-pred-tags">{tags}</div>'
-    if fl or weather or red_chip:
-        pred_parts += (f'<div class="mc-footer">{fl}{weather}{red_chip}</div>')
+    if fl or weather:
+        pred_parts += (f'<div class="mc-footer">{fl}{weather}</div>')
     pred = f'<div class="fm-pred">{pred_parts}</div>' if pred_parts else ""
 
     # 星标改为真实收藏按钮：复用站内 matlas_star_v1，点击不再只是装饰。
@@ -2683,7 +2708,7 @@ def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False) -> str:
         f'<span class="fm-state {live_cls}" data-fm-state>{C.esc(state)}</span>'
         '<span class="mc-live" data-live="status" hidden></span>'
         f'{side(m.home)}'
-        f'<span class="fm-score" data-live="score">{score}{half}</span>'
+        f'<span class="fm-score" data-live="score">{_red_cards_html(m)}{score}{half}</span>'
         f'{side(m.away, away=True)}'
         "</a>"
         f'{star}{pred}'

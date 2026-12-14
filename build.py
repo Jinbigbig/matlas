@@ -40,9 +40,26 @@ def build(cfg: Config, *, strict: bool = False, reference_date: str | None = Non
         print("    契约定义见 matlas/models.py，示例见 data/days/。")
         return 1
 
+    # 当场红牌（ESPN 赛后事件，按 match_id 索引）：注入 extras 供比分上方红牌方块渲染。
+    # 只有真实赛后数据才写；采集缺失的场次不写，渲染层据此不显示方块。
+    red_path = cfg.data_dir / "red_cards.json"
+    red_map: dict = {}
+    if red_path.exists():
+        try:
+            red_map = json.loads(red_path.read_text(encoding="utf-8")) or {}
+        except (json.JSONDecodeError, OSError):
+            red_map = {}
+    red_filled = 0
+
     for d in days:
         for m in d.matches:
             stamp(m)
+            rc = red_map.get(m.match_id)
+            if rc and (rc.get("home") or rc.get("away")):
+                m.extras["red_cards"] = {"home": int(rc.get("home") or 0),
+                                         "away": int(rc.get("away") or 0)}
+                red_filled += 1
+    print(f"[i] 当场红牌：{red_filled} 场有真实赛后红牌数据（data/red_cards.json）")
 
     filled = logos.apply(days)
     print(f"[i] 队徽：{filled} 处按队名补齐（assets/logo/teams，共 {len(logos.TEAM_CREST)} 个队名可查）")

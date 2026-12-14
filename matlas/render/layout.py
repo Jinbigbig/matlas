@@ -48,7 +48,7 @@ body {
 }
 a { color: var(--accent2); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.wrap { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 0 1.5rem; }
 main.wrap { flex: 1 0 auto; width: 100%; padding-bottom: 2.5rem; }
 footer.site { margin-top: auto; }
 /* 只给读屏和搜索引擎的文本（视觉标题用 mc-teams 表达） */
@@ -676,7 +676,7 @@ svg.trend rect.tr-dot.tr-on { stroke: #374151; stroke-width: 1.5; }
 .mc-team span { font-size: 14px; font-weight: 600; color: #111; display: -webkit-box;
   -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   line-height: 1.3; max-width: 100px; }
-.mc-score { text-align: center; min-width: 80px; }
+.mc-score { text-align: center; min-width: 80px; position: relative; }
 .mc-score .main { font-size: 28px; font-weight: 800; color: #111; line-height: 1; }
 .mc-score .sub { font-size: 13px; color: #6b7280; margin-top: 4px; }
 .mc-score .vs { font-size: 20px; font-weight: 700; color: #d1d5db; }
@@ -1554,7 +1554,9 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-home { display: grid; grid-template-columns: 320px minmax(0,1fr) 320px; gap: 16px;
   align-items: start; margin-top: 4px; }
 .fm-col { background: transparent; }
-.fm-col.fm-col-main, .fm-col.fm-col-news { background: #fff; border-radius: 16px; overflow: hidden; }
+.fm-col.fm-col-news { background: #fff; border-radius: 16px; overflow: hidden; }
+/* 中栏：每场独立圆角白卡、彼此分开（对齐 FotMob 截图）；栏本身透明 */
+.fm-col.fm-col-main { background: transparent; }
 /* 左栏：Top leagues 与 All leagues 各自独立白卡（对齐 FotMob） */
 .fm-nav-group { background: #fff; border-radius: 16px; overflow: hidden; }
 .fm-nav-group + .fm-nav-group { margin-top: 12px; }
@@ -1608,7 +1610,8 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-all-empty { padding: 7px 8px; font-size: 13px; color: #b0b0b0; }
 
 /* 中间：日期/筛选条 + 按联赛分组 */
-.fm-toolbar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; }
+.fm-toolbar { display: flex; align-items: center; gap: 8px; padding: 12px 14px;
+  background: #fff; border-radius: 14px; margin-bottom: 10px; }
 .fm-day { flex: 1; text-align: center; font-size: 16px; font-weight: 700; color: #222;
   display: flex; align-items: center; justify-content: center; gap: 12px;
   position: relative; cursor: pointer; border-radius: 8px; padding: 4px 0; }
@@ -1678,11 +1681,21 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-row .fm-side span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   color: #222; font-weight: 500; }
 .fm-row .fm-score { width: 62px; flex: none; text-align: center; font-weight: 700;
-  font-size: 16px; color: #222; }
+  font-size: 16px; color: #222; position: relative; }
 .fm-row .fm-score .sub { display: block; font-size: 11px; color: #9f9f9f; font-weight: 400; }
+/* 当场红牌方块：比分正上方，主队在左、客队在右（对齐 FotMob 赛后标记） */
+.fm-redcards { position: absolute; left: 0; right: 0; top: -3px; display: flex;
+  justify-content: space-between; padding: 0 6px; pointer-events: none; line-height: 1; }
+.fm-rc-side { display: inline-flex; gap: 2px; align-items: center; }
+.fm-rc-side.home { justify-content: flex-end; }
+.fm-rc-side.away { justify-content: flex-start; }
+.fm-rc-bar { display: block; width: 4px; height: 9px; border-radius: 1px;
+  background: #e5352b; transform: rotate(-8deg); box-shadow: 0 0 0 .5px rgba(0,0,0,.06); }
+/* 有红牌方块时比分行略下移，避免重叠 */
+.fm-row .fm-score:has(.fm-redcards) { padding-top: 5px; }
 /* 星标：真实收藏按钮，浮在整行右侧；关注后变金色实心（复用 matlas_star_v1） */
-.fm-match { position: relative; border-bottom: 1px solid #f5f5f5; }
-.fm-match:last-child { border-bottom: none; }
+.fm-match { position: relative; background: #fff; border-radius: 14px;
+  margin-bottom: 10px; overflow: hidden; }
 .fm-match .fm-row { border-bottom: none; padding-right: 36px; }
 .fm-match .fm-star { position: absolute; right: 12px; top: 12px; z-index: 2;
   color: #d5d5d5; font-size: 17px; cursor: pointer; line-height: 1; }
@@ -1705,7 +1718,8 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-fav-filter { border: 0; background: #f0f0f0; color: #6b6b6b; border-radius: 16px;
   padding: 6px 13px; font-size: 13px; font-family: inherit; cursor: pointer; flex: none; margin-left: 6px; }
 .fm-fav-filter[aria-pressed="true"] { background: #fff5d6; color: #b8860b; font-weight: 600; }
-.fm-hint { padding: 10px 14px; color: #9f9f9f; font-size: 13px; text-align: center; }
+.fm-hint { padding: 16px 14px; color: #9f9f9f; font-size: 13px; text-align: center;
+  background: #fff; border-radius: 14px; }
 .fm-more { display: block; padding: 12px; text-align: center; color: #717171;
   font-size: 13px; text-decoration: none; border-top: 1px solid #f5f5f5; }
 .fm-more:hover { color: #222; text-decoration: none; }
@@ -2848,7 +2862,10 @@ window.LIVE_MODE = "remote";
         if (!m) return;
         var sc = card.querySelector("[data-live='score']");
         if (sc && m.score) {
-          sc.innerHTML = '<div class="main">' + m.score + '</div>'
+          var rcHtml = "";
+          var rcEl = sc.querySelector(".fm-redcards");
+          if (rcEl) rcHtml = rcEl.outerHTML;
+          sc.innerHTML = rcHtml + '<div class="main">' + m.score + '</div>'
             + (m.half ? '<div class="sub">(' + m.half + ')</div>' : '');
         }
         var tr = card.querySelector("[data-live='trend']");
@@ -2871,7 +2888,11 @@ window.LIVE_MODE = "remote";
     function applyCard(c, m) {
       var sc = c.querySelector("[data-live='score']");
       if (sc && m.score) {
-        sc.innerHTML = '<div class="main">' + m.score + '</div>'
+        // 保留比分上方的当场红牌方块（ESPN 赛后数据），实时替换只换比分数字。
+        var rcHtml = "";
+        var rcEl = sc.querySelector(".fm-redcards");
+        if (rcEl) rcHtml = rcEl.outerHTML;
+        sc.innerHTML = rcHtml + '<div class="main">' + m.score + '</div>'
           + (m.half ? '<div class="sub">(' + m.half + ')</div>' : '');
       }
       // 命中印章：终场才盖（与静态页同一份口径）；接口给的 result 优先，
