@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/standings/世预赛.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797262768">
+<link rel="stylesheet" href="../assets/style.css?v=1797264754">
 <meta property="og:type" content="article">
 <meta property="og:title" content="世预赛 积分榜 - Matlas">
 <meta property="og:description" content="世预赛完整积分榜">
@@ -188,7 +188,7 @@ document.addEventListener("mousemove", function (e) {
   });
   var p = st.pts[i];
   var rows = ["<b>" + p.label + "</b>"];
-  [["home", "主胜", "#00985f"], ["draw", "平", "#f59e0b"], ["away", "客胜", "#dc2626"], ["hcp", "让球", "#9ca3af"]].forEach(function (it) {
+  [["home", "主胜", "#2563eb"], ["draw", "平", "#f59e0b"], ["away", "客胜", "#dc2626"], ["hcp", "让球", "#9ca3af"]].forEach(function (it) {
     var v = p[it[0]];
     if (v === null || v === undefined) return;
     var txt = it[0] === "hcp" ? (v > 0 ? "+" + v : String(v)) : v.toFixed(2);
