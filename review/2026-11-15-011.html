@@ -6,12 +6,12 @@
 <title>比利时 vs 意大利 赛后复盘 2026-11-15 - Matlas</title>
 <meta name="description" content="欧国联 比利时 vs 意大利 赛后复盘：冷门风险偏高，谨防意外。方向概率、比分概率、赔率与赛果">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/review/2026-11-15-011.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797237725">
+<link rel="stylesheet" href="../assets/style.css?v=1797238538">
 <meta property="og:type" content="article">
 <meta property="og:title" content="比利时 vs 意大利 赛后复盘 2026-11-15 - Matlas">
 <meta property="og:description" content="欧国联 比利时 vs 意大利 赛后复盘：冷门风险偏高，谨防意外。方向概率、比分概率、赔率与赛果">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-11-15-011.html","url":"https://jinbigbig.github.io/matlas/review/2026-11-15-011.html","headline":"比利时 vs 意大利 赛后复盘 2026-11-15","description":"欧国联 比利时 vs 意大利 赛后复盘：冷门风险偏高，谨防意外。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-14T16:42:06","dateModified":"2026-12-14T16:42:06","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-11-15-011.html","url":"https://jinbigbig.github.io/matlas/review/2026-11-15-011.html","headline":"比利时 vs 意大利 赛后复盘 2026-11-15","description":"欧国联 比利时 vs 意大利 赛后复盘：冷门风险偏高，谨防意外。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-14T16:55:38","dateModified":"2026-12-14T16:55:38","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"比利时 vs 意大利","startDate":"","location":{"@type":"Place","name":"—"},"competition":"欧国联","homeTeam":{"@type":"SportsTeam","name":"比利时"},"awayTeam":{"@type":"SportsTeam","name":"意大利"}}</script>
 </head>
 <body>
@@ -749,6 +749,18 @@ window.LIVE_MODE = "remote";
       e.preventDefault(); inp.focus(); inp.select(); open();
     }
   });
+
+  // All leagues 原位展开面板：输入筛选联赛
+  var flt = document.getElementById("fm-all-filter");
+  if (flt) {
+    flt.addEventListener("input", function () {
+      var q = (flt.value || "").trim().toLowerCase();
+      document.querySelectorAll(".fm-all-lg-item").forEach(function (a) {
+        var name = a.getAttribute("data-lg-name") || "";
+        a.style.display = (!q || name.indexOf(q) >= 0) ? "" : "none";
+      });
+    });
+  }
 })();
 </script>
 </body>

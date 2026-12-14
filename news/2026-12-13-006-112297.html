@@ -6,7 +6,7 @@
 <title>马竞主场迎战瓦伦西亚，四名攻击手伤缺，奥尔蒂斯或迎首发机会 - Matlas</title>
 <meta name="description" content="马竞主场迎战瓦伦西亚，四名攻击手伤缺，奥尔蒂斯或迎首发机会｜马竞 vs 巴伦西亚">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/news/2026-12-13-006-112297.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797237725">
+<link rel="stylesheet" href="../assets/style.css?v=1797238538">
 <meta property="og:type" content="article">
 <meta property="og:title" content="马竞主场迎战瓦伦西亚，四名攻击手伤缺，奥尔蒂斯或迎首发机会 - Matlas">
 <meta property="og:description" content="马竞主场迎战瓦伦西亚，四名攻击手伤缺，奥尔蒂斯或迎首发机会｜马竞 vs 巴伦西亚">
@@ -748,6 +748,18 @@ window.LIVE_MODE = "remote";
       e.preventDefault(); inp.focus(); inp.select(); open();
     }
   });
+
+  // All leagues 原位展开面板：输入筛选联赛
+  var flt = document.getElementById("fm-all-filter");
+  if (flt) {
+    flt.addEventListener("input", function () {
+      var q = (flt.value || "").trim().toLowerCase();
+      document.querySelectorAll(".fm-all-lg-item").forEach(function (a) {
+        var name = a.getAttribute("data-lg-name") || "";
+        a.style.display = (!q || name.indexOf(q) >= 0) ? "" : "none";
+      });
+    });
+  }
 })();
 </script>
 </body>

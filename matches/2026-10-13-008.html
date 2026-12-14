@@ -6,12 +6,12 @@
 <title>维京 vs 拜仁 · 欧冠 - Matlas</title>
 <meta name="description" content="2026-10-13 欧冠 周二008 维京 对阵 拜仁 的赛前量化数据与结论">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/matches/2026-10-13-008.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797237725">
+<link rel="stylesheet" href="../assets/style.css?v=1797238538">
 <meta property="og:type" content="article">
 <meta property="og:title" content="维京 vs 拜仁 · 欧冠 - Matlas">
 <meta property="og:description" content="2026-10-13 欧冠 周二008 维京 对阵 拜仁 的赛前量化数据与结论">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-10-13-008.html","url":"https://jinbigbig.github.io/matlas/matches/2026-10-13-008.html","headline":"维京 vs 拜仁 · 欧冠","description":"2026-10-13 欧冠 周二008 维京 对阵 拜仁 的赛前量化数据与结论","datePublished":"2026-12-14T16:42:06","dateModified":"2026-12-14T16:42:06","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-10-13-008.html","url":"https://jinbigbig.github.io/matlas/matches/2026-10-13-008.html","headline":"维京 vs 拜仁 · 欧冠","description":"2026-10-13 欧冠 周二008 维京 对阵 拜仁 的赛前量化数据与结论","datePublished":"2026-12-14T16:55:38","dateModified":"2026-12-14T16:55:38","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"维京 vs 拜仁","startDate":"","location":{"@type":"Place","name":"—"},"competition":"欧冠","homeTeam":{"@type":"SportsTeam","name":"维京"},"awayTeam":{"@type":"SportsTeam","name":"拜仁"}}</script>
 </head>
 <body>
@@ -826,6 +826,18 @@ window.LIVE_MODE = "remote";
       e.preventDefault(); inp.focus(); inp.select(); open();
     }
   });
+
+  // All leagues 原位展开面板：输入筛选联赛
+  var flt = document.getElementById("fm-all-filter");
+  if (flt) {
+    flt.addEventListener("input", function () {
+      var q = (flt.value || "").trim().toLowerCase();
+      document.querySelectorAll(".fm-all-lg-item").forEach(function (a) {
+        var name = a.getAttribute("data-lg-name") || "";
+        a.style.display = (!q || name.indexOf(q) >= 0) ? "" : "none";
+      });
+    });
+  }
 })();
 </script>
 </body>

@@ -6,12 +6,12 @@
 <title>圣何塞 vs 波特兰 赛后复盘 2026-09-26 - Matlas</title>
 <meta name="description" content="美职联 圣何塞 vs 波特兰 赛后复盘：信号偏弱，宜观望。方向概率、比分概率、赔率与赛果">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/review/2026-09-26-024.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797237725">
+<link rel="stylesheet" href="../assets/style.css?v=1797238538">
 <meta property="og:type" content="article">
 <meta property="og:title" content="圣何塞 vs 波特兰 赛后复盘 2026-09-26 - Matlas">
 <meta property="og:description" content="美职联 圣何塞 vs 波特兰 赛后复盘：信号偏弱，宜观望。方向概率、比分概率、赔率与赛果">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-09-26-024.html","url":"https://jinbigbig.github.io/matlas/review/2026-09-26-024.html","headline":"圣何塞 vs 波特兰 赛后复盘 2026-09-26","description":"美职联 圣何塞 vs 波特兰 赛后复盘：信号偏弱，宜观望。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-14T16:42:06","dateModified":"2026-12-14T16:42:06","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-09-26-024.html","url":"https://jinbigbig.github.io/matlas/review/2026-09-26-024.html","headline":"圣何塞 vs 波特兰 赛后复盘 2026-09-26","description":"美职联 圣何塞 vs 波特兰 赛后复盘：信号偏弱，宜观望。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-14T16:55:38","dateModified":"2026-12-14T16:55:38","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"圣何塞 vs 波特兰","startDate":"","location":{"@type":"Place","name":"—"},"competition":"美职联","homeTeam":{"@type":"SportsTeam","name":"圣何塞"},"awayTeam":{"@type":"SportsTeam","name":"波特兰"}}</script>
 </head>
 <body>
@@ -749,6 +749,18 @@ window.LIVE_MODE = "remote";
       e.preventDefault(); inp.focus(); inp.select(); open();
     }
   });
+
+  // All leagues 原位展开面板：输入筛选联赛
+  var flt = document.getElementById("fm-all-filter");
+  if (flt) {
+    flt.addEventListener("input", function () {
+      var q = (flt.value || "").trim().toLowerCase();
+      document.querySelectorAll(".fm-all-lg-item").forEach(function (a) {
+        var name = a.getAttribute("data-lg-name") || "";
+        a.style.display = (!q || name.indexOf(q) >= 0) ? "" : "none";
+      });
+    });
+  }
 })();
 </script>
 </body>
