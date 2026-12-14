@@ -6,7 +6,7 @@
 <title>阿根廷 赛事专题 - Matlas</title>
 <meta name="description" content="阿根廷 全部已收录场次的方向命中率与逐场分析">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/teams/阿根廷.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797243467">
+<link rel="stylesheet" href="../assets/style.css?v=1797250196">
 <meta property="og:type" content="article">
 <meta property="og:title" content="阿根廷 赛事专题 - Matlas">
 <meta property="og:description" content="阿根廷 全部已收录场次的方向命中率与逐场分析">
@@ -755,6 +755,23 @@ window.LIVE_MODE = "remote";
       });
     });
   }
+
+  // 日期条：透明的 input[type=date] 覆盖层点文本区在 Chrome 不会自动弹日历，
+  // 这里显式调用 showPicker()（对齐 FotMob 点「今天」即弹日历面板）。
+  document.querySelectorAll(".fm-day").forEach(function (bar) {
+    var inp = bar.querySelector("input.date-cal");
+    if (!inp) return;
+    bar.addEventListener("click", function (e) {
+      // 透明 input 覆盖整条日期栏：点文字时 target 是 bar，点空白时 target 可能是 inp，
+      // 两种都要主动弹日历（Chrome 对 opacity:0 的 input 点文本区不会自动弹）。
+      if (typeof inp.showPicker === "function") {
+        try { inp.showPicker(); } catch (err) { /* 用户手势外调用可能被拒，忽略 */ }
+      } else {
+        inp.focus();
+        inp.click();
+      }
+    });
+  });
 })();
 </script>
 </body>

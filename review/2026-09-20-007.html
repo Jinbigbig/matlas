@@ -6,12 +6,12 @@
 <title>狼队 vs 西布罗姆 赛后复盘 2026-09-20 - Matlas</title>
 <meta name="description" content="英冠 狼队 vs 西布罗姆 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/review/2026-09-20-007.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797243467">
+<link rel="stylesheet" href="../assets/style.css?v=1797250196">
 <meta property="og:type" content="article">
 <meta property="og:title" content="狼队 vs 西布罗姆 赛后复盘 2026-09-20 - Matlas">
 <meta property="og:description" content="英冠 狼队 vs 西布罗姆 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-09-20-007.html","url":"https://jinbigbig.github.io/matlas/review/2026-09-20-007.html","headline":"狼队 vs 西布罗姆 赛后复盘 2026-09-20","description":"英冠 狼队 vs 西布罗姆 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-14T18:17:47","dateModified":"2026-12-14T18:17:47","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-09-20-007.html","url":"https://jinbigbig.github.io/matlas/review/2026-09-20-007.html","headline":"狼队 vs 西布罗姆 赛后复盘 2026-09-20","description":"英冠 狼队 vs 西布罗姆 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-14T20:09:56","dateModified":"2026-12-14T20:09:56","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"狼队 vs 西布罗姆","startDate":"","location":{"@type":"Place","name":"—"},"competition":"英冠","homeTeam":{"@type":"SportsTeam","name":"狼队"},"awayTeam":{"@type":"SportsTeam","name":"西布罗姆"}}</script>
 </head>
 <body>
@@ -756,6 +756,23 @@ window.LIVE_MODE = "remote";
       });
     });
   }
+
+  // 日期条：透明的 input[type=date] 覆盖层点文本区在 Chrome 不会自动弹日历，
+  // 这里显式调用 showPicker()（对齐 FotMob 点「今天」即弹日历面板）。
+  document.querySelectorAll(".fm-day").forEach(function (bar) {
+    var inp = bar.querySelector("input.date-cal");
+    if (!inp) return;
+    bar.addEventListener("click", function (e) {
+      // 透明 input 覆盖整条日期栏：点文字时 target 是 bar，点空白时 target 可能是 inp，
+      // 两种都要主动弹日历（Chrome 对 opacity:0 的 input 点文本区不会自动弹）。
+      if (typeof inp.showPicker === "function") {
+        try { inp.showPicker(); } catch (err) { /* 用户手势外调用可能被拒，忽略 */ }
+      } else {
+        inp.focus();
+        inp.click();
+      }
+    });
+  });
 })();
 </script>
 </body>
