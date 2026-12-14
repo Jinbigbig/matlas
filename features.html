@@ -6,7 +6,7 @@
 <title>功能 - Matlas</title>
 <meta name="description" content="站点功能清单：每日前瞻、历史归档、赛事Top、站内搜索、赛事文章">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/features.html">
-<link rel="stylesheet" href="assets/style.css?v=1797233289">
+<link rel="stylesheet" href="assets/style.css?v=1797236101">
 <meta property="og:type" content="article">
 <meta property="og:title" content="功能 - Matlas">
 <meta property="og:description" content="站点功能清单：每日前瞻、历史归档、赛事Top、站内搜索、赛事文章">
@@ -14,7 +14,6 @@
 
 </head>
 <body>
-<input type="checkbox" id="ss-toggle" class="ss-toggle" aria-hidden="true">
 <header class="site"><div class="wrap">
   <div class="brand"><span class="brand-mark">M</span>Matlas<span>足球赛事量化图谱</span></div>
   <nav class="site">
@@ -22,15 +21,12 @@
     <a href="data.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V7M19 20v-9"></path><path d="M3 20h18"></path></svg>数据</a>
     <a href="features.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"></rect></svg>功能</a>
     <a href="me.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c0-3.9 3.4-6.2 7.5-6.2s7.5 2.3 7.5 6.2"></path></svg>我的</a>
-    <label class="is-icon nav-search" for="ss-toggle" aria-label="搜索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg></label>
+    <form class="nav-search-form" action="search.html" method="get" role="search">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
+      <input class="nav-search-input" name="q" type="search" placeholder="Search" aria-label="搜索" required>
+    </form>
   </nav>
 </div></header>
-<div class="site-search"><div class="wrap">
-  <form class="site-search-form" action="search.html" method="get">
-    <input class="search-input" name="q" type="text" placeholder="输入关键字" required>
-    <button class="search-btn" type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg></button>
-  </form>
-</div></div>
 <main class="wrap">
 <h1 class='page-h1'><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"></rect></svg> 功能</h1><div class='feat-grid'><a class="feat-item" href="preview/" title="每日 AI 报告列表，逐日归档可回溯"><span class="feat-ico feat-c0"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.2l4.6 3.3-1.8 5.4H9.2L7.4 10.5z"></path><path d="M12 3v4.2M3.6 9.4l3.8 1.1M20.4 9.4l-3.8 1.1M8 20l1.2-4.1M16 20l-1.2-4.1"></path></svg></span><span class="feat-name">赛事前瞻</span></a><a class="feat-item" href="matches.html" title="按日浏览全部赛事，方向与比分旁边就是赛果"><span class="feat-ico feat-c1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2"></rect><path d="M8 2.5v4M16 2.5v4M3 10.5h18"></path></svg></span><span class="feat-name">比赛列表</span></a><a class="feat-item" href="days/" title="逐日归档，历史结论可回溯比对"><span class="feat-ico feat-c2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8"></path><rect x="1.5" y="3" width="21" height="5" rx="1"></rect><path d="M10 12h4"></path></svg></span><span class="feat-name">历史归档</span></a><a class="feat-item" href="depth/" title="各联赛球队六维战力、赔率与让球走势"><span class="feat-ico feat-c3"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></span><span class="feat-name">深度数据</span></a><a class="feat-item" href="odds.html" title="竞彩赔率快照按日浏览，完赛对照高亮，附模型与市场分歧"><span class="feat-ico feat-c4"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></span><span class="feat-name">赔率数据</span></a><a class="feat-item" href="screen.html" title="按主胜概率、场均进失、射门转换率、大球率筛赛事"><span class="feat-ico feat-c5"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2.5v-8z"></path></svg></span><span class="feat-name">指标筛选</span></a><a class="feat-item" href="search.html" title="按队名、联赛、编号检索历史赛事"><span class="feat-ico feat-c6"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg></span><span class="feat-name">站内搜索</span></a><a class="feat-item" href="trends.html" title="双方近五场走势对照：共振上行、共振下行、强弱分化"><span class="feat-ico feat-c7"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 4-2 4 2 5-4"></path><path d="M3 18l5-5 4 2 4-2 5 4"></path></svg></span><span class="feat-name">趋势共振</span></a><a class="feat-item" href="elo.html" title="全量赛果迭代的球队实力评级与未来赛程难度"><span class="feat-ico feat-c0"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span><span class="feat-name">Elo 评级</span></a><a class="feat-item" href="leagues/" title="各联赛进球、胜负分布、大球与攻防节奏横比"><span class="feat-ico feat-c1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg></span><span class="feat-name">联赛横比</span></a><a class="feat-item" href="niche.html" title="非主流联赛中冷门判定概率偏高的场次"><span class="feat-ico feat-c2"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.2"></circle></svg></span><span class="feat-name">小众精选</span></a><a class="feat-item" href="strategy.html" title="五类赛前信号的注单数、命中率与回报率"><span class="feat-ico feat-c3"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"></rect><path d="M8.5 6.5h7"></path><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18.5h.01M12 18.5h.01M15.5 18.5h.01"></path></svg></span><span class="feat-name">策略回测</span></a><a class="feat-item" href="bets.html" title="投注记录本地留存，赛果自动结算与盈亏统计"><span class="feat-ico feat-c4"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H5a2 2 0 0 1-2-2 2 2 0 0 1 2-2h13v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1"></path><circle cx="16.5" cy="13.5" r="1.3"></circle></svg></span><span class="feat-name">投注助手</span></a><a class="feat-item" href="review/" title="逐场赛前前瞻与赛后复盘，可独立索引"><span class="feat-ico feat-c5"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 13h6M9 17h6"></path></svg></span><span class="feat-name">赛事文章</span></a></div><div class="site-sec"><h2 class="site-sec-h">站点与数据</h2><div class="site-lnks"><a class="site-lnk" href="health.html"><span class="site-lnk-name">数据健康</span><span class="site-lnk-desc">各数据源新鲜度、规模与完赛回填覆盖</span></a><a class="site-lnk" href="llms.txt"><span class="site-lnk-name">机器可读数据</span><span class="site-lnk-desc">llms.txt 与全量数据集，供工具直接取用</span></a><a class="site-lnk" href="feed.xml"><span class="site-lnk-name">RSS 订阅</span><span class="site-lnk-desc">最近赛后复盘的订阅源</span></a></div></div>
 </main>
@@ -499,18 +495,25 @@ window.LIVE_MODE = "remote";
       }
       // 状态徽章：进行中显示分钟数；已结束不再标「已结束」——右上角 ✔/✘ 印章已经说明结果，
       // 只有算不出印章（无预测/无比分）时才退回显示状态兜底。
+      // 未开赛不显示徽章：直接露出静态开赛时间（fm-state），对齐 FotMob 与用户口径。
       var badge = c.querySelector("[data-live='status']");
       if (badge && m.status) {
         var live = m.status === "进行中";
-        if (live || m.status !== "已结束") {
-          badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中") : m.status;
-          badge.className = "mc-live" + (live ? " live" : "");
+        var pending = ["未开赛", "待开赛", "未开始", ""].indexOf(m.status) >= 0;
+        if (live) {
+          badge.textContent = m.minute ? m.minute + "'" : "进行中";
+          badge.className = "mc-live live";
           badge.hidden = false;
-        } else if (!stampShown) {
-          badge.textContent = "已结束";
-          badge.className = "mc-live";
-          badge.hidden = false;
+        } else if (m.status === "已结束") {
+          if (!stampShown) {
+            badge.textContent = "已结束";
+            badge.className = "mc-live";
+            badge.hidden = false;
+          } else {
+            badge.hidden = true;
+          }
         } else {
+          // 未开赛/未知状态：隐藏徽章，静态开赛时间照常显示
           badge.hidden = true;
         }
       }

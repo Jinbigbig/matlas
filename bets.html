@@ -6,7 +6,7 @@
 <title>投注 - Matlas</title>
 <meta name="description" content="足彩投注：竞彩式赔率格选号、投注篮计注算奖、载入赛果自动结算与个人盈亏汇总">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/bets.html">
-<link rel="stylesheet" href="assets/style.css?v=1797233289">
+<link rel="stylesheet" href="assets/style.css?v=1797236101">
 <meta property="og:type" content="article">
 <meta property="og:title" content="投注 - Matlas">
 <meta property="og:description" content="足彩投注：竞彩式赔率格选号、投注篮计注算奖、载入赛果自动结算与个人盈亏汇总">
@@ -14,7 +14,6 @@
 
 </head>
 <body>
-<input type="checkbox" id="ss-toggle" class="ss-toggle" aria-hidden="true">
 <header class="site"><div class="wrap">
   <div class="brand"><span class="brand-mark">M</span>Matlas<span>足球赛事量化图谱</span></div>
   <nav class="site">
@@ -22,15 +21,12 @@
     <a href="data.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V7M19 20v-9"></path><path d="M3 20h18"></path></svg>数据</a>
     <a href="features.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"></rect></svg>功能</a>
     <a href="me.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c0-3.9 3.4-6.2 7.5-6.2s7.5 2.3 7.5 6.2"></path></svg>我的</a>
-    <label class="is-icon nav-search" for="ss-toggle" aria-label="搜索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg></label>
+    <form class="nav-search-form" action="search.html" method="get" role="search">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
+      <input class="nav-search-input" name="q" type="search" placeholder="Search" aria-label="搜索" required>
+    </form>
   </nav>
 </div></header>
-<div class="site-search"><div class="wrap">
-  <form class="site-search-form" action="search.html" method="get">
-    <input class="search-input" name="q" type="text" placeholder="输入关键字" required>
-    <button class="search-btn" type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg></button>
-  </form>
-</div></div>
 <main class="wrap">
 <h1 class='page-h1'><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg> 投注</h1><div class="bets-stats" id="bk-stats"></div><div class="bets-card"><h3>📊 投注汇总</h3><div id="bk-person"></div></div><div class="nb-layout"><div class="nb-main"><div class="nb-topbar"><input type="date" class="date-cal" value="2026-12-14" min="2026-09-05" max="2026-12-14" data-mode="bets" data-pre="" data-dates='["2026-12-14","2026-12-13","2026-12-12","2026-12-11","2026-12-10","2026-12-09","2026-12-08","2026-12-07","2026-12-06","2026-12-05","2026-12-04","2026-12-03","2026-12-02","2026-12-01","2026-11-30","2026-11-29","2026-11-28","2026-11-27","2026-11-26","2026-11-25","2026-11-24","2026-11-23","2026-11-22","2026-11-21","2026-11-20","2026-11-19","2026-11-18","2026-11-17","2026-11-16","2026-11-15","2026-11-14","2026-11-13","2026-11-12","2026-11-11","2026-11-10","2026-11-08","2026-11-07","2026-11-06","2026-11-05","2026-11-04","2026-11-03","2026-11-02","2026-11-01","2026-10-31","2026-10-30","2026-10-29","2026-10-28","2026-10-27","2026-10-26","2026-10-25","2026-10-24","2026-10-23","2026-10-22","2026-10-21","2026-10-20","2026-10-19","2026-10-18","2026-10-15","2026-10-14","2026-10-13","2026-10-12","2026-10-11","2026-10-10","2026-10-09","2026-10-08","2026-10-07","2026-10-06","2026-10-05","2026-10-01","2026-09-30","2026-09-29","2026-09-28","2026-09-27","2026-09-26","2026-09-25","2026-09-24","2026-09-23","2026-09-22","2026-09-21","2026-09-20","2026-09-19","2026-09-18","2026-09-17","2026-09-16","2026-09-15","2026-09-14","2026-09-13","2026-09-12","2026-09-11","2026-09-10","2026-09-09","2026-09-08","2026-09-07","2026-09-06","2026-09-05"]'><span class="nb-day" id="nb-day"></span><span class="nb-count" id="nb-count"></span></div><div id="nb-list"></div></div><div class="nb-basket"><div class="nb-bk-t">已选 <span class="sub" id="nb-bk-n"></span><a class="nb-bk-clear" id="nb-clear">清空</a></div><div class="nb-bk-list" id="nb-bk-list"></div><div class="nb-lab">过关方式</div><div class="nb-pass" id="nb-pass"></div><div class="nb-mult">倍数 <button type="button" id="nb-minus">−</button><input id="nb-mult" type="number" value="1" min="1" step="1"><button type="button" id="nb-plus">＋</button></div><div class="nb-pers"><div id="bk-persons" class="bf-persons"></div><div class="bf-addperson"><select id="bk-psel"><option value="">— 人员 —</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option value="__c__">自定义</option></select><input id="bk-pname" placeholder="名称" style="display:none;width:70px"><input id="bk-pmult" type="number" value="1" min="0" step="any" style="width:60px"><button id="bk-padd" type="button" class="bt-mini">添加</button></div></div><div class="nb-sum"><span>注数</span><b id="nb-n">0</b></div><div class="nb-sum"><span>金额(元)</span><b id="nb-amt">0</b></div><div class="nb-prize"><span>预计奖金(元)</span><b id="nb-prize">0.00</b></div><button class="nb-save" id="nb-save" type="button">保 存</button><div class="nb-msg" id="nb-msg"></div></div></div><div class="bets-actions"><button id="bk-loadres" type="button" class="bt-go">⇩ 载入赛果并结算</button><span id="bk-loadres-msg" class="sub"></span></div><div class="bets-card"><h3>✏️ 自定义赛果结算</h3><div class="cr-bar"><input type="date" class="date-cal" value="2026-12-14" min="2026-09-05" max="2026-12-14" data-mode="bets" data-pre="" data-dates='["2026-12-14","2026-12-13","2026-12-12","2026-12-11","2026-12-10","2026-12-09","2026-12-08","2026-12-07","2026-12-06","2026-12-05","2026-12-04","2026-12-03","2026-12-02","2026-12-01","2026-11-30","2026-11-29","2026-11-28","2026-11-27","2026-11-26","2026-11-25","2026-11-24","2026-11-23","2026-11-22","2026-11-21","2026-11-20","2026-11-19","2026-11-18","2026-11-17","2026-11-16","2026-11-15","2026-11-14","2026-11-13","2026-11-12","2026-11-11","2026-11-10","2026-11-08","2026-11-07","2026-11-06","2026-11-05","2026-11-04","2026-11-03","2026-11-02","2026-11-01","2026-10-31","2026-10-30","2026-10-29","2026-10-28","2026-10-27","2026-10-26","2026-10-25","2026-10-24","2026-10-23","2026-10-22","2026-10-21","2026-10-20","2026-10-19","2026-10-18","2026-10-15","2026-10-14","2026-10-13","2026-10-12","2026-10-11","2026-10-10","2026-10-09","2026-10-08","2026-10-07","2026-10-06","2026-10-05","2026-10-01","2026-09-30","2026-09-29","2026-09-28","2026-09-27","2026-09-26","2026-09-25","2026-09-24","2026-09-23","2026-09-22","2026-09-21","2026-09-20","2026-09-19","2026-09-18","2026-09-17","2026-09-16","2026-09-15","2026-09-14","2026-09-13","2026-09-12","2026-09-11","2026-09-10","2026-09-09","2026-09-08","2026-09-07","2026-09-06","2026-09-05"]'><button id="cr-load" type="button" class="bt-mini">📅 载入当日比赛</button><button id="cr-save" type="button" class="bt-go">💾 保存自定义赛果并结算</button><a class="nb-bk-clear" id="cr-clear">清空</a><span id="cr-msg" class="sub"></span></div><div id="cr-list" class="cr-list"><p class="sub">暂无比赛</p></div></div><div class="bets-filter"><label>🔍 状态筛选：</label><select id="bk-st"><option value="all">全部</option><option value="pending">⏳ 待开奖</option><option value="win">✅ 中奖</option><option value="lose">❌ 未中奖</option></select></div><div class="bets-twrap"><table class="bets-table"><thead><tr><th>#</th><th>场次详情</th><th>过关方式</th><th>注数</th><th>总倍数</th><th>预计中奖(元)</th><th>投注(元)</th><th>中奖(元)</th><th>状态</th><th>操作</th></tr></thead><tbody id="bk-tbody"></tbody></table></div><p class="bets-foot">记录保存在本浏览器；赛果由站内已回填数据自动结算。</p><script>
 (function () {
@@ -1040,18 +1036,25 @@ window.LIVE_MODE = "remote";
       }
       // 状态徽章：进行中显示分钟数；已结束不再标「已结束」——右上角 ✔/✘ 印章已经说明结果，
       // 只有算不出印章（无预测/无比分）时才退回显示状态兜底。
+      // 未开赛不显示徽章：直接露出静态开赛时间（fm-state），对齐 FotMob 与用户口径。
       var badge = c.querySelector("[data-live='status']");
       if (badge && m.status) {
         var live = m.status === "进行中";
-        if (live || m.status !== "已结束") {
-          badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中") : m.status;
-          badge.className = "mc-live" + (live ? " live" : "");
+        var pending = ["未开赛", "待开赛", "未开始", ""].indexOf(m.status) >= 0;
+        if (live) {
+          badge.textContent = m.minute ? m.minute + "'" : "进行中";
+          badge.className = "mc-live live";
           badge.hidden = false;
-        } else if (!stampShown) {
-          badge.textContent = "已结束";
-          badge.className = "mc-live";
-          badge.hidden = false;
+        } else if (m.status === "已结束") {
+          if (!stampShown) {
+            badge.textContent = "已结束";
+            badge.className = "mc-live";
+            badge.hidden = false;
+          } else {
+            badge.hidden = true;
+          }
         } else {
+          // 未开赛/未知状态：隐藏徽章，静态开赛时间照常显示
           badge.hidden = true;
         }
       }

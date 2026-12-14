@@ -6,7 +6,7 @@
 <title>站内搜索 - Matlas</title>
 <meta name="description" content="按队名、联赛、竞彩编号检索全部历史赛事">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/search.html">
-<link rel="stylesheet" href="assets/style.css?v=1797233289">
+<link rel="stylesheet" href="assets/style.css?v=1797236101">
 <meta property="og:type" content="article">
 <meta property="og:title" content="站内搜索 - Matlas">
 <meta property="og:description" content="按队名、联赛、竞彩编号检索全部历史赛事">
@@ -14,7 +14,6 @@
 
 </head>
 <body>
-<input type="checkbox" id="ss-toggle" class="ss-toggle" aria-hidden="true">
 <header class="site"><div class="wrap">
   <div class="brand"><span class="brand-mark">M</span>Matlas<span>足球赛事量化图谱</span></div>
   <nav class="site">
@@ -22,15 +21,12 @@
     <a href="data.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V7M19 20v-9"></path><path d="M3 20h18"></path></svg>数据</a>
     <a href="features.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"></rect></svg>功能</a>
     <a href="me.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c0-3.9 3.4-6.2 7.5-6.2s7.5 2.3 7.5 6.2"></path></svg>我的</a>
-    <label class="is-icon nav-search" for="ss-toggle" aria-label="搜索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg></label>
+    <form class="nav-search-form" action="search.html" method="get" role="search">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
+      <input class="nav-search-input" name="q" type="search" placeholder="Search" aria-label="搜索" required>
+    </form>
   </nav>
 </div></header>
-<div class="site-search"><div class="wrap">
-  <form class="site-search-form" action="search.html" method="get">
-    <input class="search-input" name="q" type="text" placeholder="输入关键字" required>
-    <button class="search-btn" type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg></button>
-  </form>
-</div></div>
 <main class="wrap">
 <h1 class='page-h1'><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg> 站内搜索</h1><div class="search-page-box">
 <form class="site-search-form" action="search.html" method="get">
@@ -539,18 +535,25 @@ window.LIVE_MODE = "remote";
       }
       // 状态徽章：进行中显示分钟数；已结束不再标「已结束」——右上角 ✔/✘ 印章已经说明结果，
       // 只有算不出印章（无预测/无比分）时才退回显示状态兜底。
+      // 未开赛不显示徽章：直接露出静态开赛时间（fm-state），对齐 FotMob 与用户口径。
       var badge = c.querySelector("[data-live='status']");
       if (badge && m.status) {
         var live = m.status === "进行中";
-        if (live || m.status !== "已结束") {
-          badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中") : m.status;
-          badge.className = "mc-live" + (live ? " live" : "");
+        var pending = ["未开赛", "待开赛", "未开始", ""].indexOf(m.status) >= 0;
+        if (live) {
+          badge.textContent = m.minute ? m.minute + "'" : "进行中";
+          badge.className = "mc-live live";
           badge.hidden = false;
-        } else if (!stampShown) {
-          badge.textContent = "已结束";
-          badge.className = "mc-live";
-          badge.hidden = false;
+        } else if (m.status === "已结束") {
+          if (!stampShown) {
+            badge.textContent = "已结束";
+            badge.className = "mc-live";
+            badge.hidden = false;
+          } else {
+            badge.hidden = true;
+          }
         } else {
+          // 未开赛/未知状态：隐藏徽章，静态开赛时间照常显示
           badge.hidden = true;
         }
       }
