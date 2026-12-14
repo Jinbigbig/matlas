@@ -2677,7 +2677,7 @@ def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False) -> str:
         score = C.esc(m.result.full_score)
     else:
         state, score = time_txt[:5], "VS"
-    # 半场比分收进主比分同一行的小字，避免整块被撑高、比分与队名错位。
+    # 半场比分放在全场比分下方（两行）；由 CSS 绝对定位不撑高对齐，行高整体加高留位。
     half = ""
     if finished and m.result.half_score:
         half = f'<small class="fm-half">{C.esc(m.result.half_score)}</small>'
