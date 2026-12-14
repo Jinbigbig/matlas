@@ -91,13 +91,25 @@ def _scoreboard_score(ev: dict) -> tuple[tuple[int, int] | None, str]:
 
 # 技术统计字段中英对照（ESPN name → 本站展示标签）
 STAT_LABELS = [
-    ("possessionPct", "控球率", "%"), ("totalShots", "射门", ""),
-    ("shotsOnTarget", "射正", ""), ("shotPct", "射正率", "%"),
-    ("wonCorners", "角球", ""), ("foulsCommitted", "犯规", ""),
-    ("yellowCards", "黄牌", ""), ("redCards", "红牌", ""),
-    ("offsides", "越位", ""), ("saves", "扑救", ""),
+    # 进攻：对齐 FotMob「重点数据」的射门相关维度
+    ("totalShots", "射门", ""), ("shotsOnTarget", "射正", ""),
+    ("shotPct", "射正率", "%"), ("blockedShots", "射门被封堵", ""),
+    ("penaltyKickGoals", "点球进球", ""), ("penaltyKickShots", "点球", ""),
+    ("wonCorners", "角球", ""), ("offsides", "越位", ""),
+    # 控球与传球
+    ("possessionPct", "控球率", "%"),
     ("totalPasses", "传球", ""), ("accuratePasses", "成功传球", ""),
     ("passPct", "传球成功率", "%"),
+    ("accurateCrosses", "成功传中", ""), ("totalCrosses", "传中", ""),
+    ("crossPct", "传中成功率", "%"),
+    ("accurateLongBalls", "成功长传", ""), ("totalLongBalls", "长传", ""),
+    ("longballPct", "长传成功率", "%"),
+    # 防守
+    ("effectiveTackles", "成功抢断", ""), ("totalTackles", "抢断", ""),
+    ("tacklePct", "抢断成功率", "%"), ("interceptions", "拦截", ""),
+    ("totalClearance", "解围", ""),
+    ("foulsCommitted", "犯规", ""), ("yellowCards", "黄牌", ""),
+    ("redCards", "红牌", ""), ("saves", "扑救", ""),
 ]
 
 
@@ -105,6 +117,31 @@ def _team_stats(team_block: dict) -> dict[str, str]:
     out = {}
     for x in team_block.get("statistics") or []:
         out[x.get("name")] = str(x.get("displayValue") or x.get("value") or "")
+    # ESPN 的 xxPct（shotPct/passPct/crossPct/longballPct/tacklePct）是 0-1 小数，
+    # 不是百分数；possessionPct 才是 0-100。统一转成 0-100 的百分数字符串，
+    # 否则页面会显示「射正率 0.2%」这种错值（2026-12-14 实测）。
+    for name in ("shotPct", "passPct", "crossPct", "longballPct", "tacklePct"):
+        v = out.get(name, "")
+        try:
+            fv = float(v)
+        except (ValueError, TypeError):
+            continue
+        if 0 <= fv <= 1:
+            out[name] = f"{fv * 100:.1f}"
+    # 更可靠：用分子/分母直接重算命中率，避免 ESPN 口径不明。
+    for num, den, target in (
+        ("shotsOnTarget", "totalShots", "shotPct"),
+        ("accuratePasses", "totalPasses", "passPct"),
+        ("accurateCrosses", "totalCrosses", "crossPct"),
+        ("accurateLongBalls", "totalLongBalls", "longballPct"),
+        ("effectiveTackles", "totalTackles", "tacklePct"),
+    ):
+        try:
+            n, d = float(out.get(num) or 0), float(out.get(den) or 0)
+            if d > 0:
+                out[target] = f"{n / d * 100:.1f}"
+        except (ValueError, TypeError):
+            pass
     return out
 
 
@@ -130,13 +167,27 @@ def _parse_summary(s: dict, score: str) -> dict | None:
     # 技术统计：按 homeAway 对齐
     stat_map = {b.get("homeAway"): _team_stats(b) for b in box}
     stats = []
+    pct_denoms = {"shotPct": "totalShots", "passPct": "totalPasses",
+                  "crossPct": "totalCrosses", "longballPct": "totalLongBalls",
+                  "tacklePct": "totalTackles"}
     for name, label, unit in STAT_LABELS:
         h = stat_map.get("home", {}).get(name, "")
         a = stat_map.get("away", {}).get(name, "")
+        if name in pct_denoms:
+            # 命中率分母为 0 时不输出（否则显示 0.0% 误导）
+            den_h = stat_map.get("home", {}).get(pct_denoms[name], "")
+            den_a = stat_map.get("away", {}).get(pct_denoms[name], "")
+            try:
+                if float(den_h or 0) <= 0 and float(den_a or 0) <= 0:
+                    continue
+            except (ValueError, TypeError):
+                pass
         if h or a:
             stats.append({"label": label, "home": h, "away": a, "unit": unit})
 
-    # 阵容
+    # 阵容：保留 FotMob 球场图所需全部字段——站位槽位(formationPlace)、
+    # 球衣号(jersey)、头像(headshot，小联赛常缺)与球衣图(jerseyImg 兜底)、
+    # 换人状态(subbedIn/subbedOut)。评分为 FotMob 专有、ESPN 不提供，不臆造。
     formation = {}
     lineup: dict[str, list[dict]] = {"home": [], "away": []}
     for r in rosters:
@@ -146,11 +197,18 @@ def _parse_summary(s: dict, score: str) -> dict | None:
         formation[side] = r.get("formation") or ""
         for a in r.get("roster") or []:
             athlete = a.get("athlete") or {}
+            jersey_imgs = athlete.get("jerseyImages") or []
             lineup[side].append({
                 "name": athlete.get("displayName") or "",
+                "short": athlete.get("shortName") or "",
                 "pos": (a.get("position") or {}).get("abbreviation") or "",
                 "starter": bool(a.get("starter")),
-                "shirt": str(a.get("shirtNumber") or ""),
+                "shirt": str(a.get("jersey") or a.get("shirtNumber") or ""),
+                "place": a.get("formationPlace") or "",
+                "headshot": (athlete.get("headshot") or {}).get("href") or "",
+                "jerseyImg": (jersey_imgs[0].get("href") if jersey_imgs else "") or "",
+                "subIn": bool(a.get("subbedIn")),
+                "subOut": bool(a.get("subbedOut")),
             })
 
     # 实况事件时间线

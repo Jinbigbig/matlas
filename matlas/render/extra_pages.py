@@ -433,10 +433,19 @@ def render_league_index(cfg: Config, rows: list[A.LeagueRow],
             f'<span class="lgx-foot">大球率 {_pct(r.over3_rate, 0)}</span>'
             "</a>"
         )
+    # 世界杯是一项国际赛事，归入联赛体系：在此置顶专题卡，取代功能页的独立入口。
+    worldcup_card = (
+        '<a class="lgx-wc" href="../worldcup/">'
+        '<span class="lgx-wc-ico">🏆</span>'
+        '<span class="lgx-wc-txt"><b>世界杯 2026</b>'
+        '<small>淘汰赛对阵图 · 12 小组积分榜 · 赛后自动更新</small></span>'
+        '<span class="lgx-wc-arrow">→</span></a>'
+    )
     body = (
         f"<h1 class='page-h1'>{L.ICON_TROPHY} 所有联赛</h1>"
         '<p class="page-sub">按已收录场次排序，点联赛查看积分榜、赛程与逐场分析。</p>'
-        '<div class="lgx-grid">' + "".join(cards) + "</div>"
+        + worldcup_card
+        + '<div class="lgx-grid">' + "".join(cards) + "</div>"
     )
     return L.page(
         cfg, title="所有联赛", description="全部联赛一览：场均进球、大球率与场次，点击进入联赛专题",

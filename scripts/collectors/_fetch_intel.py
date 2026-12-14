@@ -49,7 +49,25 @@ ALIAS = {
     '葡萄牙': ['葡萄牙'], '匈牙利': ['匈牙利'], '北爱尔兰': ['北爱尔兰'],
     '爱尔兰': ['爱尔兰'], '科索沃': ['科索沃'], '智利': ['智利'],
     '哥伦比亚': ['哥伦比亚'],
+    # 同城/同名异队：别名必须带限定词，避免子串误命中另一支球队。
+    # 「埃因FC」= FC Eindhoven（荷乙）≠ PSV埃因霍温（荷甲），裸"埃因霍温"
+    # 会把 PSV 的转会新闻错误串进本场（2026-12-14 周一001 实测踩坑）。
+    '埃因FC': ['埃因FC', 'FC埃因霍温', '埃因霍温FC', 'FC埃因'],
+    '埃因霍温': ['PSV埃因霍温', 'PSV', '埃因霍温队'],
+    '国际米兰': ['国米', '国际米兰'], 'AC米兰': ['AC米兰', '米兰'],
+    '曼城': ['曼城', '曼彻斯特城'], '曼联': ['曼联', '曼彻斯特联'],
 }
+
+
+def title_relevant(title: str, home: str, away: str) -> bool:
+    """文章标题必须与本场任一队名的「精确别名」相关才保留。
+
+    别名带限定词（如 FC埃因霍温 而非裸"埃因霍温"），因此同城的 PSV 新闻、
+    别队旧闻不会误命中。这是防串场的核心闸门，懂球帝比赛页会把"相关新闻"
+    一并推出，没有这一步就会把 PSV/赫拉克勒斯的新闻塞进埃因FC 这场。
+    """
+    tokens = aliases(home) + aliases(away)
+    return any(t and t in title for t in tokens)
 # 弱匹配的情报关键词
 INTEL_KW = ('首发', '伤', '缺', '停赛', '主帅', '告别', '轮换', '复仇', '交锋',
             '前瞻', '聚焦', '看点', '赛前', '出战', '恢复', '训练', '名单',
@@ -224,6 +242,10 @@ def dqd_scan(matches: list) -> dict:
                 continue
             seen.add(xid)
             if any(b in title for b in DQD_TITLE_BAD):
+                continue
+            # 防串场：懂球帝比赛页会附带"相关新闻"，标题不含本场双方精确队名的
+            # 一律丢弃（同城异队如 PSV埃因霍温 ≠ 本场埃因FC/FC埃因霍温）。
+            if not title_relevant(title, home, away):
                 continue
             arts.append({'title': title, 'url': DQD_NEWS.format(xid=xid),
                          'source': '懂球帝', 'strong': True})

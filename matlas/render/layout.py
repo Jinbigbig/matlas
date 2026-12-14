@@ -2531,6 +2531,16 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 }
 
 /* 所有联赛聚合页：FotMob 风格白色圆角卡 + 联赛网格 */
+/* 世界杯专题卡：作为联赛之一置顶，取代功能页独立入口 */
+.lgx-wc { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 16px 18px;
+  background: linear-gradient(100deg, #0b6e4f 0%, #12845e 60%, #1a9a70 100%);
+  border-radius: 16px; text-decoration: none; color: #fff; transition: transform 0.12s; }
+.lgx-wc:hover { text-decoration: none; transform: translateY(-2px); color: #fff; }
+.lgx-wc-ico { font-size: 30px; flex: none; }
+.lgx-wc-txt { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.lgx-wc-txt b { font-size: 17px; font-weight: 800; }
+.lgx-wc-txt small { font-size: 12px; opacity: 0.88; }
+.lgx-wc-arrow { font-size: 20px; opacity: 0.9; }
 .lgx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 12px; margin-top: 14px; }
 .lgx-card { display: flex; flex-direction: column; gap: 6px; background: #fff;
@@ -2729,8 +2739,45 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
   font-size: 11px; font-weight: 700; }
 .md-pname { flex: 1; color: #333; }
 .md-pos { color: #9f9f9f; font-size: 11px; }
+/* FotMob 风格竖版球场阵容图 */
+.md-pitches { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.md-side-hd { display: flex; align-items: center; justify-content: space-between;
+  font-size: 15px; color: #222; margin-bottom: 10px; }
+.md-pitch { position: relative; width: 100%; aspect-ratio: 3 / 4;
+  background: #0b8f5f; border-radius: 10px; overflow: hidden;
+  /* 中圈：透明底上叠白色圆环（渐变在前不遮挡） */
+  background-image: radial-gradient(circle at 50% 50%,
+    transparent 0 8.2%, rgba(255,255,255,.3) 8.2% 8.8%, transparent 8.8%); }
+.md-pitch::before { content: ""; position: absolute; inset: 6px;
+  border: 1.5px solid rgba(255,255,255,.32); border-radius: 4px; pointer-events: none; }
+.md-pitch::after { content: ""; position: absolute; left: 6px; right: 6px; top: 50%;
+  border-top: 1.5px solid rgba(255,255,255,.32); pointer-events: none; }
+.md-node { position: absolute; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 3px; z-index: 2; width: 62px; }
+.md-avatar { position: relative; width: 40px; height: 40px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.28); overflow: visible; }
+.md-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+  object-position: top center; background: #fff; display: block; }
+.md-ph { width: 100%; height: 100%; border-radius: 50%; display: flex;
+  align-items: center; justify-content: center; background: #fff; color: #0a8358;
+  font-size: 13px; font-weight: 800; }
+.md-num { position: absolute; top: -6px; right: -8px; min-width: 19px; height: 19px;
+  padding: 0 3px; display: inline-flex; align-items: center; justify-content: center;
+  background: #f59e0b; color: #fff; border-radius: 10px; font-size: 10px; font-weight: 800;
+  border: 1.5px solid rgba(255,255,255,.85); }
+.md-sub { position: absolute; bottom: -4px; left: -6px; width: 15px; height: 15px;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+  font-size: 10px; font-style: normal; font-weight: 800; color: #fff; }
+.md-sub.in { background: #16a34a; }
+.md-sub.out { background: #dc2626; }
+.md-nm { font-size: 10px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6);
+  max-width: 62px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) { .md-pitches { grid-template-columns: 1fr; } }
 .md-teams-name { display: flex; justify-content: space-between; font-size: 13px;
   font-weight: 700; color: #333; margin-bottom: 10px; }
+.md-stat-grp { margin-bottom: 16px; }
+.md-stat-grp h4 { margin: 0 0 8px; font-size: 12px; font-weight: 700; color: #9f9f9f;
+  letter-spacing: .5px; padding-bottom: 6px; border-bottom: 1px solid #f0f0f0; }
 .md-stat { display: grid; grid-template-columns: 46px 1fr 46px; gap: 8px;
   align-items: center; padding: 7px 0; }
 .md-stat-v { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }

@@ -75,6 +75,28 @@ def _load_boards(data_dir: Path) -> dict[str, dict[str, list[dict]]]:
     load(data_dir / "standings" / "fox.json", groups=True, key="zh")
     load(data_dir / "standings" / "uefa.json", groups=True, key="zh")
     load(data_dir / "sporttery_standings.json", groups=True)
+    # ESPN 全联赛积分（第五源）：覆盖四源缺失的中小联赛，让每个联赛专题页
+    # 都有真实、赛果驱动、每小时可更新的积分榜（对齐世界杯小组积分的完整度）。
+    # 放在最后：已有四源数据优先，ESPN 只补空缺，不覆盖更精确的既有数据。
+    espn_path = data_dir / "standings" / "espn.json"
+    if espn_path.exists():
+        try:
+            espn = json.loads(espn_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            espn = {}
+        for lg, v in (espn.get("leagues") or {}).items():
+            if "groups" in v:
+                for g in v["groups"] or []:
+                    gname = str(g.get("name") or "")
+                    for t in g.get("teams") or []:
+                        name = to_simplified(str(t.get("name") or "").strip())
+                        if name:
+                            put(lg, gname, {**t, "name": name})
+            else:
+                for t in v.get("teams") or []:
+                    name = to_simplified(str(t.get("name") or "").strip())
+                    if name:
+                        put(lg, "", {**t, "name": name})
     return boards
 
 
