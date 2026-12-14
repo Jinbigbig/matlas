@@ -1924,11 +1924,22 @@ def _settled_panel(m: Match) -> str:
 
 
 
-def _detail_timeline_panel(det: dict) -> str:
-    """ESPN 逐分钟实况事件 → FotMob 风格时间线。"""
+def _detail_timeline_panel(det: dict, m: Match) -> str:
+    """ESPN 逐分钟实况事件 → FotMob 风格时间线。
+
+    ESPN 事件 text 是英文原句且自带 "Goal at 6'" 尾巴：左侧已有分钟、徽标已有
+    事件类型，因此这里去掉冗余尾巴并把英文队名换成中文队名；球员名保留 ESPN
+    原名（与 FotMob 一致）。映射来自采集器缓存的 header competitors，不靠猜。
+    """
     events = det.get("events") or []
     if not events:
         return ""
+    # 英文队名 → 中文队名（来自 data/days 的本场主客队，和 ESPN 侧一一对应）
+    en2cn: dict[str, str] = {}
+    for side, cn in (("home", m.home.name), ("away", m.away.name)):
+        en = str((det.get("espn_teams") or {}).get(side) or "")
+        if en:
+            en2cn[en] = cn
     rows = []
     for e in events:
         typ = str(e.get("type") or "")
@@ -1936,11 +1947,19 @@ def _detail_timeline_panel(det: dict) -> str:
             "md-ev-card" if "card" in typ.lower() else (
                 "md-ev-sub" if "substitut" in typ.lower() else "md-ev-other"))
         minute = C.esc(e.get("minute") or "")
-        text = C.esc(e.get("text") or typ)
+        text = str(e.get("text") or typ)
+        # 去掉 ESPN 原句尾部的 "… Goal at 6'" / "… Yellow Card at 15'"，
+        # 保留 "球员名 (球队名)"；球员名多为英文原名，按 FotMob 习惯保留。
+        text = re.sub(r"\s+(Goal|Yellow Card|Red Card|Substitution|Penalty|Corner Kick|"
+                      r"Offside|Kickoff|Whistle|End of (?:Half|Period)|Start of (?:Half|Period))"
+                      r"\s+at\s+[\d'\+]+\s*$", "", text, flags=re.I).strip()
+        text = re.sub(r"\s*\(?(?:1st|2nd) Half\)?\s*$", "", text, flags=re.I).strip()
+        for en, cn in en2cn.items():
+            text = text.replace(en, cn)
         rows.append(
             f'<li class="md-ev"><span class="md-ev-min">{minute}</span>'
             f'<span class="md-ev-badge {badge_cls}">{C.esc(typ)}</span>'
-            f'<span class="md-ev-text">{text}</span></li>')
+            f'<span class="md-ev-text">{C.esc(text)}</span></li>')
     return C.panel("比赛实况", f'<ul class="md-timeline">{"".join(rows)}</ul>',
                    hint="逐分钟事件来自 ESPN 赛后数据，赛后自动更新")
 
@@ -2052,7 +2071,7 @@ def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = Non
     # 赛中 / 赛后才有的维度：比赛开始时由前端按实时状态放开标签，赛后并入赛事文章。
     # 已结算且采集到 ESPN 赛后数据时，实况/阵容/技术统计显示真实内容；否则给占位，不臆造。
     det = m.extras.get("match_detail") or {}
-    _live_real = _detail_timeline_panel(det) if det else ""
+    _live_real = _detail_timeline_panel(det, m) if det else ""
     _lineup_real = _detail_lineup_panel(det, m) if det else ""
     _stats_real = _detail_stats_panel(det, m) if det else ""
     _pending_note = ('<div class="fm-live-note panel"><p class="panel-hint">'

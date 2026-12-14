@@ -116,6 +116,17 @@ def _parse_summary(s: dict, score: str) -> dict | None:
     if not box and not rosters and not events:
         return None
 
+    # ESPN 英文队名（header.competitions[0].competitors）：渲染层据此把事件文案
+    # 中的英文队名替换成中文。ESPN 事件 text 是英文原句且自带 "Goal at 6'" 冗余，
+    # 不缓存英文队名就只能误删球员名或保留英文队名——这里一步到位存下来。
+    names: dict[str, str] = {}
+    comp = ((s.get("header") or {}).get("competitions") or [{}])[0]
+    for c in comp.get("competitors") or []:
+        side = c.get("homeAway")
+        nm = (c.get("team") or {}).get("displayName") or ""
+        if side in ("home", "away") and nm:
+            names[side] = nm
+
     # 技术统计：按 homeAway 对齐
     stat_map = {b.get("homeAway"): _team_stats(b) for b in box}
     stats = []
@@ -157,6 +168,7 @@ def _parse_summary(s: dict, score: str) -> dict | None:
     return {
         "score": score,
         "fetched_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "espn_teams": names,
         "formation": formation,
         "lineup": lineup,
         "stats": stats,
@@ -242,11 +254,63 @@ def collect(days: int = 30, only_date: str | None = None) -> dict:
     return out
 
 
+def backfill_names() -> dict:
+    """给已有详情补 espn_teams：用缓存的 espn_id 直拉 summary，不重新匹配、
+    不覆盖阵容/统计/事件，只补英文队名字段（2026-12-14 新增字段后的历史回填）。"""
+    if not OUT.exists():
+        return {}
+    old = json.loads(OUT.read_text(encoding="utf-8"))
+    # match_id → 联赛码：从 data/days 反推（summary 路径需要联赛段）
+    code_of: dict[str, str] = {}
+    for p in DAYS_DIR.glob("*.json"):
+        try:
+            day = json.loads(p.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        for m in day.get("matches") or []:
+            code = LEAGUE_CODE.get(m.get("competition", "")) or LEAGUE_ALIAS.get(m.get("competition", ""))
+            if code and m.get("match_id"):
+                code_of[m["match_id"]] = code
+    need = {mid: (code_of[mid], str(det.get("espn_id") or ""))
+            for mid, det in old.items()
+            if not det.get("espn_teams") and code_of.get(mid) and det.get("espn_id")}
+    print(f"[detail] 待补英文队名 {len(need)}/{len(old)} 场", flush=True)
+
+    def pull(item):
+        mid, (code, eid) = item
+        s = _get(f"{API}{code}/summary?event={eid}")
+        if not s:
+            return mid, {}
+        comp = ((s.get("header") or {}).get("competitions") or [{}])[0]
+        names = {}
+        for c in comp.get("competitors") or []:
+            side = c.get("homeAway")
+            nm = (c.get("team") or {}).get("displayName") or ""
+            if side in ("home", "away") and nm:
+                names[side] = nm
+        return mid, names
+
+    filled = 0
+    with cf.ThreadPoolExecutor(max_workers=10) as ex:
+        for mid, names in ex.map(pull, need.items()):
+            if names:
+                old[mid]["espn_teams"] = names
+                filled += 1
+    OUT.write_text(json.dumps(old, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"[detail] 回填 {filled} 场英文队名 → {OUT.relative_to(ROOT)}")
+    return old
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=30)
     ap.add_argument("--date", help="只采某个 YYYY-MM-DD")
+    ap.add_argument("--backfill-names", action="store_true",
+                    help="只给已有详情补 espn_teams（不重采阵容/统计）")
     args = ap.parse_args()
+    if args.backfill_names:
+        backfill_names()
+        return
     data = collect(args.days, args.date)
     if OUT.exists():
         try:
