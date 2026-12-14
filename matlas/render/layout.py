@@ -283,6 +283,46 @@ a.card:hover { border-color: var(--accent2); text-decoration: none; }
 /* 单场页顶部整块沿用列表卡片的外观：无内边距，头部/主体各自带边距 */
 .card-match { padding: 0; overflow: hidden; border-radius: 12px; margin-top: 1.25rem; }
 .card-match .mc-teams { margin: 0.15rem 0 0; }
+
+/* ===== 单场详情：FotMob 两栏版式 ===== */
+.fm-match-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px; align-items: start; margin-top: 1.25rem; }
+.fm-match-main { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.fm-match-side { display: flex; flex-direction: column; gap: 16px; }
+@media (max-width: 980px) { .fm-match-layout { grid-template-columns: 1fr; }
+  .fm-match-side { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .fm-match-side { grid-template-columns: 1fr; } }
+/* 顶部比赛卡 */
+.fm-mh { padding: 0 !important; overflow: hidden; }
+.fm-mh-top { display: flex; align-items: center; gap: 12px; padding: 14px 18px;
+  border-bottom: 1px solid var(--rule); }
+.fm-mh-back { font-size: 24px; line-height: 1; color: var(--ink); text-decoration: none; }
+.fm-mh-back:hover { color: var(--accent); text-decoration: none; }
+.fm-mh-lg { font-weight: 700; font-size: 14px; color: var(--ink); }
+.fm-mh-fav { margin-left: auto; background: #222; color: #fff; border-radius: 16px;
+  padding: 5px 14px; font-size: 12px; font-weight: 600; }
+.fm-mh-info { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 0 0; }
+.fm-mh .mc-teams { padding: 6px 0 20px; }
+/* 一级 tabs（下划线）在两栏里贴在卡片下方 */
+.fm-match-main > .hc-tabs.tabs-top { margin: 0; }
+/* 右栏卡片 */
+.fm-ms { padding: 16px 18px; }
+.fm-ms-t { display: flex; align-items: center; gap: 8px; font-size: 13px;
+  font-weight: 600; color: var(--ink); }
+.fm-ms-t svg { width: 16px; height: 16px; }
+.fm-ms-lg { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+.fm-ms-lg img { width: 26px; height: 26px; object-fit: contain; }
+.fm-ms-more { display: inline-block; margin-top: 10px; color: var(--accent);
+  font-size: 12px; text-decoration: none; }
+.fm-ms .wx-card, .fm-ms .ref-card { border: 0; padding: 0; margin: 0; }
+/* Match review */
+.fm-review { padding: 18px; }
+.fm-review-h { font-weight: 700; font-size: 14px; margin-bottom: 12px; }
+.fm-review-b { display: flex; gap: 12px; align-items: flex-start; }
+.fm-review-b img { width: 110px; height: 76px; object-fit: cover; border-radius: 8px; flex: none; }
+.fm-review-b b { display: block; font-size: 14px; color: var(--ink); }
+.fm-review-b p { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.fm-live-note { color: var(--muted); }
 .card-header { display: flex; align-items: center; justify-content: space-between;
   flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--rule); font-size: 0.8rem; color: var(--muted); }
@@ -1591,6 +1631,8 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   font-size: 14px; color: #222; }
 .fm-row .fm-score .sub { display: block; font-size: 10px; color: #9f9f9f; font-weight: 400; }
 .fm-row .fm-star { color: #d5d5d5; font-size: 14px; flex: none; }
+/* 仅赛程、无分析报告的场次（如周一001）：编号与开赛时间用淡灰，其余同 FotMob 行 */
+.fm-row.fm-pending .fm-code, .fm-row.fm-pending .fm-state { color: #b0b0b0; }
 .fm-hint { padding: 10px 14px; color: #9f9f9f; font-size: 12px; text-align: center; }
 .fm-more { display: block; padding: 12px; text-align: center; color: #717171;
   font-size: 13px; text-decoration: none; border-top: 1px solid #f5f5f5; }
@@ -1608,6 +1650,58 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-news-item .fm-nt a:hover { color: #222; text-decoration: none; }
 .fm-news-item .fm-nt small { display: block; margin-top: 5px; color: #9f9f9f; font-size: 11px; }
 .fm-news-item img { width: 84px; height: 60px; object-fit: cover; border-radius: 8px; flex: none; }
+/* 右栏底部：联赛积分榜轮播卡（对齐 FotMob 的分页点 + 左右箭头） */
+.fm-st-carousel { border-top: 8px solid #fafafa; padding: 14px 0 6px; }
+.fm-st-radio { position: absolute; opacity: 0; pointer-events: none; }
+.fm-st-nav { display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px 12px; }
+.fm-st-arrow { width: 28px; height: 28px; border-radius: 50%; background: #f5f5f5;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  color: #717171; cursor: pointer; user-select: none; }
+.fm-st-arrow:hover { background: #eaeaea; color: #222; }
+.fm-st-dots { display: flex; gap: 6px; }
+.fm-st-dot { width: 7px; height: 7px; border-radius: 50%; background: #d5d5d5; cursor: pointer; }
+.fm-st-panes { position: relative; }
+.fm-st-card { display: none; padding: 0 14px 14px; }
+.fm-st-head { display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px; }
+.fm-st-head b { display: block; font-size: 14px; color: #222; }
+.fm-st-head small { display: block; color: #9f9f9f; font-size: 11px; margin-top: 2px; }
+.fm-st-head img { width: 28px; height: 28px; object-fit: contain; }
+.fm-st-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.fm-st-tbl th { color: #9f9f9f; font-weight: 500; font-size: 11px; padding: 4px 2px;
+  border-bottom: 1px solid #f0f0f0; text-align: right; }
+.fm-st-tbl th:nth-child(1), .fm-st-tbl th:nth-child(2) { text-align: left; }
+.fm-st-tbl td { padding: 6px 2px; border-bottom: 1px solid #f7f7f7; text-align: right;
+  color: #383838; }
+.fm-st-tbl td.fm-st-rk { text-align: left; width: 20px; color: #9f9f9f; font-weight: 600;
+  position: relative; }
+.fm-st-tbl tr:nth-child(-n+4) td.fm-st-rk::before { content: ''; position: absolute;
+  left: -6px; top: 5px; bottom: 5px; width: 2px; border-radius: 2px; background: #00985f; }
+.fm-st-tbl tr:nth-child(5) td.fm-st-rk::before { content: ''; position: absolute;
+  left: -6px; top: 5px; bottom: 5px; width: 2px; border-radius: 2px; background: #4a90d9; }
+.fm-st-tbl td.fm-st-tm { text-align: left; display: flex; align-items: center; gap: 6px;
+  min-width: 0; }
+.fm-st-tbl td.fm-st-tm img, .fm-st-ph { width: 18px; height: 18px; object-fit: contain; flex: none; }
+.fm-st-ph { display: inline-flex; align-items: center; justify-content: center;
+  background: #f0f0f0; border-radius: 50%; font-size: 10px; color: #717171; }
+.fm-st-tbl td.fm-st-tm span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fm-st-tbl td.fm-st-pts { font-weight: 700; color: #222; }
+.fm-st-more { display: inline-block; margin-top: 10px; font-size: 12px; color: #00985f;
+  text-decoration: none; }
+.fm-st-more:hover { text-decoration: none; color: #007a4d; }
+/* radio 选中态：显示对应卡 + 高亮对应圆点 */
+.fm-st-radio:nth-of-type(1):checked ~ .fm-st-panes .fm-st-card.p1,
+.fm-st-radio:nth-of-type(2):checked ~ .fm-st-panes .fm-st-card.p2,
+.fm-st-radio:nth-of-type(3):checked ~ .fm-st-panes .fm-st-card.p3,
+.fm-st-radio:nth-of-type(4):checked ~ .fm-st-panes .fm-st-card.p4,
+.fm-st-radio:nth-of-type(5):checked ~ .fm-st-panes .fm-st-card.p5 { display: block; }
+.fm-st-radio:nth-of-type(1):checked ~ .fm-st-nav .fm-st-dot:nth-child(1),
+.fm-st-radio:nth-of-type(2):checked ~ .fm-st-nav .fm-st-dot:nth-child(2),
+.fm-st-radio:nth-of-type(3):checked ~ .fm-st-nav .fm-st-dot:nth-child(3),
+.fm-st-radio:nth-of-type(4):checked ~ .fm-st-nav .fm-st-dot:nth-child(4),
+.fm-st-radio:nth-of-type(5):checked ~ .fm-st-nav .fm-st-dot:nth-child(5) {
+  background: #00985f; transform: scale(1.3); }
 @media (max-width: 1100px) { .fm-home { grid-template-columns: 180px minmax(0,1fr); }
   .fm-home .fm-col-news { display: none; } }
 @media (max-width: 760px) { .fm-home { grid-template-columns: 1fr; }
@@ -1897,7 +1991,11 @@ footer.site { background: var(--bg2); border-top: 1px solid var(--rule); padding
 .hc-tabs input:nth-of-type(1):checked ~ .hc-pane.p1,
 .hc-tabs input:nth-of-type(2):checked ~ .hc-pane.p2,
 .hc-tabs input:nth-of-type(3):checked ~ .hc-pane.p3,
-.hc-tabs input:nth-of-type(4):checked ~ .hc-pane.p4 { display: block; }
+.hc-tabs input:nth-of-type(4):checked ~ .hc-pane.p4,
+.hc-tabs input:nth-of-type(5):checked ~ .hc-pane.p5,
+.hc-tabs input:nth-of-type(6):checked ~ .hc-pane.p6,
+.hc-tabs input:nth-of-type(7):checked ~ .hc-pane.p7,
+.hc-tabs input:nth-of-type(8):checked ~ .hc-pane.p8 { display: block; }
 /* 单场页二级胶囊（对比 / 详情）：收小一档，与上方一级 tab 的下划线留出空隙 */
 .hc-tabs.tabs-top .hc-tabs { margin: 12px 0 12px; }
 .hc-tabs.tabs-top .hc-tabs > label { padding: 0.2rem 0.62rem; font-size: 0.72rem; }
@@ -2977,6 +3075,23 @@ _SEARCH_JS = """
       });
     });
   }
+
+  // 日期条：透明的 input[type=date] 覆盖层点文本区在 Chrome 不会自动弹日历，
+  // 这里显式调用 showPicker()（对齐 FotMob 点「今天」即弹日历面板）。
+  document.querySelectorAll(".fm-day").forEach(function (bar) {
+    var inp = bar.querySelector("input.date-cal");
+    if (!inp) return;
+    bar.addEventListener("click", function (e) {
+      // 透明 input 覆盖整条日期栏：点文字时 target 是 bar，点空白时 target 可能是 inp，
+      // 两种都要主动弹日历（Chrome 对 opacity:0 的 input 点文本区不会自动弹）。
+      if (typeof inp.showPicker === "function") {
+        try { inp.showPicker(); } catch (err) { /* 用户手势外调用可能被拒，忽略 */ }
+      } else {
+        inp.focus();
+        inp.click();
+      }
+    });
+  });
 })();
 """
 

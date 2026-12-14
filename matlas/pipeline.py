@@ -111,7 +111,9 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
         L.write(cfg, "index.html", P.render_day(cfg, latest, is_today=True,
                                                 ranking=ranking, team_ranking=team_ranking,
                                                 dates=dates_desc, ai_digest=ai_digest,
-                                                all_leagues=_all_leagues))
+                                                all_leagues=_all_leagues,
+                                                fixtures=fixtures.get(latest.date) or [],
+                                                boards=_boards))
         stats["files"] += 1
 
     # 2. 按日归档 + 单场落地页。
@@ -166,7 +168,9 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
         L.write(cfg, rel, P.render_day(cfg, d, is_today=False, rel=rel,
                                        ranking=ranking, team_ranking=team_ranking,
                                        dates=dates_desc, ai_digest=ai_digest,
-                                       all_leagues=_all_leagues))
+                                       all_leagues=_all_leagues,
+                                       fixtures=fixtures.get(d.date) or [],
+                                       boards=_boards))
         stats["files"] += 1
         for m in d.matches:
             L.write(cfg, f"matches/{m.match_id}.html",
