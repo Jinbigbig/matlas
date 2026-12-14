@@ -2440,6 +2440,10 @@ def _fm_match_row(m: Match, pre: str = "") -> str:
     if finished and m.result.half_score:
         half = f'<span class="sub">{C.esc(m.result.half_score)}</span>'
     url = f"{pre}matches/{m.match_id}.html"
+    # 竞彩编号（如「周一002」）改 FotMob 风格时曾丢失；按原样加回，
+    # 位置固定在行首，不受实时徽章接管状态栏影响。排序仍走 sort_matches，不变。
+    code_html = (f'<span class="fm-code">{C.esc(m.code)}</span>'
+                 if m.code else '<span class="fm-code"></span>')
 
     def side(t, away=False) -> str:
         link = f'{pre}{_tm_href(t.name)}'
@@ -2452,6 +2456,7 @@ def _fm_match_row(m: Match, pre: str = "") -> str:
 
     return (
         f'<a class="fm-row" href="{url}" data-live-card="{C.esc(m.match_id)}">'
+        f'{code_html}'
         f'<span class="fm-state {live_cls}" data-fm-state>{C.esc(state)}</span>'
         '<span class="mc-live" data-live="status" hidden></span>'
         f'{side(m.home)}'
