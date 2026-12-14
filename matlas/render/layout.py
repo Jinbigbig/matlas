@@ -129,28 +129,11 @@ a.fp-opt.active { background: var(--accent); color: #fff; border-color: var(--ac
   text-decoration: none; transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
 a.feat-item:hover { transform: translateY(-3px); border-color: transparent;
   box-shadow: 0 10px 22px rgba(15, 23, 42, 0.10); text-decoration: none; }
-.feat-ico { width: 62%; max-width: 64px; aspect-ratio: 1 / 1; flex: none; border-radius: 24%;
-  color: #fff; display: inline-flex; align-items: center; justify-content: center;
-  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.12); }
-.feat-ico svg { width: 52%; height: 52%; stroke-width: 2; }
+/* 功能图标：App 风格具象图标（SVG 自带背景形状/渐变/阴影），容器只负责定位。 */
+.feat-ico { width: 76%; max-width: 72px; aspect-ratio: 1 / 1; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; }
+.feat-ico svg { width: 100%; height: 100%; display: block; }
 .feat-name { font-weight: 700; font-size: 13px; color: var(--ink); display: block; }
-/* 功能图标：FotMob 风格彩色圆角徽章（圆角方块 / 圆形交替）+ 白色线性符号。
-   每项独立品牌色，避开绿色（沿用主题蓝 + 青 / 紫 / 橙 / 红 / 黑灰）。 */
-.feat-c0  { background: linear-gradient(135deg, #3b82f6, #2563eb); }               /* 赛事前瞻 · 蓝 */
-.feat-c1  { background: linear-gradient(135deg, #22d3ee, #0891b2); }               /* 比赛列表 · 青 */
-.feat-c2  { background: linear-gradient(135deg, #64748b, #334155); }               /* 历史归档 · 石板 */
-.feat-c3  { background: linear-gradient(135deg, #818cf8, #4f46e5); }               /* 深度数据 · 靛 */
-.feat-c4  { background: linear-gradient(135deg, #fb923c, #ea580c); }               /* 赔率数据 · 橙 */
-.feat-c5  { background: linear-gradient(135deg, #a78bfa, #7c3aed); border-radius: 50%; } /* 指标筛选 · 紫圆 */
-.feat-c6  { background: linear-gradient(135deg, #60a5fa, #2563eb); border-radius: 50%; } /* 站内搜索 · 蓝圆 */
-.feat-c7  { background: linear-gradient(135deg, #fb7185, #e11d48); }               /* 趋势共振 · 玫红 */
-.feat-c8  { background: linear-gradient(135deg, #3b82f6, #1e40af); border-radius: 50%; } /* Elo · 深蓝圆 */
-.feat-c9  { background: linear-gradient(135deg, #fbbf24, #d97706); }               /* 联赛横比 · 琥珀 */
-.feat-c10 { background: linear-gradient(135deg, #c084fc, #9333ea); border-radius: 50%; } /* 小众精选 · 紫圆 */
-.feat-c11 { background: linear-gradient(135deg, #38bdf8, #0284c7); }               /* 策略回测 · 天蓝 */
-.feat-c12 { background: linear-gradient(135deg, #f87171, #dc2626); border-radius: 50%; } /* 投注助手 · 红圆 */
-.feat-c13 { background: linear-gradient(135deg, #818cf8, #4338ca); }               /* 赛事文章 · 靛蓝 */
-.feat-c14 { background: linear-gradient(135deg, #fbbf24, #f59e0b); border-radius: 50%; } /* 世界杯 · 金杯圆 */
 @media (max-width: 900px) {
   .feat-grid { grid-template-columns: repeat(5, 1fr); }
 }
@@ -2717,6 +2700,48 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 @media (max-width: 900px) { .wc-groups { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .wc-groups { grid-template-columns: 1fr; } }
 .wc-note { font-size: 12px; color: #9f9f9f; margin: 0; padding: 0 4px; }
+
+/* ---------------- 单场赛后详情：实况时间线 / 阵容 / 技术统计 ---------------- */
+.md-timeline { list-style: none; margin: 0; padding: 0; }
+.md-ev { display: flex; align-items: flex-start; gap: 10px; padding: 9px 4px;
+  border-bottom: 1px solid #f5f5f5; font-size: 13px; }
+.md-ev:last-child { border-bottom: none; }
+.md-ev-min { flex: 0 0 42px; font-weight: 700; color: #2563eb; font-variant-numeric: tabular-nums; }
+.md-ev-badge { flex: none; font-size: 11px; padding: 2px 6px; border-radius: 5px;
+  background: #f0f0f0; color: #717171; white-space: nowrap; }
+.md-ev-badge.md-ev-goal { background: #eff6ff; color: #2563eb; }
+.md-ev-badge.md-ev-card { background: #fef2f2; color: #dc2626; }
+.md-ev-badge.md-ev-sub { background: #f5f3ff; color: #7c3aed; }
+.md-ev-text { color: #444; line-height: 1.45; }
+.md-lineups { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.md-team-hd { display: flex; align-items: center; justify-content: space-between;
+  font-weight: 700; font-size: 15px; color: #222; padding-bottom: 8px;
+  border-bottom: 2px solid var(--rule); }
+.md-form { font-size: 12px; color: #2563eb; background: #eff6ff;
+  padding: 2px 8px; border-radius: 6px; }
+.md-sub-hd { font-size: 12px; color: #9f9f9f; margin: 12px 0 6px; font-weight: 600; }
+.md-lineup { list-style: none; margin: 0; padding: 0; }
+.md-lineup li { display: flex; align-items: center; gap: 9px; padding: 5px 2px;
+  border-bottom: 1px solid #f7f7f7; font-size: 13px; }
+.md-lineup.md-subs li { color: #717171; }
+.md-shirt { flex: 0 0 24px; height: 24px; display: inline-flex; align-items: center;
+  justify-content: center; background: #f0f4ff; color: #2563eb; border-radius: 6px;
+  font-size: 11px; font-weight: 700; }
+.md-pname { flex: 1; color: #333; }
+.md-pos { color: #9f9f9f; font-size: 11px; }
+.md-teams-name { display: flex; justify-content: space-between; font-size: 13px;
+  font-weight: 700; color: #333; margin-bottom: 10px; }
+.md-stat { display: grid; grid-template-columns: 46px 1fr 46px; gap: 8px;
+  align-items: center; padding: 7px 0; }
+.md-stat-v { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.md-stat-v.h { text-align: right; color: #2563eb; }
+.md-stat-v.a { text-align: left; color: #ea580c; }
+.md-stat-lab { text-align: center; color: #717171; font-size: 12px; }
+.md-stat-bar { grid-column: 1 / -1; display: flex; height: 6px; border-radius: 3px;
+  overflow: hidden; background: #eee; }
+.md-stat-bar i.h { background: #2563eb; }
+.md-stat-bar i.a { background: #f59e0b; }
+@media (max-width: 640px) { .md-lineups { grid-template-columns: 1fr; } }
 """
 
 

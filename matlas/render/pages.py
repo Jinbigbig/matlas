@@ -1924,6 +1924,90 @@ def _settled_panel(m: Match) -> str:
 
 
 
+def _detail_timeline_panel(det: dict) -> str:
+    """ESPN 逐分钟实况事件 → FotMob 风格时间线。"""
+    events = det.get("events") or []
+    if not events:
+        return ""
+    rows = []
+    for e in events:
+        typ = str(e.get("type") or "")
+        badge_cls = "md-ev-goal" if "goal" in typ.lower() else (
+            "md-ev-card" if "card" in typ.lower() else (
+                "md-ev-sub" if "substitut" in typ.lower() else "md-ev-other"))
+        minute = C.esc(e.get("minute") or "")
+        text = C.esc(e.get("text") or typ)
+        rows.append(
+            f'<li class="md-ev"><span class="md-ev-min">{minute}</span>'
+            f'<span class="md-ev-badge {badge_cls}">{C.esc(typ)}</span>'
+            f'<span class="md-ev-text">{text}</span></li>')
+    return C.panel("比赛实况", f'<ul class="md-timeline">{"".join(rows)}</ul>',
+                   hint="逐分钟事件来自 ESPN 赛后数据，赛后自动更新")
+
+
+def _detail_lineup_panel(det: dict, m: Match) -> str:
+    """ESPN 阵容（阵型 + 首发/替补）→ FotMob 风格。"""
+    lineup = det.get("lineup") or {}
+    form = det.get("formation") or {}
+    parts = []
+    for side, label in (("home", m.home.name), ("away", m.away.name)):
+        players = lineup.get(side) or []
+        if not players:
+            continue
+        starters = [p for p in players if p.get("starter")]
+        subs = [p for p in players if not p.get("starter")]
+        def _row(p):
+            shirt = C.esc(p.get("shirt") or "")
+            return (f'<li><span class="md-shirt">{shirt}</span>'
+                    f'<span class="md-pname">{C.esc(p.get("name") or "")}</span>'
+                    f'<span class="md-pos">{C.esc(p.get("pos") or "")}</span></li>')
+        parts.append(
+            '<div class="md-team">'
+            f'<div class="md-team-hd">{C.esc(label)}'
+            + (f'<span class="md-form">{C.esc(form.get(side) or "")}</span>' if form.get(side) else "")
+            + "</div>"
+            + ('<div class="md-sub-hd">首发</div><ul class="md-lineup">'
+               + "".join(_row(p) for p in starters) + "</ul>" if starters else "")
+            + ('<div class="md-sub-hd">替补</div><ul class="md-lineup md-subs">'
+               + "".join(_row(p) for p in subs) + "</ul>" if subs else "")
+            + "</div>")
+    if not parts:
+        return ""
+    return C.panel("首发阵容", '<div class="md-lineups">' + "".join(parts) + "</div>",
+                   hint="阵容与阵型来自 ESPN 赛后数据，通常在开赛前公布、赛后归档")
+
+
+def _detail_stats_panel(det: dict, m: Match) -> str:
+    """ESPN 技术统计 → 双向对比条（主队蓝向左 / 客队橙向右）。"""
+    stats = det.get("stats") or []
+    if not stats:
+        return ""
+    rows = []
+    for s in stats:
+        label = C.esc(s.get("label") or "")
+        hs, as_ = str(s.get("home") or ""), str(s.get("away") or "")
+        unit = str(s.get("unit") or "")
+        try:
+            hv, av = float(hs or 0), float(as_ or 0)
+        except ValueError:
+            hv = av = 0.0
+        total = hv + av
+        hp = (hv / total * 100) if total else 50.0
+        rows.append(
+            '<div class="md-stat">'
+            f'<span class="md-stat-v h">{C.esc(hs)}{C.esc(unit)}</span>'
+            f'<span class="md-stat-lab">{label}</span>'
+            f'<span class="md-stat-v a">{C.esc(as_)}{C.esc(unit)}</span>'
+            '<span class="md-stat-bar"><i class="h" style="width:'
+            f'{hp:.1f}%"></i><i class="a" style="width:{100 - hp:.1f}%"></i></span>'
+            "</div>")
+    return C.panel(
+        "技术统计",
+        f'<div class="md-teams-name"><span>{C.esc(m.home.name)}</span>'
+        f'<span>{C.esc(m.away.name)}</span></div><div class="md-stats">{"".join(rows)}</div>',
+        hint="技术统计来自 ESPN 赛后数据，赛后自动更新")
+
+
 def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = None,
                  standings_alias: dict[str, str] | None = None) -> str:
     base = cfg.base_url.rstrip("/")
@@ -1966,18 +2050,22 @@ def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = Non
     )
 
     # 赛中 / 赛后才有的维度：比赛开始时由前端按实时状态放开标签，赛后并入赛事文章。
-    # 实况：站内无逐分钟事件流，明确给出状态与实时入口，不伪造事件
-    tab_live = (
-        '<div class="fm-live-note panel">'
-        '<p class="panel-hint">实时比分与比赛分钟在上方比赛卡展示；逐分钟事件流（进球/换人/牌）'
-        '当前数据源未提供，本站不做臆造。</p></div>'
-    )
-    tab_lineup = grp(_lineup_panel(m), _squad_panel(m), _injury_panel(m))
+    # 已结算且采集到 ESPN 赛后数据时，实况/阵容/技术统计显示真实内容；否则给占位，不臆造。
+    det = m.extras.get("match_detail") or {}
+    _live_real = _detail_timeline_panel(det) if det else ""
+    _lineup_real = _detail_lineup_panel(det, m) if det else ""
+    _stats_real = _detail_stats_panel(det, m) if det else ""
+    _pending_note = ('<div class="fm-live-note panel"><p class="panel-hint">'
+                     '该场次赛后数据（ESPN）尚未采集；比赛结束后自动补齐，本站不做臆造。</p></div>')
+    tab_live = _live_real or _pending_note
+    tab_lineup = (_lineup_real + grp(_injury_panel(m))) if _lineup_real else grp(
+        _lineup_panel(m), _squad_panel(m), _injury_panel(m))
     tab_standings = grp(_standings_panel(m), _rank_brief_panel(m))
-    tab_stats = grp(
+    tab_stats = (_stats_real + grp(_analyse_panel(m), _goaldist_panel(m),
+                                   _conceded_panel(m), _trend_panel(m), _index_panel(m), _dish_panel(m))
+                 if _stats_real else grp(
         _compare_panel(m), _analyse_panel(m), _goaldist_panel(m),
-        _conceded_panel(m), _trend_panel(m), _index_panel(m), _dish_panel(m),
-    )
+        _conceded_panel(m), _trend_panel(m), _index_panel(m), _dish_panel(m)))
     tab_h2h = grp(
         _h2h_panel(m), _meeting_list_panel(m), _recent_list_panel(m),
         _form_panel(m), _streak_panel(m), _fixture_panel(m),
@@ -4235,9 +4323,10 @@ def render_features(cfg: Config) -> str:
         (L.ICON_WALLET, "投注助手", "投注记录本地留存，赛果自动结算与盈亏统计", "bets.html"),
         (L.ICON_DOC, "赛事文章", "逐场赛前前瞻与赛后复盘，可独立索引", "review/"),
     ]
+    from . import feature_icons as FI
     cards = "".join(
         f'<a class="feat-item" href="{url}" title="{C.esc(desc)}">'
-        f'<span class="feat-ico feat-c{i}">{ico}</span>'
+        f'<span class="feat-ico">{FI.icon(i)}</span>'
         f'<span class="feat-name">{name}</span></a>'
         for i, (ico, name, desc, url) in enumerate(items)
     )

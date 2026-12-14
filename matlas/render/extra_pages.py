@@ -422,7 +422,8 @@ def render_league_index(cfg: Config, rows: list[A.LeagueRow],
     cards = []
     for r in rows:
         crest = logos.league_crest_url(r.name)
-        ic = (f'<img src="{_e(crest)}" alt="" loading="lazy">' if crest
+        # 本页在 /leagues/index.html（depth=1），徽标路径需加 ../ 前缀，否则 404 显示为问号。
+        ic = (f'<img src="../{_e(crest)}" alt="" loading="lazy">' if crest
               else f'<span class="lgx-ph">{_e(r.name[:1])}</span>')
         home_rate = (r.home_w / r.n * 100) if r.n else 0
         cards.append(

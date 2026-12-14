@@ -61,6 +61,24 @@ def build(cfg: Config, *, strict: bool = False, reference_date: str | None = Non
                 red_filled += 1
     print(f"[i] 当场红牌：{red_filled} 场有真实赛后红牌数据（data/red_cards.json）")
 
+    # 赛中/赛后详情（ESPN summary：阵容/技术统计/实况事件）：按 match_id 注入 extras，
+    # 渲染层据此填充单场页「实况 / 阵容 / 技术统计」tab。未采集到的场次不显示，不臆造。
+    detail_path = cfg.data_dir / "match_details.json"
+    detail_map: dict = {}
+    if detail_path.exists():
+        try:
+            detail_map = json.loads(detail_path.read_text(encoding="utf-8")) or {}
+        except (json.JSONDecodeError, OSError):
+            detail_map = {}
+    detail_filled = 0
+    for d in days:
+        for m in d.matches:
+            det = detail_map.get(m.match_id)
+            if det:
+                m.extras["match_detail"] = det
+                detail_filled += 1
+    print(f"[i] 赛后详情：{detail_filled} 场有 ESPN 阵容/技术统计/实况（data/match_details.json）")
+
     filled = logos.apply(days)
     print(f"[i] 队徽：{filled} 处按队名补齐（assets/logo/teams，共 {len(logos.TEAM_CREST)} 个队名可查）")
 
