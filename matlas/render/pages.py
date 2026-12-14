@@ -2421,6 +2421,142 @@ def _ai_card(digest: list[tuple], pre: str = "") -> str:
     )
 
 
+def _fm_match_row(m: Match, pre: str = "") -> str:
+    """FotMob 风格紧凑比赛行：状态 | 主队徽+名 | 比分 | 客队名+徽。"""
+    if len(m.match_id) >= 10:
+        date_txt = f"{int(m.match_id[5:7])}/{int(m.match_id[8:10])}"
+    else:
+        date_txt = ""
+    time_txt = m.kickoff[-5:] if m.kickoff else ""
+    finished = bool(m.result and m.result.full_score)
+    live_cls = "live" if (m.result is None and time_txt) else ""
+    if finished:
+        state, score = "完", C.esc(m.result.full_score)
+    else:
+        state, score = time_txt[:5], "VS"
+    half = ""
+    if finished and m.result.half_score:
+        half = f'<span class="sub">{C.esc(m.result.half_score)}</span>'
+    url = f"{pre}matches/{m.match_id}.html"
+
+    def side(t, away=False) -> str:
+        link = f'{pre}{_tm_href(t.name)}'
+        cls = "fm-side away" if away else "fm-side"
+        return (f'<span class="{cls}" data-goto="{C.esc(link)}">'
+                f'{C.crest_img(t, cls="fm-crest", pre=pre)}'
+                f'<span>{C.esc(t.name)}</span></span>')
+
+    return (
+        f'<a class="fm-row" href="{url}" data-live-card="{C.esc(m.match_id)}">'
+        f'<span class="fm-state {live_cls}" data-fm-state>{C.esc(state)}</span>'
+        '<span class="mc-live" data-live="status" hidden></span>'
+        f'{side(m.home)}'
+        f'<span class="fm-score" data-live="score">{score}{half}</span>'
+        f'{side(m.away, away=True)}'
+        '<span class="fm-star">☆</span>'
+        "</a>"
+    )
+
+
+def _fm_news_col(ms: list[Match], pre: str = "") -> str:
+    """FotMob 右栏：汇总各场新闻动态，标题 + 缩略图 + 来源时间，取前若干条。"""
+    items: list[tuple[str, str, str, str]] = []  # (title, meta, img, url)
+    for m in ms:
+        for n in ((m.extras or {}).get("hc_news") or [])[:3]:
+            title = str(n.get("title") or "").strip()
+            if not title:
+                continue
+            when = str(n.get("time") or "")
+            src = str(n.get("source") or "")
+            meta = " · ".join(x for x in (src, when) if x)
+            img = str(n.get("img") or "")
+            url = f"{pre}news/{m.match_id}-{n.get('id')}.html" if n.get("id") else ""
+            items.append((title, meta, img, url))
+        if len(items) >= 24:
+            break
+    items = items[:20]
+    if not items:
+        return ""
+    rows = ""
+    for title, meta, img, url in items:
+        thumb = (f'<img src="{C.esc(img)}?imageView&thumbnail=160y110&quality=85" '
+                 'alt="" loading="lazy">') if img else ""
+        head = f'<a href="{C.esc(url)}"><b>{C.esc(title)}</b></a>' if url else f"<b>{C.esc(title)}</b>"
+        # 外层用 div 避免 <a> 嵌套导致 DOM 重排（标题本身已是链接）
+        rows += (
+            '<div class="fm-news-item">'
+            f'<span class="fm-nt">{head}<small>{C.esc(meta)}</small></span>{thumb}'
+            "</div>"
+        )
+    return rows
+
+
+def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
+                  dates: list[str] | None = None) -> str:
+    """首页 FotMob 三栏：顶级联赛导航 / 分组比赛行 / 新闻图文。"""
+    base = cfg.base_url.rstrip("/")
+    pre = ""
+    leagues = sorted({m.competition for m in ms if m.competition})
+
+    # 左：顶级联赛导航（取前 10 个联赛，配联赛徽标）
+    nav = '<div class="fm-col fm-col-nav"><div class="fm-sec-title">顶级联赛</div>'
+    shown = 0
+    for lg in leagues:
+        if shown >= 10:
+            break
+        crest = logos.league_crest_url(lg)
+        ic = (f'<img src="{pre}{crest}" alt="" loading="lazy">') if crest else (
+            '<img src="assets/logo/competitions/leagues/1.png" alt="" loading="lazy">')
+        nav += f'<a class="fm-nav-item" href="{pre}leagues/{C.esc(lg)}.html">{ic}{C.esc(lg)}</a>'
+        shown += 1
+    nav += f'<a class="fm-nav-more" href="{pre}leagues/">所有联赛 ▾</a></div>'
+
+    # 中：日期条 + 按联赛分组的比赛行
+    date_lab = f"{int(day.date[5:7])}月{int(day.date[8:10])}日"
+    prev_d = next_d = None
+    if dates and day.date in dates:
+        i = dates.index(day.date)
+        prev_d = dates[i + 1] if i + 1 < len(dates) else None
+        next_d = dates[i - 1] if i > 0 else None
+
+    def arrow(d, label, icon):
+        return (f'<a class="fm-arrow" href="{pre}days/{d}.html" aria-label="{label}">{icon}</a>'
+                if d else f'<span class="fm-arrow" aria-hidden="true">{icon}</span>')
+
+    toolbar = (
+        '<div class="fm-toolbar">'
+        f'{arrow(prev_d, "前一天", L.ICON_CHEV_L)}'
+        f'<div class="fm-day">{L.ICON_CALENDAR} {date_lab} <span>({len(ms)}场)</span></div>'
+        f'{arrow(next_d, "后一天", L.ICON_CHEV_R)}'
+        "</div>"
+    )
+    groups = ""
+    for lg in leagues:
+        group_ms = [m for m in ms if m.competition == lg]
+        crest = logos.league_crest_url(lg)
+        ic = (f'<img src="{pre}{crest}" alt="" loading="lazy">') if crest else ""
+        groups += (
+            '<div class="fm-lg">'
+            f'<div class="fm-lg-head">{ic}{C.esc(lg)}'
+            f'<span class="fm-lg-cnt">{len(group_ms)} 场</span></div>'
+            + "".join(_fm_match_row(m, pre=pre) for m in group_ms)
+            + "</div>"
+        )
+    if not groups:
+        groups = '<div class="fm-hint">当日无赛事数据。</div>'
+    main = (
+        '<div class="fm-col fm-col-main">'
+        f"{toolbar}{groups}"
+        f'<a class="fm-more" href="{pre}matches.html">查看全部赛事 →</a>'
+        "</div>"
+    )
+
+    news_rows = _fm_news_col(ms, pre=pre)
+    news = ('<div class="fm-col fm-col-news"><div class="fm-sec-title">新闻</div>'
+            + news_rows + "</div>") if news_rows else ""
+    return f'<div class="fm-home">{nav}{main}{news}</div>'
+
+
 def render_day(cfg: Config, day: Day, *, is_today: bool = False, rel: str = "",
                ranking: list[tuple[str, int, int]] | None = None,
                team_ranking: list[tuple[str, int, int]] | None = None,
@@ -2533,16 +2669,21 @@ def render_day(cfg: Config, day: Day, *, is_today: bool = False, rel: str = "",
         f'<div class="cards">{cards}</div>'
         "</div>"
     )
-    body = (
-        f'<h1 class="sr-only">{C.esc(h1)}</h1>'
-        f'<div class="v4-layout">{main_col}'
-        '<aside class="right-sidebar-new">'
-        f'{_ai_card(ai_digest or [], pre="../" if not is_today else "")}'
-        f'{_ranking_card(ranking or [], pre="../" if not is_today else "")}'
-        f'{_ranking_card(team_ranking or [], pre="../" if not is_today else "", kind="team")}'
-        "</aside>"
-        "</div>"
-    )
+    if is_today:
+        body = (
+            f'<h1 class="sr-only">{C.esc(h1)}</h1>'
+            + _fm_home_body(cfg, day, ms, dates=dates)
+        )
+    else:
+        body = (
+            f'<h1 class="sr-only">{C.esc(h1)}</h1>'
+            f'<div class="v4-layout">{main_col}'
+            '<aside class="right-sidebar-new">'
+            f'{_ranking_card(ranking or [], pre="../")}'
+            f'{_ranking_card(team_ranking or [], pre="../", kind="team")}'
+            "</aside>"
+            "</div>"
+        )
     jsonld = [
         _graph(cfg, {
             "@type": "CollectionPage",

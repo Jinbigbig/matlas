@@ -15,7 +15,7 @@ import re
 from typing import Sequence
 
 # 配色常量与 jinbet 报告页 CSS 变量一致（--home / --away / --ink / --muted / --rule）
-HOME_COLOR = "#2563eb"
+HOME_COLOR = "#00985f"
 AWAY_COLOR = "#f59e0b"
 INK = "#111111"
 MUTED = "#6b7280"
@@ -405,7 +405,7 @@ def line_svg(
     average: float | None = None,
     counts: Sequence[int] | None = None,
     cls: str = "",
-    color: str = "#2563eb",
+    color: str = "#00985f",
 ) -> str:
     """每日命中率走势：折线 + 当日场次淡柱 + 整体均值线，宽屏与窄屏各出一版。"""
     n = len(values)
