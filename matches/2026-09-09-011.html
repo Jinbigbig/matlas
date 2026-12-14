@@ -8,12 +8,12 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/matches/2026-09-09-011.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797255235">
+<link rel="stylesheet" href="../assets/style.css?v=1797257723">
 <meta property="og:type" content="article">
 <meta property="og:title" content="切尔西 vs 利兹联 · 英联杯 - Matlas">
 <meta property="og:description" content="2026-09-09 英联杯 周三011 切尔西 对阵 利兹联 的赛前量化数据与结论">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-09-09-011.html","url":"https://jinbigbig.github.io/matlas/matches/2026-09-09-011.html","headline":"切尔西 vs 利兹联 · 英联杯","description":"2026-09-09 英联杯 周三011 切尔西 对阵 利兹联 的赛前量化数据与结论","datePublished":"2026-12-14T21:33:55","dateModified":"2026-12-14T21:33:55","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-09-09-011.html","url":"https://jinbigbig.github.io/matlas/matches/2026-09-09-011.html","headline":"切尔西 vs 利兹联 · 英联杯","description":"2026-09-09 英联杯 周三011 切尔西 对阵 利兹联 的赛前量化数据与结论","datePublished":"2026-12-14T22:15:24","dateModified":"2026-12-14T22:15:24","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"切尔西 vs 利兹联","startDate":"","location":{"@type":"Place","name":"—"},"competition":"英联杯","homeTeam":{"@type":"SportsTeam","name":"切尔西"},"awayTeam":{"@type":"SportsTeam","name":"利兹联"}}</script>
 </head>
 <body>
@@ -619,7 +619,10 @@ window.LIVE_MODE = "remote";
         if (!m) return;
         var sc = card.querySelector("[data-live='score']");
         if (sc && m.score) {
-          sc.innerHTML = '<div class="main">' + m.score + '</div>'
+          var rcHtml = "";
+          var rcEl = sc.querySelector(".fm-redcards");
+          if (rcEl) rcHtml = rcEl.outerHTML;
+          sc.innerHTML = rcHtml + '<div class="main">' + m.score + '</div>'
             + (m.half ? '<div class="sub">(' + m.half + ')</div>' : '');
         }
         var tr = card.querySelector("[data-live='trend']");
@@ -642,7 +645,11 @@ window.LIVE_MODE = "remote";
     function applyCard(c, m) {
       var sc = c.querySelector("[data-live='score']");
       if (sc && m.score) {
-        sc.innerHTML = '<div class="main">' + m.score + '</div>'
+        // 保留比分上方的当场红牌方块（ESPN 赛后数据），实时替换只换比分数字。
+        var rcHtml = "";
+        var rcEl = sc.querySelector(".fm-redcards");
+        if (rcEl) rcHtml = rcEl.outerHTML;
+        sc.innerHTML = rcHtml + '<div class="main">' + m.score + '</div>'
           + (m.half ? '<div class="sub">(' + m.half + ')</div>' : '');
       }
       // 命中印章：终场才盖（与静态页同一份口径）；接口给的 result 优先，
