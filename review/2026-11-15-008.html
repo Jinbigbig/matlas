@@ -8,12 +8,12 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/review/2026-11-15-008.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797259783">
+<link rel="stylesheet" href="../assets/style.css?v=1797261259">
 <meta property="og:type" content="article">
 <meta property="og:title" content="芬兰 vs 圣马力诺 赛后复盘 2026-11-15 - Matlas">
 <meta property="og:description" content="欧国联 芬兰 vs 圣马力诺 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-11-15-008.html","url":"https://jinbigbig.github.io/matlas/review/2026-11-15-008.html","headline":"芬兰 vs 圣马力诺 赛后复盘 2026-11-15","description":"欧国联 芬兰 vs 圣马力诺 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-14T22:49:44","dateModified":"2026-12-14T22:49:44","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-11-15-008.html","url":"https://jinbigbig.github.io/matlas/review/2026-11-15-008.html","headline":"芬兰 vs 圣马力诺 赛后复盘 2026-11-15","description":"欧国联 芬兰 vs 圣马力诺 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-14T23:14:19","dateModified":"2026-12-14T23:14:19","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"芬兰 vs 圣马力诺","startDate":"","location":{"@type":"Place","name":"—"},"competition":"欧国联","homeTeam":{"@type":"SportsTeam","name":"芬兰"},"awayTeam":{"@type":"SportsTeam","name":"圣马力诺"}}</script>
 </head>
 <body>
@@ -470,7 +470,7 @@ window.LIVE_MODE = "remote";
   var HOST = location.hostname;
   var LOCAL = HOST === "127.0.0.1" || HOST === "localhost";
   var ROOT = "../";                                  // 站点根相对前缀，构建期注入
-  var CF = LOCAL ? "" : "https://jinbigbig.github.io/matlas";
+  var CF = LOCAL ? "" : "https://www.matlas.top";
   var GH = "https://jinbigbig.github.io/matlas";
   var ON_GH = HOST === "jinbigbig.github.io";
   function stamp() { return Date.now(); }
@@ -603,11 +603,21 @@ window.LIVE_MODE = "remote";
           var rcHtml = "";
           var rcEl = sc.querySelector(".fm-redcards");
           if (rcEl) rcHtml = rcEl.outerHTML;
-          sc.innerHTML = rcHtml + '<div class="main">' + m.score + '</div>'
-            + (m.half ? '<div class="sub">(' + m.half + ')</div>' : '');
+          // 单场 hero 大比分仍用 .main/.sub 两行；列表卡只写一行 + 半场小字。
+          sc.innerHTML = rcHtml + (card.classList.contains("fm-mh")
+            ? '<div class="main">' + m.score + '</div>'
+              + (m.half ? '<div class="sub">(' + m.half + ')</div>' : '')
+            : m.score + (m.half ? '<small class="fm-half">' + m.half + '</small>' : ''));
         }
         var tr = card.querySelector("[data-live='trend']");
         if (tr && m.trend_html) tr.outerHTML = m.trend_html;
+        // 比赛开始（进行中 / 已结束）后放开「实况/阵容/技术统计」等赛中标签。
+        var main = document.querySelector(".fm-match-main");
+        if (main && main.getAttribute("data-stage") !== "done"
+            && (m.status === "进行中" || m.status === "已结束")) {
+          main.classList.add("stage-started");
+          main.setAttribute("data-stage", "done");
+        }
       });
     }
     loop(pollSingle);
@@ -627,11 +637,12 @@ window.LIVE_MODE = "remote";
       var sc = c.querySelector("[data-live='score']");
       if (sc && m.score) {
         // 保留比分上方的当场红牌方块（ESPN 赛后数据），实时替换只换比分数字。
+        // 列表卡比分与队名同一行；半场比分收成同行小字，不再用 .sub 撑高整行。
         var rcHtml = "";
         var rcEl = sc.querySelector(".fm-redcards");
         if (rcEl) rcHtml = rcEl.outerHTML;
-        sc.innerHTML = rcHtml + '<div class="main">' + m.score + '</div>'
-          + (m.half ? '<div class="sub">(' + m.half + ')</div>' : '');
+        sc.innerHTML = rcHtml + m.score
+          + (m.half ? '<small class="fm-half">' + m.half + '</small>' : '');
       }
       // 命中印章：终场才盖（与静态页同一份口径）；接口给的 result 优先，
       // 缺失时按比分现算。进行中比赛纵有比分也不盖，避免误导。
