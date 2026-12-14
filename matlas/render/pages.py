@@ -1641,7 +1641,7 @@ def _bars_block(m: Match, kind: str) -> str:
     cells = "".join(f'<div class="bg">{bar("h", hp)}{bar("a", ap)}</div>'
                     for _, hp, ap in bands)
     axis = "".join(f"<span>{C.esc(label)}′</span>" for label, _, _ in bands)
-    legend = (f'<p class="panel-hint"><span class="lg h"></span>{C.esc(m.home.name)}'
+    legend = (f'<p class="panel-hint hc-dist-lg"><span class="lg h"></span>{C.esc(m.home.name)}'
               f'<span class="lg a"></span>{C.esc(m.away.name)}</p>')
     # 折线对比：同一批时段占比，两队走势叠一张图（悬浮复用 _IV_JS）
     band_html = ""
@@ -1661,7 +1661,7 @@ def _bars_block(m: Match, kind: str) -> str:
                      f'<div class="chart-wide">{wide}</div>'
                      f'<div class="chart-narrow">{narrow}</div>'
                      '<div class="iv-tip" hidden></div></div>')
-    return (legend + f'<div class="hc-bars">{cells}</div><div class="hc-axis">{axis}</div>'
+    return (legend + f'<div class="hc-bars hc-dist">{cells}</div><div class="hc-axis">{axis}</div>'
             + band_html)
 
 

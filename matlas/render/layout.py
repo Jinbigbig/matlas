@@ -2298,6 +2298,11 @@ footer.site { background: var(--bg2); border-top: 1px solid var(--rule); padding
   white-space: nowrap; font-variant-numeric: tabular-nums; }
 .hc-bars .bh.h i { background: var(--hc-h); }
 .hc-bars .bh.a i { background: var(--hc-a); }
+/* 进球/丢球时段图：柱色与折线保持一致（主队绿实线 / 客队橙虚线） */
+.hc-bars.hc-dist .bh.h i { background: #00985f; }
+.hc-bars.hc-dist .bh.a i { background: #f59e0b; }
+.panel-hint.hc-dist-lg .lg.h { background: #00985f; }
+.panel-hint.hc-dist-lg .lg.a { background: #f59e0b; }
 .hc-axis { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
   margin: 6px auto 0; max-width: 620px; font-size: 0.68rem; color: var(--muted);
   text-align: center; }
