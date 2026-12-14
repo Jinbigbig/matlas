@@ -1684,9 +1684,11 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 /* 实时徽章出现时隐藏灰头里的静态开赛时间 */
 .fm-card-head:has(.mc-live:not([hidden])) .fm-card-time { display: none; }
 .fm-card-head .prediction-stamp { width: 20px; height: 20px; font-size: 12px; }
-/* 半场比分收进主比分同一行的小字，避免撑高整行导致比分与队名错位 */
-.fm-row .fm-score .fm-half { display: inline-block; margin-left: 3px; font-size: 11px;
-  color: #9f9f9f; font-weight: 400; vertical-align: 1px; }
+/* 半场比分在全场比分下方：绝对定位不撑高整行，主比分与队名保持同一水平线；
+   卡片默认行高已加高，为下方的半场比分留出位置。 */
+.fm-row .fm-score .fm-half { display: block; position: absolute; left: 50%;
+  top: 100%; transform: translateX(-50%); margin-top: 1px; white-space: nowrap;
+  font-size: 11px; color: #9f9f9f; font-weight: 400; }
 .fm-row .fm-side { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0;
   justify-content: flex-end; }
 /* 外侧队名、内侧队徽：客队 DOM「徽→名」，内容靠左紧贴比分（对齐 FotMob） */
@@ -1714,7 +1716,10 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 /* 鼠标选中整卡高亮灰（对齐 FotMob hover） */
 .fm-match:hover { background: #f2f2f2; }
 .fm-match:hover .fm-card-head { background: #ececec; }
-.fm-match .fm-row { border-bottom: none; padding-right: 14px; }
+.fm-match .fm-row { border-bottom: none; padding-right: 14px;
+  min-height: 52px; padding-top: 18px; padding-bottom: 20px; }
+/* 有半场比分时再留一点底部空间，确保下方小字不贴卡片边缘 */
+.fm-match .fm-row:has(.fm-half) { padding-bottom: 24px; }
 .fm-match .fm-star { color: #c9c9c9; font-size: 16px; cursor: pointer; line-height: 1;
   flex: none; }
 .fm-match .fm-star:hover, .fm-match .fm-star.on { color: #e8a400; }
