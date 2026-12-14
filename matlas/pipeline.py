@@ -258,6 +258,18 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     L.write(cfg, "matches.html", P.render_matches(cfg, ordered, fixtures, board))
     L.write(cfg, "features.html", P.render_features(cfg))
 
+    # 世界杯专题：读 ESPN 采集的 data/worldcup.json，真实淘汰赛树 + 小组积分榜。
+    # 数据由 cloud_collector 每小时重采，赛后自动刷新，无需手改页面。
+    _wc_path = cfg.data_dir / "worldcup.json"
+    if _wc_path.exists():
+        try:
+            import json as _wcjson
+            from .render import worldcup_page as WC
+            _wc_data = _wcjson.loads(_wc_path.read_text(encoding="utf-8"))
+            L.write(cfg, "worldcup/index.html", WC.render_worldcup(cfg, _wc_data))
+        except Exception as _wcerr:  # noqa: BLE001 - 专题页失败不影响主站
+            print(f"[!] 世界杯专题页跳过：{_wcerr}")
+
     # 分析页：指标筛选 / 趋势共振 / 小众精选 / 策略回测 / Elo / 联赛横比
     # 全部由站内已结算 + history.json 现算，不新增抓取。
     from . import analytics as AN

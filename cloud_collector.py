@@ -59,6 +59,7 @@ TASKS: dict[int, list[tuple[str, str]]] = {
         ("裁判", "_fetch_referee.py"),
         ("体彩积分榜", "_fetch_sporttery_standings.py"),
         ("联赛资料", "_fetch_league_data.py"),
+        ("世界杯赛果", "_fetch_worldcup.py"),  # ESPN fifa.world：赛后重算积分榜/淘汰赛树
     ],
 }
 

@@ -16,7 +16,7 @@ from . import layout as L
 
 
 # 联赛展示名：内部标识/文件名/数据源保持原名，仅显示层做同义改写。
-_LG_LABEL = {"国际赛": "世界杯"}
+_LG_LABEL = {"国际赛": "世界杯", "杯赛": "国际足联洲际杯"}
 
 
 def _lg_label(name: str) -> str:
@@ -4219,6 +4219,7 @@ def render_features(cfg: Config) -> str:
     """
     base = cfg.base_url.rstrip("/")
     items = [
+        (L.ICON_TROPHY, "世界杯 2026", "淘汰赛对阵图 + 12 小组积分榜，赛后自动更新", "worldcup/"),
         (L.ICON_SPORTS, "赛事前瞻", "每日 AI 报告列表，逐日归档可回溯", "preview/"),
         (L.ICON_CALENDAR, "比赛列表", "按日浏览全部赛事，方向与比分旁边就是赛果", "matches.html"),
         (L.ICON_ARCHIVE, "历史归档", "逐日归档，历史结论可回溯比对", "days/"),
@@ -4236,7 +4237,7 @@ def render_features(cfg: Config) -> str:
     ]
     cards = "".join(
         f'<a class="feat-item" href="{url}" title="{C.esc(desc)}">'
-        f'<span class="feat-ico feat-c{i % 8}">{ico}</span>'
+        f'<span class="feat-ico feat-c{i}">{ico}</span>'
         f'<span class="feat-name">{name}</span></a>'
         for i, (ico, name, desc, url) in enumerate(items)
     )

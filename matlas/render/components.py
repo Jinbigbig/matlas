@@ -15,7 +15,7 @@ import re
 from typing import Sequence
 
 # 配色常量与 jinbet 报告页 CSS 变量一致（--home / --away / --ink / --muted / --rule）
-HOME_COLOR = "#00985f"
+HOME_COLOR = "#2563eb"
 AWAY_COLOR = "#f59e0b"
 INK = "#111111"
 MUTED = "#6b7280"
@@ -38,7 +38,7 @@ def confidence_badge(conf: str, settled: bool | None = None) -> str:
     """置信度徽标。词表与配色同 jinbet 的 tag-* 系列。"""
     label = {"high": "高", "medium": "中", "low": "低", "none": "冷门"}.get(conf, "未评级")
     tone = {
-        "high": ("rgba(16,185,129,0.12)", "#10b981"),
+        "high": ("rgba(37,99,235,0.12)", "#2563eb"),
         "medium": ("rgba(245,158,11,0.14)", "#b45309"),
         "low": ("rgba(107,114,128,0.1)", "#6b7280"),
         "none": ("rgba(220,38,38,0.1)", "#dc2626"),
@@ -79,11 +79,11 @@ def grade_tag(prob: float, confidence: str = "medium") -> str:
     """评级标签，配色沿用 jinbet 的 tag-green / tag-yellow / tag-blue。"""
     g = grade(prob, confidence)
     bg = {
-        "可用": "rgba(16,185,129,0.12)",
+        "可用": "rgba(37,99,235,0.12)",
         "慎用": "rgba(245,158,11,0.14)",
         "别跟": "rgba(107,114,128,0.1)",
     }[g]
-    fg = {"可用": "#10b981", "慎用": "#b45309", "别跟": "#6b7280"}[g]
+    fg = {"可用": "#2563eb", "慎用": "#b45309", "别跟": "#6b7280"}[g]
     return f'<span class="badge" style="background:{bg};color:{fg}">{g}</span>'
 
 
@@ -405,7 +405,7 @@ def line_svg(
     average: float | None = None,
     counts: Sequence[int] | None = None,
     cls: str = "",
-    color: str = "#00985f",
+    color: str = "#2563eb",
 ) -> str:
     """每日命中率走势：折线 + 当日场次淡柱 + 整体均值线，宽屏与窄屏各出一版。"""
     n = len(values)
@@ -461,7 +461,7 @@ def line_svg(
         y = _y(average)
         parts.append(
             f'<line x1="{pad_l}" y1="{y:.1f}" x2="{w - pad_r}" y2="{y:.1f}" '
-            'stroke="#10b981" stroke-width="1.2" stroke-dasharray="2 3"/>'
+            'stroke="#2563eb" stroke-width="1.2" stroke-dasharray="2 3"/>'
         )
 
     pts = " ".join(f"{_x(i):.1f},{_y(v):.1f}" for i, v in enumerate(values))
@@ -590,7 +590,7 @@ def radar_one(
     return "".join(parts)
 
 
-RES_COLOR = {"w": "#ef4444", "d": "#9ca3af", "l": "#10b981"}
+RES_COLOR = {"w": "#ef4444", "d": "#9ca3af", "l": "#2563eb"}
 
 
 def odds_trend_svg(points: Sequence[dict], *, w: int = 660, h: int = 240,
@@ -687,13 +687,13 @@ def odds_trend_svg(points: Sequence[dict], *, w: int = 660, h: int = 240,
     if any(p.get("res") for p in points):
         items += ['<span><i style="background:#ef4444"></i>胜</span>',
                   '<span><i style="background:#9ca3af"></i>平</span>',
-                  '<span><i style="background:#10b981"></i>负</span>']
+                  '<span><i style="background:#2563eb"></i>负</span>']
     legend = '<div class="legend">' + "".join(items) + "</div>"
     return legend + "".join(parts)
 
 
 ODDS_SERIES = (
-    ("home", "主胜", "#10b981"),
+    ("home", "主胜", "#2563eb"),
     ("draw", "平", "#f59e0b"),
     ("away", "客胜", "#dc2626"),
 )

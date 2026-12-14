@@ -843,6 +843,7 @@ LEAGUE_CREST: dict[str, str] = {
     "日联赛杯": "leagues/224", "解放者杯": "leagues/45",
     "亚运男足": "leagues/9833", "亚运女足": "leagues/9833",
     "国际赛": "leagues/1",  # 世界杯（国家队赛事）
+    "杯赛": "leagues/10703",  # 竞彩简称"杯赛"= FIFA Intercontinental Cup（FotMob leagueId 10703）
 }
 
 _LEAGUE_ALIAS = {
