@@ -2088,8 +2088,11 @@ def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = Non
     stage_cls = " stage-started" if stage_started else ""
     body_parts = [
         sr,
-        '<div class="fm-match-layout"><div class="fm-match-main"'
-        f' data-stage="{"done" if stage_started else "pending"}">',
+        # stage_cls 必须落在主区 class 上：CSS 靠 .stage-started 放开赛中标签；
+        # 仅写 data-stage="done" 不够——刷新 JS 见到 done 会跳过，历史静态页
+        # 于是永远没有 .stage-started，实况/阵容等 tab 隐藏（2026-12-14 实测）。
+        '<div class="fm-match-layout"><div class="fm-match-main'
+        f'{stage_cls}" data-stage="{"done" if stage_started else "pending"}">',
         hero,
         flat,
         views,

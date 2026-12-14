@@ -165,7 +165,11 @@ def write_dataset(cfg: Config, days: list[Day]) -> Path:
         ],
     }
     p = out_dir / "dataset.json"
-    write_text_safe(p, json.dumps(payload, ensure_ascii=False, indent=1))
+    # 全量快照用紧凑格式：indent=1 时含赛后详情已到 26.3 MiB，超过 Cloudflare Pages
+    # 单文件 25 MiB 上限，会导致 CF 部署整体失败（GH 已发、CF 落后）。紧凑格式约
+    # 13.6 MiB，数据字段一条不少；逐日快照（data/days/*.json）仍保留 indent=1
+    # 供 diff 与人工核验，因此可读性由逐日快照承担。
+    write_text_safe(p, json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
 
     # 逐日快照：便于 diff 出「哪一天的结论被改过」
     daily = out_dir / "days"
