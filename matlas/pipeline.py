@@ -301,9 +301,14 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
         [d.date, m.competition or "", m.home.name, m.away.name, m.match_id]
         for d in ordered for m in d.matches
     ][-400:]  # 最近 400 场足够联想，避免索引过大
+    from . import logos as _logos
+    _team_ic = {n: _logos.crest_url(n) for n in _search_teams}
+    _lg_ic = {n: _logos.league_crest_url(n) for n in _search_leagues}
     _search_index = {
-        "teams": [{"n": n, "u": f"teams/{n}.html"} for n in _search_teams],
-        "leagues": [{"n": n, "u": f"leagues/{n}.html"} for n in _search_leagues],
+        "teams": [{"n": n, "u": f"teams/{n}.html", "ic": _team_ic.get(n, "")}
+                  for n in _search_teams],
+        "leagues": [{"n": n, "u": f"leagues/{n}.html", "ic": _lg_ic.get(n, "")}
+                    for n in _search_leagues],
         "matches": [{"d": r[0][5:].replace("-", "/"), "lg": r[1], "h": r[2], "a": r[3],
                      "u": f"matches/{r[4]}.html"} for r in reversed(_search_matches)],
     }
