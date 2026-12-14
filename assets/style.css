@@ -1712,9 +1712,10 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-row .fm-score:has(.fm-redcards) { padding-top: 5px; }
 /* 星标：真实收藏按钮，落在灰头右侧；关注后变金色实心（复用 matlas_star_v1） */
 .fm-match { position: relative; background: #fff; border-radius: 14px;
-  margin-bottom: 10px; overflow: hidden; transition: background .12s; }
-/* 鼠标选中整卡高亮灰（对齐 FotMob hover） */
-.fm-match:hover { background: #f2f2f2; }
+  border: 1px solid #dcdcdc; margin-bottom: 10px; overflow: hidden;
+  transition: background .12s, border-color .12s; }
+/* 鼠标选中整卡高亮灰（对齐 FotMob hover），边框同步加深，矩形轮廓更明显 */
+.fm-match:hover { background: #f2f2f2; border-color: #bdbdbd; }
 .fm-match:hover .fm-card-head { background: #ececec; }
 .fm-match .fm-row { border-bottom: none; padding-right: 14px;
   min-height: 52px; padding-top: 18px; padding-bottom: 20px; }
