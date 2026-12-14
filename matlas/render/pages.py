@@ -2093,6 +2093,59 @@ def _mc_weather(m: Match) -> str:
     )
 
 
+def _card_focus(m: Match) -> str:
+    """卡片左下角一句话：优先取红彩「重点关注」里最有判断价值的短句。
+
+    analyse 按主/客分组，挑一条「N连胜/连败 > 胜率占比 > 战力佳」这类硬信息，
+    加队名前缀后单行展示；全是套话或 analyse 缺失时回退 main_pick。
+    只改渲染口径，不动数据管道（避免全站重导）。
+    """
+    ex = m.extras or {}
+    ana = ex.get("hc_analyse") or {}
+    bad = ("顺风能力", "逆风能力", "率先进球", "对方先进球")
+    best, best_score = "", 0.0
+    for key, team in (("home", m.home), ("guest", m.away)):
+        for raw in (ana.get(key) or []):
+            s = re.sub(r"\s+", "", str(raw or "")).strip(" ，。;；")
+            if not s:
+                continue
+            score = 0.0
+            if re.search(r"\d+连(胜|败)", s):
+                score += 8
+            if re.search(r"胜率\s*\d|占比\s*\d|平率\s*\d", s):
+                score += 5
+            if "赢盘率" in s or "连续赢盘" in s:
+                score += 1  # 盘口信息对普通读者价值有限，降到最后
+            if "战力佳" in s:
+                score += 3
+            if "主场" in s or "客场" in s:
+                score += 1
+            if any(w in s for w in bad):
+                score -= 7
+            n = len(s)
+            if n <= 14:
+                score += 3
+            elif n <= 22:
+                score += 1
+            elif n > 26:
+                score -= 5
+            if score > best_score:
+                best_score = score
+                # 超长句按逗号裁到完整分句，优先留含胜率/连胜的分句，不留半截词
+                if len(s) > 22:
+                    parts = [p for p in re.split(r"[，,]", s) if p]
+                    key_parts = [p for p in parts
+                                 if re.search(r"连(胜|败)|胜率|占比|平率|战力佳", p)]
+                    picked = (key_parts or parts)[:2]
+                    s = "，".join(picked)
+                    if len(s) > 24:
+                        s = picked[0]
+                best = s if s.startswith(team.name) else f"{team.name}·{s}"
+    if best and best_score >= 5:
+        return best if len(best) <= 26 else best[:26] + "…"
+    return m.main_pick or ""
+
+
 def _card(cfg: Config, m: Match, *, pre: str = "", lg: str = "") -> str:
     """首页/归档列表卡片。整卡结构与 class 名对齐 qiuxiaoce 的 `.match-card`。
 
@@ -2100,11 +2153,12 @@ def _card(cfg: Config, m: Match, *, pre: str = "", lg: str = "") -> str:
     """
     url = f"{pre}matches/{m.match_id}.html"
     footer_left = ""
-    if m.main_pick:
+    focus = _card_focus(m)
+    if focus:
         footer_left = (
             '<div class="mc-footer-left">'
             '<span class="mc-highlight-icon">💡</span>'
-            f'<span class="mc-highlight-text">{C.esc(m.main_pick)}</span>'
+            f'<span class="mc-highlight-text">{_focus_line(focus)}</span>'
             "</div>"
         )
     weather = _mc_weather(m)
