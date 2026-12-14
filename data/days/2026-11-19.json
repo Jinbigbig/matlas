@@ -329,7 +329,7 @@
     "settled_at": "2026-11-19"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "lam_home": 1.119,
     "lam_away": 1.425,
@@ -1663,7 +1663,7 @@
     "settled_at": "2026-11-19"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "lam_home": 1.322,
     "lam_away": 1.292,
@@ -2986,7 +2986,7 @@
     "settled_at": "2026-11-19"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "lam_home": 2.129,
     "lam_away": 2.071,
@@ -3819,7 +3819,11 @@
     "hc_at": "2026-11-19 15:02",
     "match_detail": {
      "score": "1-3",
-     "fetched_at": "2026-12-15T00:31:07+08:00",
+     "fetched_at": "2026-12-15T01:14:30+08:00",
+     "espn_teams": {
+      "home": "Orlando City SC",
+      "away": "FC Cincinnati"
+     },
      "formation": {
       "home": "4-4-2",
       "away": "3-5-2"
@@ -3828,255 +3832,489 @@
       "home": [
        {
         "name": "Maxime Crépeau",
+        "short": "M. Crépeau",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "71",
+        "place": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/159382.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/159382/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Iago Teodoro",
+        "short": "Iago Teodoro",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "57",
+        "place": "6",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/340588/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "David Brekalo",
+        "short": "D. Brekalo",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "4",
+        "place": "5",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/311532/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Vinícius Nogueira",
+        "short": "V. Nogueira",
         "pos": "LB",
         "starter": true,
-        "shirt": ""
+        "shirt": "27",
+        "place": "3",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/357210/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Griffin Dorsey",
+        "short": "G. Dorsey",
         "pos": "RB",
         "starter": true,
-        "shirt": ""
+        "shirt": "24",
+        "place": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/267116.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/267116/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Eduard Atuesta",
+        "short": "E. Atuesta",
         "pos": "CM-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "20",
+        "place": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/241473.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/241473/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Luis Otávio",
+        "short": "Luis Otávio",
         "pos": "CM-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "5",
+        "place": "4",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/382896/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Iván Angulo",
+        "short": "I. Angulo",
         "pos": "LM",
         "starter": true,
-        "shirt": ""
+        "shirt": "77",
+        "place": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/250448.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/250448/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Marco Pasalic",
+        "short": "M. Pasalic",
         "pos": "RM",
         "starter": true,
-        "shirt": ""
+        "shirt": "87",
+        "place": "7",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/324270/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Martín Ojeda",
+        "short": "M. Ojeda",
         "pos": "CF-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "10",
+        "place": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/233401.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/233401/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Antoine Griezmann",
+        "short": "A. Griezmann",
         "pos": "CF-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "7",
+        "place": "10",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/140416/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Justin Ellis",
+        "short": "J. Ellis",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "22",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/403425/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Joran Gerbet",
+        "short": "J. Gerbet",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "35",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/390621/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Javier Otero",
+        "short": "J. Otero",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "12",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/316317/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Bernardo Rhein Goncalves",
+        "short": "B. Rhein Goncalves",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "44",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/408267/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Zakaria Taifi",
+        "short": "Z. Taifi",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "19",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/401054/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Adrián Marín",
+        "short": "A. Marín",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "3",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/210228/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Harvey Sarajian",
+        "short": "H. Sarajian",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "23",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/418358/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Tiago",
+        "short": "Tiago",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "11",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/387395/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Daryl Dike",
+        "short": "D. Dike",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "9",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/294211.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/294211/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        }
       ],
       "away": [
        {
         "name": "Roman Celentano",
+        "short": "R. Celentano",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "18",
+        "place": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/315972.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/315972/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Nick Hagglund",
+        "short": "N. Hagglund",
         "pos": "CD",
         "starter": true,
-        "shirt": ""
+        "shirt": "4",
+        "place": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/201354.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/201354/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Kyle Smith",
+        "short": "K. Smith",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "24",
+        "place": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/236641.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/236641/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Miles Robinson",
+        "short": "M. Robinson",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "12",
+        "place": "6",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/249768.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/249768/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Samuel Gidi",
+        "short": "S. Gidi",
         "pos": "CM-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "11",
+        "place": "8",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/363908/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Pavel Bucha",
+        "short": "P. Bucha",
         "pos": "CM-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "20",
+        "place": "7",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/279180/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Obinna Nwobodo",
+        "short": "O. Nwobodo",
         "pos": "AM",
         "starter": true,
-        "shirt": ""
+        "shirt": "5",
+        "place": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/275106.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/275106/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Tyrell Malacia",
+        "short": "T. Malacia",
         "pos": "LM",
         "starter": true,
-        "shirt": ""
+        "shirt": "3",
+        "place": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/259863.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/259863/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "David Doudera",
+        "short": "D. Doudera",
         "pos": "RM",
         "starter": true,
-        "shirt": ""
+        "shirt": "23",
+        "place": "2",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/343937/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Evander",
+        "short": "Evander",
         "pos": "CF-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "10",
+        "place": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/86436.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/86436/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Tom Barlow",
+        "short": "T. Barlow",
         "pos": "CF-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "16",
+        "place": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/249926.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/249926/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Ayoub Jabbari",
+        "short": "A. Jabbari",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "99",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/305664/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Bryan Ramirez",
+        "short": "B. Ramirez",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "29",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/236049/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "José Andrés Martínez",
+        "short": "J. Martínez",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "70",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/287014.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/287014/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Kenji Mboma Dem",
+        "short": "K. Mboma Dem",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "17",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/388854/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Evan Louro",
+        "short": "E. Louro",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "13",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/242975.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/242975/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Alvas Powell",
+        "short": "A. Powell",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "2",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/159296.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/159296/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Ender Echenique",
+        "short": "E. Echenique",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "66",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/361138/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Julian Malatini",
+        "short": "J. Malatini",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "6",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/309487/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Kévin Denkey",
+        "short": "K. Denkey",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "9",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933535/athletes/251694/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        }
       ]
      },
      "stats": [
-      {
-       "label": "控球率",
-       "home": "57.8",
-       "away": "42.2",
-       "unit": "%"
-      },
       {
        "label": "射门",
        "home": "27",
@@ -4091,14 +4329,128 @@
       },
       {
        "label": "射正率",
-       "home": "0.3",
-       "away": "0.8",
+       "home": "29.6",
+       "away": "80.0",
        "unit": "%"
+      },
+      {
+       "label": "射门被封堵",
+       "home": "4",
+       "away": "1",
+       "unit": ""
+      },
+      {
+       "label": "点球进球",
+       "home": "0",
+       "away": "0",
+       "unit": ""
+      },
+      {
+       "label": "点球",
+       "home": "0",
+       "away": "1",
+       "unit": ""
       },
       {
        "label": "角球",
        "home": "3",
        "away": "5",
+       "unit": ""
+      },
+      {
+       "label": "越位",
+       "home": "3",
+       "away": "2",
+       "unit": ""
+      },
+      {
+       "label": "控球率",
+       "home": "57.8",
+       "away": "42.2",
+       "unit": "%"
+      },
+      {
+       "label": "传球",
+       "home": "581",
+       "away": "429",
+       "unit": ""
+      },
+      {
+       "label": "成功传球",
+       "home": "505",
+       "away": "361",
+       "unit": ""
+      },
+      {
+       "label": "传球成功率",
+       "home": "86.9",
+       "away": "84.1",
+       "unit": "%"
+      },
+      {
+       "label": "成功传中",
+       "home": "8",
+       "away": "0",
+       "unit": ""
+      },
+      {
+       "label": "传中",
+       "home": "21",
+       "away": "11",
+       "unit": ""
+      },
+      {
+       "label": "传中成功率",
+       "home": "38.1",
+       "away": "0.0",
+       "unit": "%"
+      },
+      {
+       "label": "成功长传",
+       "home": "24",
+       "away": "28",
+       "unit": ""
+      },
+      {
+       "label": "长传",
+       "home": "42",
+       "away": "54",
+       "unit": ""
+      },
+      {
+       "label": "长传成功率",
+       "home": "57.1",
+       "away": "51.9",
+       "unit": "%"
+      },
+      {
+       "label": "成功抢断",
+       "home": "7",
+       "away": "5",
+       "unit": ""
+      },
+      {
+       "label": "抢断",
+       "home": "10",
+       "away": "9",
+       "unit": ""
+      },
+      {
+       "label": "抢断成功率",
+       "home": "70.0",
+       "away": "55.6",
+       "unit": "%"
+      },
+      {
+       "label": "拦截",
+       "home": "9",
+       "away": "12",
+       "unit": ""
+      },
+      {
+       "label": "解围",
+       "home": "11",
+       "away": "29",
        "unit": ""
       },
       {
@@ -4120,34 +4472,10 @@
        "unit": ""
       },
       {
-       "label": "越位",
-       "home": "3",
-       "away": "2",
-       "unit": ""
-      },
-      {
        "label": "扑救",
        "home": "5",
        "away": "6",
        "unit": ""
-      },
-      {
-       "label": "传球",
-       "home": "581",
-       "away": "429",
-       "unit": ""
-      },
-      {
-       "label": "成功传球",
-       "home": "505",
-       "away": "361",
-       "unit": ""
-      },
-      {
-       "label": "传球成功率",
-       "home": "0.9",
-       "away": "0.8",
-       "unit": "%"
       }
      ],
      "events": [
@@ -4314,11 +4642,7 @@
        "team": ""
       }
      ],
-     "espn_id": "401933535",
-     "espn_teams": {
-      "home": "Orlando City SC",
-      "away": "FC Cincinnati"
-     }
+     "espn_id": "401933535"
     }
    }
   },
@@ -4639,7 +4963,7 @@
     "settled_at": "2026-11-19"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "lam_home": 1.587,
     "lam_away": 0.982,
@@ -5458,7 +5782,11 @@
     "hc_at": "2026-11-19 15:02",
     "match_detail": {
      "score": "1-1",
-     "fetched_at": "2026-12-15T00:31:07+08:00",
+     "fetched_at": "2026-12-15T01:14:30+08:00",
+     "espn_teams": {
+      "home": "Seattle Sounders FC",
+      "away": "Real Salt Lake"
+     },
      "formation": {
       "home": "4-2-3-1",
       "away": "3-4-2-1"
@@ -5467,255 +5795,489 @@
       "home": [
        {
         "name": "Andy Thomas",
+        "short": "A. Thomas",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "26",
+        "place": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/268173.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/268173/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Stuart Hawkins",
+        "short": "S. Hawkins",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "39",
+        "place": "6",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/371080/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Kim Kee-Hee",
+        "short": "K. Kee-Hee",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "20",
+        "place": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/175922.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/175922/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Nouhou Tolo",
+        "short": "N. Tolo",
         "pos": "LB",
         "starter": true,
-        "shirt": ""
+        "shirt": "5",
+        "place": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/252474.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/252474/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Alex Roldan",
+        "short": "A. Roldan",
         "pos": "RB",
         "starter": true,
-        "shirt": ""
+        "shirt": "16",
+        "place": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/256514.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/256514/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Albert Rusnák",
+        "short": "A. Rusnák",
         "pos": "AM",
         "starter": true,
-        "shirt": ""
+        "shirt": "11",
+        "place": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/171573.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/171573/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Cristian Roldan",
+        "short": "C. Roldan",
         "pos": "LM",
         "starter": true,
-        "shirt": ""
+        "shirt": "7",
+        "place": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/216617.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/216617/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Hassani Dotson",
+        "short": "H. Dotson",
         "pos": "RM",
         "starter": true,
-        "shirt": ""
+        "shirt": "31",
+        "place": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/245570.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/245570/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Dejan Joveljic",
+        "short": "D. Joveljic",
         "pos": "F",
         "starter": true,
-        "shirt": ""
+        "shirt": "9",
+        "place": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/240110.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/240110/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Sebastian Gomez",
+        "short": "S. Gomez",
         "pos": "AM-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "90",
+        "place": "11",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/399948/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Jesús Ferreira",
+        "short": "J. Ferreira",
         "pos": "AM-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "27",
+        "place": "7",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/251571.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/251571/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Kalani Kossa-Rienzi",
+        "short": "K. Kossa-Rienzi",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "85",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/319045/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Ryan Sailor",
+        "short": "R. Sailor",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "4",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/319038.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/319038/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Paul Rothrock",
+        "short": "P. Rothrock",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "14",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/254382/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Stefan Frei",
+        "short": "S. Frei",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "24",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/131979.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/131979/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Snyder Brunell",
+        "short": "S. Brunell",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "37",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/384356/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Daniel Musovski",
+        "short": "D. Musovski",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "19",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/256450.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/256450/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Paul Arriola",
+        "short": "P. Arriola",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "17",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/159491.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/159491/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Peter Kingston",
+        "short": "P. Kingston",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "45",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/272039/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Yeimar Gómez",
+        "short": "Y. Gómez",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "28",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/206682.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/206682/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        }
       ],
       "away": [
        {
         "name": "Rafael",
+        "short": "Rafael",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "1",
+        "place": "1",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/134307/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Philip Quinton",
+        "short": "P. Quinton",
         "pos": "CD",
         "starter": true,
-        "shirt": ""
+        "shirt": "26",
+        "place": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/294874.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/294874/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Kobi Henry",
+        "short": "K. Henry",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "3",
+        "place": "4",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/304126/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Luc de Fougerolles",
+        "short": "L. de Fougerolles",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "44",
+        "place": "6",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/365345/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Noel Caliskan",
+        "short": "N. Caliskan",
         "pos": "CM-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "92",
+        "place": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/362114.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/362114/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Stijn Spierings",
+        "short": "S. Spierings",
         "pos": "CM-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "6",
+        "place": "7",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/216288/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Juan Manuel Sanabria",
+        "short": "J. Sanabria",
         "pos": "LM",
         "starter": true,
-        "shirt": ""
+        "shirt": "8",
+        "place": "3",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/287497/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Dominik Marczuk",
+        "short": "D. Marczuk",
         "pos": "RM",
         "starter": true,
-        "shirt": ""
+        "shirt": "11",
+        "place": "2",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/364658/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Sergi Solans",
+        "short": "S. Solans",
         "pos": "F",
         "starter": true,
-        "shirt": ""
+        "shirt": "22",
+        "place": "9",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/418187/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Morgan Guilavogui",
+        "short": "M. Guilavogui",
         "pos": "CF-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "9",
+        "place": "11",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/305777/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Saba Lobjanidze",
+        "short": "S. Lobjanidze",
         "pos": "CF-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "12",
+        "place": "10",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/221128/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Lukas Engel",
+        "short": "L. Engel",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "4",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/311520/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Colin Guske",
+        "short": "C. Guske",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "25",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/388445/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Zach Booth",
+        "short": "Z. Booth",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "23",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/326258/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": true
        },
        {
         "name": "Mason Stajduhar",
+        "short": "M. Stajduhar",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "31",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/231193.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/231193/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Justen Glad",
+        "short": "J. Glad",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "15",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/203329.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/203329/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Ariath Piol",
+        "short": "A. Piol",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "19",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/358654/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": true
        },
        {
         "name": "Samuel Junqua",
+        "short": "S. Junqua",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "29",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/256489.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/256489/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "DeAndre Yedlin",
+        "short": "D. Yedlin",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "2",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/183778.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/183778/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Aiden Hezarkhani",
+        "short": "A. Hezarkhani",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "39",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/usa.1/events/401933555/athletes/399190/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        }
       ]
      },
      "stats": [
-      {
-       "label": "控球率",
-       "home": "56.3",
-       "away": "43.7",
-       "unit": "%"
-      },
       {
        "label": "射门",
        "home": "19",
@@ -5730,14 +6292,128 @@
       },
       {
        "label": "射正率",
-       "home": "0.3",
-       "away": "0.2",
+       "home": "31.6",
+       "away": "18.2",
        "unit": "%"
+      },
+      {
+       "label": "射门被封堵",
+       "home": "5",
+       "away": "5",
+       "unit": ""
+      },
+      {
+       "label": "点球进球",
+       "home": "0",
+       "away": "0",
+       "unit": ""
+      },
+      {
+       "label": "点球",
+       "home": "1",
+       "away": "0",
+       "unit": ""
       },
       {
        "label": "角球",
        "home": "7",
        "away": "1",
+       "unit": ""
+      },
+      {
+       "label": "越位",
+       "home": "1",
+       "away": "0",
+       "unit": ""
+      },
+      {
+       "label": "控球率",
+       "home": "56.3",
+       "away": "43.7",
+       "unit": "%"
+      },
+      {
+       "label": "传球",
+       "home": "566",
+       "away": "449",
+       "unit": ""
+      },
+      {
+       "label": "成功传球",
+       "home": "477",
+       "away": "355",
+       "unit": ""
+      },
+      {
+       "label": "传球成功率",
+       "home": "84.3",
+       "away": "79.1",
+       "unit": "%"
+      },
+      {
+       "label": "成功传中",
+       "home": "11",
+       "away": "1",
+       "unit": ""
+      },
+      {
+       "label": "传中",
+       "home": "30",
+       "away": "11",
+       "unit": ""
+      },
+      {
+       "label": "传中成功率",
+       "home": "36.7",
+       "away": "9.1",
+       "unit": "%"
+      },
+      {
+       "label": "成功长传",
+       "home": "28",
+       "away": "19",
+       "unit": ""
+      },
+      {
+       "label": "长传",
+       "home": "50",
+       "away": "54",
+       "unit": ""
+      },
+      {
+       "label": "长传成功率",
+       "home": "56.0",
+       "away": "35.2",
+       "unit": "%"
+      },
+      {
+       "label": "成功抢断",
+       "home": "6",
+       "away": "9",
+       "unit": ""
+      },
+      {
+       "label": "抢断",
+       "home": "14",
+       "away": "13",
+       "unit": ""
+      },
+      {
+       "label": "抢断成功率",
+       "home": "42.9",
+       "away": "69.2",
+       "unit": "%"
+      },
+      {
+       "label": "拦截",
+       "home": "10",
+       "away": "12",
+       "unit": ""
+      },
+      {
+       "label": "解围",
+       "home": "21",
+       "away": "34",
        "unit": ""
       },
       {
@@ -5759,34 +6435,10 @@
        "unit": ""
       },
       {
-       "label": "越位",
-       "home": "1",
-       "away": "0",
-       "unit": ""
-      },
-      {
        "label": "扑救",
        "home": "1",
        "away": "5",
        "unit": ""
-      },
-      {
-       "label": "传球",
-       "home": "566",
-       "away": "449",
-       "unit": ""
-      },
-      {
-       "label": "成功传球",
-       "home": "477",
-       "away": "355",
-       "unit": ""
-      },
-      {
-       "label": "传球成功率",
-       "home": "0.8",
-       "away": "0.8",
-       "unit": "%"
       }
      ],
      "events": [
@@ -6097,11 +6749,7 @@
        "team": ""
       }
      ],
-     "espn_id": "401933555",
-     "espn_teams": {
-      "home": "Seattle Sounders FC",
-      "away": "Real Salt Lake"
-     }
+     "espn_id": "401933555"
     }
    }
   }

@@ -256,7 +256,7 @@
     "settled_at": "2026-11-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -920,7 +920,7 @@
     "settled_at": "2026-11-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -2142,7 +2142,7 @@
     "settled_at": "2026-11-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -2987,7 +2987,11 @@
     "hc_at": "2026-11-13 15:10",
     "match_detail": {
      "score": "0-5",
-     "fetched_at": "2026-12-15T00:31:01+08:00",
+     "fetched_at": "2026-12-15T01:14:26+08:00",
+     "espn_teams": {
+      "home": "Bulgaria",
+      "away": "Iceland"
+     },
      "formation": {
       "home": "4-2-3-1",
       "away": "4-4-2"
@@ -2996,291 +3000,561 @@
       "home": [
        {
         "name": "Daniel Naumov",
+        "short": "D. Naumov",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "1",
+        "place": "1",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/243848/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Emil Tsenov",
+        "short": "E. Tsenov",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "3",
+        "place": "6",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/364237/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Stefan Velkov",
+        "short": "S. Velkov",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "13",
+        "place": "5",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/237660/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Hristiyan Petrov",
+        "short": "H. Petrov",
         "pos": "LB",
         "starter": true,
-        "shirt": ""
+        "shirt": "6",
+        "place": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/323268.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/323268/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Yoan Stoyanov",
+        "short": "Y. Stoyanov",
         "pos": "RB",
         "starter": true,
-        "shirt": ""
+        "shirt": "22",
+        "place": "2",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/338226/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Georgi Rusev",
+        "short": "G. Rusev",
         "pos": "AM",
         "starter": true,
-        "shirt": ""
+        "shirt": "11",
+        "place": "10",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/126645/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Ilia Gruev",
+        "short": "I. Gruev",
         "pos": "LM",
         "starter": true,
-        "shirt": ""
+        "shirt": "4",
+        "place": "4",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/30116/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Andrian Kraev",
+        "short": "A. Kraev",
         "pos": "RM",
         "starter": true,
-        "shirt": ""
+        "shirt": "8",
+        "place": "8",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/341377/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Atanas Iliev",
+        "short": "A. Iliev",
         "pos": "F",
         "starter": true,
-        "shirt": ""
+        "shirt": "9",
+        "place": "9",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/316393/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Kristiyan Balov",
+        "short": "K. Balov",
         "pos": "AM-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "7",
+        "place": "11",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/410123/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Lukas Petkov",
+        "short": "L. Petkov",
         "pos": "AM-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "20",
+        "place": "7",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/310692/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Rosen Bozhinov",
+        "short": "R. Bozhinov",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "2",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/382742/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Ivan Turitsov",
+        "short": "I. Turitsov",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "19",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/290691/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Teodor Ivanov",
+        "short": "T. Ivanov",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "14",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/387642/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Plamen Andreev",
+        "short": "P. Andreev",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "23",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/342878/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Georgi Lazarov",
+        "short": "G. Lazarov",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "15",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/407524/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Asen Chandarov",
+        "short": "A. Chandarov",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "10",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/257928/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Svetoslav Kovachev",
+        "short": "S. Kovachev",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "17",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/239427/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Ivano Pankov",
+        "short": "I. Pankov",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "5",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/342925/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Dimitar Velkovski",
+        "short": "D. Velkovski",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "21",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/275717/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Ivaylo Chochev",
+        "short": "I. Chochev",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "18",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/205021/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Aleks Bozhev",
+        "short": "A. Bozhev",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "12",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/323269/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Marin Petkov",
+        "short": "M. Petkov",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "16",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/325943/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        }
       ],
       "away": [
        {
         "name": "Hákon Valdimarsson",
+        "short": "H. Valdimarsson",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "12",
+        "place": "1",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/311527/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Daniel Grétarsson",
+        "short": "D. Grétarsson",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "3",
+        "place": "6",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/238084/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Stefán Teitur Thórdarson",
+        "short": "S. Thórdarson",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "16",
+        "place": "5",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/301558/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Logi Tomasson",
+        "short": "L. Tomasson",
         "pos": "LB",
         "starter": true,
-        "shirt": ""
+        "shirt": "2",
+        "place": "3",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/305194/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Victor Palsson",
+        "short": "V. Palsson",
         "pos": "RB",
         "starter": true,
-        "shirt": ""
+        "shirt": "4",
+        "place": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/153510.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/153510/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Ísak Jóhannesson",
+        "short": "Í. Jóhannesson",
         "pos": "CM-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "8",
+        "place": "8",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/286815/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Hákon Haraldsson",
+        "short": "H. Haraldsson",
         "pos": "CM-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "7",
+        "place": "4",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/318779/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Kristall Máni Ingason",
+        "short": "K. Ingason",
         "pos": "LM",
         "starter": true,
-        "shirt": ""
+        "shirt": "15",
+        "place": "11",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/305403/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Mikael Ellertsson",
+        "short": "M. Ellertsson",
         "pos": "RM",
         "starter": true,
-        "shirt": ""
+        "shirt": "19",
+        "place": "7",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/324256/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Orri Óskarsson",
+        "short": "O. Óskarsson",
         "pos": "CF-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "9",
+        "place": "9",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/341367/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Andri Gudjohnsen",
+        "short": "A. Gudjohnsen",
         "pos": "CF-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "22",
+        "place": "10",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/326075/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Anton Ari Einarsson",
+        "short": "A. Einarsson",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "13",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/237860/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Hördur Magnússon",
+        "short": "H. Magnússon",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "23",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/154751/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Gylfi Sigurdsson",
+        "short": "G. Sigurdsson",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "10",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/121910/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Aron Gunnarsson",
+        "short": "A. Gunnarsson",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "17",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/95094/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Thorir Johann Helgason",
+        "short": "T. Helgason",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "6",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/275227/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Arnór Sigurdsson",
+        "short": "A. Sigurdsson",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "21",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/255228/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Rúnar Rúnarsson",
+        "short": "R. Rúnarsson",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "1",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/199330/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Jon Dagur Thorsteinsson",
+        "short": "J. Thorsteinsson",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "11",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/261506/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Brynjólfur Willumsson",
+        "short": "B. Willumsson",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "14",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/289883.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/289883/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Mikkel Anderson",
+        "short": "M. Anderson",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "18",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/250697/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Kristian Hlynsson",
+        "short": "K. Hlynsson",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "20",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/311168.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/311168/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Isak Thorvaldsson",
+        "short": "I. Thorvaldsson",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "5",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861157/athletes/295807/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        }
       ]
      },
      "stats": [
-      {
-       "label": "控球率",
-       "home": "51.9",
-       "away": "48.1",
-       "unit": "%"
-      },
       {
        "label": "射门",
        "home": "9",
@@ -3295,14 +3569,128 @@
       },
       {
        "label": "射正率",
-       "home": "0.2",
-       "away": "0.4",
+       "home": "22.2",
+       "away": "43.8",
        "unit": "%"
+      },
+      {
+       "label": "射门被封堵",
+       "home": "2",
+       "away": "4",
+       "unit": ""
+      },
+      {
+       "label": "点球进球",
+       "home": "0",
+       "away": "0",
+       "unit": ""
+      },
+      {
+       "label": "点球",
+       "home": "0",
+       "away": "1",
+       "unit": ""
       },
       {
        "label": "角球",
        "home": "4",
        "away": "1",
+       "unit": ""
+      },
+      {
+       "label": "越位",
+       "home": "2",
+       "away": "1",
+       "unit": ""
+      },
+      {
+       "label": "控球率",
+       "home": "51.9",
+       "away": "48.1",
+       "unit": "%"
+      },
+      {
+       "label": "传球",
+       "home": "547",
+       "away": "509",
+       "unit": ""
+      },
+      {
+       "label": "成功传球",
+       "home": "460",
+       "away": "424",
+       "unit": ""
+      },
+      {
+       "label": "传球成功率",
+       "home": "84.1",
+       "away": "83.3",
+       "unit": "%"
+      },
+      {
+       "label": "成功传中",
+       "home": "3",
+       "away": "3",
+       "unit": ""
+      },
+      {
+       "label": "传中",
+       "home": "14",
+       "away": "12",
+       "unit": ""
+      },
+      {
+       "label": "传中成功率",
+       "home": "21.4",
+       "away": "25.0",
+       "unit": "%"
+      },
+      {
+       "label": "成功长传",
+       "home": "14",
+       "away": "25",
+       "unit": ""
+      },
+      {
+       "label": "长传",
+       "home": "54",
+       "away": "51",
+       "unit": ""
+      },
+      {
+       "label": "长传成功率",
+       "home": "25.9",
+       "away": "49.0",
+       "unit": "%"
+      },
+      {
+       "label": "成功抢断",
+       "home": "9",
+       "away": "10",
+       "unit": ""
+      },
+      {
+       "label": "抢断",
+       "home": "11",
+       "away": "22",
+       "unit": ""
+      },
+      {
+       "label": "抢断成功率",
+       "home": "81.8",
+       "away": "45.5",
+       "unit": "%"
+      },
+      {
+       "label": "拦截",
+       "home": "5",
+       "away": "10",
+       "unit": ""
+      },
+      {
+       "label": "解围",
+       "home": "15",
+       "away": "22",
        "unit": ""
       },
       {
@@ -3324,34 +3712,10 @@
        "unit": ""
       },
       {
-       "label": "越位",
-       "home": "2",
-       "away": "1",
-       "unit": ""
-      },
-      {
        "label": "扑救",
        "home": "3",
        "away": "2",
        "unit": ""
-      },
-      {
-       "label": "传球",
-       "home": "547",
-       "away": "509",
-       "unit": ""
-      },
-      {
-       "label": "成功传球",
-       "home": "460",
-       "away": "424",
-       "unit": ""
-      },
-      {
-       "label": "传球成功率",
-       "home": "0.8",
-       "away": "0.8",
-       "unit": "%"
       }
      ],
      "events": [
@@ -3542,11 +3906,7 @@
        "team": ""
       }
      ],
-     "espn_id": "401861157",
-     "espn_teams": {
-      "home": "Bulgaria",
-      "away": "Iceland"
-     }
+     "espn_id": "401861157"
     }
    }
   },
@@ -3898,7 +4258,7 @@
     "settled_at": "2026-11-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -5099,7 +5459,7 @@
     "settled_at": "2026-11-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -6018,7 +6378,11 @@
     },
     "match_detail": {
      "score": "1-3",
-     "fetched_at": "2026-12-15T00:31:02+08:00",
+     "fetched_at": "2026-12-15T01:14:26+08:00",
+     "espn_teams": {
+      "home": "Serbia",
+      "away": "Germany"
+     },
      "formation": {
       "home": "5-3-2",
       "away": "4-2-3-1"
@@ -6027,291 +6391,561 @@
       "home": [
        {
         "name": "Vanja Milinkovic-Savic",
+        "short": "V. Milinkovic-Savic",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "23",
+        "place": "1",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/219531/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Nikola Milenkovic",
+        "short": "N. Milenkovic",
         "pos": "CD",
         "starter": true,
-        "shirt": ""
+        "shirt": "4",
+        "place": "5",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/238990/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Srjdan Babic",
+        "short": "S. Babic",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "15",
+        "place": "4",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/219535/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Stefan Gudelj",
+        "short": "S. Gudelj",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "6",
+        "place": "6",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/402677/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Petar Sukacev",
+        "short": "P. Sukacev",
         "pos": "LB",
         "starter": true,
-        "shirt": ""
+        "shirt": "21",
+        "place": "3",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/385748/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Kosta Nedeljkovic",
+        "short": "K. Nedeljkovic",
         "pos": "RB",
         "starter": true,
-        "shirt": ""
+        "shirt": "2",
+        "place": "2",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/365367/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Stefan Dzodic",
+        "short": "S. Dzodic",
         "pos": "CM",
         "starter": true,
-        "shirt": ""
+        "shirt": "17",
+        "place": "8",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/389437/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Sergej Milinkovic-Savic",
+        "short": "S. Milinkovic-Savic",
         "pos": "CM-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "20",
+        "place": "11",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/211141/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Lazar Samardzic",
+        "short": "L. Samardzic",
         "pos": "CM-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "11",
+        "place": "7",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/303296/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Dusan Tadic",
+        "short": "D. Tadic",
         "pos": "CF-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "10",
+        "place": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/122575.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/122575/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Mihajlo Cvetkovic",
+        "short": "M. Cvetkovic",
         "pos": "CF-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "7",
+        "place": "10",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/369978/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Djordje Petrovic",
+        "short": "D. Petrovic",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "1",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/289824.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/289824/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Andrija Zivkovic",
+        "short": "A. Zivkovic",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "14",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/193282/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Nikola Simic",
+        "short": "N. Simic",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "13",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/306601/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Stefan Bukinac",
+        "short": "S. Bukinac",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "3",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/364203/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Strahinja Erakovic",
+        "short": "S. Erakovic",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "16",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/277119/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Dragan Rosic",
+        "short": "D. Rosic",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "12",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/259098/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Vanja Dragojevic",
+        "short": "V. Dragojevic",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "5",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/405692/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Aleksandar Mitrovic",
+        "short": "A. Mitrovic",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "9",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/183209/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Vasilije Kostov",
+        "short": "V. Kostov",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "22",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/400970/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Miljan Krpic",
+        "short": "M. Krpic",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "18",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/366140/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Vladimir Lucic",
+        "short": "V. Lucic",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "19",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/345737/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Luka Jovic",
+        "short": "L. Jovic",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "8",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/221332/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        }
       ],
       "away": [
        {
         "name": "Marc-André ter Stegen",
+        "short": "M. ter Stegen",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "1",
+        "place": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/140740.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/140740/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Jonathan Tah",
+        "short": "J. Tah",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "4",
+        "place": "6",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/188052/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Malick Thiaw",
+        "short": "M. Thiaw",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "2",
+        "place": "5",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/303444/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Maximilian Mittelstädt",
+        "short": "M. Mittelstädt",
         "pos": "LB",
         "starter": true,
-        "shirt": ""
+        "shirt": "18",
+        "place": "3",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/216225/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Philipp Treu",
+        "short": "P. Treu",
         "pos": "RB",
         "starter": true,
-        "shirt": ""
+        "shirt": "13",
+        "place": "2",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/364596/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Florian Wirtz",
+        "short": "F. Wirtz",
         "pos": "AM",
         "starter": true,
-        "shirt": ""
+        "shirt": "17",
+        "place": "10",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/303748/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Joshua Kimmich",
+        "short": "J. Kimmich",
         "pos": "LM",
         "starter": true,
-        "shirt": ""
+        "shirt": "6",
+        "place": "4",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/190161/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Aleksandar Pavlovic",
+        "short": "A. Pavlovic",
         "pos": "RM",
         "starter": true,
-        "shirt": ""
+        "shirt": "5",
+        "place": "8",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/359370/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Kai Havertz",
+        "short": "K. Havertz",
         "pos": "F",
         "starter": true,
-        "shirt": ""
+        "shirt": "7",
+        "place": "9",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/231182/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Derry Scherhant",
+        "short": "D. Scherhant",
         "pos": "AM-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "19",
+        "place": "11",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/346619/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Brajan Gruda",
+        "short": "B. Gruda",
         "pos": "AM-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "10",
+        "place": "7",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/357683/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Alexander Nübel",
+        "short": "A. Nübel",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "21",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/205750/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Lennart Karl",
+        "short": "L. Karl",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "22",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/402841/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Finn Jeltsch",
+        "short": "F. Jeltsch",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "16",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/372026/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Jonas Urbig",
+        "short": "J. Urbig",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "12",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/323790/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Niclas Füllkrug",
+        "short": "N. Füllkrug",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "9",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/170257/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Tom Bischof",
+        "short": "T. Bischof",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "14",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/324660/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Nico Schlotterbeck",
+        "short": "N. Schlotterbeck",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "15",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/286828/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Felix Nmecha",
+        "short": "F. Nmecha",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "8",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/281122/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Younes Ebnoutalib",
+        "short": "Y. Ebnoutalib",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "23",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/359793/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Ridle Baku",
+        "short": "R. Baku",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "3",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/258963/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Said El Mala",
+        "short": "S. El Mala",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "20",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/380795/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Nathaniel Brown",
+        "short": "N. Brown",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "11",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861158/athletes/120829/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        }
       ]
      },
      "stats": [
-      {
-       "label": "控球率",
-       "home": "20.6",
-       "away": "79.4",
-       "unit": "%"
-      },
       {
        "label": "射门",
        "home": "5",
@@ -6326,14 +6960,128 @@
       },
       {
        "label": "射正率",
-       "home": "0.6",
-       "away": "0.3",
+       "home": "60.0",
+       "away": "27.3",
        "unit": "%"
+      },
+      {
+       "label": "射门被封堵",
+       "home": "1",
+       "away": "6",
+       "unit": ""
+      },
+      {
+       "label": "点球进球",
+       "home": "0",
+       "away": "0",
+       "unit": ""
+      },
+      {
+       "label": "点球",
+       "home": "0",
+       "away": "0",
+       "unit": ""
       },
       {
        "label": "角球",
        "home": "0",
        "away": "6",
+       "unit": ""
+      },
+      {
+       "label": "越位",
+       "home": "1",
+       "away": "3",
+       "unit": ""
+      },
+      {
+       "label": "控球率",
+       "home": "20.6",
+       "away": "79.4",
+       "unit": "%"
+      },
+      {
+       "label": "传球",
+       "home": "216",
+       "away": "844",
+       "unit": ""
+      },
+      {
+       "label": "成功传球",
+       "home": "142",
+       "away": "786",
+       "unit": ""
+      },
+      {
+       "label": "传球成功率",
+       "home": "65.7",
+       "away": "93.1",
+       "unit": "%"
+      },
+      {
+       "label": "成功传中",
+       "home": "3",
+       "away": "5",
+       "unit": ""
+      },
+      {
+       "label": "传中",
+       "home": "7",
+       "away": "17",
+       "unit": ""
+      },
+      {
+       "label": "传中成功率",
+       "home": "42.9",
+       "away": "29.4",
+       "unit": "%"
+      },
+      {
+       "label": "成功长传",
+       "home": "18",
+       "away": "31",
+       "unit": ""
+      },
+      {
+       "label": "长传",
+       "home": "54",
+       "away": "41",
+       "unit": ""
+      },
+      {
+       "label": "长传成功率",
+       "home": "33.3",
+       "away": "75.6",
+       "unit": "%"
+      },
+      {
+       "label": "成功抢断",
+       "home": "13",
+       "away": "3",
+       "unit": ""
+      },
+      {
+       "label": "抢断",
+       "home": "21",
+       "away": "6",
+       "unit": ""
+      },
+      {
+       "label": "抢断成功率",
+       "home": "61.9",
+       "away": "50.0",
+       "unit": "%"
+      },
+      {
+       "label": "拦截",
+       "home": "12",
+       "away": "6",
+       "unit": ""
+      },
+      {
+       "label": "解围",
+       "home": "20",
+       "away": "17",
        "unit": ""
       },
       {
@@ -6355,34 +7103,10 @@
        "unit": ""
       },
       {
-       "label": "越位",
-       "home": "1",
-       "away": "3",
-       "unit": ""
-      },
-      {
        "label": "扑救",
        "home": "3",
        "away": "2",
        "unit": ""
-      },
-      {
-       "label": "传球",
-       "home": "216",
-       "away": "844",
-       "unit": ""
-      },
-      {
-       "label": "成功传球",
-       "home": "142",
-       "away": "786",
-       "unit": ""
-      },
-      {
-       "label": "传球成功率",
-       "home": "0.7",
-       "away": "0.9",
-       "unit": "%"
       }
      ],
      "events": [
@@ -6615,11 +7339,7 @@
        "team": ""
       }
      ],
-     "espn_id": "401861158",
-     "espn_teams": {
-      "home": "Serbia",
-      "away": "Germany"
-     }
+     "espn_id": "401861158"
     }
    }
   },
@@ -6956,7 +7676,7 @@
     "settled_at": "2026-11-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -8107,7 +8827,7 @@
     "settled_at": "2026-11-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -8891,7 +9611,11 @@
     "hc_at": "2026-11-13 15:10",
     "match_detail": {
      "score": "2-2",
-     "fetched_at": "2026-12-15T00:31:02+08:00",
+     "fetched_at": "2026-12-15T01:14:27+08:00",
+     "espn_teams": {
+      "home": "Slovakia",
+      "away": "Faroe Islands"
+     },
      "formation": {
       "home": "4-2-3-1",
       "away": "3-4-3"
@@ -8900,291 +9624,561 @@
       "home": [
        {
         "name": "Dominik Greif",
+        "short": "D. Greif",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "1",
+        "place": "1",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/221278/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Milan Skriniar",
+        "short": "M. Skriniar",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "14",
+        "place": "6",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/175195/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Lubomir Satka",
+        "short": "L. Satka",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "5",
+        "place": "5",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/204701/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Dávid Hancko",
+        "short": "D. Hancko",
         "pos": "LB",
         "starter": true,
-        "shirt": ""
+        "shirt": "16",
+        "place": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/257786.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/257786/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Martin Valjent",
+        "short": "M. Valjent",
         "pos": "RB",
         "starter": true,
-        "shirt": ""
+        "shirt": "4",
+        "place": "2",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/193397/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Albert Rusnák",
+        "short": "A. Rusnák",
         "pos": "AM",
         "starter": true,
-        "shirt": ""
+        "shirt": "10",
+        "place": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/171573.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/171573/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Ondrej Duda",
+        "short": "O. Duda",
         "pos": "LM",
         "starter": true,
-        "shirt": ""
+        "shirt": "8",
+        "place": "4",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/206072/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Ludovit Reis",
+        "short": "L. Reis",
         "pos": "RM",
         "starter": true,
-        "shirt": ""
+        "shirt": "22",
+        "place": "8",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/261363/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "David Strelec",
+        "short": "D. Strelec",
         "pos": "F",
         "starter": true,
-        "shirt": ""
+        "shirt": "15",
+        "place": "9",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/289637/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Lukás Haraslín",
+        "short": "L. Haraslín",
         "pos": "AM-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "17",
+        "place": "11",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/194966/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Erik Prekop",
+        "short": "E. Prekop",
         "pos": "AM-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "20",
+        "place": "7",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/239044/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Jakub Surovcik",
+        "short": "J. Surovcik",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "23",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/336530/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Tomás Rigo",
+        "short": "T. Rigo",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "19",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/310030/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Ivan Mesik",
+        "short": "I. Mesik",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "2",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/289548/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Nino Marcelli",
+        "short": "N. Marcelli",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "7",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/360153/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Adrian Kapralik",
+        "short": "A. Kapralik",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "18",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/304966/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Matús Bero",
+        "short": "M. Bero",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "21",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/191945.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/191945/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Róbert Bozeník",
+        "short": "R. Bozeník",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "9",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/277100.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/277100/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Marek Rodák",
+        "short": "M. Rodák",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "12",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/194970/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Tomas Bobcek",
+        "short": "T. Bobcek",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "11",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/306390/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Tobiás Paliscák",
+        "short": "T. Paliscák",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "3",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/405942/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Peter Pokorny",
+        "short": "P. Pokorny",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "6",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/307484/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Mario Sauer",
+        "short": "M. Sauer",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "13",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/322205/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        }
       ],
       "away": [
        {
         "name": "Mattias Lamhauge",
+        "short": "M. Lamhauge",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "1",
+        "place": "1",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/237950/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Gunnar Vatnhamar",
+        "short": "G. Vatnhamar",
         "pos": "CD",
         "starter": true,
-        "shirt": ""
+        "shirt": "16",
+        "place": "5",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/221301/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Andrias Edmundsson",
+        "short": "A. Edmundsson",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "5",
+        "place": "4",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/331416/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Odmar Faero",
+        "short": "O. Faero",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "15",
+        "place": "6",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/164779/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Jákup Andreasen",
+        "short": "J. Andreasen",
         "pos": "CM-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "22",
+        "place": "8",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/258675/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Géza Dávid Turi",
+        "short": "G. Turi",
         "pos": "CM-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "21",
+        "place": "7",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/342514/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Viljormur Davidsen",
+        "short": "V. Davidsen",
         "pos": "LM",
         "starter": true,
-        "shirt": ""
+        "shirt": "3",
+        "place": "3",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/158338/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Joannes Danielsen",
+        "short": "J. Danielsen",
         "pos": "RM",
         "starter": true,
-        "shirt": ""
+        "shirt": "2",
+        "place": "2",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/258519/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Petur Knudsen",
+        "short": "P. Knudsen",
         "pos": "F",
         "starter": true,
-        "shirt": ""
+        "shirt": "11",
+        "place": "9",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/237768/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Hanus Sorensen",
+        "short": "H. Sorensen",
         "pos": "CF-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "20",
+        "place": "11",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/320479/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Áki Debes Samuelsen",
+        "short": "Á. Samuelsen",
         "pos": "CF-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "9",
+        "place": "10",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/305836/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Ási Pálsson Dam",
+        "short": "Á. Pálsson Dam",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "8",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/305252/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Joannes Bjartalid",
+        "short": "J. Bjartalid",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "7",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/255089/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Aron Benjaminsen",
+        "short": "A. Benjaminsen",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "18",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/383884/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Samuel Johansen Chukwudi",
+        "short": "S. Chukwudi",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "4",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/305253/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Mattias Hellisdal",
+        "short": "M. Hellisdal",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "13",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/363664/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Ari Petersen",
+        "short": "A. Petersen",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "12",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/363365/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Arnbjorn Svensson",
+        "short": "A. Svensson",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "6",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/258622/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Adrian Justinussen",
+        "short": "A. Justinussen",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "17",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/221215/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Bardur Á Reynatrod",
+        "short": "B. Reynatrod",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "23",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/238385/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Jann Julian Benjaminsen",
+        "short": "J. Benjaminsen",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "19",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/237766/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Poul Kallsberg",
+        "short": "P. Kallsberg",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "14",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/341416/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Meinhard Olsen",
+        "short": "M. Olsen",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "10",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861160/athletes/220935/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        }
       ]
      },
      "stats": [
-      {
-       "label": "控球率",
-       "home": "72.4",
-       "away": "27.6",
-       "unit": "%"
-      },
       {
        "label": "射门",
        "home": "14",
@@ -9199,14 +10193,128 @@
       },
       {
        "label": "射正率",
-       "home": "0.4",
-       "away": "0.4",
+       "home": "35.7",
+       "away": "40.0",
        "unit": "%"
+      },
+      {
+       "label": "射门被封堵",
+       "home": "6",
+       "away": "3",
+       "unit": ""
+      },
+      {
+       "label": "点球进球",
+       "home": "0",
+       "away": "0",
+       "unit": ""
+      },
+      {
+       "label": "点球",
+       "home": "0",
+       "away": "1",
+       "unit": ""
       },
       {
        "label": "角球",
        "home": "9",
        "away": "5",
+       "unit": ""
+      },
+      {
+       "label": "越位",
+       "home": "2",
+       "away": "0",
+       "unit": ""
+      },
+      {
+       "label": "控球率",
+       "home": "72.4",
+       "away": "27.6",
+       "unit": "%"
+      },
+      {
+       "label": "传球",
+       "home": "618",
+       "away": "225",
+       "unit": ""
+      },
+      {
+       "label": "成功传球",
+       "home": "526",
+       "away": "146",
+       "unit": ""
+      },
+      {
+       "label": "传球成功率",
+       "home": "85.1",
+       "away": "64.9",
+       "unit": "%"
+      },
+      {
+       "label": "成功传中",
+       "home": "6",
+       "away": "1",
+       "unit": ""
+      },
+      {
+       "label": "传中",
+       "home": "23",
+       "away": "17",
+       "unit": ""
+      },
+      {
+       "label": "传中成功率",
+       "home": "26.1",
+       "away": "5.9",
+       "unit": "%"
+      },
+      {
+       "label": "成功长传",
+       "home": "22",
+       "away": "18",
+       "unit": ""
+      },
+      {
+       "label": "长传",
+       "home": "47",
+       "away": "52",
+       "unit": ""
+      },
+      {
+       "label": "长传成功率",
+       "home": "46.8",
+       "away": "34.6",
+       "unit": "%"
+      },
+      {
+       "label": "成功抢断",
+       "home": "7",
+       "away": "12",
+       "unit": ""
+      },
+      {
+       "label": "抢断",
+       "home": "12",
+       "away": "20",
+       "unit": ""
+      },
+      {
+       "label": "抢断成功率",
+       "home": "58.3",
+       "away": "60.0",
+       "unit": "%"
+      },
+      {
+       "label": "拦截",
+       "home": "6",
+       "away": "9",
+       "unit": ""
+      },
+      {
+       "label": "解围",
+       "home": "33",
+       "away": "33",
        "unit": ""
       },
       {
@@ -9228,34 +10336,10 @@
        "unit": ""
       },
       {
-       "label": "越位",
-       "home": "2",
-       "away": "0",
-       "unit": ""
-      },
-      {
        "label": "扑救",
        "home": "2",
        "away": "2",
        "unit": ""
-      },
-      {
-       "label": "传球",
-       "home": "618",
-       "away": "225",
-       "unit": ""
-      },
-      {
-       "label": "成功传球",
-       "home": "526",
-       "away": "146",
-       "unit": ""
-      },
-      {
-       "label": "传球成功率",
-       "home": "0.9",
-       "away": "0.6",
-       "unit": "%"
       }
      ],
      "events": [
@@ -9416,11 +10500,7 @@
        "team": ""
       }
      ],
-     "espn_id": "401861160",
-     "espn_teams": {
-      "home": "Slovakia",
-      "away": "Faroe Islands"
-     }
+     "espn_id": "401861160"
     }
    }
   },
@@ -9772,7 +10852,7 @@
     "settled_at": "2026-11-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -11015,7 +12095,7 @@
     "settled_at": "2026-11-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -12001,7 +13081,11 @@
     "hc_at": "2026-11-13 15:10",
     "match_detail": {
      "score": "7-0",
-     "fetched_at": "2026-12-15T00:31:02+08:00",
+     "fetched_at": "2026-12-15T01:14:27+08:00",
+     "espn_teams": {
+      "home": "Netherlands",
+      "away": "Greece"
+     },
      "formation": {
       "home": "4-3-3",
       "away": "4-4-2"
@@ -12010,285 +13094,549 @@
       "home": [
        {
         "name": "Bart Verbruggen",
+        "short": "B. Verbruggen",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "1",
+        "place": "1",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/291609/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Micky van de Ven",
+        "short": "M. van de Ven",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "15",
+        "place": "6",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/296512/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Jan Paul van Hecke",
+        "short": "J. van Hecke",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "6",
+        "place": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/282583.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/282583/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Jurriën Timber",
+        "short": "J. Timber",
         "pos": "LB",
         "starter": true,
-        "shirt": ""
+        "shirt": "12",
+        "place": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/282716.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/282716/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Denzel Dumfries",
+        "short": "D. Dumfries",
         "pos": "RB",
         "starter": true,
-        "shirt": ""
+        "shirt": "22",
+        "place": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/213248.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/213248/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Tijjani Reijnders",
+        "short": "T. Reijnders",
         "pos": "CM",
         "starter": true,
-        "shirt": ""
+        "shirt": "14",
+        "place": "4",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/261328.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/261328/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Frenkie de Jong",
+        "short": "F. de Jong",
         "pos": "LM",
         "starter": true,
-        "shirt": ""
+        "shirt": "21",
+        "place": "8",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/219022/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Joey Veerman",
+        "short": "J. Veerman",
         "pos": "RM",
         "starter": true,
-        "shirt": ""
+        "shirt": "8",
+        "place": "7",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/240912.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/240912/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Donyell Malen",
+        "short": "D. Malen",
         "pos": "F",
         "starter": true,
-        "shirt": ""
+        "shirt": "18",
+        "place": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/259481.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/259481/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Cody Gakpo",
+        "short": "C. Gakpo",
         "pos": "LF",
         "starter": true,
-        "shirt": ""
+        "shirt": "11",
+        "place": "11",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/249524.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/249524/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Crysencio Summerville",
+        "short": "C. Summerville",
         "pos": "RF",
         "starter": true,
-        "shirt": ""
+        "shirt": "10",
+        "place": "10",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/284792/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Mark Flekken",
+        "short": "M. Flekken",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "23",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/177821/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Ruben Van Bommel",
+        "short": "R. Van Bommel",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "19",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/340252.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/340252/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Quinten Timber",
+        "short": "Q. Timber",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "5",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/282230.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/282230/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Justin Kluivert",
+        "short": "J. Kluivert",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "7",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/245916/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Lutsharel Geertruida",
+        "short": "L. Geertruida",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "2",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/264828.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/264828/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Guus Til",
+        "short": "G. Til",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "16",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/240965.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/240965/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Noa Lang",
+        "short": "N. Lang",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "17",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/255344.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/255344/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Robin Roefs",
+        "short": "R. Roefs",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "13",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/301449.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/301449/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Gjivai Zechiël",
+        "short": "G. Zechiël",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "4",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/365021.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/365021/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Mexx Meerdink",
+        "short": "M. Meerdink",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "9",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/332465.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/332465/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Ian Maatsen",
+        "short": "I. Maatsen",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "3",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/281125/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Teun Koopmeiners",
+        "short": "T. Koopmeiners",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "20",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/258968.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/258968/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        }
       ],
       "away": [
        {
         "name": "Konstantinos Tzolakis",
+        "short": "K. Tzolakis",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "12",
+        "place": "1",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/284199/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Panagiotis Retsos",
+        "short": "P. Retsos",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "5",
+        "place": "6",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/233973/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Konstantinos Mavropanos",
+        "short": "K. Mavropanos",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "4",
+        "place": "5",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/242705/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Kostas Tsimikas",
+        "short": "K. Tsimikas",
         "pos": "LB",
         "starter": true,
-        "shirt": ""
+        "shirt": "21",
+        "place": "3",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/226177/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Lazaros Rota",
+        "short": "L. Rota",
         "pos": "RB",
         "starter": true,
-        "shirt": ""
+        "shirt": "15",
+        "place": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/302487.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/302487/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Thanasis Androutsos",
+        "short": "T. Androutsos",
         "pos": "CM-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "16",
+        "place": "8",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/241991/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Nectarios Triantis",
+        "short": "N. Triantis",
         "pos": "CM-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "23",
+        "place": "4",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/328543/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Christos Tzolis",
+        "short": "C. Tzolis",
         "pos": "LM",
         "starter": true,
-        "shirt": ""
+        "shirt": "10",
+        "place": "11",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/303793/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Konstantinos Karetsas",
+        "short": "K. Karetsas",
         "pos": "RM",
         "starter": true,
-        "shirt": ""
+        "shirt": "19",
+        "place": "7",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/357801/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Fotis Ioannidis",
+        "short": "F. Ioannidis",
         "pos": "CF-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "8",
+        "place": "9",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/266318/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Vangelis Pavlidis",
+        "short": "V. Pavlidis",
         "pos": "CF-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "14",
+        "place": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/220819.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/220819/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Andrews Tetteh",
+        "short": "A. Tetteh",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "18",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/365703/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Konstantinos Koulierakis",
+        "short": "K. Koulierakis",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "3",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/336104/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Georgios Masouras",
+        "short": "G. Masouras",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "7",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/239483/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Anastasios Bakasetas",
+        "short": "A. Bakasetas",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "11",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/176747/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Ilias Koutsoupias",
+        "short": "I. Koutsoupias",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "20",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/307971/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Georgios Vagiannidis",
+        "short": "G. Vagiannidis",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "2",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/300514/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Pantelis Hatzidiakos",
+        "short": "P. Hatzidiakos",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "17",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/223311.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/223311/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Dimitris Giannoulis",
+        "short": "D. Giannoulis",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "22",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/223139/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Christos Mandas",
+        "short": "C. Mandas",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "13",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/265140/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Tasos Douvikas",
+        "short": "T. Douvikas",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "9",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/262071.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/262071/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Odisseas Vlachodimos",
+        "short": "O. Vlachodimos",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "1",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/uefa.nations/events/401861159/athletes/159135/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        }
       ]
      },
      "stats": [
-      {
-       "label": "控球率",
-       "home": "52.6",
-       "away": "47.4",
-       "unit": "%"
-      },
       {
        "label": "射门",
        "home": "17",
@@ -12303,14 +13651,128 @@
       },
       {
        "label": "射正率",
-       "home": "0.8",
-       "away": "0.1",
+       "home": "76.5",
+       "away": "11.1",
        "unit": "%"
+      },
+      {
+       "label": "射门被封堵",
+       "home": "2",
+       "away": "4",
+       "unit": ""
+      },
+      {
+       "label": "点球进球",
+       "home": "0",
+       "away": "0",
+       "unit": ""
+      },
+      {
+       "label": "点球",
+       "home": "0",
+       "away": "0",
+       "unit": ""
       },
       {
        "label": "角球",
        "home": "5",
        "away": "4",
+       "unit": ""
+      },
+      {
+       "label": "越位",
+       "home": "2",
+       "away": "1",
+       "unit": ""
+      },
+      {
+       "label": "控球率",
+       "home": "52.6",
+       "away": "47.4",
+       "unit": "%"
+      },
+      {
+       "label": "传球",
+       "home": "544",
+       "away": "480",
+       "unit": ""
+      },
+      {
+       "label": "成功传球",
+       "home": "491",
+       "away": "420",
+       "unit": ""
+      },
+      {
+       "label": "传球成功率",
+       "home": "90.3",
+       "away": "87.5",
+       "unit": "%"
+      },
+      {
+       "label": "成功传中",
+       "home": "3",
+       "away": "4",
+       "unit": ""
+      },
+      {
+       "label": "传中",
+       "home": "11",
+       "away": "11",
+       "unit": ""
+      },
+      {
+       "label": "传中成功率",
+       "home": "27.3",
+       "away": "36.4",
+       "unit": "%"
+      },
+      {
+       "label": "成功长传",
+       "home": "19",
+       "away": "26",
+       "unit": ""
+      },
+      {
+       "label": "长传",
+       "home": "27",
+       "away": "49",
+       "unit": ""
+      },
+      {
+       "label": "长传成功率",
+       "home": "70.4",
+       "away": "53.1",
+       "unit": "%"
+      },
+      {
+       "label": "成功抢断",
+       "home": "7",
+       "away": "11",
+       "unit": ""
+      },
+      {
+       "label": "抢断",
+       "home": "11",
+       "away": "16",
+       "unit": ""
+      },
+      {
+       "label": "抢断成功率",
+       "home": "63.6",
+       "away": "68.8",
+       "unit": "%"
+      },
+      {
+       "label": "拦截",
+       "home": "10",
+       "away": "14",
+       "unit": ""
+      },
+      {
+       "label": "解围",
+       "home": "8",
+       "away": "20",
        "unit": ""
       },
       {
@@ -12332,34 +13794,10 @@
        "unit": ""
       },
       {
-       "label": "越位",
-       "home": "2",
-       "away": "1",
-       "unit": ""
-      },
-      {
        "label": "扑救",
        "home": "1",
        "away": "6",
        "unit": ""
-      },
-      {
-       "label": "传球",
-       "home": "544",
-       "away": "480",
-       "unit": ""
-      },
-      {
-       "label": "成功传球",
-       "home": "491",
-       "away": "420",
-       "unit": ""
-      },
-      {
-       "label": "传球成功率",
-       "home": "0.9",
-       "away": "0.9",
-       "unit": "%"
       }
      ],
      "events": [
@@ -12514,11 +13952,7 @@
        "team": ""
       }
      ],
-     "espn_id": "401861159",
-     "espn_teams": {
-      "home": "Netherlands",
-      "away": "Greece"
-     }
+     "espn_id": "401861159"
     }
    }
   },
@@ -12821,7 +14255,7 @@
     "settled_at": "2026-11-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -13549,7 +14983,7 @@
     "settled_at": "2026-11-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {

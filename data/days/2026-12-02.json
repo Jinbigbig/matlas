@@ -385,7 +385,7 @@
     "settled_at": "2026-12-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -1896,7 +1896,7 @@
     "settled_at": "2026-12-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "lam_home": 2.03,
     "lam_away": 1.511,
@@ -3096,7 +3096,7 @@
     "settled_at": "2026-12-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -4746,7 +4746,7 @@
     "settled_at": "2026-12-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -6404,7 +6404,7 @@
     "settled_at": "2026-12-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -8068,7 +8068,7 @@
     "settled_at": "2026-12-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -9711,7 +9711,7 @@
     "settled_at": "2026-12-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "lam_home": 1.614,
     "lam_away": 2.211,
@@ -11008,7 +11008,7 @@
     "settled_at": "2026-12-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -12746,7 +12746,7 @@
     "settled_at": "2026-12-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -14467,7 +14467,7 @@
     "settled_at": "2026-12-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -16229,7 +16229,7 @@
     "settled_at": "2026-12-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -17499,7 +17499,11 @@
     "intel_at": "2026-12-02",
     "match_detail": {
      "score": "2-1",
-     "fetched_at": "2026-12-15T00:31:37+08:00",
+     "fetched_at": "2026-12-15T01:14:45+08:00",
+     "espn_teams": {
+      "home": "Barcelona",
+      "away": "Atlético Madrid"
+     },
      "formation": {
       "home": "4-2-3-1",
       "away": "4-4-2"
@@ -17508,285 +17512,549 @@
       "home": [
        {
         "name": "Joan García",
+        "short": "J. García",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "1",
+        "place": "1",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/297362/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Eric García",
+        "short": "E. García",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "24",
+        "place": "6",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/128714/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Pau Cubarsí",
+        "short": "P. Cubarsí",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "5",
+        "place": "5",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/368992/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Gerard Martín",
+        "short": "G. Martín",
         "pos": "LB",
         "starter": true,
-        "shirt": ""
+        "shirt": "18",
+        "place": "3",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/312015/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Jules Koundé",
+        "short": "J. Koundé",
         "pos": "RB",
         "starter": true,
-        "shirt": ""
+        "shirt": "23",
+        "place": "2",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/231692/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Dani Olmo",
+        "short": "D. Olmo",
         "pos": "AM",
         "starter": true,
-        "shirt": ""
+        "shirt": "20",
+        "place": "10",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/227765/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Pedri",
+        "short": "Pedri",
         "pos": "LM",
         "starter": true,
-        "shirt": ""
+        "shirt": "8",
+        "place": "4",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/250465/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Rodri",
+        "short": "Rodri",
         "pos": "RM",
         "starter": true,
-        "shirt": ""
+        "shirt": "16",
+        "place": "8",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/231828/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Raphinha",
+        "short": "Raphinha",
         "pos": "F",
         "starter": true,
-        "shirt": ""
+        "shirt": "11",
+        "place": "9",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/231050/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Anthony Gordon",
+        "short": "A. Gordon",
         "pos": "AM-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "17",
+        "place": "11",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/268782/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Lamine Yamal",
+        "short": "L. Yamal",
         "pos": "AM-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "10",
+        "place": "7",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/362150/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Dominik Livakovic",
+        "short": "D. Livakovic",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "25",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/187946/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Gavi",
+        "short": "Gavi",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "6",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/323702/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Álex Campos",
+        "short": "Á. Campos",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "41",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/94947/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Andreas Christensen",
+        "short": "A. Christensen",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "15",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/186430/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Brian Fariñas",
+        "short": "B. Fariñas",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "4",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/403575/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Alejandro Balde",
+        "short": "A. Balde",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "3",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/323703/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "João Cancelo",
+        "short": "J. Cancelo",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "2",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/176399/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Gabriel Jesus",
+        "short": "G. Jesus",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "9",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/217289/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Wojciech Szczesny",
+        "short": "W. Szczesny",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "13",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/131634/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Orian Goren",
+        "short": "O. Goren",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "32",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/416496/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Karim Adeyemi",
+        "short": "K. Adeyemi",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "14",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/274913/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        }
       ],
       "away": [
        {
         "name": "Jan Oblak",
+        "short": "J. Oblak",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "13",
+        "place": "1",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/149622/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Dávid Hancko",
+        "short": "D. Hancko",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "17",
+        "place": "6",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/257786.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/257786/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Robin Le Normand",
+        "short": "R. Le Normand",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "24",
+        "place": "5",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/214888/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Alejandro Grimaldo",
+        "short": "A. Grimaldo",
         "pos": "LB",
         "starter": true,
-        "shirt": ""
+        "shirt": "22",
+        "place": "3",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/166396/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Marcos Llorente",
+        "short": "M. Llorente",
         "pos": "RB",
         "starter": true,
-        "shirt": ""
+        "shirt": "14",
+        "place": "2",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/206474/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Koke",
+        "short": "Koke",
         "pos": "CM-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "6",
+        "place": "8",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/140791/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Pablo Barrios",
+        "short": "P. Barrios",
         "pos": "CM-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "8",
+        "place": "4",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/336634/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Álex Baena",
+        "short": "Á. Baena",
         "pos": "LM",
         "starter": true,
-        "shirt": ""
+        "shirt": "10",
+        "place": "11",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/297373/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Giuliano Simeone",
+        "short": "G. Simeone",
         "pos": "RM",
         "starter": true,
-        "shirt": ""
+        "shirt": "20",
+        "place": "7",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/323838/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Julián Álvarez",
+        "short": "J. Álvarez",
         "pos": "CF-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "19",
+        "place": "9",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/277206/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Lee Kang-In",
+        "short": "L. Kang-In",
         "pos": "CF-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "7",
+        "place": "10",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/274197/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Romeo Hueso Moya",
+        "short": "R. Hueso Moya",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "26",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/3117200/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Salvi Esquivel",
+        "short": "S. Esquivel",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "25",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/405502/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Daniel Martinez",
+        "short": "D. Martinez",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "30",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/368593/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Juan Musso",
+        "short": "J. Musso",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "1",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/177927/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Jorge Castillo",
+        "short": "J. Castillo",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "46",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/184757/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Javier Gil",
+        "short": "J. Gil",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "45",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/395579/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Rodrigo Mendoza",
+        "short": "R. Mendoza",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "4",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/74630/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Obed Vargas",
+        "short": "O. Vargas",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "3",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/318554.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/318554/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Morten Hjulmand",
+        "short": "M. Hjulmand",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "23",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/274911/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Arnau Ortiz",
+        "short": "A. Ortiz",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "16",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/328289/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Johnny Cardoso",
+        "short": "J. Cardoso",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "5",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/290802/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Jonathan David",
+        "short": "J. David",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "15",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/esp.1/events/401882700/athletes/273499/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        }
       ]
      },
      "stats": [
-      {
-       "label": "控球率",
-       "home": "56.9",
-       "away": "43.1",
-       "unit": "%"
-      },
       {
        "label": "射门",
        "home": "13",
@@ -17801,14 +18069,128 @@
       },
       {
        "label": "射正率",
-       "home": "0.5",
-       "away": "0.5",
+       "home": "53.8",
+       "away": "50.0",
        "unit": "%"
+      },
+      {
+       "label": "射门被封堵",
+       "home": "1",
+       "away": "1",
+       "unit": ""
+      },
+      {
+       "label": "点球进球",
+       "home": "0",
+       "away": "0",
+       "unit": ""
+      },
+      {
+       "label": "点球",
+       "home": "1",
+       "away": "0",
+       "unit": ""
       },
       {
        "label": "角球",
        "home": "5",
        "away": "7",
+       "unit": ""
+      },
+      {
+       "label": "越位",
+       "home": "1",
+       "away": "3",
+       "unit": ""
+      },
+      {
+       "label": "控球率",
+       "home": "56.9",
+       "away": "43.1",
+       "unit": "%"
+      },
+      {
+       "label": "传球",
+       "home": "620",
+       "away": "459",
+       "unit": ""
+      },
+      {
+       "label": "成功传球",
+       "home": "549",
+       "away": "382",
+       "unit": ""
+      },
+      {
+       "label": "传球成功率",
+       "home": "88.5",
+       "away": "83.2",
+       "unit": "%"
+      },
+      {
+       "label": "成功传中",
+       "home": "1",
+       "away": "3",
+       "unit": ""
+      },
+      {
+       "label": "传中",
+       "home": "5",
+       "away": "13",
+       "unit": ""
+      },
+      {
+       "label": "传中成功率",
+       "home": "20.0",
+       "away": "23.1",
+       "unit": "%"
+      },
+      {
+       "label": "成功长传",
+       "home": "17",
+       "away": "27",
+       "unit": ""
+      },
+      {
+       "label": "长传",
+       "home": "32",
+       "away": "56",
+       "unit": ""
+      },
+      {
+       "label": "长传成功率",
+       "home": "53.1",
+       "away": "48.2",
+       "unit": "%"
+      },
+      {
+       "label": "成功抢断",
+       "home": "12",
+       "away": "16",
+       "unit": ""
+      },
+      {
+       "label": "抢断",
+       "home": "16",
+       "away": "29",
+       "unit": ""
+      },
+      {
+       "label": "抢断成功率",
+       "home": "75.0",
+       "away": "55.2",
+       "unit": "%"
+      },
+      {
+       "label": "拦截",
+       "home": "6",
+       "away": "15",
+       "unit": ""
+      },
+      {
+       "label": "解围",
+       "home": "32",
+       "away": "13",
        "unit": ""
       },
       {
@@ -17830,34 +18212,10 @@
        "unit": ""
       },
       {
-       "label": "越位",
-       "home": "1",
-       "away": "3",
-       "unit": ""
-      },
-      {
        "label": "扑救",
        "home": "4",
        "away": "5",
        "unit": ""
-      },
-      {
-       "label": "传球",
-       "home": "620",
-       "away": "459",
-       "unit": ""
-      },
-      {
-       "label": "成功传球",
-       "home": "549",
-       "away": "382",
-       "unit": ""
-      },
-      {
-       "label": "传球成功率",
-       "home": "0.9",
-       "away": "0.8",
-       "unit": "%"
       }
      ],
      "events": [
@@ -18036,11 +18394,7 @@
        "team": ""
       }
      ],
-     "espn_id": "401882700",
-     "espn_teams": {
-      "home": "Barcelona",
-      "away": "Atlético Madrid"
-     }
+     "espn_id": "401882700"
     }
    }
   }

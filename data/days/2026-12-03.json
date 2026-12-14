@@ -278,7 +278,7 @@
     "settled_at": "2026-12-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -932,7 +932,7 @@
     "settled_at": "2026-12-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "table": [
      {
@@ -2580,7 +2580,7 @@
     "settled_at": "2026-12-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "lam_home": 2.702,
     "lam_away": 1.109,
@@ -3647,7 +3647,7 @@
     "settled_at": "2026-12-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T00:42:00+08:00",
+   "generated_at": "2026-12-15T01:15:44+08:00",
    "extras": {
     "lam_home": 2.541,
     "lam_away": 0.731,
@@ -3960,7 +3960,11 @@
     "intel_at": "2026-12-03",
     "match_detail": {
      "score": "5-2",
-     "fetched_at": "2026-12-15T00:31:37+08:00",
+     "fetched_at": "2026-12-15T01:14:45+08:00",
+     "espn_teams": {
+      "home": "Ajax Amsterdam",
+      "away": "FC Den Bosch"
+     },
      "formation": {
       "home": "4-3-3",
       "away": "5-3-2"
@@ -3969,285 +3973,549 @@
       "home": [
        {
         "name": "Maarten Paes",
+        "short": "M. Paes",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "26",
+        "place": "1",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/238919.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/238919/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Dies Janse",
+        "short": "D. Janse",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "36",
+        "place": "6",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/368818.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/368818/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Thilo Kehrer",
+        "short": "T. Kehrer",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "6",
+        "place": "5",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/214401.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/214401/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Jofre Torrents",
+        "short": "J. Torrents",
         "pos": "LB",
         "starter": true,
-        "shirt": ""
+        "shirt": "21",
+        "place": "3",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/403588.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/403588/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Anton Gaaei",
+        "short": "A. Gaaei",
         "pos": "RB",
         "starter": true,
-        "shirt": ""
+        "shirt": "3",
+        "place": "2",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/333312.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/333312/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Yves Bissouma",
+        "short": "Y. Bissouma",
         "pos": "CM",
         "starter": true,
-        "shirt": ""
+        "shirt": "28",
+        "place": "4",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/232810/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Mohamed Abdalla",
+        "short": "M. Abdalla",
         "pos": "LM",
         "starter": true,
-        "shirt": ""
+        "shirt": "67",
+        "place": "8",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/417684.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/417684/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Davy Klaassen",
+        "short": "D. Klaassen",
         "pos": "RM",
         "starter": true,
-        "shirt": ""
+        "shirt": "18",
+        "place": "7",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/168993.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/168993/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Tolu Arokodare",
+        "short": "T. Arokodare",
         "pos": "F",
         "starter": true,
-        "shirt": ""
+        "shirt": "99",
+        "place": "9",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/305372.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/305372/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Abdellah Ouazane",
+        "short": "A. Ouazane",
         "pos": "LF",
         "starter": true,
-        "shirt": ""
+        "shirt": "68",
+        "place": "11",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/403927/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Steven Berghuis",
+        "short": "S. Berghuis",
         "pos": "RF",
         "starter": true,
-        "shirt": ""
+        "shirt": "23",
+        "place": "10",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/149577.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/149577/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Simon Adingra",
+        "short": "S. Adingra",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "7",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/317404.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/317404/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Joeri Heerkens",
+        "short": "J. Heerkens",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "12",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/396040.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/396040/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Aaron Bouwman",
+        "short": "A. Bouwman",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "30",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/384127.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/384127/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Lucas Rosa",
+        "short": "L. Rosa",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "2",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/351281.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/351281/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Julian Brandt",
+        "short": "J. Brandt",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "8",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/197628.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/197628/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Sofyan Amrabat",
+        "short": "S. Amrabat",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "4",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/195226.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/195226/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Oscar Gloukh",
+        "short": "O. Gloukh",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "10",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/325609.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/325609/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Oliver Edvardsen",
+        "short": "O. Edvardsen",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "20",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/295861.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/295861/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Viktor Tsygankov",
+        "short": "V. Tsygankov",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "11",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/212231.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/212231/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Diego Pugno",
+        "short": "D. Pugno",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "49",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/397257/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Youri Baas",
+        "short": "Y. Baas",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "15",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/305590.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/305590/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Charlie Setford",
+        "short": "C. Setford",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "51",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/317284/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        }
       ],
       "away": [
        {
         "name": "Pepijn Van De Merbel",
+        "short": "P. Van De Merbel",
         "pos": "G",
         "starter": true,
-        "shirt": ""
+        "shirt": "1",
+        "place": "1",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/310130/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Mees Laros",
+        "short": "M. Laros",
         "pos": "CD",
         "starter": true,
-        "shirt": ""
+        "shirt": "33",
+        "place": "5",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/365029/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Stan Maas",
+        "short": "S. Maas",
         "pos": "CD-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "3",
+        "place": "4",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/308027/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Jeffry Fortes",
+        "short": "J. Fortes",
         "pos": "CD-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "22",
+        "place": "6",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/132001.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/132001/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Ilias Boumassaoudi",
+        "short": "I. Boumassaoudi",
         "pos": "LB",
         "starter": true,
-        "shirt": ""
+        "shirt": "40",
+        "place": "3",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/362523/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Sheddy Barglan",
+        "short": "S. Barglan",
         "pos": "RB",
         "starter": true,
-        "shirt": ""
+        "shirt": "2",
+        "place": "2",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/355504/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Hessel Eikelboom",
+        "short": "H. Eikelboom",
         "pos": "CM",
         "starter": true,
-        "shirt": ""
+        "shirt": "18",
+        "place": "8",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/411550/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Boris Van Schuppen",
+        "short": "B. Van Schuppen",
         "pos": "CM-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "35",
+        "place": "11",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/309372/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Devon Decorte",
+        "short": "D. Decorte",
         "pos": "CM-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "10",
+        "place": "7",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/386879/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Sebastian Karlsson Grach",
+        "short": "S. Karlsson Grach",
         "pos": "CF-L",
         "starter": true,
-        "shirt": ""
+        "shirt": "9",
+        "place": "9",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/306292/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": true
        },
        {
         "name": "Kévin Monzialo",
+        "short": "K. Monzialo",
         "pos": "CF-R",
         "starter": true,
-        "shirt": ""
+        "shirt": "8",
+        "place": "10",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/308846/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Finn Murre",
+        "short": "F. Murre",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "21",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/324466/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Wang Bohao",
+        "short": "B. Wang",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "16",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/409257/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Lorenzo Hoffman",
+        "short": "L. Hoffman",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "27",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/3099594/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Rafi Wolters",
+        "short": "R. Wolters",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "19",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/410722/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Emian-Johar Semedo",
+        "short": "E. Semedo",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "17",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/386973/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Jasper van Heertum",
+        "short": "J. van Heertum",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "4",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/261600/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Jack De Vries",
+        "short": "J. De Vries",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "11",
+        "place": "0",
+        "headshot": "https://a.espncdn.com/i/headshots/soccer/players/full/286779.png",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/286779/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Giovanni Hessels",
+        "short": "G. Hessels",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "55",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/3124561/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Kai de Rooij",
+        "short": "K. de Rooij",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "41",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/422010/jersey.png?darkMode=false",
+        "subIn": true,
+        "subOut": false
        },
        {
         "name": "Silvan Broker",
+        "short": "S. Broker",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "25",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/413579/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        },
        {
         "name": "Tjemme Bijlsma",
+        "short": "T. Bijlsma",
         "pos": "SUB",
         "starter": false,
-        "shirt": ""
+        "shirt": "31",
+        "place": "0",
+        "headshot": "",
+        "jerseyImg": "https://stitcher.espn.com/sports/soccer/leagues/ned.cup/events/401932558/athletes/374525/jersey.png?darkMode=false",
+        "subIn": false,
+        "subOut": false
        }
       ]
      },
      "stats": [
-      {
-       "label": "控球率",
-       "home": "69.9",
-       "away": "30.1",
-       "unit": "%"
-      },
       {
        "label": "射门",
        "home": "28",
@@ -4262,14 +4530,98 @@
       },
       {
        "label": "射正率",
-       "home": "0.4",
-       "away": "0.4",
+       "home": "39.3",
+       "away": "44.4",
        "unit": "%"
+      },
+      {
+       "label": "射门被封堵",
+       "home": "8",
+       "away": "5",
+       "unit": ""
+      },
+      {
+       "label": "点球进球",
+       "home": "0",
+       "away": "0",
+       "unit": ""
+      },
+      {
+       "label": "点球",
+       "home": "0",
+       "away": "0",
+       "unit": ""
       },
       {
        "label": "角球",
        "home": "12",
        "away": "1",
+       "unit": ""
+      },
+      {
+       "label": "越位",
+       "home": "2",
+       "away": "3",
+       "unit": ""
+      },
+      {
+       "label": "控球率",
+       "home": "69.9",
+       "away": "30.1",
+       "unit": "%"
+      },
+      {
+       "label": "传球",
+       "home": "645",
+       "away": "283",
+       "unit": ""
+      },
+      {
+       "label": "成功传球",
+       "home": "595",
+       "away": "223",
+       "unit": ""
+      },
+      {
+       "label": "传球成功率",
+       "home": "92.2",
+       "away": "78.8",
+       "unit": "%"
+      },
+      {
+       "label": "传中成功率",
+       "home": "0.0",
+       "away": "0.0",
+       "unit": "%"
+      },
+      {
+       "label": "长传成功率",
+       "home": "0.0",
+       "away": "0.0",
+       "unit": "%"
+      },
+      {
+       "label": "成功抢断",
+       "home": "6",
+       "away": "14",
+       "unit": ""
+      },
+      {
+       "label": "抢断",
+       "home": "8",
+       "away": "15",
+       "unit": ""
+      },
+      {
+       "label": "抢断成功率",
+       "home": "75.0",
+       "away": "93.3",
+       "unit": "%"
+      },
+      {
+       "label": "解围",
+       "home": "0",
+       "away": "0",
        "unit": ""
       },
       {
@@ -4291,34 +4643,10 @@
        "unit": ""
       },
       {
-       "label": "越位",
-       "home": "2",
-       "away": "3",
-       "unit": ""
-      },
-      {
        "label": "扑救",
        "home": "2",
        "away": "6",
        "unit": ""
-      },
-      {
-       "label": "传球",
-       "home": "645",
-       "away": "283",
-       "unit": ""
-      },
-      {
-       "label": "成功传球",
-       "home": "595",
-       "away": "223",
-       "unit": ""
-      },
-      {
-       "label": "传球成功率",
-       "home": "0.9",
-       "away": "0.8",
-       "unit": "%"
       }
      ],
      "events": [
@@ -4437,11 +4765,7 @@
        "team": "FC Den Bosch"
       }
      ],
-     "espn_id": "401932558",
-     "espn_teams": {
-      "home": "Ajax Amsterdam",
-      "away": "FC Den Bosch"
-     }
+     "espn_id": "401932558"
     }
    }
   }
