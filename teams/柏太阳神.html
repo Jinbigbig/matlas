@@ -6,7 +6,7 @@
 <title>柏太阳神 赛事专题 - Matlas</title>
 <meta name="description" content="柏太阳神 全部已收录场次的方向命中率与逐场分析">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/teams/柏太阳神.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797175353">
+<link rel="stylesheet" href="../assets/style.css?v=1797208462">
 <meta property="og:type" content="article">
 <meta property="og:title" content="柏太阳神 赛事专题 - Matlas">
 <meta property="og:description" content="柏太阳神 全部已收录场次的方向命中率与逐场分析">
@@ -475,21 +475,16 @@ window.LIVE_MODE = "remote";
         sc.innerHTML = '<div class="main">' + m.score + '</div>'
           + (m.half ? '<div class="sub">(' + m.half + ')</div>' : '');
       }
-      var badge = c.querySelector("[data-live='status']");
-      if (badge && m.status) {
-        var live = m.status === "进行中";
-        badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中") : m.status;
-        badge.className = "mc-live" + (live ? " live" : "");
-        badge.hidden = false;
-      }
       // 命中印章：终场才盖（与静态页同一份口径）；接口给的 result 优先，
       // 缺失时按比分现算。进行中比赛纵有比分也不盖，避免误导。
+      var stampShown = false;
       var R = (m.status === "已结束") ? (m.result || null) : null;
       var st = c.querySelector("[data-live='stamp']");
       if (st && R && typeof R.direction_hit === "boolean") {
         st.className = "prediction-stamp " + (R.direction_hit ? "stamp-red" : "stamp-black");
         st.textContent = R.direction_hit ? "✔" : "✘";
         st.hidden = false;
+        stampShown = true;
       } else if (st && m.status === "已结束" && m.score) {
         var want = { "主胜": "H", "平": "D", "客胜": "A" }[st.getAttribute("data-pick")];
         var g = String(m.score).match(/(\d+)\s*[-:：]\s*(\d+)/);
@@ -499,6 +494,24 @@ window.LIVE_MODE = "remote";
           st.className = "prediction-stamp " + (hit ? "stamp-red" : "stamp-black");
           st.textContent = hit ? "✔" : "✘";
           st.hidden = false;
+          stampShown = true;
+        }
+      }
+      // 状态徽章：进行中显示分钟数；已结束不再标「已结束」——右上角 ✔/✘ 印章已经说明结果，
+      // 只有算不出印章（无预测/无比分）时才退回显示状态兜底。
+      var badge = c.querySelector("[data-live='status']");
+      if (badge && m.status) {
+        var live = m.status === "进行中";
+        if (live || m.status !== "已结束") {
+          badge.textContent = live ? (m.minute ? m.minute + "'" : "进行中") : m.status;
+          badge.className = "mc-live" + (live ? " live" : "");
+          badge.hidden = false;
+        } else if (!stampShown) {
+          badge.textContent = "已结束";
+          badge.className = "mc-live";
+          badge.hidden = false;
+        } else {
+          badge.hidden = true;
         }
       }
       // 逐项标记：接口给了该维度的判定就直接用，未给才按实际赛果现算。
