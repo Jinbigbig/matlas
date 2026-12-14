@@ -1558,58 +1558,58 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 /* 左栏：Top leagues 与 All leagues 各自独立白卡（对齐 FotMob） */
 .fm-nav-group { background: #fff; border-radius: 16px; overflow: hidden; }
 .fm-nav-group + .fm-nav-group { margin-top: 12px; }
-.fm-sec-title { font-size: 14px; font-weight: 700; color: #000; padding: 16px 20px 10px; }
-.fm-nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 20px;
-  font-size: 14px; font-weight: 400; color: #222; text-decoration: none; }
+.fm-sec-title { font-size: 16px; font-weight: 700; color: #000; padding: 16px 20px 10px; }
+.fm-nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 20px;
+  font-size: 15px; font-weight: 400; color: #222; text-decoration: none; }
 .fm-nav-item:hover { background: #f5f5f5; text-decoration: none; }
-.fm-nav-item img { width: 20px; height: 20px; object-fit: contain; flex: none; border-radius: 50%; }
+.fm-nav-item img { width: 22px; height: 22px; object-fit: contain; flex: none; border-radius: 50%; }
 .fm-nav-all { padding: 16px 20px; position: relative; }
 .fm-all-toggle { position: absolute; opacity: 0; width: 0; height: 0; }
-.fm-nav-more { font-size: 16px; font-weight: 500; color: #222; text-decoration: none;
+.fm-nav-more { font-size: 17px; font-weight: 500; color: #222; text-decoration: none;
   display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
-.fm-all-arrow { color: #9f9f9f; font-size: 14px; transition: transform 0.15s; }
+.fm-all-arrow { color: #9f9f9f; font-size: 16px; transition: transform 0.15s; }
 .fm-all-toggle:checked ~ .fm-nav-more .fm-all-arrow { transform: rotate(180deg); }
 .fm-nav-more:hover { text-decoration: none; color: #00985f; }
-/* All leagues 原位展开面板 */
+/* All leagues 原位展开面板（默认展开，子国家折叠） */
 .fm-all-panel { display: none; margin-top: 12px; }
 .fm-all-toggle:checked ~ .fm-all-panel { display: block; }
-.fm-all-filter { width: 100%; height: 36px; border: 0; border-radius: 18px;
-  background: #f0f0f0; padding: 0 14px; font-family: inherit; font-size: 13px;
+.fm-all-filter { width: 100%; height: 38px; border: 0; border-radius: 19px;
+  background: #f0f0f0; padding: 0 14px; font-family: inherit; font-size: 14px;
   color: #222; outline: none; margin-bottom: 8px; }
 .fm-all-filter:focus { background: #eaeaea; box-shadow: 0 0 0 2px #d8ebe1; }
-/* 用户口径：所有联赛默认全部展开，不设内部滚动截断 */
+/* 不设内部滚动截断，53 个国家全部可见 */
 .fm-all-list { max-height: none; overflow: visible; }
-.fm-all-item, .fm-all-lg-item { display: flex; align-items: center; gap: 9px;
-  padding: 7px 8px; border-radius: 8px; text-decoration: none; color: #222;
-  font-size: 13px; }
+.fm-all-item, .fm-all-lg-item { display: flex; align-items: center; gap: 10px;
+  padding: 8px 8px; border-radius: 8px; text-decoration: none; color: #222;
+  font-size: 14px; }
 .fm-all-item:hover, .fm-all-lg-item:hover { background: #f5f5f5; text-decoration: none; }
-.fm-all-lg-item img { width: 16px; height: 16px; object-fit: contain; flex: none; }
-.fm-lg-ph { width: 16px; height: 16px; border-radius: 50%; background: #f0f0f0; flex: none;
+.fm-all-lg-item img { width: 18px; height: 18px; object-fit: contain; flex: none; }
+.fm-lg-ph { width: 18px; height: 18px; border-radius: 50%; background: #f0f0f0; flex: none;
   display: inline-flex; align-items: center; justify-content: center;
-  font-size: 10px; color: #9f9f9f; }
+  font-size: 11px; color: #9f9f9f; }
 .fm-all-lg-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 所有联赛：按国家分组（国旗 + 英文名 + 可展开子联赛） */
 .fm-all-country { border-bottom: 1px solid #f5f5f5; }
 .fm-all-c-toggle { position: absolute; opacity: 0; pointer-events: none; }
-.fm-all-c-head { display: flex; align-items: center; gap: 9px; padding: 8px 8px;
-  cursor: pointer; border-radius: 8px; font-size: 13px; color: #222; }
+.fm-all-c-head { display: flex; align-items: center; gap: 10px; padding: 9px 8px;
+  cursor: pointer; border-radius: 8px; font-size: 14px; color: #222; }
 .fm-all-c-head:hover { background: #f5f5f5; }
-.fm-all-c-flag { width: 20px; height: 20px; display: inline-flex; align-items: center;
-  justify-content: center; font-size: 15px; flex: none; }
-.fm-all-c-flag img { width: 20px; height: 14px; object-fit: contain; display: block;
+.fm-all-c-flag { width: 22px; height: 22px; display: inline-flex; align-items: center;
+  justify-content: center; font-size: 16px; flex: none; }
+.fm-all-c-flag img { width: 22px; height: 15px; object-fit: contain; display: block;
   border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.05); }
 .fm-all-c-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fm-all-c-n { color: #9f9f9f; font-size: 11px; }
-.fm-all-c-arrow { color: #b0b0b0; font-size: 14px; transition: transform .15s; flex: none; }
+.fm-all-c-n { color: #9f9f9f; font-size: 12px; }
+.fm-all-c-arrow { color: #b0b0b0; font-size: 15px; transition: transform .15s; flex: none; }
 .fm-all-c-toggle:checked ~ .fm-all-c-head .fm-all-c-arrow { transform: rotate(90deg); }
-.fm-all-c-body { display: none; padding: 2px 0 6px 20px; }
+.fm-all-c-body { display: none; padding: 2px 0 6px 22px; }
 .fm-all-c-toggle:checked ~ .fm-all-c-body { display: block; }
-.fm-all-c-body .fm-all-lg-item { padding: 6px 8px; font-size: 12px; }
-.fm-all-empty { padding: 6px 8px; font-size: 12px; color: #b0b0b0; }
+.fm-all-c-body .fm-all-lg-item { padding: 7px 8px; font-size: 13px; }
+.fm-all-empty { padding: 7px 8px; font-size: 13px; color: #b0b0b0; }
 
 /* 中间：日期/筛选条 + 按联赛分组 */
 .fm-toolbar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; }
-.fm-day { flex: 1; text-align: center; font-size: 14px; font-weight: 700; color: #222;
+.fm-day { flex: 1; text-align: center; font-size: 16px; font-weight: 700; color: #222;
   display: flex; align-items: center; justify-content: center; gap: 12px;
   position: relative; cursor: pointer; border-radius: 8px; padding: 4px 0; }
 .fm-day:hover { background: #f5f5f5; }
@@ -1659,49 +1659,53 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   background: #f5f5f5; font-size: 13px; font-weight: 700; color: #383838; }
 .fm-lg-head img { width: 18px; height: 18px; object-fit: contain; }
 .fm-lg-head .fm-lg-cnt { margin-left: auto; color: #9f9f9f; font-weight: 400; }
-.fm-row { display: flex; align-items: center; gap: 8px; padding: 10px 14px;
-  border-bottom: 1px solid #f5f5f5; text-decoration: none; color: inherit; font-size: 13px; }
+.fm-row { display: flex; align-items: center; gap: 9px; padding: 11px 14px;
+  border-bottom: 1px solid #f5f5f5; text-decoration: none; color: inherit; font-size: 15px; }
 .fm-row:last-child { border-bottom: none; }
 .fm-row:hover { background: #fafafa; text-decoration: none; }
-.fm-row .fm-code { width: 46px; flex: none; font-size: 11px; color: #9f9f9f;
+.fm-row .fm-code { width: 50px; flex: none; font-size: 12.5px; color: #9f9f9f;
   font-weight: 600; white-space: nowrap; }
-.fm-row .fm-state { width: 42px; flex: none; font-size: 11px; color: #9f9f9f; font-weight: 600; }
+.fm-row .fm-state { width: 46px; flex: none; font-size: 12.5px; color: #9f9f9f; font-weight: 600; }
 .fm-row .fm-state.live { color: #dd3636; }
 /* 实时徽章出现时隐藏静态开赛时间（JS 会显示 data-live=status 的 mc-live） */
 .fm-row:has(.mc-live:not([hidden])) .fm-state { display: none; }
-.fm-row .mc-live { padding: 2px 5px; font-size: 10px; }
-.fm-row .fm-side { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0;
+.fm-row .mc-live { padding: 2px 6px; font-size: 11px; }
+.fm-row .fm-side { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0;
   justify-content: flex-end; }
 /* 外侧队名、内侧队徽：客队 DOM「徽→名」，内容靠左紧贴比分（对齐 FotMob） */
 .fm-row .fm-side.away { text-align: left; justify-content: flex-start; }
-.fm-row .fm-side img { width: 22px; height: 22px; object-fit: contain; flex: none; }
+.fm-row .fm-side img { width: 24px; height: 24px; object-fit: contain; flex: none; }
 .fm-row .fm-side span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   color: #222; font-weight: 500; }
-.fm-row .fm-score { width: 58px; flex: none; text-align: center; font-weight: 700;
-  font-size: 14px; color: #222; }
-.fm-row .fm-score .sub { display: block; font-size: 10px; color: #9f9f9f; font-weight: 400; }
+.fm-row .fm-score { width: 62px; flex: none; text-align: center; font-weight: 700;
+  font-size: 16px; color: #222; }
+.fm-row .fm-score .sub { display: block; font-size: 11px; color: #9f9f9f; font-weight: 400; }
 /* 星标：真实收藏按钮，浮在整行右侧；关注后变金色实心（复用 matlas_star_v1） */
 .fm-match { position: relative; border-bottom: 1px solid #f5f5f5; }
 .fm-match:last-child { border-bottom: none; }
-.fm-match .fm-row { border-bottom: none; padding-right: 34px; }
-.fm-match .fm-star { position: absolute; right: 12px; top: 11px; z-index: 2;
-  color: #d5d5d5; font-size: 15px; cursor: pointer; line-height: 1; }
+.fm-match .fm-row { border-bottom: none; padding-right: 36px; }
+.fm-match .fm-star { position: absolute; right: 12px; top: 12px; z-index: 2;
+  color: #d5d5d5; font-size: 17px; cursor: pointer; line-height: 1; }
 .fm-match .fm-star:hover, .fm-match .fm-star.on { color: #e8a400; }
-/* 仅赛程、无分析报告的场次（如周一001）：编号淡灰，开赛时间仍按未开赛红色 */
+/* 仅赛程、无分析报告的场次：编号淡灰，开赛时间仍按未开赛红色 */
 .fm-row.fm-pending .fm-code { color: #b0b0b0; }
 .fm-row.fm-pending .fm-state.live { color: #dd3636; }
 /* FotMob 行内补回旧 days 预测信息：四维标签 + 左下重点 + 右下天气/红牌 */
-.fm-pred { padding: 0 14px 10px 60px; }
-.fm-pred .mc-tags { justify-content: flex-start; gap: 6px; margin-top: 0; }
-.fm-pred .mc-tag { font-size: 11px; padding: 3px 7px; }
-.fm-pred .mc-footer { margin: 6px 0 0; padding: 6px 0 0; background: none;
-  border-top: 1px dashed #f0f0f0; font-size: 11px; }
-.fm-red-chip { flex-shrink: 0; color: #9f9f9f; white-space: nowrap; }
+.fm-pred { padding: 0 14px 11px 55px; }
+.fm-pred .mc-tags { display: flex; justify-content: flex-start; gap: 8px; margin-top: 0; }
+.fm-pred .mc-tag { flex: 1; min-width: 0; text-align: center;
+  font-size: 12.5px; padding: 4px 6px; }
+.fm-pred .mc-footer { display: flex; flex-wrap: nowrap; min-width: 0;
+  margin: 7px 0 0; padding: 7px 0 0; background: none;
+  border-top: 1px dashed #f0f0f0; font-size: 12px; }
+.fm-pred .mc-highlight-text { flex: 1; min-width: 0; }
+.fm-red-chip { flex-shrink: 0; margin-left: auto; padding-left: 8px;
+  font-size: 12px; color: #9f9f9f; white-space: nowrap; }
 /* 顶部关注筛选：只看已关注比赛 */
 .fm-fav-filter { border: 0; background: #f0f0f0; color: #6b6b6b; border-radius: 16px;
-  padding: 5px 11px; font-size: 12px; font-family: inherit; cursor: pointer; flex: none; margin-left: 6px; }
+  padding: 6px 13px; font-size: 13px; font-family: inherit; cursor: pointer; flex: none; margin-left: 6px; }
 .fm-fav-filter[aria-pressed="true"] { background: #fff5d6; color: #b8860b; font-weight: 600; }
-.fm-hint { padding: 10px 14px; color: #9f9f9f; font-size: 12px; text-align: center; }
+.fm-hint { padding: 10px 14px; color: #9f9f9f; font-size: 13px; text-align: center; }
 .fm-more { display: block; padding: 12px; text-align: center; color: #717171;
   font-size: 13px; text-decoration: none; border-top: 1px solid #f5f5f5; }
 .fm-more:hover { color: #222; text-decoration: none; }
@@ -1712,11 +1716,11 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-news-item:last-child { border-bottom: none; }
 .fm-news-item:hover { background: #fafafa; text-decoration: none; }
 .fm-news-item .fm-nt { flex: 1; min-width: 0; }
-.fm-news-item .fm-nt b { display: block; font-size: 12.5px; line-height: 1.45; color: #222;
+.fm-news-item .fm-nt b { display: block; font-size: 14px; line-height: 1.45; color: #222;
   font-weight: 600; }
 .fm-news-item .fm-nt a { color: #222; text-decoration: none; }
 .fm-news-item .fm-nt a:hover { color: #222; text-decoration: none; }
-.fm-news-item .fm-nt small { display: block; margin-top: 5px; color: #9f9f9f; font-size: 11px; }
+.fm-news-item .fm-nt small { display: block; margin-top: 5px; color: #9f9f9f; font-size: 12px; }
 .fm-news-item img { width: 84px; height: 60px; object-fit: cover; border-radius: 8px; flex: none; }
 /* 右栏底部：联赛积分榜轮播卡（对齐 FotMob 的分页点 + 左右箭头） */
 .fm-st-carousel { border-top: 8px solid #fafafa; padding: 14px 0 6px; }
@@ -1733,11 +1737,11 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-st-card { display: none; padding: 0 14px 14px; }
 .fm-st-head { display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 10px; }
-.fm-st-head b { display: block; font-size: 14px; color: #222; }
-.fm-st-head small { display: block; color: #9f9f9f; font-size: 11px; margin-top: 2px; }
+.fm-st-head b { display: block; font-size: 15px; color: #222; }
+.fm-st-head small { display: block; color: #9f9f9f; font-size: 12px; margin-top: 2px; }
 .fm-st-head img { width: 28px; height: 28px; object-fit: contain; }
-.fm-st-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
-.fm-st-tbl th { color: #9f9f9f; font-weight: 500; font-size: 11px; padding: 4px 2px;
+.fm-st-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.fm-st-tbl th { color: #9f9f9f; font-weight: 500; font-size: 12px; padding: 4px 2px;
   border-bottom: 1px solid #f0f0f0; text-align: right; }
 .fm-st-tbl th:nth-child(1), .fm-st-tbl th:nth-child(2) { text-align: left; }
 .fm-st-tbl td { padding: 6px 2px; border-bottom: 1px solid #f7f7f7; text-align: right;
@@ -1754,9 +1758,9 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-st-tbl td.fm-st-tm img, .fm-st-ph { width: 18px; height: 18px; object-fit: contain; flex: none; }
 .fm-st-ph { display: inline-flex; align-items: center; justify-content: center;
   background: #f0f0f0; border-radius: 50%; font-size: 10px; color: #717171; }
-.fm-st-tbl td.fm-st-tm span { white-space: nowrap; font-size: 11px; }
+.fm-st-tbl td.fm-st-tm span { white-space: nowrap; font-size: 12px; }
 .fm-st-tbl td.fm-st-pts { font-weight: 700; color: #222; }
-.fm-st-more { display: inline-block; margin-top: 10px; font-size: 12px; color: #00985f;
+.fm-st-more { display: inline-block; margin-top: 10px; font-size: 13px; color: #00985f;
   text-decoration: none; }
 .fm-st-more:hover { text-decoration: none; color: #007a4d; }
 /* radio 选中态：显示对应卡 + 高亮对应圆点 */

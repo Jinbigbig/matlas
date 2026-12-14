@@ -2653,9 +2653,11 @@ def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False) -> str:
 
     red_chip = ""
     if rh.get("red") is not None or ra.get("red") is not None:
-        red_chip = ('<span class="fm-red-chip">场均红牌 '
+        # 页脚一行放不下「队名+数值」，压成 主/客 短标，队名放进 title 供悬停查看。
+        red_chip = ('<span class="fm-red-chip" title="场均红牌 '
                     f'{C.esc(m.home.name)} {red_num(rh.get("red"))} · '
-                    f'{C.esc(m.away.name)} {red_num(ra.get("red"))}</span>')
+                    f'{C.esc(m.away.name)} {red_num(ra.get("red"))}">红牌 '
+                    f'{red_num(rh.get("red"))}/{red_num(ra.get("red"))}</span>')
     pred_parts = ""
     if tags:
         pred_parts += f'<div class="fm-pred-tags">{tags}</div>'
@@ -2912,8 +2914,7 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
         groups_html.append(
             '<div class="fm-all-country" data-country="' + C.esc(country.lower()) + '" '
             f'data-zh="{C.esc(zh)}">'
-            f'<input type="checkbox" id="fm-lg-c{ci}" class="fm-all-c-toggle fm-focus"'
-            f'{" checked" if subs else ""}>'
+            f'<input type="checkbox" id="fm-lg-c{ci}" class="fm-all-c-toggle fm-focus">'
             f'<label for="fm-lg-c{ci}" class="fm-all-c-head">'
             f'<span class="fm-all-c-flag">{_flag_img(country, pre) or flag}</span>'
             f'<span class="fm-all-c-name">{C.esc(country)}</span>'
@@ -2930,7 +2931,7 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
         rows = "".join(lg_item(lg) for lg in sorted(by_country[country]))
         groups_html.append(
             '<div class="fm-all-country" data-country="' + C.esc(country.lower()) + '" data-zh="">'
-            f'<input type="checkbox" id="fm-lg-x{abs(hash(country)) % 100000}" class="fm-all-c-toggle fm-focus" checked>'
+            f'<input type="checkbox" id="fm-lg-x{abs(hash(country)) % 100000}" class="fm-all-c-toggle fm-focus">'
             f'<label for="fm-lg-x{abs(hash(country)) % 100000}" class="fm-all-c-head">'
             f'<span class="fm-all-c-flag">⚽</span>'
             f'<span class="fm-all-c-name">{C.esc(country)}</span>'
@@ -2941,7 +2942,7 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
         )
     nav += (
         '<div class="fm-nav-group fm-nav-all">'
-        '<input type="checkbox" id="fm-all-toggle" class="fm-all-toggle">'
+        '<input type="checkbox" id="fm-all-toggle" class="fm-all-toggle" checked>'
         '<label class="fm-nav-more" for="fm-all-toggle">'
         '所有联赛 <span class="fm-all-arrow">▾</span></label>'
         '<div class="fm-all-panel">'
