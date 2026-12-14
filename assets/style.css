@@ -1555,6 +1555,8 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   border-bottom: 1px solid #f5f5f5; text-decoration: none; color: inherit; font-size: 13px; }
 .fm-row:last-child { border-bottom: none; }
 .fm-row:hover { background: #fafafa; text-decoration: none; }
+.fm-row .fm-code { width: 46px; flex: none; font-size: 11px; color: #9f9f9f;
+  font-weight: 600; white-space: nowrap; }
 .fm-row .fm-state { width: 42px; flex: none; font-size: 11px; color: #9f9f9f; font-weight: 600; }
 .fm-row .fm-state.live { color: #dd3636; }
 /* 实时徽章出现时隐藏静态开赛时间（JS 会显示 data-live=status 的 mc-live） */
