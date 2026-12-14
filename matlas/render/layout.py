@@ -1550,7 +1550,8 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 /* ================= FotMob 风格首页 =================
    三栏：左「顶级联赛」导航 / 中按联赛分组的紧凑比赛行 / 右新闻图文列表。
    只作用于 .fm-home，不影响其他页面沿用的 .cards / .match-card。 */
-.fm-home { display: grid; grid-template-columns: 240px minmax(0,1fr) 320px; gap: 16px;
+/* 左右两栏同宽（用户口径：左栏与右栏宽度对齐） */
+.fm-home { display: grid; grid-template-columns: 320px minmax(0,1fr) 320px; gap: 16px;
   align-items: start; margin-top: 4px; }
 .fm-col { background: transparent; }
 .fm-col.fm-col-main, .fm-col.fm-col-news { background: #fff; border-radius: 16px; overflow: hidden; }
@@ -1576,7 +1577,8 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   background: #f0f0f0; padding: 0 14px; font-family: inherit; font-size: 13px;
   color: #222; outline: none; margin-bottom: 8px; }
 .fm-all-filter:focus { background: #eaeaea; box-shadow: 0 0 0 2px #d8ebe1; }
-.fm-all-list { max-height: 320px; overflow-y: auto; }
+/* 用户口径：所有联赛默认全部展开，不设内部滚动截断 */
+.fm-all-list { max-height: none; overflow: visible; }
 .fm-all-item, .fm-all-lg-item { display: flex; align-items: center; gap: 9px;
   padding: 7px 8px; border-radius: 8px; text-decoration: none; color: #222;
   font-size: 13px; }
@@ -1594,6 +1596,8 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-all-c-head:hover { background: #f5f5f5; }
 .fm-all-c-flag { width: 20px; height: 20px; display: inline-flex; align-items: center;
   justify-content: center; font-size: 15px; flex: none; }
+.fm-all-c-flag img { width: 20px; height: 14px; object-fit: contain; display: block;
+  border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.05); }
 .fm-all-c-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fm-all-c-n { color: #9f9f9f; font-size: 11px; }
 .fm-all-c-arrow { color: #b0b0b0; font-size: 14px; transition: transform .15s; flex: none; }
@@ -1676,9 +1680,27 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-row .fm-score { width: 58px; flex: none; text-align: center; font-weight: 700;
   font-size: 14px; color: #222; }
 .fm-row .fm-score .sub { display: block; font-size: 10px; color: #9f9f9f; font-weight: 400; }
-.fm-row .fm-star { color: #d5d5d5; font-size: 14px; flex: none; }
-/* 仅赛程、无分析报告的场次（如周一001）：编号与开赛时间用淡灰，其余同 FotMob 行 */
-.fm-row.fm-pending .fm-code, .fm-row.fm-pending .fm-state { color: #b0b0b0; }
+/* 星标：真实收藏按钮，浮在整行右侧；关注后变金色实心（复用 matlas_star_v1） */
+.fm-match { position: relative; border-bottom: 1px solid #f5f5f5; }
+.fm-match:last-child { border-bottom: none; }
+.fm-match .fm-row { border-bottom: none; padding-right: 34px; }
+.fm-match .fm-star { position: absolute; right: 12px; top: 11px; z-index: 2;
+  color: #d5d5d5; font-size: 15px; cursor: pointer; line-height: 1; }
+.fm-match .fm-star:hover, .fm-match .fm-star.on { color: #e8a400; }
+/* 仅赛程、无分析报告的场次（如周一001）：编号淡灰，开赛时间仍按未开赛红色 */
+.fm-row.fm-pending .fm-code { color: #b0b0b0; }
+.fm-row.fm-pending .fm-state.live { color: #dd3636; }
+/* FotMob 行内补回旧 days 预测信息：四维标签 + 左下重点 + 右下天气/红牌 */
+.fm-pred { padding: 0 14px 10px 60px; }
+.fm-pred .mc-tags { justify-content: flex-start; gap: 6px; margin-top: 0; }
+.fm-pred .mc-tag { font-size: 11px; padding: 3px 7px; }
+.fm-pred .mc-footer { margin: 6px 0 0; padding: 6px 0 0; background: none;
+  border-top: 1px dashed #f0f0f0; font-size: 11px; }
+.fm-red-chip { flex-shrink: 0; color: #9f9f9f; white-space: nowrap; }
+/* 顶部关注筛选：只看已关注比赛 */
+.fm-fav-filter { border: 0; background: #f0f0f0; color: #6b6b6b; border-radius: 16px;
+  padding: 5px 11px; font-size: 12px; font-family: inherit; cursor: pointer; flex: none; margin-left: 6px; }
+.fm-fav-filter[aria-pressed="true"] { background: #fff5d6; color: #b8860b; font-weight: 600; }
 .fm-hint { padding: 10px 14px; color: #9f9f9f; font-size: 12px; text-align: center; }
 .fm-more { display: block; padding: 12px; text-align: center; color: #717171;
   font-size: 13px; text-decoration: none; border-top: 1px solid #f5f5f5; }
@@ -1749,7 +1771,7 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-st-radio:nth-of-type(4):checked ~ .fm-st-nav .fm-st-dot:nth-child(4),
 .fm-st-radio:nth-of-type(5):checked ~ .fm-st-nav .fm-st-dot:nth-child(5) {
   background: #00985f; transform: scale(1.3); }
-@media (max-width: 1100px) { .fm-home { grid-template-columns: 180px minmax(0,1fr); }
+@media (max-width: 1100px) { .fm-home { grid-template-columns: 280px minmax(0,1fr); }
   .fm-home .fm-col-news { display: none; } }
 @media (max-width: 760px) { .fm-home { grid-template-columns: 1fr; }
   .fm-home .fm-col-nav { display: none; } }
@@ -3293,6 +3315,8 @@ def page(
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{C.esc(head_title)}</title>
 <meta name="description" content="{C.esc(description)}">
+<link rel="icon" type="image/png" href="{pre}assets/favicon.png">
+<link rel="apple-touch-icon" href="{pre}assets/favicon.png">
 <link rel="canonical" href="{C.esc(canonical)}">
 <link rel="stylesheet" href="{pre}assets/style.css?v={_CSS_VER}">
 <meta property="og:type" content="article">
@@ -3583,6 +3607,88 @@ function markFollow() {{
 window.markFollow = markFollow;
 injectStars();
 window.addEventListener("storage", injectStars);
+// ===== FotMob 比赛行：星标改为真实收藏 + 顶部「只看关注」筛选 =====
+function initFmStars() {{
+  var stars = [].slice.call(document.querySelectorAll(".fm-match .fm-star"));
+  function syncOne(btn) {{
+    var mid = btn.getAttribute("data-star-mid") || "";
+    var on = starGet().some(function (x) {{ return x.id === mid; }});
+    btn.classList.toggle("on", on);
+    btn.textContent = on ? "★" : "☆";
+  }}
+  stars.forEach(function (btn) {{
+    if (btn._fmStarInit) {{ syncOne(btn); return; }}
+    btn._fmStarInit = true;
+    syncOne(btn);
+    function act(e) {{
+      e.preventDefault();
+      e.stopPropagation();
+      var mid = btn.getAttribute("data-star-mid") || "";
+      var list = starGet();
+      if (list.some(function (x) {{ return x.id === mid; }})) {{
+        list = list.filter(function (x) {{ return x.id !== mid; }});
+      }} else {{
+        list.push({{
+          id: mid,
+          home: btn.getAttribute("data-home") || "",
+          away: btn.getAttribute("data-away") || "",
+          comp: btn.getAttribute("data-comp") || "",
+          code: btn.getAttribute("data-code") || "",
+          time: btn.getAttribute("data-time") || "",
+          ts: Date.now()
+        }});
+      }}
+      starSet(list);
+      stars.forEach(syncOne);
+      window.dispatchEvent(new Event("matlas-star"));
+      applyFavFilter();
+    }}
+    btn.addEventListener("click", act);
+    btn.addEventListener("keydown", function (e) {{
+      if (e.key === "Enter" || e.key === " ") act(e);
+    }});
+  }});
+}}
+function applyFavFilter() {{
+  var btn = document.getElementById("fm-fav-filter");
+  if (!btn) return;
+  var on = btn.getAttribute("aria-pressed") === "true";
+  if (!on) {{
+    [].slice.call(document.querySelectorAll(".fm-match, .fm-row.fm-pending"))
+      .forEach(function (el) {{ el.style.display = ""; }});
+    return;
+  }}
+  var starred = {{}}, teams = [], leagues = [];
+  starGet().forEach(function (x) {{ starred[x.id] = 1; }});
+  try {{
+    var f = JSON.parse(localStorage.getItem("matlas_follow_v1") || "{{}}") || {{}};
+    teams = f.teams || [];
+    leagues = f.leagues || [];
+  }} catch (e) {{}}
+  [].slice.call(document.querySelectorAll(".fm-match")).forEach(function (el) {{
+    var mid = el.getAttribute("data-live-card") || "";
+    var h = el.getAttribute("data-home") || "", a = el.getAttribute("data-away") || "";
+    var lg = el.getAttribute("data-comp") || "";
+    var hit = !!starred[mid] || teams.indexOf(h) >= 0 || teams.indexOf(a) >= 0 ||
+              leagues.indexOf(lg) >= 0;
+    el.style.display = hit ? "" : "none";
+  }});
+  // 无单场页的赛程行（如周一001）无法收藏，筛选态下隐藏
+  [].slice.call(document.querySelectorAll(".fm-row.fm-pending"))
+    .forEach(function (el) {{ el.style.display = "none"; }});
+}}
+var fmFavBtn = document.getElementById("fm-fav-filter");
+if (fmFavBtn) {{
+  fmFavBtn.addEventListener("click", function () {{
+    var on = fmFavBtn.getAttribute("aria-pressed") !== "true";
+    fmFavBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    applyFavFilter();
+  }});
+}}
+window.addEventListener("matlas-star", function () {{ initFmStars(); applyFavFilter(); }});
+window.addEventListener("storage", function () {{ initFmStars(); applyFavFilter(); }});
+initFmStars();
+applyFavFilter();
 // 浏览历史：单场页自动记录（仅存本机）
 try {{
   if (location.pathname.indexOf("/matches/") >= 0) {{

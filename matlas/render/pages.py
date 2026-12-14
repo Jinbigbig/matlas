@@ -71,6 +71,30 @@ _COUNTRIES = [
     ("Vietnam", "🇻🇳", "越南"),
 ]
 
+# 国家 → flagcdn 图片代码；用本地 PNG 替代 emoji，避免字体/系统差异导致「没有国旗」。
+_FLAG_CODES = {
+    "International": "un", "Argentina": "ar", "Australia": "au", "Austria": "at",
+    "Belgium": "be", "Brazil": "br", "Bulgaria": "bg", "Canada": "ca", "Chile": "cl",
+    "China": "cn", "Colombia": "co", "Croatia": "hr", "Czech Republic": "cz",
+    "Denmark": "dk", "England": "gb-eng", "Finland": "fi", "France": "fr",
+    "Germany": "de", "Greece": "gr", "Hungary": "hu", "Iceland": "is", "India": "in",
+    "Indonesia": "id", "Ireland": "ie", "Israel": "il", "Italy": "it", "Japan": "jp",
+    "Mexico": "mx", "Netherlands": "nl", "New Zealand": "nz", "Nigeria": "ng",
+    "Norway": "no", "Peru": "pe", "Poland": "pl", "Portugal": "pt", "Romania": "ro",
+    "Saudi Arabia": "sa", "Scotland": "gb-sct", "Serbia": "rs", "Singapore": "sg",
+    "Slovakia": "sk", "Slovenia": "si", "South Africa": "za", "South Korea": "kr",
+    "Spain": "es", "Sweden": "se", "Switzerland": "ch", "Thailand": "th",
+    "Turkey": "tr", "Ukraine": "ua", "United States": "us", "Uruguay": "uy",
+    "Vietnam": "vn",
+}
+
+
+def _flag_img(country: str, pre: str = "") -> str:
+    code = _FLAG_CODES.get(country)
+    if not code:
+        return ""
+    return f'<img src="{pre}assets/logo/flags/{code}.png" alt="" loading="lazy">'
+
 
 # ---------------------------------------------------------------- 单场落地页
 
@@ -2599,7 +2623,9 @@ def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False) -> str:
                  if m.code else '<span class="fm-code"></span>')
 
     def side(t, away=False) -> str:
-        link = f'{pre}{_tm_href(t.name)}'
+        # 用户口径：队名/队徽整块与比分同属该场入口，点击一律进单场详情页；
+        # 不再用 data-goto 跳球队专题（球队入口保留在单场页与站内搜索）。
+        link = url
         cls = "fm-side away" if away else "fm-side"
         crest = C.crest_img(t, cls="fm-crest", pre=pre)
         name = f'<span>{C.esc(t.name)}</span>'
@@ -2607,16 +2633,59 @@ def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False) -> str:
         inner = (crest + name) if away else (name + crest)
         return f'<span class="{cls}" data-goto="{C.esc(link)}">{inner}</span>'
 
+    # FotMob 外壳下补回旧 days 卡片的预测信息：四维标签 + 左下重点短句 +
+    # 右下天气 + 红牌倾向（场均，非赛事实况）。实时刷新仍由外层 data-live-card 接管。
+    tags = _mc_tags(m)
+    focus = _card_focus(m)
+    fl = ""
+    if focus:
+        fl = ('<div class="mc-footer-left"><span class="mc-highlight-icon">💡</span>'
+              f'<span class="mc-highlight-text">{_focus_line(focus)}</span></div>')
+    weather = _mc_weather(m)
+    hc = ((m.extras or {}).get("hc_stats") or {})
+    rh, ra = (hc.get("home") or {}), (hc.get("away") or {})
+
+    def red_num(v) -> str:
+        try:
+            return f"{float(v):.2f}"
+        except (TypeError, ValueError):
+            return "—"
+
+    red_chip = ""
+    if rh.get("red") is not None or ra.get("red") is not None:
+        red_chip = ('<span class="fm-red-chip">场均红牌 '
+                    f'{C.esc(m.home.name)} {red_num(rh.get("red"))} · '
+                    f'{C.esc(m.away.name)} {red_num(ra.get("red"))}</span>')
+    pred_parts = ""
+    if tags:
+        pred_parts += f'<div class="fm-pred-tags">{tags}</div>'
+    if fl or weather or red_chip:
+        pred_parts += (f'<div class="mc-footer">{fl}{weather}{red_chip}</div>')
+    pred = f'<div class="fm-pred">{pred_parts}</div>' if pred_parts else ""
+
+    # 星标改为真实收藏按钮：复用站内 matlas_star_v1，点击不再只是装饰。
+    kick = m.kickoff[-5:] if m.kickoff else ""
+    star = (
+        '<span class="fm-star" role="button" tabindex="0" aria-label="收藏比赛"'
+        f' data-star-mid="{C.esc(m.match_id)}" data-home="{C.esc(m.home.name)}"'
+        f' data-away="{C.esc(m.away.name)}" data-comp="{C.esc(m.competition)}"'
+        f' data-code="{C.esc(m.code)}" data-time="{C.esc(kick)}"'
+        ' title="收藏比赛（在我的页跟踪）">☆</span>'
+    )
     return (
-        f'<a class="fm-row" href="{url}" data-live-card="{C.esc(m.match_id)}">'
+        f'<div class="fm-match" data-live-card="{C.esc(m.match_id)}"'
+        f' data-home="{C.esc(m.home.name)}" data-away="{C.esc(m.away.name)}"'
+        f' data-comp="{C.esc(m.competition)}">'
+        f'<a class="fm-row" href="{url}">'
         f'{code_html}'
         f'<span class="fm-state {live_cls}" data-fm-state>{C.esc(state)}</span>'
         '<span class="mc-live" data-live="status" hidden></span>'
         f'{side(m.home)}'
         f'<span class="fm-score" data-live="score">{score}{half}</span>'
         f'{side(m.away, away=True)}'
-        '<span class="fm-star">☆</span>'
         "</a>"
+        f'{star}{pred}'
+        "</div>"
     )
 
 
@@ -2647,7 +2716,6 @@ def _fm_fixture_row(r: dict, pre: str = "") -> str:
         '<span class="fm-score" data-live="score">VS</span>'
         f'<span class="fm-side away" data-goto="{pre}matches.html">{crest(away)}'
         f'<span>{C.esc(away)}</span></span>'
-        '<span class="fm-star">☆</span>'
         "</a>"
     )
 
@@ -2844,9 +2912,10 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
         groups_html.append(
             '<div class="fm-all-country" data-country="' + C.esc(country.lower()) + '" '
             f'data-zh="{C.esc(zh)}">'
-            f'<input type="checkbox" id="fm-lg-c{ci}" class="fm-all-c-toggle fm-focus">'
+            f'<input type="checkbox" id="fm-lg-c{ci}" class="fm-all-c-toggle fm-focus"'
+            f'{" checked" if subs else ""}>'
             f'<label for="fm-lg-c{ci}" class="fm-all-c-head">'
-            f'<span class="fm-all-c-flag">{flag}</span>'
+            f'<span class="fm-all-c-flag">{_flag_img(country, pre) or flag}</span>'
             f'<span class="fm-all-c-name">{C.esc(country)}</span>'
             f'<span class="fm-all-c-n">{len(subs) if subs else ""}</span>'
             f'<span class="fm-all-c-arrow">›</span></label>'
@@ -2861,7 +2930,7 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
         rows = "".join(lg_item(lg) for lg in sorted(by_country[country]))
         groups_html.append(
             '<div class="fm-all-country" data-country="' + C.esc(country.lower()) + '" data-zh="">'
-            f'<input type="checkbox" id="fm-lg-x{abs(hash(country)) % 100000}" class="fm-all-c-toggle fm-focus">'
+            f'<input type="checkbox" id="fm-lg-x{abs(hash(country)) % 100000}" class="fm-all-c-toggle fm-focus" checked>'
             f'<label for="fm-lg-x{abs(hash(country)) % 100000}" class="fm-all-c-head">'
             f'<span class="fm-all-c-flag">⚽</span>'
             f'<span class="fm-all-c-name">{C.esc(country)}</span>'
@@ -2901,6 +2970,8 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
         f'{arrow(prev_d, "前一天", L.ICON_CHEV_L)}'
         f'<div class="fm-day">{L.ICON_CALENDAR} {date_lab} <span>({len(ms)}场)</span>{cal}</div>'
         f'{arrow(next_d, "后一天", L.ICON_CHEV_R)}'
+        '<button type="button" class="fm-fav-filter" id="fm-fav-filter"'
+        ' aria-pressed="false" title="只看已关注的比赛">★ 关注</button>'
         "</div>"
     )
     # 比赛行按竞彩编号全程排序（周一001→002→…），不再按联赛分组。
@@ -2929,7 +3000,6 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
     main = (
         '<div class="fm-col fm-col-main">'
         f"{toolbar}{groups}"
-        f'<a class="fm-more" href="{pre}matches.html">查看全部赛事 →</a>'
         "</div>"
     )
 
