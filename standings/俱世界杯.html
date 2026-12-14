@@ -6,7 +6,7 @@
 <title>俱世界杯 积分榜 - Matlas</title>
 <meta name="description" content="俱世界杯完整积分榜">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/standings/俱世界杯.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797236101">
+<link rel="stylesheet" href="../assets/style.css?v=1797237725">
 <meta property="og:type" content="article">
 <meta property="og:title" content="俱世界杯 积分榜 - Matlas">
 <meta property="og:description" content="俱世界杯完整积分榜">
@@ -21,14 +21,26 @@
     <a href="../data.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V7M19 20v-9"></path><path d="M3 20h18"></path></svg>数据</a>
     <a href="../features.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"></rect></svg>功能</a>
     <a href="../me.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c0-3.9 3.4-6.2 7.5-6.2s7.5 2.3 7.5 6.2"></path></svg>我的</a>
-    <form class="nav-search-form" action="../search.html" method="get" role="search">
+    <div class="nav-search-form" role="search">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-      <input class="nav-search-input" name="q" type="search" placeholder="Search" aria-label="搜索" required>
-    </form>
+      <input class="nav-search-input" id="nav-q" type="text" placeholder="Search"
+             aria-label="搜索" autocomplete="off" spellcheck="false">
+      <span class="nav-kbd" aria-hidden="true">Ctrl K</span>
+      <div class="nav-search-panel" id="nav-search-panel" hidden>
+        <div class="nsp-tabs">
+          <button type="button" class="nsp-tab active" data-cat="all">全部</button>
+          <button type="button" class="nsp-tab" data-cat="teams">球队</button>
+          <button type="button" class="nsp-tab" data-cat="leagues">联赛</button>
+          <button type="button" class="nsp-tab" data-cat="matches">比赛</button>
+        </div>
+        <div class="nsp-body" id="nsp-body"></div>
+        <a class="nsp-all" href="../search.html">查看全部搜索结果 →</a>
+      </div>
+    </div>
   </nav>
 </div></header>
 <main class="wrap">
-<h1 class="page-h1">联赛榜</h1><h2 class="st-title">俱世界杯 <span>32 队</span></h2><nav class="st-back"><a href="index.html">全部联赛</a></nav><h2 class="st-group">小组赛 A组</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/帕梅拉斯.html">帕梅拉斯</a></td><td>3</td><td>1</td><td>2</td><td>0</td><td>4</td><td>2</td><td>—</td><td class="c-pts">5</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/迈国际.html">迈国际</a></td><td>3</td><td>1</td><td>2</td><td>0</td><td>4</td><td>3</td><td>—</td><td class="c-pts">5</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/波尔图.html">波尔图</a></td><td>3</td><td>0</td><td>2</td><td>1</td><td>5</td><td>6</td><td>—</td><td class="c-pts">2</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/开罗国民.html">开罗国民</a></td><td>3</td><td>0</td><td>2</td><td>1</td><td>4</td><td>6</td><td>—</td><td class="c-pts">2</td></tr></tbody></table></div><h2 class="st-group">小组赛 B组</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/巴黎圣曼.html">巴黎圣曼</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>6</td><td>1</td><td>—</td><td class="c-pts">6</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/博塔弗戈.html">博塔弗戈</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>3</td><td>2</td><td>—</td><td class="c-pts">6</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/马竞.html">马竞</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>4</td><td>5</td><td>—</td><td class="c-pts">6</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/西雅图.html">西雅图</a></td><td>3</td><td>0</td><td>0</td><td>3</td><td>2</td><td>7</td><td>—</td><td class="c-pts">0</td></tr></tbody></table></div><h2 class="st-group">小组赛 C组</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/本菲卡.html">本菲卡</a></td><td>3</td><td>2</td><td>1</td><td>0</td><td>9</td><td>2</td><td>—</td><td class="c-pts">7</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/拜仁.html">拜仁</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>12</td><td>2</td><td>—</td><td class="c-pts">6</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/博卡.html">博卡</a></td><td>3</td><td>0</td><td>2</td><td>1</td><td>4</td><td>5</td><td>—</td><td class="c-pts">2</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/奥克兰城.html">奥克兰城</a></td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td><td>17</td><td>—</td><td class="c-pts">1</td></tr></tbody></table></div><h2 class="st-group">小组赛 D组</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/弗拉门戈.html">弗拉门戈</a></td><td>3</td><td>2</td><td>1</td><td>0</td><td>6</td><td>2</td><td>—</td><td class="c-pts">7</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/切尔西.html">切尔西</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>6</td><td>3</td><td>—</td><td class="c-pts">6</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/突希望.html">突希望</a></td><td>3</td><td>1</td><td>0</td><td>2</td><td>1</td><td>5</td><td>—</td><td class="c-pts">3</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/洛杉矶FC.html">洛杉矶FC</a></td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td><td>4</td><td>—</td><td class="c-pts">1</td></tr></tbody></table></div><h2 class="st-group">小组赛 E组</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/国际米兰.html">国际米兰</a></td><td>3</td><td>2</td><td>1</td><td>0</td><td>5</td><td>2</td><td>—</td><td class="c-pts">7</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/蒙特雷.html">蒙特雷</a></td><td>3</td><td>1</td><td>2</td><td>0</td><td>5</td><td>1</td><td>—</td><td class="c-pts">5</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/河床.html">河床</a></td><td>3</td><td>1</td><td>1</td><td>1</td><td>3</td><td>3</td><td>—</td><td class="c-pts">4</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/浦和红钻.html">浦和红钻</a></td><td>3</td><td>0</td><td>0</td><td>3</td><td>2</td><td>9</td><td>—</td><td class="c-pts">0</td></tr></tbody></table></div><h2 class="st-group">小组赛 F组</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/多特蒙德.html">多特蒙德</a></td><td>3</td><td>2</td><td>1</td><td>0</td><td>5</td><td>3</td><td>—</td><td class="c-pts">7</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/弗鲁米嫩.html">弗鲁米嫩</a></td><td>3</td><td>1</td><td>2</td><td>0</td><td>4</td><td>2</td><td>—</td><td class="c-pts">5</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/马姆洛迪.html">马姆洛迪</a></td><td>3</td><td>1</td><td>1</td><td>1</td><td>4</td><td>4</td><td>—</td><td class="c-pts">4</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/蔚山现代.html">蔚山现代</a></td><td>3</td><td>0</td><td>0</td><td>3</td><td>2</td><td>6</td><td>—</td><td class="c-pts">0</td></tr></tbody></table></div><h2 class="st-group">小组赛 G组</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/曼城.html">曼城</a></td><td>3</td><td>3</td><td>0</td><td>0</td><td>13</td><td>2</td><td>—</td><td class="c-pts">9</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/尤文图斯.html">尤文图斯</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>11</td><td>6</td><td>—</td><td class="c-pts">6</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/阿布艾因.html">阿布艾因</a></td><td>3</td><td>1</td><td>0</td><td>2</td><td>2</td><td>12</td><td>—</td><td class="c-pts">3</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/卡萨热爱.html">卡萨热爱</a></td><td>3</td><td>0</td><td>0</td><td>3</td><td>2</td><td>8</td><td>—</td><td class="c-pts">0</td></tr></tbody></table></div><h2 class="st-group">小组赛 H组</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/皇马.html">皇马</a></td><td>3</td><td>2</td><td>1</td><td>0</td><td>7</td><td>2</td><td>—</td><td class="c-pts">7</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/利雅新月.html">利雅新月</a></td><td>3</td><td>1</td><td>2</td><td>0</td><td>3</td><td>1</td><td>—</td><td class="c-pts">5</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/萨尔茨堡.html">萨尔茨堡</a></td><td>3</td><td>1</td><td>1</td><td>1</td><td>2</td><td>4</td><td>—</td><td class="c-pts">4</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/帕丘卡.html">帕丘卡</a></td><td>3</td><td>0</td><td>0</td><td>3</td><td>2</td><td>7</td><td>—</td><td class="c-pts">0</td></tr></tbody></table></div>
+<div class="lg-page"><div class="lg-hero"><div class="lg-hero-top"><div class="lg-hero-ph">俱</div><div><div class="lg-hero-title">俱世界杯 积分榜</div><div class="lg-hero-sub">赛事积分 · 32 支球队</div></div><div class="lg-hero-actions"><a class="lg-pill" href="index.html">全部积分榜</a><a class="lg-pill lg-follow" href="../leagues/俱世界杯.html">赛事专题</a></div></div></div><h2 class="st-group">小组赛 A组</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/帕梅拉斯.html"><img src="../assets/logo/teams/121.png" alt="" loading="lazy">帕梅拉斯</a></td><td>3</td><td>1</td><td>2</td><td>0</td><td>4</td><td>2</td><td class="c-gd">+2</td><td class="c-pts">5</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/迈国际.html"><img src="../assets/logo/teams/9568.png" alt="" loading="lazy">迈国际</a></td><td>3</td><td>1</td><td>2</td><td>0</td><td>4</td><td>3</td><td class="c-gd">+1</td><td class="c-pts">5</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/波尔图.html"><img src="../assets/logo/teams/212.png" alt="" loading="lazy">波尔图</a></td><td>3</td><td>0</td><td>2</td><td>1</td><td>5</td><td>6</td><td class="c-gd">-1</td><td class="c-pts">2</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/开罗国民.html"><span class="lg-ph">开</span>开罗国民</a></td><td>3</td><td>0</td><td>2</td><td>1</td><td>4</td><td>6</td><td class="c-gd">-2</td><td class="c-pts">2</td></tr></tbody></table></div></div><h2 class="st-group">小组赛 B组</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/巴黎圣曼.html"><img src="../assets/logo/teams/85.png" alt="" loading="lazy">巴黎圣曼</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>6</td><td>1</td><td class="c-gd">+5</td><td class="c-pts">6</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/博塔弗戈.html"><img src="../assets/logo/teams/120.png" alt="" loading="lazy">博塔弗戈</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>3</td><td>2</td><td class="c-gd">+1</td><td class="c-pts">6</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/马竞.html"><img src="../assets/logo/teams/530.png" alt="" loading="lazy">马竞</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>4</td><td>5</td><td class="c-gd">-1</td><td class="c-pts">6</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/西雅图.html"><img src="../assets/logo/teams/1595.png" alt="" loading="lazy">西雅图</a></td><td>3</td><td>0</td><td>0</td><td>3</td><td>2</td><td>7</td><td class="c-gd">-5</td><td class="c-pts">0</td></tr></tbody></table></div></div><h2 class="st-group">小组赛 C组</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/本菲卡.html"><img src="../assets/logo/teams/211.png" alt="" loading="lazy">本菲卡</a></td><td>3</td><td>2</td><td>1</td><td>0</td><td>9</td><td>2</td><td class="c-gd">+7</td><td class="c-pts">7</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/拜仁.html"><img src="../assets/logo/teams/157.png" alt="" loading="lazy">拜仁</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>12</td><td>2</td><td class="c-gd">+10</td><td class="c-pts">6</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/博卡.html"><img src="../assets/logo/teams/451.png" alt="" loading="lazy">博卡</a></td><td>3</td><td>0</td><td>2</td><td>1</td><td>4</td><td>5</td><td class="c-gd">-1</td><td class="c-pts">2</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/奥克兰城.html"><span class="lg-ph">奥</span>奥克兰城</a></td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td><td>17</td><td class="c-gd">-16</td><td class="c-pts">1</td></tr></tbody></table></div></div><h2 class="st-group">小组赛 D组</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/弗拉门戈.html"><img src="../assets/logo/teams/127.png" alt="" loading="lazy">弗拉门戈</a></td><td>3</td><td>2</td><td>1</td><td>0</td><td>6</td><td>2</td><td class="c-gd">+4</td><td class="c-pts">7</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/切尔西.html"><img src="../assets/logo/teams/49.png" alt="" loading="lazy">切尔西</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>6</td><td>3</td><td class="c-gd">+3</td><td class="c-pts">6</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/突希望.html"><span class="lg-ph">突</span>突希望</a></td><td>3</td><td>1</td><td>0</td><td>2</td><td>1</td><td>5</td><td class="c-gd">-4</td><td class="c-pts">3</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/洛杉矶FC.html"><img src="../assets/logo/teams/1616.png" alt="" loading="lazy">洛杉矶FC</a></td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td><td>4</td><td class="c-gd">-3</td><td class="c-pts">1</td></tr></tbody></table></div></div><h2 class="st-group">小组赛 E组</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/国际米兰.html"><img src="../assets/logo/teams/505.png" alt="" loading="lazy">国际米兰</a></td><td>3</td><td>2</td><td>1</td><td>0</td><td>5</td><td>2</td><td class="c-gd">+3</td><td class="c-pts">7</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/蒙特雷.html"><span class="lg-ph">蒙</span>蒙特雷</a></td><td>3</td><td>1</td><td>2</td><td>0</td><td>5</td><td>1</td><td class="c-gd">+4</td><td class="c-pts">5</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/河床.html"><span class="lg-ph">河</span>河床</a></td><td>3</td><td>1</td><td>1</td><td>1</td><td>3</td><td>3</td><td class="c-gd">0</td><td class="c-pts">4</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/浦和红钻.html"><img src="../assets/logo/teams/287.png" alt="" loading="lazy">浦和红钻</a></td><td>3</td><td>0</td><td>0</td><td>3</td><td>2</td><td>9</td><td class="c-gd">-7</td><td class="c-pts">0</td></tr></tbody></table></div></div><h2 class="st-group">小组赛 F组</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/多特蒙德.html"><img src="../assets/logo/teams/165.png" alt="" loading="lazy">多特蒙德</a></td><td>3</td><td>2</td><td>1</td><td>0</td><td>5</td><td>3</td><td class="c-gd">+2</td><td class="c-pts">7</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/弗鲁米嫩.html"><img src="../assets/logo/teams/124.png" alt="" loading="lazy">弗鲁米嫩</a></td><td>3</td><td>1</td><td>2</td><td>0</td><td>4</td><td>2</td><td class="c-gd">+2</td><td class="c-pts">5</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/马姆洛迪.html"><img src="../assets/logo/teams/tsdb_134491.png" alt="" loading="lazy">马姆洛迪</a></td><td>3</td><td>1</td><td>1</td><td>1</td><td>4</td><td>4</td><td class="c-gd">0</td><td class="c-pts">4</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/蔚山现代.html"><img src="../assets/logo/teams/2767.png" alt="" loading="lazy">蔚山现代</a></td><td>3</td><td>0</td><td>0</td><td>3</td><td>2</td><td>6</td><td class="c-gd">-4</td><td class="c-pts">0</td></tr></tbody></table></div></div><h2 class="st-group">小组赛 G组</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/曼城.html"><img src="../assets/logo/teams/50.png" alt="" loading="lazy">曼城</a></td><td>3</td><td>3</td><td>0</td><td>0</td><td>13</td><td>2</td><td class="c-gd">+11</td><td class="c-pts">9</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/尤文图斯.html"><img src="../assets/logo/teams/496.png" alt="" loading="lazy">尤文图斯</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>11</td><td>6</td><td class="c-gd">+5</td><td class="c-pts">6</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/阿布艾因.html"><img src="../assets/logo/teams/2865.png" alt="" loading="lazy">阿布艾因</a></td><td>3</td><td>1</td><td>0</td><td>2</td><td>2</td><td>12</td><td class="c-gd">-10</td><td class="c-pts">3</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/卡萨热爱.html"><span class="lg-ph">卡</span>卡萨热爱</a></td><td>3</td><td>0</td><td>0</td><td>3</td><td>2</td><td>8</td><td class="c-gd">-6</td><td class="c-pts">0</td></tr></tbody></table></div></div><h2 class="st-group">小组赛 H组</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/皇马.html"><img src="../assets/logo/teams/541.png" alt="" loading="lazy">皇马</a></td><td>3</td><td>2</td><td>1</td><td>0</td><td>7</td><td>2</td><td class="c-gd">+5</td><td class="c-pts">7</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/利雅新月.html"><img src="../assets/logo/teams/2932.png" alt="" loading="lazy">利雅新月</a></td><td>3</td><td>1</td><td>2</td><td>0</td><td>3</td><td>1</td><td class="c-gd">+2</td><td class="c-pts">5</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/萨尔茨堡.html"><img src="../assets/logo/teams/571.png" alt="" loading="lazy">萨尔茨堡</a></td><td>3</td><td>1</td><td>1</td><td>1</td><td>2</td><td>4</td><td class="c-gd">-2</td><td class="c-pts">4</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/帕丘卡.html"><span class="lg-ph">帕</span>帕丘卡</a></td><td>3</td><td>0</td><td>0</td><td>3</td><td>2</td><td>7</td><td class="c-gd">-5</td><td class="c-pts">0</td></tr></tbody></table></div></div></div>
 </main>
 <footer class="site"><div class="wrap">
   <p>Matlas · 足球赛事量化图谱</p>
@@ -634,7 +646,108 @@ window.LIVE_MODE = "remote";
       if (byDate[d]) pollDate(d, byDate[d]);
     });
   });
-  loop(pollList);
+    loop(pollList);
+})();
+</script>
+<script>
+
+(function () {
+  var ROOT = "../";
+  var inp = document.getElementById("nav-q");
+  var panel = document.getElementById("nav-search-panel");
+  if (!inp || !panel) return;
+  var body = document.getElementById("nsp-body");
+  var idx = null, cat = "all", loading = false;
+
+  function load(cb) {
+    if (idx) { cb(); return; }
+    if (loading) return;
+    loading = true;
+    var u = ROOT + "data/search_index.json?v=" + Date.now();
+    fetch(u).then(function (r) { return r.json(); })
+      .then(function (d) { idx = d || {teams:[],leagues:[],matches:[]}; loading = false; cb(); })
+      .catch(function () { idx = {teams:[],leagues:[],matches:[]}; loading = false; cb(); });
+  }
+  function row(item, sub, score) {
+    var ic = item.ic
+      ? '<img src="' + ROOT + item.ic + '" alt="" loading="lazy">'
+      : '<span class="nsp-item-ph">' + (item.n || "?").slice(0, 1) + "</span>";
+    return '<a class="nsp-item" href="' + ROOT + item.u + '">' + ic
+      + '<span class="nsp-main"><b>' + item.n + "</b>"
+      + (sub ? "<small>" + sub + "</small>" : "") + "</span>"
+      + (score ? '<span class="nsp-score">' + score + "</span>" : "") + "</a>";
+  }
+  function render() {
+    if (!idx) return;
+    var q = (inp.value || "").trim().toLowerCase();
+    var groups = [];
+    var groupsDef = [
+      ["teams", "球队", idx.teams || []],
+      ["leagues", "联赛", idx.leagues || []],
+      ["matches", "比赛", idx.matches || []]
+    ];
+    if (!q) {
+      // 无输入：显示最近比赛（前 6）
+      var recent = (idx.matches || []).slice(0, 6);
+      if (recent.length) {
+        groups.push('<div class="nsp-group">最近比赛</div>'
+          + recent.map(function (m) {
+              return row({n: m.h + " vs " + m.a, u: m.u, ic: ""}, m.d + " · " + m.lg);
+            }).join(""));
+      }
+    } else {
+      groupsDef.forEach(function (g) {
+        if (cat !== "all" && cat !== g[0]) return;
+        var key = g[0] === "matches" ? null : "n";
+        var hit = (g[2] || []).filter(function (x) {
+          if (g[0] === "matches") {
+            return (x.h + " " + x.a + " " + x.lg).toLowerCase().indexOf(q) !== -1;
+          }
+          return (x.n || "").toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 8);
+        if (!hit.length) return;
+        var rows = hit.map(function (x) {
+          if (g[0] === "matches") {
+            return row({n: x.h + " vs " + x.a, u: x.u, ic: ""}, x.d + " · " + x.lg);
+          }
+          return row(x, "");
+        });
+        groups.push('<div class="nsp-group">' + g[1] + "</div>" + rows.join(""));
+      });
+    }
+    body.innerHTML = groups.join("") || '<div class="nsp-empty">没有匹配结果</div>';
+  }
+  function open() { load(render); panel.hidden = false; }
+  function close() { panel.hidden = true; }
+
+  inp.addEventListener("focus", open);
+  inp.addEventListener("input", function () { load(render); });
+  inp.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { close(); inp.blur(); }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var first = body.querySelector(".nsp-item");
+      if (first) location.href = first.href;
+      else location.href = ROOT + "search.html?q=" + encodeURIComponent(inp.value);
+    }
+  });
+  document.querySelectorAll(".nsp-tab").forEach(function (b) {
+    b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".nsp-tab").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      cat = b.getAttribute("data-cat");
+      render();
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".nav-search-form")) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault(); inp.focus(); inp.select(); open();
+    }
+  });
 })();
 </script>
 </body>

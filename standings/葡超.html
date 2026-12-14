@@ -6,7 +6,7 @@
 <title>葡超 积分榜 - Matlas</title>
 <meta name="description" content="葡超完整积分榜">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/standings/葡超.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797236101">
+<link rel="stylesheet" href="../assets/style.css?v=1797237725">
 <meta property="og:type" content="article">
 <meta property="og:title" content="葡超 积分榜 - Matlas">
 <meta property="og:description" content="葡超完整积分榜">
@@ -21,14 +21,26 @@
     <a href="../data.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V7M19 20v-9"></path><path d="M3 20h18"></path></svg>数据</a>
     <a href="../features.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"></rect></svg>功能</a>
     <a href="../me.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c0-3.9 3.4-6.2 7.5-6.2s7.5 2.3 7.5 6.2"></path></svg>我的</a>
-    <form class="nav-search-form" action="../search.html" method="get" role="search">
+    <div class="nav-search-form" role="search">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-      <input class="nav-search-input" name="q" type="search" placeholder="Search" aria-label="搜索" required>
-    </form>
+      <input class="nav-search-input" id="nav-q" type="text" placeholder="Search"
+             aria-label="搜索" autocomplete="off" spellcheck="false">
+      <span class="nav-kbd" aria-hidden="true">Ctrl K</span>
+      <div class="nav-search-panel" id="nav-search-panel" hidden>
+        <div class="nsp-tabs">
+          <button type="button" class="nsp-tab active" data-cat="all">全部</button>
+          <button type="button" class="nsp-tab" data-cat="teams">球队</button>
+          <button type="button" class="nsp-tab" data-cat="leagues">联赛</button>
+          <button type="button" class="nsp-tab" data-cat="matches">比赛</button>
+        </div>
+        <div class="nsp-body" id="nsp-body"></div>
+        <a class="nsp-all" href="../search.html">查看全部搜索结果 →</a>
+      </div>
+    </div>
   </nav>
 </div></header>
 <main class="wrap">
-<h1 class="page-h1">联赛榜</h1><h2 class="st-title">葡超 <span>18 队</span></h2><nav class="st-back"><a href="index.html">全部联赛</a></nav><h2 class="st-group">Regular Season</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/波尔图.html">波尔图</a></td><td>14</td><td>13</td><td>1</td><td>0</td><td>34</td><td>9</td><td>—</td><td class="c-pts">40</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/本菲卡.html">本菲卡</a></td><td>13</td><td>11</td><td>1</td><td>1</td><td>38</td><td>10</td><td>—</td><td class="c-pts">34</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/里斯本.html">里斯本</a></td><td>14</td><td>9</td><td>3</td><td>2</td><td>31</td><td>15</td><td>—</td><td class="c-pts">30</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/圣克拉拉.html">圣克拉拉</a></td><td>14</td><td>7</td><td>4</td><td>3</td><td>20</td><td>12</td><td>—</td><td class="c-pts">25</td></tr><tr><td class="c-rk">5</td><td class="c-t"><a href="../teams/阿罗卡.html">阿罗卡</a></td><td>14</td><td>6</td><td>4</td><td>4</td><td>16</td><td>12</td><td>—</td><td class="c-pts">22</td></tr><tr><td class="c-rk">6</td><td class="c-t"><a href="../teams/吉维森特.html">吉维森特</a></td><td>14</td><td>6</td><td>3</td><td>5</td><td>14</td><td>14</td><td>—</td><td class="c-pts">21</td></tr><tr><td class="c-rk">7</td><td class="c-t"><a href="../teams/维塞乌.html">维塞乌</a></td><td>14</td><td>6</td><td>3</td><td>5</td><td>18</td><td>19</td><td>—</td><td class="c-pts">21</td></tr><tr><td class="c-rk">8</td><td class="c-t"><a href="../teams/布拉加.html">布拉加</a></td><td>13</td><td>6</td><td>3</td><td>4</td><td>17</td><td>14</td><td>—</td><td class="c-pts">21</td></tr><tr><td class="c-rk">9</td><td class="c-t"><a href="../teams/阿尔维卡.html">阿尔维卡</a></td><td>14</td><td>5</td><td>3</td><td>6</td><td>21</td><td>20</td><td>—</td><td class="c-pts">18</td></tr><tr><td class="c-rk">10</td><td class="c-t"><a href="../teams/法马利康.html">法马利康</a></td><td>14</td><td>4</td><td>5</td><td>5</td><td>20</td><td>21</td><td>—</td><td class="c-pts">17</td></tr><tr><td class="c-rk">11</td><td class="c-t"><a href="../teams/葡国民.html">葡国民</a></td><td>14</td><td>5</td><td>1</td><td>8</td><td>14</td><td>24</td><td>—</td><td class="c-pts">16</td></tr><tr><td class="c-rk">12</td><td class="c-t"><a href="../teams/摩雷伦斯.html">摩雷伦斯</a></td><td>14</td><td>4</td><td>3</td><td>7</td><td>17</td><td>26</td><td>—</td><td class="c-pts">15</td></tr><tr><td class="c-rk">13</td><td class="c-t"><a href="../teams/吉马良斯.html">吉马良斯</a></td><td>14</td><td>3</td><td>5</td><td>6</td><td>14</td><td>14</td><td>—</td><td class="c-pts">14</td></tr><tr><td class="c-rk">14</td><td class="c-t"><a href="../teams/阿马多拉.html">阿马多拉</a></td><td>14</td><td>3</td><td>5</td><td>6</td><td>21</td><td>26</td><td>—</td><td class="c-pts">14</td></tr><tr><td class="c-rk">15</td><td class="c-t"><a href="../teams/里奥阿维.html">里奥阿维</a></td><td>14</td><td>3</td><td>3</td><td>8</td><td>13</td><td>27</td><td>—</td><td class="c-pts">12</td></tr><tr><td class="c-rk">16</td><td class="c-t"><a href="../teams/卡萨皮亚.html">卡萨皮亚</a></td><td>14</td><td>2</td><td>4</td><td>8</td><td>9</td><td>24</td><td>—</td><td class="c-pts">10</td></tr><tr><td class="c-rk">17</td><td class="c-t"><a href="../teams/马里迪莫.html">马里迪莫</a></td><td>13</td><td>2</td><td>2</td><td>9</td><td>13</td><td>28</td><td>—</td><td class="c-pts">8</td></tr><tr><td class="c-rk">18</td><td class="c-t"><a href="../teams/埃斯托里.html">埃斯托里</a></td><td>13</td><td>1</td><td>3</td><td>9</td><td>8</td><td>23</td><td>—</td><td class="c-pts">6</td></tr></tbody></table></div>
+<div class="lg-page"><div class="lg-hero"><div class="lg-hero-top"><img class="lg-hero-crest" src="../assets/logo/competitions/leagues/94.png" alt="葡超徽标" loading="lazy"><div><div class="lg-hero-title">葡超 积分榜</div><div class="lg-hero-sub">赛事积分 · 18 支球队</div></div><div class="lg-hero-actions"><a class="lg-pill" href="index.html">全部积分榜</a><a class="lg-pill lg-follow" href="../leagues/葡超.html">赛事专题</a></div></div></div><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/波尔图.html"><img src="../assets/logo/teams/212.png" alt="" loading="lazy">波尔图</a></td><td>14</td><td>13</td><td>1</td><td>0</td><td>34</td><td>9</td><td class="c-gd">+25</td><td class="c-pts">40</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/本菲卡.html"><img src="../assets/logo/teams/211.png" alt="" loading="lazy">本菲卡</a></td><td>13</td><td>11</td><td>1</td><td>1</td><td>38</td><td>10</td><td class="c-gd">+28</td><td class="c-pts">34</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/里斯本.html"><img src="../assets/logo/teams/228.png" alt="" loading="lazy">里斯本</a></td><td>14</td><td>9</td><td>3</td><td>2</td><td>31</td><td>15</td><td class="c-gd">+16</td><td class="c-pts">30</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/圣克拉拉.html"><img src="../assets/logo/teams/227.png" alt="" loading="lazy">圣克拉拉</a></td><td>14</td><td>7</td><td>4</td><td>3</td><td>20</td><td>12</td><td class="c-gd">+8</td><td class="c-pts">25</td></tr><tr><td class="c-rk"><i style="background:#f59e0b"></i>5</td><td class="c-team"><a href="../teams/阿罗卡.html"><img src="../assets/logo/teams/240.png" alt="" loading="lazy">阿罗卡</a></td><td>14</td><td>6</td><td>4</td><td>4</td><td>16</td><td>12</td><td class="c-gd">+4</td><td class="c-pts">22</td></tr><tr><td class="c-rk">6</td><td class="c-team"><a href="../teams/吉维森特.html"><img src="../assets/logo/teams/762.png" alt="" loading="lazy">吉维森特</a></td><td>14</td><td>6</td><td>3</td><td>5</td><td>14</td><td>14</td><td class="c-gd">0</td><td class="c-pts">21</td></tr><tr><td class="c-rk">7</td><td class="c-team"><a href="../teams/维塞乌.html"><img src="../assets/logo/teams/238.png" alt="" loading="lazy">维塞乌</a></td><td>14</td><td>6</td><td>3</td><td>5</td><td>18</td><td>19</td><td class="c-gd">-1</td><td class="c-pts">21</td></tr><tr><td class="c-rk">8</td><td class="c-team"><a href="../teams/布拉加.html"><img src="../assets/logo/teams/217.png" alt="" loading="lazy">布拉加</a></td><td>13</td><td>6</td><td>3</td><td>4</td><td>17</td><td>14</td><td class="c-gd">+3</td><td class="c-pts">21</td></tr><tr><td class="c-rk">9</td><td class="c-team"><a href="../teams/阿尔维卡.html"><img src="../assets/logo/teams/4724.png" alt="" loading="lazy">阿尔维卡</a></td><td>14</td><td>5</td><td>3</td><td>6</td><td>21</td><td>20</td><td class="c-gd">+1</td><td class="c-pts">18</td></tr><tr><td class="c-rk">10</td><td class="c-team"><a href="../teams/法马利康.html"><img src="../assets/logo/teams/242.png" alt="" loading="lazy">法马利康</a></td><td>14</td><td>4</td><td>5</td><td>5</td><td>20</td><td>21</td><td class="c-gd">-1</td><td class="c-pts">17</td></tr><tr><td class="c-rk">11</td><td class="c-team"><a href="../teams/葡国民.html"><img src="../assets/logo/teams/225.png" alt="" loading="lazy">葡国民</a></td><td>14</td><td>5</td><td>1</td><td>8</td><td>14</td><td>24</td><td class="c-gd">-10</td><td class="c-pts">16</td></tr><tr><td class="c-rk">12</td><td class="c-team"><a href="../teams/摩雷伦斯.html"><img src="../assets/logo/teams/215.png" alt="" loading="lazy">摩雷伦斯</a></td><td>14</td><td>4</td><td>3</td><td>7</td><td>17</td><td>26</td><td class="c-gd">-9</td><td class="c-pts">15</td></tr><tr><td class="c-rk">13</td><td class="c-team"><a href="../teams/吉马良斯.html"><img src="../assets/logo/teams/224.png" alt="" loading="lazy">吉马良斯</a></td><td>14</td><td>3</td><td>5</td><td>6</td><td>14</td><td>14</td><td class="c-gd">0</td><td class="c-pts">14</td></tr><tr><td class="c-rk">14</td><td class="c-team"><a href="../teams/阿马多拉.html"><img src="../assets/logo/teams/15130.png" alt="" loading="lazy">阿马多拉</a></td><td>14</td><td>3</td><td>5</td><td>6</td><td>21</td><td>26</td><td class="c-gd">-5</td><td class="c-pts">14</td></tr><tr><td class="c-rk">15</td><td class="c-team"><a href="../teams/里奥阿维.html"><img src="../assets/logo/teams/226.png" alt="" loading="lazy">里奥阿维</a></td><td>14</td><td>3</td><td>3</td><td>8</td><td>13</td><td>27</td><td class="c-gd">-14</td><td class="c-pts">12</td></tr><tr><td class="c-rk"><i style="background:#dd3636"></i>16</td><td class="c-team"><a href="../teams/卡萨皮亚.html"><img src="../assets/logo/teams/4716.png" alt="" loading="lazy">卡萨皮亚</a></td><td>14</td><td>2</td><td>4</td><td>8</td><td>9</td><td>24</td><td class="c-gd">-15</td><td class="c-pts">10</td></tr><tr><td class="c-rk"><i style="background:#dd3636"></i>17</td><td class="c-team"><a href="../teams/马里迪莫.html"><img src="../assets/logo/teams/214.png" alt="" loading="lazy">马里迪莫</a></td><td>13</td><td>2</td><td>2</td><td>9</td><td>13</td><td>28</td><td class="c-gd">-15</td><td class="c-pts">8</td></tr><tr><td class="c-rk"><i style="background:#dd3636"></i>18</td><td class="c-team"><a href="../teams/埃斯托里.html"><img src="../assets/logo/teams/230.png" alt="" loading="lazy">埃斯托里</a></td><td>13</td><td>1</td><td>3</td><td>9</td><td>8</td><td>23</td><td class="c-gd">-15</td><td class="c-pts">6</td></tr></tbody></table></div></div></div>
 </main>
 <footer class="site"><div class="wrap">
   <p>Matlas · 足球赛事量化图谱</p>
@@ -634,7 +646,108 @@ window.LIVE_MODE = "remote";
       if (byDate[d]) pollDate(d, byDate[d]);
     });
   });
-  loop(pollList);
+    loop(pollList);
+})();
+</script>
+<script>
+
+(function () {
+  var ROOT = "../";
+  var inp = document.getElementById("nav-q");
+  var panel = document.getElementById("nav-search-panel");
+  if (!inp || !panel) return;
+  var body = document.getElementById("nsp-body");
+  var idx = null, cat = "all", loading = false;
+
+  function load(cb) {
+    if (idx) { cb(); return; }
+    if (loading) return;
+    loading = true;
+    var u = ROOT + "data/search_index.json?v=" + Date.now();
+    fetch(u).then(function (r) { return r.json(); })
+      .then(function (d) { idx = d || {teams:[],leagues:[],matches:[]}; loading = false; cb(); })
+      .catch(function () { idx = {teams:[],leagues:[],matches:[]}; loading = false; cb(); });
+  }
+  function row(item, sub, score) {
+    var ic = item.ic
+      ? '<img src="' + ROOT + item.ic + '" alt="" loading="lazy">'
+      : '<span class="nsp-item-ph">' + (item.n || "?").slice(0, 1) + "</span>";
+    return '<a class="nsp-item" href="' + ROOT + item.u + '">' + ic
+      + '<span class="nsp-main"><b>' + item.n + "</b>"
+      + (sub ? "<small>" + sub + "</small>" : "") + "</span>"
+      + (score ? '<span class="nsp-score">' + score + "</span>" : "") + "</a>";
+  }
+  function render() {
+    if (!idx) return;
+    var q = (inp.value || "").trim().toLowerCase();
+    var groups = [];
+    var groupsDef = [
+      ["teams", "球队", idx.teams || []],
+      ["leagues", "联赛", idx.leagues || []],
+      ["matches", "比赛", idx.matches || []]
+    ];
+    if (!q) {
+      // 无输入：显示最近比赛（前 6）
+      var recent = (idx.matches || []).slice(0, 6);
+      if (recent.length) {
+        groups.push('<div class="nsp-group">最近比赛</div>'
+          + recent.map(function (m) {
+              return row({n: m.h + " vs " + m.a, u: m.u, ic: ""}, m.d + " · " + m.lg);
+            }).join(""));
+      }
+    } else {
+      groupsDef.forEach(function (g) {
+        if (cat !== "all" && cat !== g[0]) return;
+        var key = g[0] === "matches" ? null : "n";
+        var hit = (g[2] || []).filter(function (x) {
+          if (g[0] === "matches") {
+            return (x.h + " " + x.a + " " + x.lg).toLowerCase().indexOf(q) !== -1;
+          }
+          return (x.n || "").toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 8);
+        if (!hit.length) return;
+        var rows = hit.map(function (x) {
+          if (g[0] === "matches") {
+            return row({n: x.h + " vs " + x.a, u: x.u, ic: ""}, x.d + " · " + x.lg);
+          }
+          return row(x, "");
+        });
+        groups.push('<div class="nsp-group">' + g[1] + "</div>" + rows.join(""));
+      });
+    }
+    body.innerHTML = groups.join("") || '<div class="nsp-empty">没有匹配结果</div>';
+  }
+  function open() { load(render); panel.hidden = false; }
+  function close() { panel.hidden = true; }
+
+  inp.addEventListener("focus", open);
+  inp.addEventListener("input", function () { load(render); });
+  inp.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { close(); inp.blur(); }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var first = body.querySelector(".nsp-item");
+      if (first) location.href = first.href;
+      else location.href = ROOT + "search.html?q=" + encodeURIComponent(inp.value);
+    }
+  });
+  document.querySelectorAll(".nsp-tab").forEach(function (b) {
+    b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".nsp-tab").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      cat = b.getAttribute("data-cat");
+      render();
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".nav-search-form")) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault(); inp.focus(); inp.select(); open();
+    }
+  });
 })();
 </script>
 </body>

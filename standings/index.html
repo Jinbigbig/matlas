@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>联赛榜 - Matlas</title>
+<title>积分榜 - Matlas</title>
 <meta name="description" content="各联赛完整积分榜，含场次、胜平负、进失球与净胜球">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/standings/index.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797236101">
+<link rel="stylesheet" href="../assets/style.css?v=1797237725">
 <meta property="og:type" content="article">
-<meta property="og:title" content="联赛榜 - Matlas">
+<meta property="og:title" content="积分榜 - Matlas">
 <meta property="og:description" content="各联赛完整积分榜，含场次、胜平负、进失球与净胜球">
 <meta name="robots" content="index,follow">
 
@@ -21,14 +21,26 @@
     <a href="../data.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V7M19 20v-9"></path><path d="M3 20h18"></path></svg>数据</a>
     <a href="../features.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"></rect></svg>功能</a>
     <a href="../me.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c0-3.9 3.4-6.2 7.5-6.2s7.5 2.3 7.5 6.2"></path></svg>我的</a>
-    <form class="nav-search-form" action="../search.html" method="get" role="search">
+    <div class="nav-search-form" role="search">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-      <input class="nav-search-input" name="q" type="search" placeholder="Search" aria-label="搜索" required>
-    </form>
+      <input class="nav-search-input" id="nav-q" type="text" placeholder="Search"
+             aria-label="搜索" autocomplete="off" spellcheck="false">
+      <span class="nav-kbd" aria-hidden="true">Ctrl K</span>
+      <div class="nav-search-panel" id="nav-search-panel" hidden>
+        <div class="nsp-tabs">
+          <button type="button" class="nsp-tab active" data-cat="all">全部</button>
+          <button type="button" class="nsp-tab" data-cat="teams">球队</button>
+          <button type="button" class="nsp-tab" data-cat="leagues">联赛</button>
+          <button type="button" class="nsp-tab" data-cat="matches">比赛</button>
+        </div>
+        <div class="nsp-body" id="nsp-body"></div>
+        <a class="nsp-all" href="../search.html">查看全部搜索结果 →</a>
+      </div>
+    </div>
   </nav>
 </div></header>
 <main class="wrap">
-<h1 class="page-h1">联赛榜</h1><div class="st-chips"><a class="st-chip" href="世界杯.html">世界杯</a><a class="st-chip" href="世界杯20.html">世界杯20</a><a class="st-chip" href="世预赛.html">世预赛</a><a class="st-chip" href="东亚锦.html">东亚锦</a><a class="st-chip" href="亚冠乙.html">亚冠乙</a><a class="st-chip" href="亚冠精英.html">亚冠精英</a><a class="st-chip" href="亚洲杯.html">亚洲杯</a><a class="st-chip" href="亚洲杯23.html">亚洲杯23</a><a class="st-chip" href="亚运女足.html">亚运女足</a><a class="st-chip" href="亚运男足.html">亚运男足</a><a class="st-chip" href="俱世界杯.html">俱世界杯</a><a class="st-chip" href="国际赛.html">国际赛</a><a class="st-chip" href="奥运女足.html">奥运女足</a><a class="st-chip" href="奥运男足.html">奥运男足</a><a class="st-chip" href="女世界杯.html">女世界杯</a><a class="st-chip" href="女东亚锦.html">女东亚锦</a><a class="st-chip" href="德乙.html">德乙</a><a class="st-chip" href="德甲.html">德甲</a><a class="st-chip" href="意甲.html">意甲</a><a class="st-chip" href="挪超.html">挪超</a><a class="st-chip" href="日乙.html">日乙</a><a class="st-chip" href="日职.html">日职</a><a class="st-chip" href="欧冠.html">欧冠</a><a class="st-chip" href="欧协联.html">欧协联</a><a class="st-chip" href="欧国联.html">欧国联</a><a class="st-chip" href="欧洲杯.html">欧洲杯</a><a class="st-chip" href="欧罗巴.html">欧罗巴</a><a class="st-chip" href="欧锦赛21.html">欧锦赛21</a><a class="st-chip" href="欧预赛.html">欧预赛</a><a class="st-chip" href="沙职.html">沙职</a><a class="st-chip" href="法乙.html">法乙</a><a class="st-chip" href="法甲.html">法甲</a><a class="st-chip" href="澳超.html">澳超</a><a class="st-chip" href="瑞超.html">瑞超</a><a class="st-chip" href="美洲杯.html">美洲杯</a><a class="st-chip" href="美职.html">美职</a><a class="st-chip" href="芬超.html">芬超</a><a class="st-chip" href="英冠.html">英冠</a><a class="st-chip" href="英甲.html">英甲</a><a class="st-chip" href="英超.html">英超</a><a class="st-chip" href="英锦标赛.html">英锦标赛</a><a class="st-chip" href="荷乙.html">荷乙</a><a class="st-chip" href="荷甲.html">荷甲</a><a class="st-chip" href="葡超.html">葡超</a><a class="st-chip" href="西甲.html">西甲</a><a class="st-chip" href="解放者杯.html">解放者杯</a><a class="st-chip" href="金杯赛.html">金杯赛</a><a class="st-chip" href="非洲杯.html">非洲杯</a><a class="st-chip" href="韩职.html">韩职</a></div><div class="st-cards"><a class="st-card" href="世界杯.html"><b>世界杯</b><span>48 队</span></a><a class="st-card" href="世界杯20.html"><b>世界杯20</b><span>24 队</span></a><a class="st-card" href="世预赛.html"><b>世预赛</b><span>54 队</span></a><a class="st-card" href="东亚锦.html"><b>东亚锦</b><span>4 队</span></a><a class="st-card" href="亚冠乙.html"><b>亚冠乙</b><span>32 队</span></a><a class="st-card" href="亚冠精英.html"><b>亚冠精英</b><span>32 队</span></a><a class="st-card" href="亚洲杯.html"><b>亚洲杯</b><span>24 队</span></a><a class="st-card" href="亚洲杯23.html"><b>亚洲杯23</b><span>16 队</span></a><a class="st-card" href="亚运女足.html"><b>亚运女足</b><span>12 队</span></a><a class="st-card" href="亚运男足.html"><b>亚运男足</b><span>15 队</span></a><a class="st-card" href="俱世界杯.html"><b>俱世界杯</b><span>32 队</span></a><a class="st-card" href="国际赛.html"><b>国际赛</b><span>16 队</span></a><a class="st-card" href="奥运女足.html"><b>奥运女足</b><span>12 队</span></a><a class="st-card" href="奥运男足.html"><b>奥运男足</b><span>16 队</span></a><a class="st-card" href="女世界杯.html"><b>女世界杯</b><span>32 队</span></a><a class="st-card" href="女东亚锦.html"><b>女东亚锦</b><span>5 队</span></a><a class="st-card" href="德乙.html"><b>德乙</b><span>18 队</span></a><a class="st-card" href="德甲.html"><b>德甲</b><span>23 队</span></a><a class="st-card" href="意甲.html"><b>意甲</b><span>21 队</span></a><a class="st-card" href="挪超.html"><b>挪超</b><span>16 队</span></a><a class="st-card" href="日乙.html"><b>日乙</b><span>20 队</span></a><a class="st-card" href="日职.html"><b>日职</b><span>20 队</span></a><a class="st-card" href="欧冠.html"><b>欧冠</b><span>53 队</span></a><a class="st-card" href="欧协联.html"><b>欧协联</b><span>50 队</span></a><a class="st-card" href="欧国联.html"><b>欧国联</b><span>54 队</span></a><a class="st-card" href="欧洲杯.html"><b>欧洲杯</b><span>24 队</span></a><a class="st-card" href="欧罗巴.html"><b>欧罗巴</b><span>55 队</span></a><a class="st-card" href="欧锦赛21.html"><b>欧锦赛21</b><span>16 队</span></a><a class="st-card" href="欧预赛.html"><b>欧预赛</b><span>53 队</span></a><a class="st-card" href="沙职.html"><b>沙职</b><span>18 队</span></a><a class="st-card" href="法乙.html"><b>法乙</b><span>18 队</span></a><a class="st-card" href="法甲.html"><b>法甲</b><span>21 队</span></a><a class="st-card" href="澳超.html"><b>澳超</b><span>12 队</span></a><a class="st-card" href="瑞超.html"><b>瑞超</b><span>16 队</span></a><a class="st-card" href="美洲杯.html"><b>美洲杯</b><span>16 队</span></a><a class="st-card" href="美职.html"><b>美职</b><span>30 队</span></a><a class="st-card" href="芬超.html"><b>芬超</b><span>12 队</span></a><a class="st-card" href="英冠.html"><b>英冠</b><span>24 队</span></a><a class="st-card" href="英甲.html"><b>英甲</b><span>24 队</span></a><a class="st-card" href="英超.html"><b>英超</b><span>27 队</span></a><a class="st-card" href="英锦标赛.html"><b>英锦标赛</b><span>64 队</span></a><a class="st-card" href="荷乙.html"><b>荷乙</b><span>20 队</span></a><a class="st-card" href="荷甲.html"><b>荷甲</b><span>18 队</span></a><a class="st-card" href="葡超.html"><b>葡超</b><span>18 队</span></a><a class="st-card" href="西甲.html"><b>西甲</b><span>29 队</span></a><a class="st-card" href="解放者杯.html"><b>解放者杯</b><span>52 队</span></a><a class="st-card" href="金杯赛.html"><b>金杯赛</b><span>16 队</span></a><a class="st-card" href="非洲杯.html"><b>非洲杯</b><span>24 队</span></a><a class="st-card" href="韩职.html"><b>韩职</b><span>12 队</span></a></div>
+<h1 class='page-h1'>积分榜</h1><p class="page-sub">各联赛完整积分榜：场次、胜平负、进失球与净胜球。</p><div class="lgx-grid"><a class="lgx-card" href="世界杯.html"><span class="lgx-top"><span class="lgx-ph">世</span><b>世界杯</b></span><span class="lgx-sub">48 支球队</span></a><a class="lgx-card" href="世界杯20.html"><span class="lgx-top"><span class="lgx-ph">世</span><b>世界杯20</b></span><span class="lgx-sub">24 支球队</span></a><a class="lgx-card" href="世预赛.html"><span class="lgx-top"><span class="lgx-ph">世</span><b>世预赛</b></span><span class="lgx-sub">54 支球队</span></a><a class="lgx-card" href="东亚锦.html"><span class="lgx-top"><span class="lgx-ph">东</span><b>东亚锦</b></span><span class="lgx-sub">4 支球队</span></a><a class="lgx-card" href="亚冠乙.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/18.png" alt="" loading="lazy"><b>亚冠乙</b></span><span class="lgx-sub">32 支球队</span></a><a class="lgx-card" href="亚冠精英.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/17.png" alt="" loading="lazy"><b>亚冠精英</b></span><span class="lgx-sub">32 支球队</span></a><a class="lgx-card" href="亚洲杯.html"><span class="lgx-top"><span class="lgx-ph">亚</span><b>亚洲杯</b></span><span class="lgx-sub">24 支球队</span></a><a class="lgx-card" href="亚洲杯23.html"><span class="lgx-top"><span class="lgx-ph">亚</span><b>亚洲杯23</b></span><span class="lgx-sub">16 支球队</span></a><a class="lgx-card" href="亚运女足.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/9833.png" alt="" loading="lazy"><b>亚运女足</b></span><span class="lgx-sub">12 支球队</span></a><a class="lgx-card" href="亚运男足.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/9833.png" alt="" loading="lazy"><b>亚运男足</b></span><span class="lgx-sub">15 支球队</span></a><a class="lgx-card" href="俱世界杯.html"><span class="lgx-top"><span class="lgx-ph">俱</span><b>俱世界杯</b></span><span class="lgx-sub">32 支球队</span></a><a class="lgx-card" href="国际赛.html"><span class="lgx-top"><span class="lgx-ph">国</span><b>国际赛</b></span><span class="lgx-sub">16 支球队</span></a><a class="lgx-card" href="奥运女足.html"><span class="lgx-top"><span class="lgx-ph">奥</span><b>奥运女足</b></span><span class="lgx-sub">12 支球队</span></a><a class="lgx-card" href="奥运男足.html"><span class="lgx-top"><span class="lgx-ph">奥</span><b>奥运男足</b></span><span class="lgx-sub">16 支球队</span></a><a class="lgx-card" href="女世界杯.html"><span class="lgx-top"><span class="lgx-ph">女</span><b>女世界杯</b></span><span class="lgx-sub">32 支球队</span></a><a class="lgx-card" href="女东亚锦.html"><span class="lgx-top"><span class="lgx-ph">女</span><b>女东亚锦</b></span><span class="lgx-sub">5 支球队</span></a><a class="lgx-card" href="德乙.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/79.png" alt="" loading="lazy"><b>德乙</b></span><span class="lgx-sub">18 支球队</span></a><a class="lgx-card" href="德甲.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/78.png" alt="" loading="lazy"><b>德甲</b></span><span class="lgx-sub">23 支球队</span></a><a class="lgx-card" href="意甲.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/135.png" alt="" loading="lazy"><b>意甲</b></span><span class="lgx-sub">21 支球队</span></a><a class="lgx-card" href="挪超.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/103.png" alt="" loading="lazy"><b>挪超</b></span><span class="lgx-sub">16 支球队</span></a><a class="lgx-card" href="日乙.html"><span class="lgx-top"><span class="lgx-ph">日</span><b>日乙</b></span><span class="lgx-sub">20 支球队</span></a><a class="lgx-card" href="日职.html"><span class="lgx-top"><span class="lgx-ph">日</span><b>日职</b></span><span class="lgx-sub">20 支球队</span></a><a class="lgx-card" href="欧冠.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/2.png" alt="" loading="lazy"><b>欧冠</b></span><span class="lgx-sub">53 支球队</span></a><a class="lgx-card" href="欧协联.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/10216.png" alt="" loading="lazy"><b>欧协联</b></span><span class="lgx-sub">50 支球队</span></a><a class="lgx-card" href="欧国联.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/5.png" alt="" loading="lazy"><b>欧国联</b></span><span class="lgx-sub">54 支球队</span></a><a class="lgx-card" href="欧洲杯.html"><span class="lgx-top"><span class="lgx-ph">欧</span><b>欧洲杯</b></span><span class="lgx-sub">24 支球队</span></a><a class="lgx-card" href="欧罗巴.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/3.png" alt="" loading="lazy"><b>欧罗巴</b></span><span class="lgx-sub">55 支球队</span></a><a class="lgx-card" href="欧锦赛21.html"><span class="lgx-top"><span class="lgx-ph">欧</span><b>欧锦赛21</b></span><span class="lgx-sub">16 支球队</span></a><a class="lgx-card" href="欧预赛.html"><span class="lgx-top"><span class="lgx-ph">欧</span><b>欧预赛</b></span><span class="lgx-sub">53 支球队</span></a><a class="lgx-card" href="沙职.html"><span class="lgx-top"><span class="lgx-ph">沙</span><b>沙职</b></span><span class="lgx-sub">18 支球队</span></a><a class="lgx-card" href="法乙.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/62.png" alt="" loading="lazy"><b>法乙</b></span><span class="lgx-sub">18 支球队</span></a><a class="lgx-card" href="法甲.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/61.png" alt="" loading="lazy"><b>法甲</b></span><span class="lgx-sub">21 支球队</span></a><a class="lgx-card" href="澳超.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/188.png" alt="" loading="lazy"><b>澳超</b></span><span class="lgx-sub">12 支球队</span></a><a class="lgx-card" href="瑞超.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/113.png" alt="" loading="lazy"><b>瑞超</b></span><span class="lgx-sub">16 支球队</span></a><a class="lgx-card" href="美洲杯.html"><span class="lgx-top"><span class="lgx-ph">美</span><b>美洲杯</b></span><span class="lgx-sub">16 支球队</span></a><a class="lgx-card" href="美职.html"><span class="lgx-top"><span class="lgx-ph">美</span><b>美职</b></span><span class="lgx-sub">30 支球队</span></a><a class="lgx-card" href="芬超.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/244.png" alt="" loading="lazy"><b>芬超</b></span><span class="lgx-sub">12 支球队</span></a><a class="lgx-card" href="英冠.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/40.png" alt="" loading="lazy"><b>英冠</b></span><span class="lgx-sub">24 支球队</span></a><a class="lgx-card" href="英甲.html"><span class="lgx-top"><span class="lgx-ph">英</span><b>英甲</b></span><span class="lgx-sub">24 支球队</span></a><a class="lgx-card" href="英超.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/39.png" alt="" loading="lazy"><b>英超</b></span><span class="lgx-sub">27 支球队</span></a><a class="lgx-card" href="英锦标赛.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/46.png" alt="" loading="lazy"><b>英锦标赛</b></span><span class="lgx-sub">64 支球队</span></a><a class="lgx-card" href="荷乙.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/89.png" alt="" loading="lazy"><b>荷乙</b></span><span class="lgx-sub">20 支球队</span></a><a class="lgx-card" href="荷甲.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/88.png" alt="" loading="lazy"><b>荷甲</b></span><span class="lgx-sub">18 支球队</span></a><a class="lgx-card" href="葡超.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/94.png" alt="" loading="lazy"><b>葡超</b></span><span class="lgx-sub">18 支球队</span></a><a class="lgx-card" href="西甲.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/140.png" alt="" loading="lazy"><b>西甲</b></span><span class="lgx-sub">29 支球队</span></a><a class="lgx-card" href="解放者杯.html"><span class="lgx-top"><img src="../assets/logo/competitions/leagues/45.png" alt="" loading="lazy"><b>解放者杯</b></span><span class="lgx-sub">52 支球队</span></a><a class="lgx-card" href="金杯赛.html"><span class="lgx-top"><span class="lgx-ph">金</span><b>金杯赛</b></span><span class="lgx-sub">16 支球队</span></a><a class="lgx-card" href="非洲杯.html"><span class="lgx-top"><span class="lgx-ph">非</span><b>非洲杯</b></span><span class="lgx-sub">24 支球队</span></a><a class="lgx-card" href="韩职.html"><span class="lgx-top"><span class="lgx-ph">韩</span><b>韩职</b></span><span class="lgx-sub">12 支球队</span></a></div>
 </main>
 <footer class="site"><div class="wrap">
   <p>Matlas · 足球赛事量化图谱</p>
@@ -634,7 +646,108 @@ window.LIVE_MODE = "remote";
       if (byDate[d]) pollDate(d, byDate[d]);
     });
   });
-  loop(pollList);
+    loop(pollList);
+})();
+</script>
+<script>
+
+(function () {
+  var ROOT = "../";
+  var inp = document.getElementById("nav-q");
+  var panel = document.getElementById("nav-search-panel");
+  if (!inp || !panel) return;
+  var body = document.getElementById("nsp-body");
+  var idx = null, cat = "all", loading = false;
+
+  function load(cb) {
+    if (idx) { cb(); return; }
+    if (loading) return;
+    loading = true;
+    var u = ROOT + "data/search_index.json?v=" + Date.now();
+    fetch(u).then(function (r) { return r.json(); })
+      .then(function (d) { idx = d || {teams:[],leagues:[],matches:[]}; loading = false; cb(); })
+      .catch(function () { idx = {teams:[],leagues:[],matches:[]}; loading = false; cb(); });
+  }
+  function row(item, sub, score) {
+    var ic = item.ic
+      ? '<img src="' + ROOT + item.ic + '" alt="" loading="lazy">'
+      : '<span class="nsp-item-ph">' + (item.n || "?").slice(0, 1) + "</span>";
+    return '<a class="nsp-item" href="' + ROOT + item.u + '">' + ic
+      + '<span class="nsp-main"><b>' + item.n + "</b>"
+      + (sub ? "<small>" + sub + "</small>" : "") + "</span>"
+      + (score ? '<span class="nsp-score">' + score + "</span>" : "") + "</a>";
+  }
+  function render() {
+    if (!idx) return;
+    var q = (inp.value || "").trim().toLowerCase();
+    var groups = [];
+    var groupsDef = [
+      ["teams", "球队", idx.teams || []],
+      ["leagues", "联赛", idx.leagues || []],
+      ["matches", "比赛", idx.matches || []]
+    ];
+    if (!q) {
+      // 无输入：显示最近比赛（前 6）
+      var recent = (idx.matches || []).slice(0, 6);
+      if (recent.length) {
+        groups.push('<div class="nsp-group">最近比赛</div>'
+          + recent.map(function (m) {
+              return row({n: m.h + " vs " + m.a, u: m.u, ic: ""}, m.d + " · " + m.lg);
+            }).join(""));
+      }
+    } else {
+      groupsDef.forEach(function (g) {
+        if (cat !== "all" && cat !== g[0]) return;
+        var key = g[0] === "matches" ? null : "n";
+        var hit = (g[2] || []).filter(function (x) {
+          if (g[0] === "matches") {
+            return (x.h + " " + x.a + " " + x.lg).toLowerCase().indexOf(q) !== -1;
+          }
+          return (x.n || "").toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 8);
+        if (!hit.length) return;
+        var rows = hit.map(function (x) {
+          if (g[0] === "matches") {
+            return row({n: x.h + " vs " + x.a, u: x.u, ic: ""}, x.d + " · " + x.lg);
+          }
+          return row(x, "");
+        });
+        groups.push('<div class="nsp-group">' + g[1] + "</div>" + rows.join(""));
+      });
+    }
+    body.innerHTML = groups.join("") || '<div class="nsp-empty">没有匹配结果</div>';
+  }
+  function open() { load(render); panel.hidden = false; }
+  function close() { panel.hidden = true; }
+
+  inp.addEventListener("focus", open);
+  inp.addEventListener("input", function () { load(render); });
+  inp.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { close(); inp.blur(); }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var first = body.querySelector(".nsp-item");
+      if (first) location.href = first.href;
+      else location.href = ROOT + "search.html?q=" + encodeURIComponent(inp.value);
+    }
+  });
+  document.querySelectorAll(".nsp-tab").forEach(function (b) {
+    b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".nsp-tab").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      cat = b.getAttribute("data-cat");
+      render();
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".nav-search-form")) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault(); inp.focus(); inp.select(); open();
+    }
+  });
 })();
 </script>
 </body>

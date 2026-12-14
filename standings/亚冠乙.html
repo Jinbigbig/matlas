@@ -6,7 +6,7 @@
 <title>亚冠乙 积分榜 - Matlas</title>
 <meta name="description" content="亚冠乙完整积分榜">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/standings/亚冠乙.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797236101">
+<link rel="stylesheet" href="../assets/style.css?v=1797237725">
 <meta property="og:type" content="article">
 <meta property="og:title" content="亚冠乙 积分榜 - Matlas">
 <meta property="og:description" content="亚冠乙完整积分榜">
@@ -21,14 +21,26 @@
     <a href="../data.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V7M19 20v-9"></path><path d="M3 20h18"></path></svg>数据</a>
     <a href="../features.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"></rect></svg>功能</a>
     <a href="../me.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c0-3.9 3.4-6.2 7.5-6.2s7.5 2.3 7.5 6.2"></path></svg>我的</a>
-    <form class="nav-search-form" action="../search.html" method="get" role="search">
+    <div class="nav-search-form" role="search">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-      <input class="nav-search-input" name="q" type="search" placeholder="Search" aria-label="搜索" required>
-    </form>
+      <input class="nav-search-input" id="nav-q" type="text" placeholder="Search"
+             aria-label="搜索" autocomplete="off" spellcheck="false">
+      <span class="nav-kbd" aria-hidden="true">Ctrl K</span>
+      <div class="nav-search-panel" id="nav-search-panel" hidden>
+        <div class="nsp-tabs">
+          <button type="button" class="nsp-tab active" data-cat="all">全部</button>
+          <button type="button" class="nsp-tab" data-cat="teams">球队</button>
+          <button type="button" class="nsp-tab" data-cat="leagues">联赛</button>
+          <button type="button" class="nsp-tab" data-cat="matches">比赛</button>
+        </div>
+        <div class="nsp-body" id="nsp-body"></div>
+        <a class="nsp-all" href="../search.html">查看全部搜索结果 →</a>
+      </div>
+    </div>
   </nav>
 </div></header>
 <main class="wrap">
-<h1 class="page-h1">联赛榜</h1><h2 class="st-title">亚冠乙 <span>32 队</span></h2><nav class="st-back"><a href="index.html">全部联赛</a></nav><h2 class="st-group">Group Stage Group A</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/阿布联.html">阿布联</a></td><td>6</td><td>5</td><td>0</td><td>1</td><td>12</td><td>8</td><td>—</td><td class="c-pts">15</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/科威特SC.html">科威特SC</a></td><td>6</td><td>2</td><td>1</td><td>3</td><td>9</td><td>9</td><td>—</td><td class="c-pts">7</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/纳萨夫.html">纳萨夫</a></td><td>6</td><td>2</td><td>1</td><td>3</td><td>6</td><td>7</td><td>—</td><td class="c-pts">7</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/哈马永恒.html">哈马永恒</a></td><td>6</td><td>1</td><td>2</td><td>3</td><td>4</td><td>7</td><td>—</td><td class="c-pts">5</td></tr></tbody></table></div><h2 class="st-group">Group Stage Group B</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/贾兹拉.html">贾兹拉</a></td><td>6</td><td>5</td><td>1</td><td>0</td><td>12</td><td>4</td><td>—</td><td class="c-pts">16</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/阿卡达格.html">阿卡达格</a></td><td>6</td><td>3</td><td>1</td><td>2</td><td>8</td><td>6</td><td>—</td><td class="c-pts">10</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/穆哈拉格.html">穆哈拉格</a></td><td>6</td><td>1</td><td>1</td><td>4</td><td>6</td><td>12</td><td>—</td><td class="c-pts">4</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/Gol Gohar.html">Gol Gohar</a></td><td>6</td><td>0</td><td>3</td><td>3</td><td>0</td><td>4</td><td>—</td><td class="c-pts">3</td></tr></tbody></table></div><h2 class="st-group">Group Stage Group C</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/布赖合作.html">布赖合作</a></td><td>6</td><td>4</td><td>2</td><td>0</td><td>11</td><td>4</td><td>—</td><td class="c-pts">14</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/赖扬.html">赖扬</a></td><td>6</td><td>4</td><td>0</td><td>2</td><td>13</td><td>9</td><td>—</td><td class="c-pts">12</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/Nahda.html">Nahda</a></td><td>6</td><td>1</td><td>2</td><td>3</td><td>5</td><td>11</td><td>—</td><td class="c-pts">5</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/Faisaly.html">Faisaly</a></td><td>6</td><td>1</td><td>0</td><td>5</td><td>8</td><td>13</td><td>—</td><td class="c-pts">3</td></tr></tbody></table></div><h2 class="st-group">Group Stage Group D</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/鲁警察.html">鲁警察</a></td><td>6</td><td>4</td><td>1</td><td>1</td><td>11</td><td>5</td><td>—</td><td class="c-pts">13</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/Hussein.html">Hussein</a></td><td>6</td><td>2</td><td>2</td><td>2</td><td>8</td><td>7</td><td>—</td><td class="c-pts">8</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/Seeb.html">Seeb</a></td><td>6</td><td>2</td><td>1</td><td>3</td><td>4</td><td>6</td><td>—</td><td class="c-pts">7</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/East Bengal.html">East Bengal</a></td><td>6</td><td>1</td><td>2</td><td>3</td><td>5</td><td>10</td><td>—</td><td class="c-pts">5</td></tr></tbody></table></div><h2 class="st-group">Group Stage Group E</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/万隆.html">万隆</a></td><td>6</td><td>6</td><td>0</td><td>0</td><td>10</td><td>2</td><td>—</td><td class="c-pts">18</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/首尔FC.html">首尔FC</a></td><td>6</td><td>2</td><td>1</td><td>3</td><td>11</td><td>9</td><td>—</td><td class="c-pts">7</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/墨胜利.html">墨胜利</a></td><td>6</td><td>1</td><td>3</td><td>2</td><td>7</td><td>7</td><td>—</td><td class="c-pts">6</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/军用电信.html">军用电信</a></td><td>6</td><td>0</td><td>2</td><td>4</td><td>1</td><td>11</td><td>—</td><td class="c-pts">2</td></tr></tbody></table></div><h2 class="st-group">Group Stage Group F</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/狮城水手.html">狮城水手</a></td><td>6</td><td>5</td><td>1</td><td>0</td><td>15</td><td>1</td><td>—</td><td class="c-pts">16</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/巴吞联.html">巴吞联</a></td><td>6</td><td>3</td><td>1</td><td>2</td><td>11</td><td>8</td><td>—</td><td class="c-pts">10</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/阿德莱德.html">阿德莱德</a></td><td>6</td><td>3</td><td>0</td><td>3</td><td>13</td><td>11</td><td>—</td><td class="c-pts">9</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/香港大埔.html">香港大埔</a></td><td>6</td><td>0</td><td>0</td><td>6</td><td>2</td><td>21</td><td>—</td><td class="c-pts">0</td></tr></tbody></table></div><h2 class="st-group">Group Stage Group G</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/町田泽维.html">町田泽维</a></td><td>6</td><td>5</td><td>0</td><td>1</td><td>8</td><td>4</td><td>—</td><td class="c-pts">15</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/上海申花.html">上海申花</a></td><td>6</td><td>3</td><td>1</td><td>2</td><td>11</td><td>5</td><td>—</td><td class="c-pts">10</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/Svay Rieng.html">Svay Rieng</a></td><td>6</td><td>3</td><td>1</td><td>2</td><td>9</td><td>4</td><td>—</td><td class="c-pts">10</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/淡宾尼士.html">淡宾尼士</a></td><td>6</td><td>0</td><td>0</td><td>6</td><td>4</td><td>19</td><td>—</td><td class="c-pts">0</td></tr></tbody></table></div><h2 class="st-group">Group Stage Group H</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/江原FC.html">江原FC</a></td><td>6</td><td>3</td><td>1</td><td>2</td><td>7</td><td>6</td><td>—</td><td class="c-pts">10</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/Crown.html">Crown</a></td><td>6</td><td>3</td><td>0</td><td>3</td><td>7</td><td>9</td><td>—</td><td class="c-pts">9</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/香港杰志.html">香港杰志</a></td><td>6</td><td>2</td><td>2</td><td>2</td><td>7</td><td>7</td><td>—</td><td class="c-pts">8</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/Kuching FA.html">Kuching FA</a></td><td>6</td><td>2</td><td>1</td><td>3</td><td>7</td><td>6</td><td>—</td><td class="c-pts">7</td></tr></tbody></table></div>
+<div class="lg-page"><div class="lg-hero"><div class="lg-hero-top"><img class="lg-hero-crest" src="../assets/logo/competitions/leagues/18.png" alt="亚冠乙徽标" loading="lazy"><div><div class="lg-hero-title">亚冠乙 积分榜</div><div class="lg-hero-sub">赛事积分 · 32 支球队</div></div><div class="lg-hero-actions"><a class="lg-pill" href="index.html">全部积分榜</a><a class="lg-pill lg-follow" href="../leagues/亚冠乙.html">赛事专题</a></div></div></div><h2 class="st-group">Group Stage Group A</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/阿布联.html"><span class="lg-ph">阿</span>阿布联</a></td><td>6</td><td>5</td><td>0</td><td>1</td><td>12</td><td>8</td><td class="c-gd">+4</td><td class="c-pts">15</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/科威特SC.html"><span class="lg-ph">科</span>科威特SC</a></td><td>6</td><td>2</td><td>1</td><td>3</td><td>9</td><td>9</td><td class="c-gd">0</td><td class="c-pts">7</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/纳萨夫.html"><img src="../assets/logo/teams/4215.png" alt="" loading="lazy">纳萨夫</a></td><td>6</td><td>2</td><td>1</td><td>3</td><td>6</td><td>7</td><td class="c-gd">-1</td><td class="c-pts">7</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/哈马永恒.html"><span class="lg-ph">哈</span>哈马永恒</a></td><td>6</td><td>1</td><td>2</td><td>3</td><td>4</td><td>7</td><td class="c-gd">-3</td><td class="c-pts">5</td></tr></tbody></table></div></div><h2 class="st-group">Group Stage Group B</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/贾兹拉.html"><span class="lg-ph">贾</span>贾兹拉</a></td><td>6</td><td>5</td><td>1</td><td>0</td><td>12</td><td>4</td><td class="c-gd">+8</td><td class="c-pts">16</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/阿卡达格.html"><img src="../assets/logo/teams/21232.png" alt="" loading="lazy">阿卡达格</a></td><td>6</td><td>3</td><td>1</td><td>2</td><td>8</td><td>6</td><td class="c-gd">+2</td><td class="c-pts">10</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/穆哈拉格.html"><span class="lg-ph">穆</span>穆哈拉格</a></td><td>6</td><td>1</td><td>1</td><td>4</td><td>6</td><td>12</td><td class="c-gd">-6</td><td class="c-pts">4</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/Gol Gohar.html"><span class="lg-ph">G</span>Gol Gohar</a></td><td>6</td><td>0</td><td>3</td><td>3</td><td>0</td><td>4</td><td class="c-gd">-4</td><td class="c-pts">3</td></tr></tbody></table></div></div><h2 class="st-group">Group Stage Group C</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/布赖合作.html"><img src="../assets/logo/teams/2936.png" alt="" loading="lazy">布赖合作</a></td><td>6</td><td>4</td><td>2</td><td>0</td><td>11</td><td>4</td><td class="c-gd">+7</td><td class="c-pts">14</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/赖扬.html"><span class="lg-ph">赖</span>赖扬</a></td><td>6</td><td>4</td><td>0</td><td>2</td><td>13</td><td>9</td><td class="c-gd">+4</td><td class="c-pts">12</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/Nahda.html"><span class="lg-ph">N</span>Nahda</a></td><td>6</td><td>1</td><td>2</td><td>3</td><td>5</td><td>11</td><td class="c-gd">-6</td><td class="c-pts">5</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/Faisaly.html"><span class="lg-ph">F</span>Faisaly</a></td><td>6</td><td>1</td><td>0</td><td>5</td><td>8</td><td>13</td><td class="c-gd">-5</td><td class="c-pts">3</td></tr></tbody></table></div></div><h2 class="st-group">Group Stage Group D</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/鲁警察.html"><span class="lg-ph">鲁</span>鲁警察</a></td><td>6</td><td>4</td><td>1</td><td>1</td><td>11</td><td>5</td><td class="c-gd">+6</td><td class="c-pts">13</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/Hussein.html"><span class="lg-ph">H</span>Hussein</a></td><td>6</td><td>2</td><td>2</td><td>2</td><td>8</td><td>7</td><td class="c-gd">+1</td><td class="c-pts">8</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/Seeb.html"><span class="lg-ph">S</span>Seeb</a></td><td>6</td><td>2</td><td>1</td><td>3</td><td>4</td><td>6</td><td class="c-gd">-2</td><td class="c-pts">7</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/East Bengal.html"><span class="lg-ph">E</span>East Bengal</a></td><td>6</td><td>1</td><td>2</td><td>3</td><td>5</td><td>10</td><td class="c-gd">-5</td><td class="c-pts">5</td></tr></tbody></table></div></div><h2 class="st-group">Group Stage Group E</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/万隆.html"><span class="lg-ph">万</span>万隆</a></td><td>6</td><td>6</td><td>0</td><td>0</td><td>10</td><td>2</td><td class="c-gd">+8</td><td class="c-pts">18</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/首尔FC.html"><img src="../assets/logo/teams/2766.png" alt="" loading="lazy">首尔FC</a></td><td>6</td><td>2</td><td>1</td><td>3</td><td>11</td><td>9</td><td class="c-gd">+2</td><td class="c-pts">7</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/墨胜利.html"><img src="../assets/logo/teams/944.png" alt="" loading="lazy">墨胜利</a></td><td>6</td><td>1</td><td>3</td><td>2</td><td>7</td><td>7</td><td class="c-gd">0</td><td class="c-pts">6</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/军用电信.html"><span class="lg-ph">军</span>军用电信</a></td><td>6</td><td>0</td><td>2</td><td>4</td><td>1</td><td>11</td><td class="c-gd">-10</td><td class="c-pts">2</td></tr></tbody></table></div></div><h2 class="st-group">Group Stage Group F</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/狮城水手.html"><span class="lg-ph">狮</span>狮城水手</a></td><td>6</td><td>5</td><td>1</td><td>0</td><td>15</td><td>1</td><td class="c-gd">+14</td><td class="c-pts">16</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/巴吞联.html"><img src="../assets/logo/teams/102231.png" alt="" loading="lazy">巴吞联</a></td><td>6</td><td>3</td><td>1</td><td>2</td><td>11</td><td>8</td><td class="c-gd">+3</td><td class="c-pts">10</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/阿德莱德.html"><img src="../assets/logo/teams/948.png" alt="" loading="lazy">阿德莱德</a></td><td>6</td><td>3</td><td>0</td><td>3</td><td>13</td><td>11</td><td class="c-gd">+2</td><td class="c-pts">9</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/香港大埔.html"><span class="lg-ph">香</span>香港大埔</a></td><td>6</td><td>0</td><td>0</td><td>6</td><td>2</td><td>21</td><td class="c-gd">-19</td><td class="c-pts">0</td></tr></tbody></table></div></div><h2 class="st-group">Group Stage Group G</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/町田泽维.html"><img src="../assets/logo/teams/303.png" alt="" loading="lazy">町田泽维</a></td><td>6</td><td>5</td><td>0</td><td>1</td><td>8</td><td>4</td><td class="c-gd">+4</td><td class="c-pts">15</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/上海申花.html"><img src="../assets/logo/teams/833.png" alt="" loading="lazy">上海申花</a></td><td>6</td><td>3</td><td>1</td><td>2</td><td>11</td><td>5</td><td class="c-gd">+6</td><td class="c-pts">10</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/Svay Rieng.html"><span class="lg-ph">S</span>Svay Rieng</a></td><td>6</td><td>3</td><td>1</td><td>2</td><td>9</td><td>4</td><td class="c-gd">+5</td><td class="c-pts">10</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/淡宾尼士.html"><img src="../assets/logo/teams/4206.png" alt="" loading="lazy">淡宾尼士</a></td><td>6</td><td>0</td><td>0</td><td>6</td><td>4</td><td>19</td><td class="c-gd">-15</td><td class="c-pts">0</td></tr></tbody></table></div></div><h2 class="st-group">Group Stage Group H</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/江原FC.html"><img src="../assets/logo/teams/2746.png" alt="" loading="lazy">江原FC</a></td><td>6</td><td>3</td><td>1</td><td>2</td><td>7</td><td>6</td><td class="c-gd">+1</td><td class="c-pts">10</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/Crown.html"><span class="lg-ph">C</span>Crown</a></td><td>6</td><td>3</td><td>0</td><td>3</td><td>7</td><td>9</td><td class="c-gd">-2</td><td class="c-pts">9</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/香港杰志.html"><span class="lg-ph">香</span>香港杰志</a></td><td>6</td><td>2</td><td>2</td><td>2</td><td>7</td><td>7</td><td class="c-gd">0</td><td class="c-pts">8</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/Kuching FA.html"><span class="lg-ph">K</span>Kuching FA</a></td><td>6</td><td>2</td><td>1</td><td>3</td><td>7</td><td>6</td><td class="c-gd">+1</td><td class="c-pts">7</td></tr></tbody></table></div></div></div>
 </main>
 <footer class="site"><div class="wrap">
   <p>Matlas · 足球赛事量化图谱</p>
@@ -634,7 +646,108 @@ window.LIVE_MODE = "remote";
       if (byDate[d]) pollDate(d, byDate[d]);
     });
   });
-  loop(pollList);
+    loop(pollList);
+})();
+</script>
+<script>
+
+(function () {
+  var ROOT = "../";
+  var inp = document.getElementById("nav-q");
+  var panel = document.getElementById("nav-search-panel");
+  if (!inp || !panel) return;
+  var body = document.getElementById("nsp-body");
+  var idx = null, cat = "all", loading = false;
+
+  function load(cb) {
+    if (idx) { cb(); return; }
+    if (loading) return;
+    loading = true;
+    var u = ROOT + "data/search_index.json?v=" + Date.now();
+    fetch(u).then(function (r) { return r.json(); })
+      .then(function (d) { idx = d || {teams:[],leagues:[],matches:[]}; loading = false; cb(); })
+      .catch(function () { idx = {teams:[],leagues:[],matches:[]}; loading = false; cb(); });
+  }
+  function row(item, sub, score) {
+    var ic = item.ic
+      ? '<img src="' + ROOT + item.ic + '" alt="" loading="lazy">'
+      : '<span class="nsp-item-ph">' + (item.n || "?").slice(0, 1) + "</span>";
+    return '<a class="nsp-item" href="' + ROOT + item.u + '">' + ic
+      + '<span class="nsp-main"><b>' + item.n + "</b>"
+      + (sub ? "<small>" + sub + "</small>" : "") + "</span>"
+      + (score ? '<span class="nsp-score">' + score + "</span>" : "") + "</a>";
+  }
+  function render() {
+    if (!idx) return;
+    var q = (inp.value || "").trim().toLowerCase();
+    var groups = [];
+    var groupsDef = [
+      ["teams", "球队", idx.teams || []],
+      ["leagues", "联赛", idx.leagues || []],
+      ["matches", "比赛", idx.matches || []]
+    ];
+    if (!q) {
+      // 无输入：显示最近比赛（前 6）
+      var recent = (idx.matches || []).slice(0, 6);
+      if (recent.length) {
+        groups.push('<div class="nsp-group">最近比赛</div>'
+          + recent.map(function (m) {
+              return row({n: m.h + " vs " + m.a, u: m.u, ic: ""}, m.d + " · " + m.lg);
+            }).join(""));
+      }
+    } else {
+      groupsDef.forEach(function (g) {
+        if (cat !== "all" && cat !== g[0]) return;
+        var key = g[0] === "matches" ? null : "n";
+        var hit = (g[2] || []).filter(function (x) {
+          if (g[0] === "matches") {
+            return (x.h + " " + x.a + " " + x.lg).toLowerCase().indexOf(q) !== -1;
+          }
+          return (x.n || "").toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 8);
+        if (!hit.length) return;
+        var rows = hit.map(function (x) {
+          if (g[0] === "matches") {
+            return row({n: x.h + " vs " + x.a, u: x.u, ic: ""}, x.d + " · " + x.lg);
+          }
+          return row(x, "");
+        });
+        groups.push('<div class="nsp-group">' + g[1] + "</div>" + rows.join(""));
+      });
+    }
+    body.innerHTML = groups.join("") || '<div class="nsp-empty">没有匹配结果</div>';
+  }
+  function open() { load(render); panel.hidden = false; }
+  function close() { panel.hidden = true; }
+
+  inp.addEventListener("focus", open);
+  inp.addEventListener("input", function () { load(render); });
+  inp.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { close(); inp.blur(); }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var first = body.querySelector(".nsp-item");
+      if (first) location.href = first.href;
+      else location.href = ROOT + "search.html?q=" + encodeURIComponent(inp.value);
+    }
+  });
+  document.querySelectorAll(".nsp-tab").forEach(function (b) {
+    b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".nsp-tab").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      cat = b.getAttribute("data-cat");
+      render();
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".nav-search-form")) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault(); inp.focus(); inp.select(); open();
+    }
+  });
 })();
 </script>
 </body>

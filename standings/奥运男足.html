@@ -6,7 +6,7 @@
 <title>奥运男足 积分榜 - Matlas</title>
 <meta name="description" content="奥运男足完整积分榜">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/standings/奥运男足.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797236101">
+<link rel="stylesheet" href="../assets/style.css?v=1797237725">
 <meta property="og:type" content="article">
 <meta property="og:title" content="奥运男足 积分榜 - Matlas">
 <meta property="og:description" content="奥运男足完整积分榜">
@@ -21,14 +21,26 @@
     <a href="../data.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V7M19 20v-9"></path><path d="M3 20h18"></path></svg>数据</a>
     <a href="../features.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"></rect></svg>功能</a>
     <a href="../me.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c0-3.9 3.4-6.2 7.5-6.2s7.5 2.3 7.5 6.2"></path></svg>我的</a>
-    <form class="nav-search-form" action="../search.html" method="get" role="search">
+    <div class="nav-search-form" role="search">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-      <input class="nav-search-input" name="q" type="search" placeholder="Search" aria-label="搜索" required>
-    </form>
+      <input class="nav-search-input" id="nav-q" type="text" placeholder="Search"
+             aria-label="搜索" autocomplete="off" spellcheck="false">
+      <span class="nav-kbd" aria-hidden="true">Ctrl K</span>
+      <div class="nav-search-panel" id="nav-search-panel" hidden>
+        <div class="nsp-tabs">
+          <button type="button" class="nsp-tab active" data-cat="all">全部</button>
+          <button type="button" class="nsp-tab" data-cat="teams">球队</button>
+          <button type="button" class="nsp-tab" data-cat="leagues">联赛</button>
+          <button type="button" class="nsp-tab" data-cat="matches">比赛</button>
+        </div>
+        <div class="nsp-body" id="nsp-body"></div>
+        <a class="nsp-all" href="../search.html">查看全部搜索结果 →</a>
+      </div>
+    </div>
   </nav>
 </div></header>
 <main class="wrap">
-<h1 class="page-h1">联赛榜</h1><h2 class="st-title">奥运男足 <span>16 队</span></h2><nav class="st-back"><a href="index.html">全部联赛</a></nav><h2 class="st-group">小组赛 A组</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/法国奥.html">法国奥</a></td><td>3</td><td>3</td><td>0</td><td>0</td><td>7</td><td>0</td><td>—</td><td class="c-pts">9</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/美国奥.html">美国奥</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>7</td><td>4</td><td>—</td><td class="c-pts">6</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/新西兰奥.html">新西兰奥</a></td><td>3</td><td>1</td><td>0</td><td>2</td><td>3</td><td>8</td><td>—</td><td class="c-pts">3</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/几内亚奥.html">几内亚奥</a></td><td>3</td><td>0</td><td>0</td><td>3</td><td>1</td><td>6</td><td>—</td><td class="c-pts">0</td></tr></tbody></table></div><h2 class="st-group">小组赛 B组</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/摩洛哥奥.html">摩洛哥奥</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>6</td><td>3</td><td>—</td><td class="c-pts">6</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/阿根廷奥.html">阿根廷奥</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>6</td><td>3</td><td>—</td><td class="c-pts">6</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/乌克兰奥.html">乌克兰奥</a></td><td>3</td><td>1</td><td>0</td><td>2</td><td>3</td><td>5</td><td>—</td><td class="c-pts">3</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/伊拉克23.html">伊拉克23</a></td><td>3</td><td>1</td><td>0</td><td>2</td><td>3</td><td>7</td><td>—</td><td class="c-pts">3</td></tr></tbody></table></div><h2 class="st-group">小组赛 C组</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/埃及奥.html">埃及奥</a></td><td>3</td><td>2</td><td>1</td><td>0</td><td>3</td><td>1</td><td>—</td><td class="c-pts">7</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/西班牙奥.html">西班牙奥</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>6</td><td>4</td><td>—</td><td class="c-pts">6</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/多米尼奥.html">多米尼奥</a></td><td>3</td><td>0</td><td>2</td><td>1</td><td>2</td><td>4</td><td>—</td><td class="c-pts">2</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/乌兹别亚.html">乌兹别亚</a></td><td>3</td><td>0</td><td>1</td><td>2</td><td>2</td><td>4</td><td>—</td><td class="c-pts">1</td></tr></tbody></table></div><h2 class="st-group">小组赛 D组</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/日本亚.html">日本亚</a></td><td>3</td><td>3</td><td>0</td><td>0</td><td>7</td><td>0</td><td>—</td><td class="c-pts">9</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/巴拉圭奥.html">巴拉圭奥</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>5</td><td>7</td><td>—</td><td class="c-pts">6</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/马里奥.html">马里奥</a></td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td><td>3</td><td>—</td><td class="c-pts">1</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/以色列奥.html">以色列奥</a></td><td>3</td><td>0</td><td>1</td><td>2</td><td>3</td><td>6</td><td>—</td><td class="c-pts">1</td></tr></tbody></table></div>
+<div class="lg-page"><div class="lg-hero"><div class="lg-hero-top"><div class="lg-hero-ph">奥</div><div><div class="lg-hero-title">奥运男足 积分榜</div><div class="lg-hero-sub">赛事积分 · 16 支球队</div></div><div class="lg-hero-actions"><a class="lg-pill" href="index.html">全部积分榜</a><a class="lg-pill lg-follow" href="../leagues/奥运男足.html">赛事专题</a></div></div></div><h2 class="st-group">小组赛 A组</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/法国奥.html"><span class="lg-ph">法</span>法国奥</a></td><td>3</td><td>3</td><td>0</td><td>0</td><td>7</td><td>0</td><td class="c-gd">+7</td><td class="c-pts">9</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/美国奥.html"><span class="lg-ph">美</span>美国奥</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>7</td><td>4</td><td class="c-gd">+3</td><td class="c-pts">6</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/新西兰奥.html"><span class="lg-ph">新</span>新西兰奥</a></td><td>3</td><td>1</td><td>0</td><td>2</td><td>3</td><td>8</td><td class="c-gd">-5</td><td class="c-pts">3</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/几内亚奥.html"><span class="lg-ph">几</span>几内亚奥</a></td><td>3</td><td>0</td><td>0</td><td>3</td><td>1</td><td>6</td><td class="c-gd">-5</td><td class="c-pts">0</td></tr></tbody></table></div></div><h2 class="st-group">小组赛 B组</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/摩洛哥奥.html"><span class="lg-ph">摩</span>摩洛哥奥</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>6</td><td>3</td><td class="c-gd">+3</td><td class="c-pts">6</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/阿根廷奥.html"><span class="lg-ph">阿</span>阿根廷奥</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>6</td><td>3</td><td class="c-gd">+3</td><td class="c-pts">6</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/乌克兰奥.html"><span class="lg-ph">乌</span>乌克兰奥</a></td><td>3</td><td>1</td><td>0</td><td>2</td><td>3</td><td>5</td><td class="c-gd">-2</td><td class="c-pts">3</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/伊拉克23.html"><span class="lg-ph">伊</span>伊拉克23</a></td><td>3</td><td>1</td><td>0</td><td>2</td><td>3</td><td>7</td><td class="c-gd">-4</td><td class="c-pts">3</td></tr></tbody></table></div></div><h2 class="st-group">小组赛 C组</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/埃及奥.html"><span class="lg-ph">埃</span>埃及奥</a></td><td>3</td><td>2</td><td>1</td><td>0</td><td>3</td><td>1</td><td class="c-gd">+2</td><td class="c-pts">7</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/西班牙奥.html"><span class="lg-ph">西</span>西班牙奥</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>6</td><td>4</td><td class="c-gd">+2</td><td class="c-pts">6</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/多米尼奥.html"><span class="lg-ph">多</span>多米尼奥</a></td><td>3</td><td>0</td><td>2</td><td>1</td><td>2</td><td>4</td><td class="c-gd">-2</td><td class="c-pts">2</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/乌兹别亚.html"><img src="../assets/logo/teams/10963.png" alt="" loading="lazy">乌兹别亚</a></td><td>3</td><td>0</td><td>1</td><td>2</td><td>2</td><td>4</td><td class="c-gd">-2</td><td class="c-pts">1</td></tr></tbody></table></div></div><h2 class="st-group">小组赛 D组</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/日本亚.html"><img src="../assets/logo/teams/10176.png" alt="" loading="lazy">日本亚</a></td><td>3</td><td>3</td><td>0</td><td>0</td><td>7</td><td>0</td><td class="c-gd">+7</td><td class="c-pts">9</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/巴拉圭奥.html"><span class="lg-ph">巴</span>巴拉圭奥</a></td><td>3</td><td>2</td><td>0</td><td>1</td><td>5</td><td>7</td><td class="c-gd">-2</td><td class="c-pts">6</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/马里奥.html"><span class="lg-ph">马</span>马里奥</a></td><td>3</td><td>0</td><td>1</td><td>2</td><td>1</td><td>3</td><td class="c-gd">-2</td><td class="c-pts">1</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/以色列奥.html"><span class="lg-ph">以</span>以色列奥</a></td><td>3</td><td>0</td><td>1</td><td>2</td><td>3</td><td>6</td><td class="c-gd">-3</td><td class="c-pts">1</td></tr></tbody></table></div></div></div>
 </main>
 <footer class="site"><div class="wrap">
   <p>Matlas · 足球赛事量化图谱</p>
@@ -634,7 +646,108 @@ window.LIVE_MODE = "remote";
       if (byDate[d]) pollDate(d, byDate[d]);
     });
   });
-  loop(pollList);
+    loop(pollList);
+})();
+</script>
+<script>
+
+(function () {
+  var ROOT = "../";
+  var inp = document.getElementById("nav-q");
+  var panel = document.getElementById("nav-search-panel");
+  if (!inp || !panel) return;
+  var body = document.getElementById("nsp-body");
+  var idx = null, cat = "all", loading = false;
+
+  function load(cb) {
+    if (idx) { cb(); return; }
+    if (loading) return;
+    loading = true;
+    var u = ROOT + "data/search_index.json?v=" + Date.now();
+    fetch(u).then(function (r) { return r.json(); })
+      .then(function (d) { idx = d || {teams:[],leagues:[],matches:[]}; loading = false; cb(); })
+      .catch(function () { idx = {teams:[],leagues:[],matches:[]}; loading = false; cb(); });
+  }
+  function row(item, sub, score) {
+    var ic = item.ic
+      ? '<img src="' + ROOT + item.ic + '" alt="" loading="lazy">'
+      : '<span class="nsp-item-ph">' + (item.n || "?").slice(0, 1) + "</span>";
+    return '<a class="nsp-item" href="' + ROOT + item.u + '">' + ic
+      + '<span class="nsp-main"><b>' + item.n + "</b>"
+      + (sub ? "<small>" + sub + "</small>" : "") + "</span>"
+      + (score ? '<span class="nsp-score">' + score + "</span>" : "") + "</a>";
+  }
+  function render() {
+    if (!idx) return;
+    var q = (inp.value || "").trim().toLowerCase();
+    var groups = [];
+    var groupsDef = [
+      ["teams", "球队", idx.teams || []],
+      ["leagues", "联赛", idx.leagues || []],
+      ["matches", "比赛", idx.matches || []]
+    ];
+    if (!q) {
+      // 无输入：显示最近比赛（前 6）
+      var recent = (idx.matches || []).slice(0, 6);
+      if (recent.length) {
+        groups.push('<div class="nsp-group">最近比赛</div>'
+          + recent.map(function (m) {
+              return row({n: m.h + " vs " + m.a, u: m.u, ic: ""}, m.d + " · " + m.lg);
+            }).join(""));
+      }
+    } else {
+      groupsDef.forEach(function (g) {
+        if (cat !== "all" && cat !== g[0]) return;
+        var key = g[0] === "matches" ? null : "n";
+        var hit = (g[2] || []).filter(function (x) {
+          if (g[0] === "matches") {
+            return (x.h + " " + x.a + " " + x.lg).toLowerCase().indexOf(q) !== -1;
+          }
+          return (x.n || "").toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 8);
+        if (!hit.length) return;
+        var rows = hit.map(function (x) {
+          if (g[0] === "matches") {
+            return row({n: x.h + " vs " + x.a, u: x.u, ic: ""}, x.d + " · " + x.lg);
+          }
+          return row(x, "");
+        });
+        groups.push('<div class="nsp-group">' + g[1] + "</div>" + rows.join(""));
+      });
+    }
+    body.innerHTML = groups.join("") || '<div class="nsp-empty">没有匹配结果</div>';
+  }
+  function open() { load(render); panel.hidden = false; }
+  function close() { panel.hidden = true; }
+
+  inp.addEventListener("focus", open);
+  inp.addEventListener("input", function () { load(render); });
+  inp.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { close(); inp.blur(); }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var first = body.querySelector(".nsp-item");
+      if (first) location.href = first.href;
+      else location.href = ROOT + "search.html?q=" + encodeURIComponent(inp.value);
+    }
+  });
+  document.querySelectorAll(".nsp-tab").forEach(function (b) {
+    b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".nsp-tab").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      cat = b.getAttribute("data-cat");
+      render();
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".nav-search-form")) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault(); inp.focus(); inp.select(); open();
+    }
+  });
 })();
 </script>
 </body>

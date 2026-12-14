@@ -6,7 +6,7 @@
 <title>韩职 积分榜 - Matlas</title>
 <meta name="description" content="韩职完整积分榜">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/standings/韩职.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797236101">
+<link rel="stylesheet" href="../assets/style.css?v=1797237725">
 <meta property="og:type" content="article">
 <meta property="og:title" content="韩职 积分榜 - Matlas">
 <meta property="og:description" content="韩职完整积分榜">
@@ -21,14 +21,26 @@
     <a href="../data.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V7M19 20v-9"></path><path d="M3 20h18"></path></svg>数据</a>
     <a href="../features.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"></rect></svg>功能</a>
     <a href="../me.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c0-3.9 3.4-6.2 7.5-6.2s7.5 2.3 7.5 6.2"></path></svg>我的</a>
-    <form class="nav-search-form" action="../search.html" method="get" role="search">
+    <div class="nav-search-form" role="search">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>
-      <input class="nav-search-input" name="q" type="search" placeholder="Search" aria-label="搜索" required>
-    </form>
+      <input class="nav-search-input" id="nav-q" type="text" placeholder="Search"
+             aria-label="搜索" autocomplete="off" spellcheck="false">
+      <span class="nav-kbd" aria-hidden="true">Ctrl K</span>
+      <div class="nav-search-panel" id="nav-search-panel" hidden>
+        <div class="nsp-tabs">
+          <button type="button" class="nsp-tab active" data-cat="all">全部</button>
+          <button type="button" class="nsp-tab" data-cat="teams">球队</button>
+          <button type="button" class="nsp-tab" data-cat="leagues">联赛</button>
+          <button type="button" class="nsp-tab" data-cat="matches">比赛</button>
+        </div>
+        <div class="nsp-body" id="nsp-body"></div>
+        <a class="nsp-all" href="../search.html">查看全部搜索结果 →</a>
+      </div>
+    </div>
   </nav>
 </div></header>
 <main class="wrap">
-<h1 class="page-h1">联赛榜</h1><h2 class="st-title">韩职 <span>12 队</span></h2><nav class="st-back"><a href="index.html">全部联赛</a></nav><h2 class="st-group">Championship Round</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/首尔FC.html">首尔FC</a></td><td>38</td><td>22</td><td>8</td><td>8</td><td>68</td><td>34</td><td>—</td><td class="c-pts">74</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/大田市民.html">大田市民</a></td><td>38</td><td>16</td><td>11</td><td>11</td><td>62</td><td>47</td><td>—</td><td class="c-pts">59</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/蔚山现代.html">蔚山现代</a></td><td>38</td><td>17</td><td>6</td><td>15</td><td>59</td><td>56</td><td>—</td><td class="c-pts">57</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/江原FC.html">江原FC</a></td><td>38</td><td>13</td><td>16</td><td>9</td><td>50</td><td>39</td><td>—</td><td class="c-pts">55</td></tr><tr><td class="c-rk">5</td><td class="c-t"><a href="../teams/全北现代.html">全北现代</a></td><td>38</td><td>14</td><td>13</td><td>11</td><td>49</td><td>39</td><td>—</td><td class="c-pts">55</td></tr><tr><td class="c-rk">6</td><td class="c-t"><a href="../teams/仁川联.html">仁川联</a></td><td>38</td><td>14</td><td>10</td><td>14</td><td>48</td><td>44</td><td>—</td><td class="c-pts">52</td></tr></tbody></table></div><h2 class="st-group">Regular Season</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/首尔FC.html">首尔FC</a></td><td>33</td><td>20</td><td>7</td><td>6</td><td>61</td><td>29</td><td>—</td><td class="c-pts">67</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/蔚山现代.html">蔚山现代</a></td><td>33</td><td>15</td><td>6</td><td>12</td><td>52</td><td>47</td><td>—</td><td class="c-pts">51</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/大田市民.html">大田市民</a></td><td>33</td><td>13</td><td>10</td><td>10</td><td>53</td><td>41</td><td>—</td><td class="c-pts">49</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/全北现代.html">全北现代</a></td><td>33</td><td>12</td><td>12</td><td>9</td><td>43</td><td>33</td><td>—</td><td class="c-pts">48</td></tr><tr><td class="c-rk">5</td><td class="c-t"><a href="../teams/江原FC.html">江原FC</a></td><td>33</td><td>11</td><td>15</td><td>7</td><td>40</td><td>30</td><td>—</td><td class="c-pts">48</td></tr><tr><td class="c-rk">6</td><td class="c-t"><a href="../teams/仁川联.html">仁川联</a></td><td>33</td><td>12</td><td>10</td><td>11</td><td>43</td><td>35</td><td>—</td><td class="c-pts">46</td></tr><tr><td class="c-rk">7</td><td class="c-t"><a href="../teams/济州SK.html">济州SK</a></td><td>33</td><td>12</td><td>10</td><td>11</td><td>39</td><td>37</td><td>—</td><td class="c-pts">46</td></tr><tr><td class="c-rk">8</td><td class="c-t"><a href="../teams/安养FC.html">安养FC</a></td><td>33</td><td>10</td><td>13</td><td>10</td><td>40</td><td>48</td><td>—</td><td class="c-pts">43</td></tr><tr><td class="c-rk">9</td><td class="c-t"><a href="../teams/浦项制铁.html">浦项制铁</a></td><td>33</td><td>11</td><td>9</td><td>13</td><td>30</td><td>39</td><td>—</td><td class="c-pts">42</td></tr><tr><td class="c-rk">10</td><td class="c-t"><a href="../teams/金泉尚武.html">金泉尚武</a></td><td>33</td><td>5</td><td>19</td><td>9</td><td>33</td><td>41</td><td>—</td><td class="c-pts">34</td></tr><tr><td class="c-rk">11</td><td class="c-t"><a href="../teams/富川FC.html">富川FC</a></td><td>33</td><td>7</td><td>11</td><td>15</td><td>32</td><td>47</td><td>—</td><td class="c-pts">32</td></tr><tr><td class="c-rk">12</td><td class="c-t"><a href="../teams/光州FC.html">光州FC</a></td><td>33</td><td>3</td><td>12</td><td>18</td><td>30</td><td>69</td><td>—</td><td class="c-pts">21</td></tr></tbody></table></div><h2 class="st-group">Relegation Round</h2><div class="tbl-wrap"><table class="an-tbl st-tbl"><thead><tr><th>名次</th><th>球队</th><th>场次</th><th>胜</th><th>平</th><th>负</th><th>进球</th><th>失球</th><th>净胜球</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk">1</td><td class="c-t"><a href="../teams/济州SK.html">济州SK</a></td><td>38</td><td>14</td><td>12</td><td>12</td><td>45</td><td>40</td><td>—</td><td class="c-pts">54</td></tr><tr><td class="c-rk">2</td><td class="c-t"><a href="../teams/安养FC.html">安养FC</a></td><td>38</td><td>13</td><td>14</td><td>11</td><td>45</td><td>51</td><td>—</td><td class="c-pts">53</td></tr><tr><td class="c-rk">3</td><td class="c-t"><a href="../teams/浦项制铁.html">浦项制铁</a></td><td>38</td><td>11</td><td>12</td><td>15</td><td>37</td><td>51</td><td>—</td><td class="c-pts">45</td></tr><tr><td class="c-rk">4</td><td class="c-t"><a href="../teams/金泉尚武.html">金泉尚武</a></td><td>38</td><td>8</td><td>20</td><td>10</td><td>41</td><td>45</td><td>—</td><td class="c-pts">44</td></tr><tr><td class="c-rk">5</td><td class="c-t"><a href="../teams/富川FC.html">富川FC</a></td><td>38</td><td>7</td><td>12</td><td>19</td><td>38</td><td>60</td><td>—</td><td class="c-pts">33</td></tr><tr><td class="c-rk">6</td><td class="c-t"><a href="../teams/光州FC.html">光州FC</a></td><td>38</td><td>5</td><td>14</td><td>19</td><td>40</td><td>76</td><td>—</td><td class="c-pts">29</td></tr></tbody></table></div>
+<div class="lg-page"><div class="lg-hero"><div class="lg-hero-top"><div class="lg-hero-ph">韩</div><div><div class="lg-hero-title">韩职 积分榜</div><div class="lg-hero-sub">赛事积分 · 12 支球队</div></div><div class="lg-hero-actions"><a class="lg-pill" href="index.html">全部积分榜</a><a class="lg-pill lg-follow" href="../leagues/韩职.html">赛事专题</a></div></div></div><h2 class="st-group">Championship Round</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/首尔FC.html"><img src="../assets/logo/teams/2766.png" alt="" loading="lazy">首尔FC</a></td><td>38</td><td>22</td><td>8</td><td>8</td><td>68</td><td>34</td><td class="c-gd">+34</td><td class="c-pts">74</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/大田市民.html"><img src="../assets/logo/teams/2750.png" alt="" loading="lazy">大田市民</a></td><td>38</td><td>16</td><td>11</td><td>11</td><td>62</td><td>47</td><td class="c-gd">+15</td><td class="c-pts">59</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/蔚山现代.html"><img src="../assets/logo/teams/2767.png" alt="" loading="lazy">蔚山现代</a></td><td>38</td><td>17</td><td>6</td><td>15</td><td>59</td><td>56</td><td class="c-gd">+3</td><td class="c-pts">57</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/江原FC.html"><img src="../assets/logo/teams/2746.png" alt="" loading="lazy">江原FC</a></td><td>38</td><td>13</td><td>16</td><td>9</td><td>50</td><td>39</td><td class="c-gd">+11</td><td class="c-pts">55</td></tr><tr><td class="c-rk"><i style="background:#f59e0b"></i>5</td><td class="c-team"><a href="../teams/全北现代.html"><img src="../assets/logo/teams/2762.png" alt="" loading="lazy">全北现代</a></td><td>38</td><td>14</td><td>13</td><td>11</td><td>49</td><td>39</td><td class="c-gd">+10</td><td class="c-pts">55</td></tr><tr><td class="c-rk"><i style="background:#dd3636"></i>6</td><td class="c-team"><a href="../teams/仁川联.html"><img src="../assets/logo/teams/2763.png" alt="" loading="lazy">仁川联</a></td><td>38</td><td>14</td><td>10</td><td>14</td><td>48</td><td>44</td><td class="c-gd">+4</td><td class="c-pts">52</td></tr></tbody></table></div></div><h2 class="st-group">Regular Season</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/首尔FC.html"><img src="../assets/logo/teams/2766.png" alt="" loading="lazy">首尔FC</a></td><td>33</td><td>20</td><td>7</td><td>6</td><td>61</td><td>29</td><td class="c-gd">+32</td><td class="c-pts">67</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/蔚山现代.html"><img src="../assets/logo/teams/2767.png" alt="" loading="lazy">蔚山现代</a></td><td>33</td><td>15</td><td>6</td><td>12</td><td>52</td><td>47</td><td class="c-gd">+5</td><td class="c-pts">51</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/大田市民.html"><img src="../assets/logo/teams/2750.png" alt="" loading="lazy">大田市民</a></td><td>33</td><td>13</td><td>10</td><td>10</td><td>53</td><td>41</td><td class="c-gd">+12</td><td class="c-pts">49</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/全北现代.html"><img src="../assets/logo/teams/2762.png" alt="" loading="lazy">全北现代</a></td><td>33</td><td>12</td><td>12</td><td>9</td><td>43</td><td>33</td><td class="c-gd">+10</td><td class="c-pts">48</td></tr><tr><td class="c-rk"><i style="background:#f59e0b"></i>5</td><td class="c-team"><a href="../teams/江原FC.html"><img src="../assets/logo/teams/2746.png" alt="" loading="lazy">江原FC</a></td><td>33</td><td>11</td><td>15</td><td>7</td><td>40</td><td>30</td><td class="c-gd">+10</td><td class="c-pts">48</td></tr><tr><td class="c-rk">6</td><td class="c-team"><a href="../teams/仁川联.html"><img src="../assets/logo/teams/2763.png" alt="" loading="lazy">仁川联</a></td><td>33</td><td>12</td><td>10</td><td>11</td><td>43</td><td>35</td><td class="c-gd">+8</td><td class="c-pts">46</td></tr><tr><td class="c-rk">7</td><td class="c-team"><a href="../teams/济州SK.html"><img src="../assets/logo/teams/2761.png" alt="" loading="lazy">济州SK</a></td><td>33</td><td>12</td><td>10</td><td>11</td><td>39</td><td>37</td><td class="c-gd">+2</td><td class="c-pts">46</td></tr><tr><td class="c-rk">8</td><td class="c-team"><a href="../teams/安养FC.html"><img src="../assets/logo/teams/2748.png" alt="" loading="lazy">安养FC</a></td><td>33</td><td>10</td><td>13</td><td>10</td><td>40</td><td>48</td><td class="c-gd">-8</td><td class="c-pts">43</td></tr><tr><td class="c-rk">9</td><td class="c-team"><a href="../teams/浦项制铁.html"><img src="../assets/logo/teams/2764.png" alt="" loading="lazy">浦项制铁</a></td><td>33</td><td>11</td><td>9</td><td>13</td><td>30</td><td>39</td><td class="c-gd">-9</td><td class="c-pts">42</td></tr><tr><td class="c-rk"><i style="background:#dd3636"></i>10</td><td class="c-team"><a href="../teams/金泉尚武.html"><img src="../assets/logo/teams/2768.png" alt="" loading="lazy">金泉尚武</a></td><td>33</td><td>5</td><td>19</td><td>9</td><td>33</td><td>41</td><td class="c-gd">-8</td><td class="c-pts">34</td></tr><tr><td class="c-rk"><i style="background:#dd3636"></i>11</td><td class="c-team"><a href="../teams/富川FC.html"><img src="../assets/logo/teams/2745.png" alt="" loading="lazy">富川FC</a></td><td>33</td><td>7</td><td>11</td><td>15</td><td>32</td><td>47</td><td class="c-gd">-15</td><td class="c-pts">32</td></tr><tr><td class="c-rk"><i style="background:#dd3636"></i>12</td><td class="c-team"><a href="../teams/光州FC.html"><img src="../assets/logo/teams/2759.png" alt="" loading="lazy">光州FC</a></td><td>33</td><td>3</td><td>12</td><td>18</td><td>30</td><td>69</td><td class="c-gd">-39</td><td class="c-pts">21</td></tr></tbody></table></div></div><h2 class="st-group">Relegation Round</h2><div class="lg-card"><div style="overflow-x:auto"><table class="lg-tbl"><thead><tr><th>#</th><th>球队</th><th>场</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th><th>净</th><th>积分</th></tr></thead><tbody><tr><td class="c-rk"><i style="background:#2563eb"></i>1</td><td class="c-team"><a href="../teams/济州SK.html"><img src="../assets/logo/teams/2761.png" alt="" loading="lazy">济州SK</a></td><td>38</td><td>14</td><td>12</td><td>12</td><td>45</td><td>40</td><td class="c-gd">+5</td><td class="c-pts">54</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>2</td><td class="c-team"><a href="../teams/安养FC.html"><img src="../assets/logo/teams/2748.png" alt="" loading="lazy">安养FC</a></td><td>38</td><td>13</td><td>14</td><td>11</td><td>45</td><td>51</td><td class="c-gd">-6</td><td class="c-pts">53</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>3</td><td class="c-team"><a href="../teams/浦项制铁.html"><img src="../assets/logo/teams/2764.png" alt="" loading="lazy">浦项制铁</a></td><td>38</td><td>11</td><td>12</td><td>15</td><td>37</td><td>51</td><td class="c-gd">-14</td><td class="c-pts">45</td></tr><tr><td class="c-rk"><i style="background:#2563eb"></i>4</td><td class="c-team"><a href="../teams/金泉尚武.html"><img src="../assets/logo/teams/2768.png" alt="" loading="lazy">金泉尚武</a></td><td>38</td><td>8</td><td>20</td><td>10</td><td>41</td><td>45</td><td class="c-gd">-4</td><td class="c-pts">44</td></tr><tr><td class="c-rk"><i style="background:#f59e0b"></i>5</td><td class="c-team"><a href="../teams/富川FC.html"><img src="../assets/logo/teams/2745.png" alt="" loading="lazy">富川FC</a></td><td>38</td><td>7</td><td>12</td><td>19</td><td>38</td><td>60</td><td class="c-gd">-22</td><td class="c-pts">33</td></tr><tr><td class="c-rk"><i style="background:#dd3636"></i>6</td><td class="c-team"><a href="../teams/光州FC.html"><img src="../assets/logo/teams/2759.png" alt="" loading="lazy">光州FC</a></td><td>38</td><td>5</td><td>14</td><td>19</td><td>40</td><td>76</td><td class="c-gd">-36</td><td class="c-pts">29</td></tr></tbody></table></div></div></div>
 </main>
 <footer class="site"><div class="wrap">
   <p>Matlas · 足球赛事量化图谱</p>
@@ -634,7 +646,108 @@ window.LIVE_MODE = "remote";
       if (byDate[d]) pollDate(d, byDate[d]);
     });
   });
-  loop(pollList);
+    loop(pollList);
+})();
+</script>
+<script>
+
+(function () {
+  var ROOT = "../";
+  var inp = document.getElementById("nav-q");
+  var panel = document.getElementById("nav-search-panel");
+  if (!inp || !panel) return;
+  var body = document.getElementById("nsp-body");
+  var idx = null, cat = "all", loading = false;
+
+  function load(cb) {
+    if (idx) { cb(); return; }
+    if (loading) return;
+    loading = true;
+    var u = ROOT + "data/search_index.json?v=" + Date.now();
+    fetch(u).then(function (r) { return r.json(); })
+      .then(function (d) { idx = d || {teams:[],leagues:[],matches:[]}; loading = false; cb(); })
+      .catch(function () { idx = {teams:[],leagues:[],matches:[]}; loading = false; cb(); });
+  }
+  function row(item, sub, score) {
+    var ic = item.ic
+      ? '<img src="' + ROOT + item.ic + '" alt="" loading="lazy">'
+      : '<span class="nsp-item-ph">' + (item.n || "?").slice(0, 1) + "</span>";
+    return '<a class="nsp-item" href="' + ROOT + item.u + '">' + ic
+      + '<span class="nsp-main"><b>' + item.n + "</b>"
+      + (sub ? "<small>" + sub + "</small>" : "") + "</span>"
+      + (score ? '<span class="nsp-score">' + score + "</span>" : "") + "</a>";
+  }
+  function render() {
+    if (!idx) return;
+    var q = (inp.value || "").trim().toLowerCase();
+    var groups = [];
+    var groupsDef = [
+      ["teams", "球队", idx.teams || []],
+      ["leagues", "联赛", idx.leagues || []],
+      ["matches", "比赛", idx.matches || []]
+    ];
+    if (!q) {
+      // 无输入：显示最近比赛（前 6）
+      var recent = (idx.matches || []).slice(0, 6);
+      if (recent.length) {
+        groups.push('<div class="nsp-group">最近比赛</div>'
+          + recent.map(function (m) {
+              return row({n: m.h + " vs " + m.a, u: m.u, ic: ""}, m.d + " · " + m.lg);
+            }).join(""));
+      }
+    } else {
+      groupsDef.forEach(function (g) {
+        if (cat !== "all" && cat !== g[0]) return;
+        var key = g[0] === "matches" ? null : "n";
+        var hit = (g[2] || []).filter(function (x) {
+          if (g[0] === "matches") {
+            return (x.h + " " + x.a + " " + x.lg).toLowerCase().indexOf(q) !== -1;
+          }
+          return (x.n || "").toLowerCase().indexOf(q) !== -1;
+        }).slice(0, 8);
+        if (!hit.length) return;
+        var rows = hit.map(function (x) {
+          if (g[0] === "matches") {
+            return row({n: x.h + " vs " + x.a, u: x.u, ic: ""}, x.d + " · " + x.lg);
+          }
+          return row(x, "");
+        });
+        groups.push('<div class="nsp-group">' + g[1] + "</div>" + rows.join(""));
+      });
+    }
+    body.innerHTML = groups.join("") || '<div class="nsp-empty">没有匹配结果</div>';
+  }
+  function open() { load(render); panel.hidden = false; }
+  function close() { panel.hidden = true; }
+
+  inp.addEventListener("focus", open);
+  inp.addEventListener("input", function () { load(render); });
+  inp.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { close(); inp.blur(); }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var first = body.querySelector(".nsp-item");
+      if (first) location.href = first.href;
+      else location.href = ROOT + "search.html?q=" + encodeURIComponent(inp.value);
+    }
+  });
+  document.querySelectorAll(".nsp-tab").forEach(function (b) {
+    b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".nsp-tab").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      cat = b.getAttribute("data-cat");
+      render();
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".nav-search-form")) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault(); inp.focus(); inp.select(); open();
+    }
+  });
 })();
 </script>
 </body>
