@@ -2869,9 +2869,9 @@ def _fm_standings_carousel(boards: dict[str, dict[str, list[dict]]],
         '<div class="fm-st-carousel" style="--fm-st-n:' + str(n) + '">'
         + "".join(radios)
         + '<div class="fm-st-nav">'
-        + f'<label for="fm-st-{n}" class="fm-st-arrow" aria-label="上一个">‹</label>'
+        + f'<label for="fm-st-{n}" class="fm-st-arrow fm-st-prev" aria-label="上一个">‹</label>'
         + '<div class="fm-st-dots">' + "".join(dots) + "</div>"
-        + '<label for="fm-st-1" class="fm-st-arrow" aria-label="下一个">›</label>'
+        + '<label for="fm-st-1" class="fm-st-arrow fm-st-next" aria-label="下一个">›</label>'
         + "</div>"
         + '<div class="fm-st-panes">' + "".join(cards) + "</div>"
         "</div>"
@@ -3023,9 +3023,23 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
     groups = "".join(html for _, _, html in rows)
     if not groups:
         groups = '<div class="fm-hint">当日无赛事数据。</div>'
+    # FotMob 比赛列表顶部的圆角矩形分组头（+关注 / 标题 / 折叠箭头）。
+    # 首页按编号全程排序、不按联赛分组，故此头为「赛事」总头；＋关注下方全部比赛。
+    list_head = (
+        '<div class="fm-list-head">'
+        '<input type="checkbox" id="fm-list-fold" class="fm-list-fold-toggle" checked>'
+        '<div class="fm-list-head-bar">'
+        '<button type="button" class="fm-list-follow" title="关注当日全部赛事">＋</button>'
+        '<label for="fm-list-fold" class="fm-list-title">赛事 '
+        f'<span class="fm-list-count">({len(ms)}场)</span></label>'
+        '<label for="fm-list-fold" class="fm-list-arrow" title="折叠 / 展开">▴</label>'
+        "</div>"
+        f'<div class="fm-list-body">{groups}</div>'
+        "</div>"
+    )
     main = (
         '<div class="fm-col fm-col-main">'
-        f"{toolbar}{groups}"
+        f"{toolbar}{list_head}"
         "</div>"
     )
 

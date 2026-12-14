@@ -1616,6 +1616,22 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   display: flex; align-items: center; justify-content: center; gap: 12px;
   position: relative; cursor: pointer; border-radius: 8px; padding: 4px 0; }
 .fm-day:hover { background: #f5f5f5; }
+/* FotMob 比赛列表顶部的圆角矩形分组头：＋关注 / 标题 / 折叠箭头 */
+.fm-list-head { margin-bottom: 10px; }
+.fm-list-fold-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.fm-list-head-bar { display: flex; align-items: center; gap: 10px;
+  padding: 13px 16px; background: #f2f2f2; border-radius: 14px; }
+.fm-list-follow { flex: none; width: 22px; height: 22px; border: 0; padding: 0;
+  border-radius: 6px; background: #e4e4e4; color: #6b6b6b; cursor: pointer;
+  font-size: 17px; line-height: 22px; font-family: inherit; }
+.fm-list-follow:hover { background: #d8d8d8; }
+.fm-list-follow.on { background: #fff5d6; color: #b8860b; }
+.fm-list-title { flex: 1; font-size: 15px; font-weight: 700; color: #222; cursor: pointer; }
+.fm-list-count { font-weight: 400; color: #9f9f9f; font-size: 13px; }
+.fm-list-arrow { flex: none; font-size: 14px; color: #9f9f9f; cursor: pointer;
+  transition: transform .15s; }
+.fm-list-fold-toggle:not(:checked) ~ .fm-list-head-bar .fm-list-arrow { transform: rotate(180deg); }
+.fm-list-fold-toggle:not(:checked) ~ .fm-list-body { display: none; }
 /* 透明日历控件覆盖整个日期条：点日期任意处唤出原生日历，选完吸附跳转 */
 .fm-day .date-cal { position: absolute; inset: 0; width: 100%; height: 100%;
   opacity: 0; cursor: pointer; max-width: none; border: 0; padding: 0; }
@@ -1662,7 +1678,7 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   background: #f5f5f5; font-size: 13px; font-weight: 700; color: #383838; }
 .fm-lg-head img { width: 18px; height: 18px; object-fit: contain; }
 .fm-lg-head .fm-lg-cnt { margin-left: auto; color: #9f9f9f; font-weight: 400; }
-.fm-row { display: flex; align-items: center; gap: 9px; padding: 11px 14px;
+.fm-row { display: flex; align-items: center; gap: 9px; padding: 15px 14px;
   border-bottom: 1px solid #f5f5f5; text-decoration: none; color: inherit; font-size: 15px; }
 .fm-row:last-child { border-bottom: none; }
 .fm-row:hover { background: #fafafa; text-decoration: none; }
@@ -1682,13 +1698,14 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   color: #222; font-weight: 500; }
 .fm-row .fm-score { width: 62px; flex: none; text-align: center; font-weight: 700;
   font-size: 16px; color: #222; position: relative; }
-.fm-row .fm-score .sub { display: block; font-size: 11px; color: #9f9f9f; font-weight: 400; }
-/* 当场红牌方块：比分正上方，主队在左、客队在右（对齐 FotMob 赛后标记） */
-.fm-redcards { position: absolute; left: 0; right: 0; top: -3px; display: flex;
-  justify-content: space-between; padding: 0 6px; pointer-events: none; line-height: 1; }
-.fm-rc-side { display: inline-flex; gap: 2px; align-items: center; }
-.fm-rc-side.home { justify-content: flex-end; }
-.fm-rc-side.away { justify-content: flex-start; }
+.fm-row .fm-score .sub { display: block; font-size: 11px; color: #9f9f9f; font-weight: 400;
+  margin-top: 3px; }
+/* 当场红牌方块：对齐各自比分数字正上方（主 2-1 客，方块分别压在 2 与 1 上） */
+.fm-redcards { position: absolute; inset: 0; pointer-events: none; line-height: 1; }
+.fm-rc-side { position: absolute; top: -4px; display: inline-flex; gap: 2px;
+  align-items: center; transform: translateX(-50%); }
+.fm-rc-side.home { left: 38%; }
+.fm-rc-side.away { left: 62%; }
 .fm-rc-bar { display: block; width: 4px; height: 9px; border-radius: 1px;
   background: #e5352b; transform: rotate(-8deg); box-shadow: 0 0 0 .5px rgba(0,0,0,.06); }
 /* 有红牌方块时比分行略下移，避免重叠 */
@@ -1705,9 +1722,10 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-row.fm-pending .fm-state.live { color: #dd3636; }
 /* FotMob 行内补回旧 days 预测信息：四维标签 + 左下重点 + 右下天气/红牌 */
 .fm-pred { padding: 0 14px 11px 55px; }
-.fm-pred .mc-tags { display: flex; justify-content: flex-start; gap: 8px; margin-top: 0; }
-.fm-pred .mc-tag { flex: 1; min-width: 0; text-align: center;
-  font-size: 12.5px; padding: 4px 6px; }
+.fm-pred .mc-tags { display: flex; justify-content: flex-start; gap: 8px; margin-top: 0;
+  flex-wrap: wrap; }
+.fm-pred .mc-tag { flex: none; text-align: center;
+  font-size: 12.5px; padding: 4px 10px; }
 .fm-pred .mc-footer { display: flex; flex-wrap: nowrap; min-width: 0;
   margin: 7px 0 0; padding: 7px 0 0; background: none;
   border-top: 1px dashed #f0f0f0; font-size: 12px; }
@@ -1720,6 +1738,13 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-fav-filter[aria-pressed="true"] { background: #fff5d6; color: #b8860b; font-weight: 600; }
 .fm-hint { padding: 16px 14px; color: #9f9f9f; font-size: 13px; text-align: center;
   background: #fff; border-radius: 14px; }
+/* 队名与联赛文字：微软雅黑、纯黑（用户口径，覆盖 walsheim 中文字形与默认灰） */
+body .fm-row .fm-side span, body .fm-match .fm-side span,
+body .fm-nav-item, body .fm-all-lg-item span, body .fm-all-c-name,
+body .fm-list-title, body .lg-hero-title, body .mc-team span {
+  font-family: 'Microsoft YaHei', '微软雅黑', 'PingFang SC', sans-serif;
+  color: #000;
+}
 .fm-more { display: block; padding: 12px; text-align: center; color: #717171;
   font-size: 13px; text-decoration: none; border-top: 1px solid #f5f5f5; }
 .fm-more:hover { color: #222; text-decoration: none; }
@@ -3714,6 +3739,64 @@ window.addEventListener("matlas-star", function () {{ initFmStars(); applyFavFil
 window.addEventListener("storage", function () {{ initFmStars(); applyFavFilter(); }});
 initFmStars();
 applyFavFilter();
+// 列表头「＋关注」：一键收藏 / 取消收藏下方全部比赛（复用 matlas_star_v1）
+(function () {{
+  var btn = document.querySelector(".fm-list-follow");
+  if (!btn) return;
+  function rows() {{ return [].slice.call(document.querySelectorAll(".fm-list-body .fm-star")); }}
+  function ids() {{ return rows().map(function (b) {{ return b.getAttribute("data-star-mid") || ""; }}).filter(Boolean); }}
+  function sync() {{
+    var all = ids(), have = starGet().map(function (x) {{ return x.id; }});
+    var allOn = all.length > 0 && all.every(function (id) {{ return have.indexOf(id) >= 0; }});
+    btn.classList.toggle("on", allOn);
+    btn.textContent = allOn ? "✓" : "＋";
+    btn.title = allOn ? "取消关注当日全部赛事" : "关注当日全部赛事";
+  }}
+  btn.addEventListener("click", function (e) {{
+    e.preventDefault();
+    var all = ids(), have = starGet();
+    var on = all.length > 0 && all.every(function (id) {{ return have.some(function (x) {{ return x.id === id; }}); }});
+    if (on) {{
+      have = have.filter(function (x) {{ return all.indexOf(x.id) < 0; }});
+    }} else {{
+      rows().forEach(function (b) {{
+        var mid = b.getAttribute("data-star-mid") || "";
+        if (!mid || have.some(function (x) {{ return x.id === mid; }})) return;
+        have.push({{
+          id: mid,
+          home: b.getAttribute("data-home") || "", away: b.getAttribute("data-away") || "",
+          comp: b.getAttribute("data-comp") || "", code: b.getAttribute("data-code") || "",
+          time: b.getAttribute("data-time") || "", ts: Date.now()
+        }});
+      }});
+    }}
+    starSet(have);
+    window.dispatchEvent(new Event("matlas-star"));
+    sync();
+  }});
+  sync();
+  window.addEventListener("storage", sync);
+}})();
+// 积分榜轮播：左右箭头根据当前选中项动态指向上/下一张（首尾循环）
+(function () {{
+  [].slice.call(document.querySelectorAll(".fm-st-carousel")).forEach(function (box) {{
+    var radios = [].slice.call(box.querySelectorAll(".fm-st-radio"));
+    var prev = box.querySelector(".fm-st-prev");
+    var next = box.querySelector(".fm-st-next");
+    if (radios.length < 2 || !prev || !next) return;
+    function current() {{
+      for (var i = 0; i < radios.length; i++) if (radios[i].checked) return i;
+      return 0;
+    }}
+    function sync() {{
+      var i = current(), n = radios.length;
+      prev.setAttribute("for", radios[(i - 1 + n) % n].id);
+      next.setAttribute("for", radios[(i + 1) % n].id);
+    }}
+    radios.forEach(function (r) {{ r.addEventListener("change", sync); }});
+    sync();
+  }});
+}})();
 // 浏览历史：单场页自动记录（仅存本机）
 try {{
   if (location.pathname.indexOf("/matches/") >= 0) {{
