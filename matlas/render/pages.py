@@ -15,6 +15,14 @@ from . import components as C
 from . import layout as L
 
 
+# 联赛展示名：内部标识/文件名/数据源保持原名，仅显示层做同义改写。
+_LG_LABEL = {"国际赛": "世界杯"}
+
+
+def _lg_label(name: str) -> str:
+    return _LG_LABEL.get(name, name)
+
+
 # ---------------------------------------------------------------- 单场落地页
 
 
@@ -2735,9 +2743,11 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
                    "国际赛", "欧罗巴", "法甲", "荷甲", "欧协联"]
     for lg in top_leagues:
         crest = logos.league_crest_url(lg)
+        label = _lg_label(lg)
         ic = (f'<img src="{pre}{crest}" alt="" loading="lazy">') if crest else (
-            '<span class="fm-lg-ph">' + C.esc(lg[:1]) + '</span>')
-        nav += f'<a class="fm-nav-item" href="{pre}leagues/{C.esc(lg)}.html">{ic}{C.esc(lg)}</a>'
+            '<span class="fm-lg-ph">' + C.esc(label[:1]) + '</span>')
+        nav += (f'<a class="fm-nav-item" href="{pre}leagues/{C.esc(lg)}.html">'
+                f'{ic}{C.esc(label)}</a>')
     nav += '</div>'
 
     # All leagues：FotMob 原位展开——点按钮在本卡内展开筛选框 + 全部联赛列表，
@@ -2746,11 +2756,12 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
     entries = []
     for lg in all_lg:
         crest = logos.league_crest_url(lg)
+        label = _lg_label(lg)
         ic = (f'<img src="{pre}{crest}" alt="" loading="lazy">' if crest
-              else f'<span class="fm-lg-ph">{C.esc(lg[:1])}</span>')
+              else f'<span class="fm-lg-ph">{C.esc(label[:1])}</span>')
         entries.append(
             f'<a class="fm-all-lg-item" href="{pre}leagues/{C.esc(lg)}.html" '
-            f'data-lg-name="{C.esc(lg.lower())}">{ic}<span>{C.esc(lg)}</span></a>'
+            f'data-lg-name="{C.esc(label.lower())}">{ic}<span>{C.esc(label)}</span></a>'
         )
     nav += (
         '<div class="fm-nav-group fm-nav-all">'
@@ -5327,12 +5338,13 @@ def render_league(cfg: Config, league: str, matches: list[Match],
     hit, total = stats or (0, 0)
     acc = (hit / total * 100) if total else 0.0
     logo = logos.league_crest_url(league)
-    crest = (f'<img class="lg-hero-crest" src="../{C.esc(logo)}" alt="{C.esc(league)}徽标" loading="lazy">'
-             if logo else f'<div class="lg-hero-ph">{C.esc(league[:1])}</div>')
+    label = _lg_label(league)
+    crest = (f'<img class="lg-hero-crest" src="../{C.esc(logo)}" alt="{C.esc(label)}徽标" loading="lazy">'
+             if logo else f'<div class="lg-hero-ph">{C.esc(label[:1])}</div>')
     hero = (
         '<div class="lg-hero"><div class="lg-hero-top">'
         f"{crest}"
-        f'<div><div class="lg-hero-title">{C.esc(league)}</div>'
+        f'<div><div class="lg-hero-title">{C.esc(label)}</div>'
         f'<div class="lg-hero-sub">赛事专题 · 已收录 {len(matches)} 场'
         + (f" · 已结算 {total} 场" if total else "")
         + "</div></div>"
@@ -5408,7 +5420,7 @@ def render_league(cfg: Config, league: str, matches: list[Match],
         "</div></div>"
     )
     return L.page(
-        cfg, title=f"{league} 赛事专题", description=f"{league} 积分榜、赛程与方向命中率",
+        cfg, title=f"{label} 赛事专题", description=f"{label} 积分榜、赛程与方向命中率",
         body=body, canonical=f"{base}/leagues/{league}.html", depth=1,
     )
 
