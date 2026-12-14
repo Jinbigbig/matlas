@@ -6,12 +6,12 @@
 <title>大阪钢巴 vs 曼谷港务 赛后复盘 2026-11-25 - Matlas</title>
 <meta name="description" content="亚冠精英 大阪钢巴 vs 曼谷港务 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/review/2026-11-25-001.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797251152">
+<link rel="stylesheet" href="../assets/style.css?v=1797252789">
 <meta property="og:type" content="article">
 <meta property="og:title" content="大阪钢巴 vs 曼谷港务 赛后复盘 2026-11-25 - Matlas">
 <meta property="og:description" content="亚冠精英 大阪钢巴 vs 曼谷港务 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-11-25-001.html","url":"https://jinbigbig.github.io/matlas/review/2026-11-25-001.html","headline":"大阪钢巴 vs 曼谷港务 赛后复盘 2026-11-25","description":"亚冠精英 大阪钢巴 vs 曼谷港务 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-14T20:25:53","dateModified":"2026-12-14T20:25:53","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-11-25-001.html","url":"https://jinbigbig.github.io/matlas/review/2026-11-25-001.html","headline":"大阪钢巴 vs 曼谷港务 赛后复盘 2026-11-25","description":"亚冠精英 大阪钢巴 vs 曼谷港务 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-14T20:53:09","dateModified":"2026-12-14T20:53:09","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"大阪钢巴 vs 曼谷港务","startDate":"","location":{"@type":"Place","name":"—"},"competition":"亚冠精英","homeTeam":{"@type":"SportsTeam","name":"大阪钢巴"},"awayTeam":{"@type":"SportsTeam","name":"曼谷港务"}}</script>
 </head>
 <body>
@@ -750,30 +750,131 @@ window.LIVE_MODE = "remote";
   if (flt) {
     flt.addEventListener("input", function () {
       var q = (flt.value || "").trim().toLowerCase();
-      document.querySelectorAll(".fm-all-lg-item").forEach(function (a) {
-        var name = a.getAttribute("data-lg-name") || "";
-        a.style.display = (!q || name.indexOf(q) >= 0) ? "" : "none";
+      document.querySelectorAll(".fm-all-country").forEach(function (c) {
+        var country = c.getAttribute("data-country") || "";
+        var zh = c.getAttribute("data-zh") || "";
+        var countryHit = !q || country.indexOf(q) >= 0 || zh.indexOf(q) >= 0;
+        var anyLg = false;
+        c.querySelectorAll(".fm-all-lg-item").forEach(function (a) {
+          var name = a.getAttribute("data-lg-name") || "";
+          var hit = countryHit || (!q || name.indexOf(q) >= 0);
+          a.style.display = hit ? "" : "none";
+          if (hit) anyLg = true;
+        });
+        var empty = c.querySelector(".fm-all-empty");
+        if (empty) empty.style.display = (!q || countryHit) ? "" : "none";
+        c.style.display = (anyLg || (empty && (!q || countryHit))) ? "" : "none";
+        // 有筛选词且命中时自动展开该国家
+        if (q && anyLg) {
+          var t = c.querySelector(".fm-all-c-toggle");
+          if (t) t.checked = true;
+        }
       });
     });
   }
 
-  // 日期条：透明的 input[type=date] 覆盖层点文本区在 Chrome 不会自动弹日历，
-  // 这里显式调用 showPicker()（对齐 FotMob 点「今天」即弹日历面板）。
+  // 日期条：点任意处打开 FotMob 风格自定义日历（样式全可控，替代浏览器原生日历）。
+  // 透明 input[type=date] 仍保留作为数据载体与无障碍回退。
   document.querySelectorAll(".fm-day").forEach(function (bar) {
     var inp = bar.querySelector("input.date-cal");
     if (!inp) return;
     bar.addEventListener("click", function (e) {
-      // 透明 input 覆盖整条日期栏：点文字时 target 是 bar，点空白时 target 可能是 inp，
-      // 两种都要主动弹日历（Chrome 对 opacity:0 的 input 点文本区不会自动弹）。
-      if (typeof inp.showPicker === "function") {
-        try { inp.showPicker(); } catch (err) { /* 用户手势外调用可能被拒，忽略 */ }
-      } else {
-        inp.focus();
-        inp.click();
-      }
+      e.preventDefault();
+      fmcalOpen(inp);
     });
   });
+  // 其它页面的普通 .date-cal（赔率/bets 等）也统一用自定义日历。
+  document.addEventListener("click", function (e) {
+    var c = e.target.closest("input.date-cal");
+    if (!c || c.closest(".fm-day")) return;
+    e.preventDefault();
+    fmcalOpen(c);
+  });
 })();
+
+/* ---------- FotMob 风格自定义日历 ---------- */
+var _fmcalMask = null, _fmcalInput = null, _fmcalView = null, _fmcalDates = [];
+var FMCAL_MON = ["January","February","March","April","May","June",
+  "July","August","September","October","November","December"];
+var FMCAL_DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function fmcalEnsure() {
+  if (_fmcalMask) return _fmcalMask;
+  var mask = document.createElement("div");
+  mask.className = "fmcal-mask";
+  mask.innerHTML = '<div class="fmcal" role="dialog" aria-label="选择日期">'
+    + '<div class="fmcal-head">'
+      + '<button type="button" class="fmcal-nav" data-step="-1" aria-label="上个月">‹</button>'
+      + '<div class="fmcal-title"></div>'
+      + '<button type="button" class="fmcal-nav" data-step="1" aria-label="下个月">›</button>'
+    + '</div>'
+    + '<div class="fmcal-dow">' + FMCAL_DOW.map(function(d){return '<span>'+d+'</span>';}).join('') + '</div>'
+    + '<div class="fmcal-grid"></div>'
+    + '<div class="fmcal-foot"><button type="button" class="fmcal-today">今天</button></div>'
+  + '</div>';
+  document.body.appendChild(mask);
+  _fmcalMask = mask;
+  mask.addEventListener("click", function (e) {
+    if (e.target === mask) { mask.classList.remove("open"); return; }
+    var nav = e.target.closest(".fmcal-nav");
+    if (nav && !nav.disabled) {
+      _fmcalView.setMonth(_fmcalView.getMonth() + parseInt(nav.getAttribute("data-step"), 10));
+      fmcalPaint();
+      return;
+    }
+    if (e.target.closest(".fmcal-today")) {
+      var d = new Date();
+      var t = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+      fmcalPick(t);
+      return;
+    }
+    var cell = e.target.closest(".fmcal-cell");
+    if (cell && !cell.disabled && !cell.classList.contains("muted")) {
+      fmcalPick(cell.getAttribute("data-date"));
+    }
+  });
+  return mask;
+}
+function fmcalTodayStr() { var d=new Date(); return d.getFullYear()+-+String(d.getMonth()+1).padStart(2,0)+-+String(d.getDate()).padStart(2,0); }
+function fmcalOpen(inp) {
+  _fmcalInput = inp;
+  var dattr = inp.getAttribute("data-dates");
+  _fmcalDates = dattr ? JSON.parse(dattr) : [];
+  var v = inp.value || fmcalTodayStr();
+  var p = v.split("-");
+  _fmcalView = new Date(parseInt(p[0]), parseInt(p[1])-1, 1);
+  fmcalEnsure();
+  fmcalPaint();
+  _fmcalMask.classList.add("open");
+}
+function fmcalPick(dateStr) {
+  if (!_fmcalInput) return;
+  _fmcalInput.value = dateStr;
+  _fmcalInput.dispatchEvent(new Event("change", { bubbles: true }));
+  if (_fmcalMask) _fmcalMask.classList.remove("open");
+}
+function fmcalPaint() {
+  var y = _fmcalView.getFullYear(), m = _fmcalView.getMonth();
+  _fmcalMask.querySelector(".fmcal-title").textContent = FMCAL_MON[m] + " " + y;
+  var lo = _fmcalInput && _fmcalInput.min ? _fmcalInput.min : null;
+  var hi = _fmcalInput && _fmcalInput.max ? _fmcalInput.max : null;
+  var sel = _fmcalInput ? _fmcalInput.value : "";
+  var today = fmcalTodayStr();
+  var first = new Date(y, m, 1).getDay();
+  var days = new Date(y, m+1, 0).getDate();
+  var html = "";
+  for (var i = 0; i < first; i++) html += '<button type="button" class="fmcal-cell muted" disabled></button>';
+  for (var d = 1; d <= days; d++) {
+    var ds = y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    var disabled = (lo && ds < lo) || (hi && ds > hi);
+    var cls = "fmcal-cell";
+    if (ds === sel) cls += " sel";
+    else if (ds === today) cls += " today";
+    var dot = _fmcalDates.indexOf(ds) >= 0 ? '<span class="fmcal-dot"></span>' : "";
+    html += '<button type="button" class="'+cls+'" data-date="'+ds+'"'
+      + (disabled ? ' disabled' : '') + '>'+d+dot+'</button>';
+  }
+  _fmcalMask.querySelector(".fmcal-grid").innerHTML = html;
+}
 </script>
 </body>
 </html>
