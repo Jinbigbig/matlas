@@ -2495,16 +2495,18 @@ def _fm_news_col(ms: list[Match], pre: str = "") -> str:
 
 
 def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
-                  dates: list[str] | None = None, pre: str = "") -> str:
+                  dates: list[str] | None = None, pre: str = "",
+                  all_leagues: list[str] | None = None) -> str:
     """FotMob 三栏：顶级联赛导航 / 分组比赛行 / 新闻图文。
 
     pre 供 days/ 归档页复用（传 "../"），使链接深度与主页同构。
+    all_leagues 为全站联赛，供左栏「所有联赛」原位展开面板使用。
     """
     base = cfg.base_url.rstrip("/")
     leagues = sorted({m.competition for m in ms if m.competition})
 
     # 左：顶级联赛导航（取前 10 个联赛，配联赛徽标）——FotMob：Top leagues 卡
-    # 与 All leagues 按钮各自独立成卡。
+    # 与 All leagues（原位展开）各自独立成卡。
     nav = '<div class="fm-col fm-col-nav"><div class="fm-nav-group">'
     nav += '<div class="fm-sec-title">顶级联赛</div>'
     shown = 0
@@ -2517,8 +2519,30 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
         nav += f'<a class="fm-nav-item" href="{pre}leagues/{C.esc(lg)}.html">{ic}{C.esc(lg)}</a>'
         shown += 1
     nav += '</div>'
-    nav += (f'<div class="fm-nav-group fm-nav-all">'
-            f'<a class="fm-nav-more" href="{pre}leagues/">所有联赛 <span>▾</span></a></div>')
+
+    # All leagues：FotMob 原位展开——点按钮在本卡内展开筛选框 + 全部联赛列表，
+    # 再点具体联赛直接进联赛专题页（不跳转聚合页）。
+    all_lg = all_leagues or leagues
+    entries = []
+    for lg in all_lg:
+        crest = logos.league_crest_url(lg)
+        ic = (f'<img src="{pre}{crest}" alt="" loading="lazy">' if crest
+              else f'<span class="fm-lg-ph">{C.esc(lg[:1])}</span>')
+        entries.append(
+            f'<a class="fm-all-lg-item" href="{pre}leagues/{C.esc(lg)}.html" '
+            f'data-lg-name="{C.esc(lg.lower())}">{ic}<span>{C.esc(lg)}</span></a>'
+        )
+    nav += (
+        '<div class="fm-nav-group fm-nav-all">'
+        '<input type="checkbox" id="fm-all-toggle" class="fm-all-toggle">'
+        '<label class="fm-nav-more" for="fm-all-toggle">'
+        '所有联赛 <span class="fm-all-arrow">▾</span></label>'
+        '<div class="fm-all-panel">'
+        '<input type="text" class="fm-all-filter" id="fm-all-filter" '
+        'placeholder="筛选联赛" aria-label="筛选联赛" autocomplete="off">'
+        '<div class="fm-all-list" id="fm-all-list">' + "".join(entries) + "</div>"
+        "</div></div>"
+    )
     nav += '</div>'
 
     # 中：日期条 + 按联赛分组的比赛行
@@ -2572,7 +2596,8 @@ def render_day(cfg: Config, day: Day, *, is_today: bool = False, rel: str = "",
                ranking: list[tuple[str, int, int]] | None = None,
                team_ranking: list[tuple[str, int, int]] | None = None,
                dates: list[str] | None = None,
-               ai_digest: list[tuple] | None = None) -> str:
+               ai_digest: list[tuple] | None = None,
+               all_leagues: list[str] | None = None) -> str:
     base = cfg.base_url.rstrip("/")
     ms = sort_matches(day.matches)
     if is_today:
@@ -2683,14 +2708,14 @@ def render_day(cfg: Config, day: Day, *, is_today: bool = False, rel: str = "",
     if is_today:
         body = (
             f'<h1 class="sr-only">{C.esc(h1)}</h1>'
-            + _fm_home_body(cfg, day, ms, dates=dates)
+            + _fm_home_body(cfg, day, ms, dates=dates, all_leagues=all_leagues)
         )
     else:
         # 归档子页：与主页同构的 FotMob 三栏（紧凑比赛行 + 实时比分 + 新闻），
         # 顶部保留一条日期/筛选导航，点比赛行进详情看预测与实时数据。
         body = (
             f'<h1 class="sr-only">{C.esc(h1)}</h1>'
-            + _fm_home_body(cfg, day, ms, dates=dates, pre="../")
+            + _fm_home_body(cfg, day, ms, dates=dates, pre="../", all_leagues=all_leagues)
         )
     jsonld = [
         _graph(cfg, {

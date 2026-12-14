@@ -1522,11 +1522,30 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   font-size: 14px; font-weight: 400; color: #222; text-decoration: none; }
 .fm-nav-item:hover { background: #f5f5f5; text-decoration: none; }
 .fm-nav-item img { width: 20px; height: 20px; object-fit: contain; flex: none; border-radius: 50%; }
-.fm-nav-all { padding: 16px 20px; }
+.fm-nav-all { padding: 16px 20px; position: relative; }
+.fm-all-toggle { position: absolute; opacity: 0; width: 0; height: 0; }
 .fm-nav-more { font-size: 16px; font-weight: 500; color: #222; text-decoration: none;
-  display: flex; align-items: center; justify-content: space-between; }
-.fm-nav-more span { color: #9f9f9f; font-size: 14px; }
+  display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+.fm-all-arrow { color: #9f9f9f; font-size: 14px; transition: transform 0.15s; }
+.fm-all-toggle:checked ~ .fm-nav-more .fm-all-arrow { transform: rotate(180deg); }
 .fm-nav-more:hover { text-decoration: none; color: #00985f; }
+/* All leagues 原位展开面板 */
+.fm-all-panel { display: none; margin-top: 12px; }
+.fm-all-toggle:checked ~ .fm-all-panel { display: block; }
+.fm-all-filter { width: 100%; height: 36px; border: 0; border-radius: 18px;
+  background: #f0f0f0; padding: 0 14px; font-family: inherit; font-size: 13px;
+  color: #222; outline: none; margin-bottom: 8px; }
+.fm-all-filter:focus { background: #eaeaea; box-shadow: 0 0 0 2px #d8ebe1; }
+.fm-all-list { max-height: 320px; overflow-y: auto; }
+.fm-all-item, .fm-all-lg-item { display: flex; align-items: center; gap: 9px;
+  padding: 7px 8px; border-radius: 8px; text-decoration: none; color: #222;
+  font-size: 13px; }
+.fm-all-item:hover, .fm-all-lg-item:hover { background: #f5f5f5; text-decoration: none; }
+.fm-all-lg-item img { width: 16px; height: 16px; object-fit: contain; flex: none; }
+.fm-lg-ph { width: 16px; height: 16px; border-radius: 50%; background: #f0f0f0; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10px; color: #9f9f9f; }
+.fm-all-lg-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* 中间：日期/筛选条 + 按联赛分组 */
 .fm-toolbar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; }
@@ -2949,6 +2968,18 @@ _SEARCH_JS = """
       e.preventDefault(); inp.focus(); inp.select(); open();
     }
   });
+
+  // All leagues 原位展开面板：输入筛选联赛
+  var flt = document.getElementById("fm-all-filter");
+  if (flt) {
+    flt.addEventListener("input", function () {
+      var q = (flt.value || "").trim().toLowerCase();
+      document.querySelectorAll(".fm-all-lg-item").forEach(function (a) {
+        var name = a.getAttribute("data-lg-name") || "";
+        a.style.display = (!q || name.indexOf(q) >= 0) ? "" : "none";
+      });
+    });
+  }
 })();
 """
 

@@ -91,6 +91,8 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     # 竞彩联赛名 → 积分榜页名（同源不同叫法），单场页跳转与联赛专题页积分榜共用
     _standings_alias = {"日职联": "日职", "美职联": "美职", "韩K联": "韩职",
                         "日职乙": "日乙", "日联赛杯": "日职", "沙特联": "沙职"}
+    # 首页左栏「所有联赛」展开面板用的全量联赛（竞彩赛事名，去重排序）
+    _all_leagues = sorted({m.competition for d in ordered for m in d.matches if m.competition})
     # 右栏「AI 预测」卡：最近 6 个交易日的报告预测首选（最新在前）
     ai_digest = P.build_ai_digest(ordered)
     # 未来赛程（今天+明天，竞彩在售期次）：比赛列表页里没有预测的场次靠它补全
@@ -108,7 +110,8 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     if latest:
         L.write(cfg, "index.html", P.render_day(cfg, latest, is_today=True,
                                                 ranking=ranking, team_ranking=team_ranking,
-                                                dates=dates_desc, ai_digest=ai_digest))
+                                                dates=dates_desc, ai_digest=ai_digest,
+                                                all_leagues=_all_leagues))
         stats["files"] += 1
 
     # 2. 按日归档 + 单场落地页。
@@ -162,7 +165,8 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
         rel = f"days/{d.date}.html"
         L.write(cfg, rel, P.render_day(cfg, d, is_today=False, rel=rel,
                                        ranking=ranking, team_ranking=team_ranking,
-                                       dates=dates_desc, ai_digest=ai_digest))
+                                       dates=dates_desc, ai_digest=ai_digest,
+                                       all_leagues=_all_leagues))
         stats["files"] += 1
         for m in d.matches:
             L.write(cfg, f"matches/{m.match_id}.html",
