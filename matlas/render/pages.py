@@ -23,6 +23,55 @@ def _lg_label(name: str) -> str:
     return _LG_LABEL.get(name, name)
 
 
+# 本站联赛（中文标识）→ 国家/地区（FotMob 风格英文名）。用于「所有联赛」按国家分组。
+_LEAGUE_COUNTRY = {
+    "英超": "England", "英冠": "England", "英联杯": "England", "英锦标赛": "England",
+    "西甲": "Spain", "西乙": "Spain", "德甲": "Germany", "德乙": "Germany",
+    "德国杯": "Germany", "意甲": "Italy", "意乙": "Italy", "意大利杯": "Italy",
+    "法甲": "France", "法乙": "France", "荷兰杯": "Netherlands", "荷甲": "Netherlands",
+    "荷乙": "Netherlands", "葡超": "Portugal", "挪超": "Norway", "瑞超": "Sweden",
+    "芬超": "Finland", "美职联": "United States", "巴甲": "Brazil", "巴西杯": "Brazil",
+    "沙特联": "Saudi Arabia", "澳超": "Australia", "韩K联": "South Korea",
+    "日职联": "Japan", "日职乙": "Japan", "日联赛杯": "Japan",
+    "亚冠乙": "International", "亚冠精英": "International", "亚运男足": "International",
+    "亚运女足": "International", "世界杯": "International", "国际赛": "International",
+    "欧冠": "International", "欧罗巴": "International", "欧协联": "International",
+    "欧国联": "International", "解放者杯": "International", "杯赛": "International",
+}
+
+# 国家清单：英文名 + 国旗 emoji + 中文名，按英文名排序（对齐 FotMob All leagues）。
+# 有本站数据的国家排前（带真实联赛），其余国家只展示（展开显示「暂无收录赛事」）。
+_COUNTRIES = [
+    ("International", "🌐", "国际"), ("Argentina", "🇦🇷", "阿根廷"),
+    ("Australia", "🇦🇺", "澳大利亚"), ("Austria", "🇦🇹", "奥地利"),
+    ("Belgium", "🇧🇪", "比利时"), ("Brazil", "🇧🇷", "巴西"),
+    ("Bulgaria", "🇧🇬", "保加利亚"), ("Canada", "🇨🇦", "加拿大"),
+    ("Chile", "🇨🇱", "智利"), ("China", "🇨🇳", "中国"),
+    ("Colombia", "🇨🇴", "哥伦比亚"), ("Croatia", "🇭🇷", "克罗地亚"),
+    ("Czech Republic", "🇨🇿", "捷克"), ("Denmark", "🇩🇰", "丹麦"),
+    ("England", "🏴", "英格兰"), ("Finland", "🇫🇮", "芬兰"),
+    ("France", "🇫🇷", "法国"), ("Germany", "🇩🇪", "德国"),
+    ("Greece", "🇬🇷", "希腊"), ("Hungary", "🇭🇺", "匈牙利"),
+    ("Iceland", "🇮🇸", "冰岛"), ("India", "🇮🇳", "印度"),
+    ("Indonesia", "🇮🇩", "印尼"), ("Ireland", "🇮🇪", "爱尔兰"),
+    ("Israel", "🇮🇱", "以色列"), ("Italy", "🇮🇹", "意大利"),
+    ("Japan", "🇯🇵", "日本"), ("Mexico", "🇲🇽", "墨西哥"),
+    ("Netherlands", "🇳🇱", "荷兰"), ("New Zealand", "🇳🇿", "新西兰"),
+    ("Nigeria", "🇳🇬", "尼日利亚"), ("Norway", "🇳🇴", "挪威"),
+    ("Peru", "🇵🇪", "秘鲁"), ("Poland", "🇵🇱", "波兰"),
+    ("Portugal", "🇵🇹", "葡萄牙"), ("Romania", "🇷🇴", "罗马尼亚"),
+    ("Saudi Arabia", "🇸🇦", "沙特"), ("Scotland", "🏴", "苏格兰"),
+    ("Serbia", "🇷🇸", "塞尔维亚"), ("Singapore", "🇸🇬", "新加坡"),
+    ("Slovakia", "🇸🇰", "斯洛伐克"), ("Slovenia", "🇸🇮", "斯洛文尼亚"),
+    ("South Africa", "🇿🇦", "南非"), ("South Korea", "🇰🇷", "韩国"),
+    ("Spain", "🇪🇸", "西班牙"), ("Sweden", "🇸🇪", "瑞典"),
+    ("Switzerland", "🇨🇭", "瑞士"), ("Thailand", "🇹🇭", "泰国"),
+    ("Turkey", "🇹🇷", "土耳其"), ("Ukraine", "🇺🇦", "乌克兰"),
+    ("United States", "🇺🇸", "美国"), ("Uruguay", "🇺🇾", "乌拉圭"),
+    ("Vietnam", "🇻🇳", "越南"),
+]
+
+
 # ---------------------------------------------------------------- 单场落地页
 
 
@@ -2591,7 +2640,7 @@ def _fm_fixture_row(r: dict, pre: str = "") -> str:
     return (
         '<a class="fm-row fm-pending" href="' + pre + 'matches.html">'
         f'{code_html}'
-        f'<span class="fm-state" data-fm-state>{C.esc(time_txt)}</span>'
+        f'<span class="fm-state live" data-fm-state>{C.esc(time_txt)}</span>'
         '<span class="mc-live" data-live="status" hidden></span>'
         f'<span class="fm-side" data-goto="{pre}matches.html"><span>{C.esc(home)}</span>'
         f'{crest(home)}</span>'
@@ -2651,18 +2700,36 @@ def _fm_standings_carousel(boards: dict[str, dict[str, list[dict]]],
     idx = 0
     for lg, country in featured:
         groups = boards.get(lg) or {}
-        # 多源按队名合并补字段（qq 榜无进失球，fox/uefa 有），按名次排序
-        merged: dict[str, dict] = {}
+        # 只取单一最优源：优先场次最多且带进失球的组（如 sporttery「Regular Season」）。
+        # 不同源的队名不一致（布莱顿/布赖顿）且轮次不同（10场/15场），混用会导致
+        # 同一名次出现两次、球队重复。取最新最全的一组，保证名次唯一、数据自洽。
+        best: list[dict] = []
+        best_score = None
         for rs in groups.values():
-            for r in rs:
-                name = str(r.get("name") or "").strip()
-                if not name:
-                    continue
-                cur = merged.setdefault(name, {})
-                for k in ("rank", "p", "w", "d", "l", "gf", "ga", "gd", "pts"):
-                    if r.get(k) is not None and cur.get(k) is None:
-                        cur[k] = r[k]
-                cur["name"] = name
+            if not rs:
+                continue
+            has_ga = any(r.get("ga") is not None for r in rs)
+            max_p = max((int(r.get("p") or 0) for r in rs), default=0)
+            score = (1 if has_ga else 0, max_p, len(rs))
+            if best_score is None or score > best_score:
+                best_score, best = score, rs
+        merged: dict[str, dict] = {}
+        for r in best:
+            name = str(r.get("name") or "").strip()
+            if not name:
+                continue
+            cur = merged.setdefault(name, {})
+            for k in ("rank", "p", "w", "d", "l", "gf", "ga", "gd", "pts"):
+                if r.get(k) is not None and cur.get(k) is None:
+                    cur[k] = r[k]
+            cur["name"] = name
+        # 净胜球：数据源多无 gd 字段，从 gf-ga 现算（与联赛专题页同口径）
+        for r in merged.values():
+            if r.get("gd") is None and r.get("gf") is not None and r.get("ga") is not None:
+                try:
+                    r["gd"] = int(float(r["gf"]) - float(r["ga"]))
+                except (ValueError, TypeError):
+                    pass
         rows = sorted(merged.values(),
                       key=lambda r: (r.get("rank") is None, r.get("rank") or 999))
         if not rows:
@@ -2678,13 +2745,13 @@ def _fm_standings_carousel(boards: dict[str, dict[str, list[dict]]],
             name = str(r.get("name") or r.get("zh") or "")
             team_crest = logos.crest_url(name)
             tc = (f'<img src="{pre}{team_crest}" alt="" loading="lazy">'
-                  if team_crest else f'<span class="fm-st-ph">{C.esc(name[:1])}</span>')
+                  if team_crest else '<span class="fm-st-ph"></span>')
             gd = r.get("gd")
             gd_txt = f"{gd:+d}" if isinstance(gd, (int, float)) else "—"
             trs += (
                 '<tr>'
                 f'<td class="fm-st-rk">{C.esc(str(r.get("rank") or ""))}</td>'
-                f'<td class="fm-st-tm">{tc}<span>{C.esc(name)}</span></td>'
+                f'<td class="fm-st-tm"><span class="fm-st-wrap">{tc}<span>{C.esc(name)}</span></span></td>'
                 f'<td class="fm-st-p">{C.esc(str(r.get("p") or "—"))}</td>'
                 f'<td class="fm-st-gd">{C.esc(gd_txt)}</td>'
                 f'<td class="fm-st-pts">{C.esc(str(r.get("pts") or "—"))}</td>'
@@ -2750,18 +2817,58 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
                 f'{ic}{C.esc(label)}</a>')
     nav += '</div>'
 
-    # All leagues：FotMob 原位展开——点按钮在本卡内展开筛选框 + 全部联赛列表，
-    # 再点具体联赛直接进联赛专题页（不跳转聚合页）。
+    # All leagues：FotMob 原位展开——按国家/地区分组（国旗 + 英文名），点国家展开
+    # 其下联赛；有本站数据的联赛可点进专题页，其余灰显「暂无收录」。
     all_lg = all_leagues or leagues
-    entries = []
+    by_country: dict[str, list[str]] = {}
     for lg in all_lg:
+        country = _LEAGUE_COUNTRY.get(_lg_label(lg), _LEAGUE_COUNTRY.get(lg, "International"))
+        by_country.setdefault(country, []).append(lg)
+
+    def lg_item(lg: str) -> str:
         crest = logos.league_crest_url(lg)
         label = _lg_label(lg)
         ic = (f'<img src="{pre}{crest}" alt="" loading="lazy">' if crest
-              else f'<span class="fm-lg-ph">{C.esc(label[:1])}</span>')
-        entries.append(
+              else '<span class="fm-lg-ph"></span>')
+        return (
             f'<a class="fm-all-lg-item" href="{pre}leagues/{C.esc(lg)}.html" '
             f'data-lg-name="{C.esc(label.lower())}">{ic}<span>{C.esc(label)}</span></a>'
+        )
+
+    groups_html = []
+    for ci, (country, flag, zh) in enumerate(_COUNTRIES):
+        subs = by_country.get(country, [])
+        rows = "".join(lg_item(lg) for lg in sorted(subs, key=lambda x: _lg_label(x)))
+        if not rows:
+            rows = '<div class="fm-all-empty">暂无收录赛事</div>'
+        groups_html.append(
+            '<div class="fm-all-country" data-country="' + C.esc(country.lower()) + '" '
+            f'data-zh="{C.esc(zh)}">'
+            f'<input type="checkbox" id="fm-lg-c{ci}" class="fm-all-c-toggle fm-focus">'
+            f'<label for="fm-lg-c{ci}" class="fm-all-c-head">'
+            f'<span class="fm-all-c-flag">{flag}</span>'
+            f'<span class="fm-all-c-name">{C.esc(country)}</span>'
+            f'<span class="fm-all-c-n">{len(subs) if subs else ""}</span>'
+            f'<span class="fm-all-c-arrow">›</span></label>'
+            f'<div class="fm-all-c-body">{rows}</div>'
+            "</div>"
+        )
+    # 兜底：本站有数据但不在 _COUNTRIES 里的国家
+    known = {c for c, _, _ in _COUNTRIES}
+    for country in sorted(by_country):
+        if country in known:
+            continue
+        rows = "".join(lg_item(lg) for lg in sorted(by_country[country]))
+        groups_html.append(
+            '<div class="fm-all-country" data-country="' + C.esc(country.lower()) + '" data-zh="">'
+            f'<input type="checkbox" id="fm-lg-x{abs(hash(country)) % 100000}" class="fm-all-c-toggle fm-focus">'
+            f'<label for="fm-lg-x{abs(hash(country)) % 100000}" class="fm-all-c-head">'
+            f'<span class="fm-all-c-flag">⚽</span>'
+            f'<span class="fm-all-c-name">{C.esc(country)}</span>'
+            f'<span class="fm-all-c-n">{len(by_country[country])}</span>'
+            f'<span class="fm-all-c-arrow">›</span></label>'
+            f'<div class="fm-all-c-body">{rows}</div>'
+            "</div>"
         )
     nav += (
         '<div class="fm-nav-group fm-nav-all">'
@@ -2770,8 +2877,8 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
         '所有联赛 <span class="fm-all-arrow">▾</span></label>'
         '<div class="fm-all-panel">'
         '<input type="text" class="fm-all-filter" id="fm-all-filter" '
-        'placeholder="筛选联赛" aria-label="筛选联赛" autocomplete="off">'
-        '<div class="fm-all-list" id="fm-all-list">' + "".join(entries) + "</div>"
+        'placeholder="筛选国家 / 联赛" aria-label="筛选联赛" autocomplete="off">'
+        '<div class="fm-all-list" id="fm-all-list">' + "".join(groups_html) + "</div>"
         "</div></div>"
     )
     nav += '</div>'

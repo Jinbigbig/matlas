@@ -839,6 +839,7 @@ LEAGUE_CREST: dict[str, str] = {
     "欧协联": "leagues/10216", "意大利杯": "leagues/141",
     "日联赛杯": "leagues/224", "解放者杯": "leagues/45",
     "亚运男足": "leagues/9833", "亚运女足": "leagues/9833",
+    "国际赛": "leagues/1",  # 世界杯（国家队赛事）
 }
 
 _LEAGUE_ALIAS = {

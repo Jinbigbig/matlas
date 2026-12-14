@@ -1586,6 +1586,22 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 10px; color: #9f9f9f; }
 .fm-all-lg-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 所有联赛：按国家分组（国旗 + 英文名 + 可展开子联赛） */
+.fm-all-country { border-bottom: 1px solid #f5f5f5; }
+.fm-all-c-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.fm-all-c-head { display: flex; align-items: center; gap: 9px; padding: 8px 8px;
+  cursor: pointer; border-radius: 8px; font-size: 13px; color: #222; }
+.fm-all-c-head:hover { background: #f5f5f5; }
+.fm-all-c-flag { width: 20px; height: 20px; display: inline-flex; align-items: center;
+  justify-content: center; font-size: 15px; flex: none; }
+.fm-all-c-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fm-all-c-n { color: #9f9f9f; font-size: 11px; }
+.fm-all-c-arrow { color: #b0b0b0; font-size: 14px; transition: transform .15s; flex: none; }
+.fm-all-c-toggle:checked ~ .fm-all-c-head .fm-all-c-arrow { transform: rotate(90deg); }
+.fm-all-c-body { display: none; padding: 2px 0 6px 20px; }
+.fm-all-c-toggle:checked ~ .fm-all-c-body { display: block; }
+.fm-all-c-body .fm-all-lg-item { padding: 6px 8px; font-size: 12px; }
+.fm-all-empty { padding: 6px 8px; font-size: 12px; color: #b0b0b0; }
 
 /* 中间：日期/筛选条 + 按联赛分组 */
 .fm-toolbar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; }
@@ -1596,6 +1612,36 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 /* 透明日历控件覆盖整个日期条：点日期任意处唤出原生日历，选完吸附跳转 */
 .fm-day .date-cal { position: absolute; inset: 0; width: 100%; height: 100%;
   opacity: 0; cursor: pointer; max-width: none; border: 0; padding: 0; }
+/* FotMob 风格自定义日历弹窗（替代浏览器原生日历，样式可控） */
+.fmcal-mask { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.42);
+  display: none; align-items: flex-start; justify-content: center; padding-top: 9vh; }
+.fmcal-mask.open { display: flex; }
+.fmcal { width: 320px; max-width: calc(100vw - 32px); background: #fff; border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.22); padding: 16px 18px 18px; font-family: 'walsheim', sans-serif; }
+.fmcal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.fmcal-title { font-size: 16px; font-weight: 700; color: #222; }
+.fmcal-nav { width: 30px; height: 30px; border: 0; border-radius: 50%; background: #f2f2f2;
+  color: #383838; cursor: pointer; font-size: 16px; line-height: 1; display: inline-flex;
+  align-items: center; justify-content: center; }
+.fmcal-nav:hover { background: #e8e8e8; }
+.fmcal-nav:disabled { opacity: .35; cursor: default; }
+.fmcal-dow, .fmcal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.fmcal-dow { margin-bottom: 4px; }
+.fmcal-dow span { text-align: center; font-size: 11px; font-weight: 600; color: #9f9f9f; padding: 6px 0; }
+.fmcal-cell { position: relative; height: 38px; border: 0; background: transparent; cursor: pointer;
+  font-size: 14px; color: #222; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-family: inherit; }
+.fmcal-cell:hover:not(:disabled) { background: #f2f2f2; }
+.fmcal-cell.muted { color: #c4c4c4; cursor: default; }
+.fmcal-cell.today:not(.sel) { background: #f2f2f2; }
+.fmcal-cell.sel { background: #e4e4e4; font-weight: 700; }
+.fmcal-cell:disabled { cursor: default; color: #c4c4c4; }
+.fmcal-cell .fmcal-dot { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 4px; border-radius: 50%; background: #00985f; }
+.fmcal-foot { display: flex; justify-content: center; margin-top: 10px; }
+.fmcal-today { border: 0; background: transparent; color: #00985f; font-size: 13px;
+  font-weight: 600; cursor: pointer; padding: 6px 12px; border-radius: 8px; font-family: inherit; }
+.fmcal-today:hover { background: #eef8f2; }
 .fm-day a { color: #9f9f9f; font-size: 15px; text-decoration: none; padding: 4px 8px; }
 .fm-day a:hover { color: #222; }
 .fm-arrow { width: 30px; height: 30px; border-radius: 50%; background: #f5f5f5;
@@ -1680,12 +1726,13 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   left: -6px; top: 5px; bottom: 5px; width: 2px; border-radius: 2px; background: #00985f; }
 .fm-st-tbl tr:nth-child(5) td.fm-st-rk::before { content: ''; position: absolute;
   left: -6px; top: 5px; bottom: 5px; width: 2px; border-radius: 2px; background: #4a90d9; }
-.fm-st-tbl td.fm-st-tm { text-align: left; display: flex; align-items: center; gap: 6px;
-  min-width: 0; }
+.fm-st-tbl td.fm-st-tm { text-align: left; white-space: nowrap; }
+.fm-st-tbl td.fm-st-tm .fm-st-wrap { display: inline-flex; align-items: center; gap: 6px;
+  max-width: 100%; }
 .fm-st-tbl td.fm-st-tm img, .fm-st-ph { width: 18px; height: 18px; object-fit: contain; flex: none; }
 .fm-st-ph { display: inline-flex; align-items: center; justify-content: center;
   background: #f0f0f0; border-radius: 50%; font-size: 10px; color: #717171; }
-.fm-st-tbl td.fm-st-tm span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fm-st-tbl td.fm-st-tm span { white-space: nowrap; font-size: 11px; }
 .fm-st-tbl td.fm-st-pts { font-weight: 700; color: #222; }
 .fm-st-more { display: inline-block; margin-top: 10px; font-size: 12px; color: #00985f;
   text-decoration: none; }
@@ -3069,30 +3116,131 @@ _SEARCH_JS = """
   if (flt) {
     flt.addEventListener("input", function () {
       var q = (flt.value || "").trim().toLowerCase();
-      document.querySelectorAll(".fm-all-lg-item").forEach(function (a) {
-        var name = a.getAttribute("data-lg-name") || "";
-        a.style.display = (!q || name.indexOf(q) >= 0) ? "" : "none";
+      document.querySelectorAll(".fm-all-country").forEach(function (c) {
+        var country = c.getAttribute("data-country") || "";
+        var zh = c.getAttribute("data-zh") || "";
+        var countryHit = !q || country.indexOf(q) >= 0 || zh.indexOf(q) >= 0;
+        var anyLg = false;
+        c.querySelectorAll(".fm-all-lg-item").forEach(function (a) {
+          var name = a.getAttribute("data-lg-name") || "";
+          var hit = countryHit || (!q || name.indexOf(q) >= 0);
+          a.style.display = hit ? "" : "none";
+          if (hit) anyLg = true;
+        });
+        var empty = c.querySelector(".fm-all-empty");
+        if (empty) empty.style.display = (!q || countryHit) ? "" : "none";
+        c.style.display = (anyLg || (empty && (!q || countryHit))) ? "" : "none";
+        // 有筛选词且命中时自动展开该国家
+        if (q && anyLg) {
+          var t = c.querySelector(".fm-all-c-toggle");
+          if (t) t.checked = true;
+        }
       });
     });
   }
 
-  // 日期条：透明的 input[type=date] 覆盖层点文本区在 Chrome 不会自动弹日历，
-  // 这里显式调用 showPicker()（对齐 FotMob 点「今天」即弹日历面板）。
+  // 日期条：点任意处打开 FotMob 风格自定义日历（样式全可控，替代浏览器原生日历）。
+  // 透明 input[type=date] 仍保留作为数据载体与无障碍回退。
   document.querySelectorAll(".fm-day").forEach(function (bar) {
     var inp = bar.querySelector("input.date-cal");
     if (!inp) return;
     bar.addEventListener("click", function (e) {
-      // 透明 input 覆盖整条日期栏：点文字时 target 是 bar，点空白时 target 可能是 inp，
-      // 两种都要主动弹日历（Chrome 对 opacity:0 的 input 点文本区不会自动弹）。
-      if (typeof inp.showPicker === "function") {
-        try { inp.showPicker(); } catch (err) { /* 用户手势外调用可能被拒，忽略 */ }
-      } else {
-        inp.focus();
-        inp.click();
-      }
+      e.preventDefault();
+      fmcalOpen(inp);
     });
   });
+  // 其它页面的普通 .date-cal（赔率/bets 等）也统一用自定义日历。
+  document.addEventListener("click", function (e) {
+    var c = e.target.closest("input.date-cal");
+    if (!c || c.closest(".fm-day")) return;
+    e.preventDefault();
+    fmcalOpen(c);
+  });
 })();
+
+/* ---------- FotMob 风格自定义日历 ---------- */
+var _fmcalMask = null, _fmcalInput = null, _fmcalView = null, _fmcalDates = [];
+var FMCAL_MON = ["January","February","March","April","May","June",
+  "July","August","September","October","November","December"];
+var FMCAL_DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function fmcalEnsure() {
+  if (_fmcalMask) return _fmcalMask;
+  var mask = document.createElement("div");
+  mask.className = "fmcal-mask";
+  mask.innerHTML = '<div class="fmcal" role="dialog" aria-label="选择日期">'
+    + '<div class="fmcal-head">'
+      + '<button type="button" class="fmcal-nav" data-step="-1" aria-label="上个月">‹</button>'
+      + '<div class="fmcal-title"></div>'
+      + '<button type="button" class="fmcal-nav" data-step="1" aria-label="下个月">›</button>'
+    + '</div>'
+    + '<div class="fmcal-dow">' + FMCAL_DOW.map(function(d){return '<span>'+d+'</span>';}).join('') + '</div>'
+    + '<div class="fmcal-grid"></div>'
+    + '<div class="fmcal-foot"><button type="button" class="fmcal-today">今天</button></div>'
+  + '</div>';
+  document.body.appendChild(mask);
+  _fmcalMask = mask;
+  mask.addEventListener("click", function (e) {
+    if (e.target === mask) { mask.classList.remove("open"); return; }
+    var nav = e.target.closest(".fmcal-nav");
+    if (nav && !nav.disabled) {
+      _fmcalView.setMonth(_fmcalView.getMonth() + parseInt(nav.getAttribute("data-step"), 10));
+      fmcalPaint();
+      return;
+    }
+    if (e.target.closest(".fmcal-today")) {
+      var d = new Date();
+      var t = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+      fmcalPick(t);
+      return;
+    }
+    var cell = e.target.closest(".fmcal-cell");
+    if (cell && !cell.disabled && !cell.classList.contains("muted")) {
+      fmcalPick(cell.getAttribute("data-date"));
+    }
+  });
+  return mask;
+}
+function fmcalTodayStr() { var d=new Date(); return d.getFullYear()+-+String(d.getMonth()+1).padStart(2,0)+-+String(d.getDate()).padStart(2,0); }
+function fmcalOpen(inp) {
+  _fmcalInput = inp;
+  var dattr = inp.getAttribute("data-dates");
+  _fmcalDates = dattr ? JSON.parse(dattr) : [];
+  var v = inp.value || fmcalTodayStr();
+  var p = v.split("-");
+  _fmcalView = new Date(parseInt(p[0]), parseInt(p[1])-1, 1);
+  fmcalEnsure();
+  fmcalPaint();
+  _fmcalMask.classList.add("open");
+}
+function fmcalPick(dateStr) {
+  if (!_fmcalInput) return;
+  _fmcalInput.value = dateStr;
+  _fmcalInput.dispatchEvent(new Event("change", { bubbles: true }));
+  if (_fmcalMask) _fmcalMask.classList.remove("open");
+}
+function fmcalPaint() {
+  var y = _fmcalView.getFullYear(), m = _fmcalView.getMonth();
+  _fmcalMask.querySelector(".fmcal-title").textContent = FMCAL_MON[m] + " " + y;
+  var lo = _fmcalInput && _fmcalInput.min ? _fmcalInput.min : null;
+  var hi = _fmcalInput && _fmcalInput.max ? _fmcalInput.max : null;
+  var sel = _fmcalInput ? _fmcalInput.value : "";
+  var today = fmcalTodayStr();
+  var first = new Date(y, m, 1).getDay();
+  var days = new Date(y, m+1, 0).getDate();
+  var html = "";
+  for (var i = 0; i < first; i++) html += '<button type="button" class="fmcal-cell muted" disabled></button>';
+  for (var d = 1; d <= days; d++) {
+    var ds = y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    var disabled = (lo && ds < lo) || (hi && ds > hi);
+    var cls = "fmcal-cell";
+    if (ds === sel) cls += " sel";
+    else if (ds === today) cls += " today";
+    var dot = _fmcalDates.indexOf(ds) >= 0 ? '<span class="fmcal-dot"></span>' : "";
+    html += '<button type="button" class="'+cls+'" data-date="'+ds+'"'
+      + (disabled ? ' disabled' : '') + '>'+d+dot+'</button>';
+  }
+  _fmcalMask.querySelector(".fmcal-grid").innerHTML = html;
+}
 """
 
 
