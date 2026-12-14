@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>马拉加 vs 莱万特 赛后复盘 2026-09-06 - Matlas</title>
 <meta name="description" content="西甲 马拉加 vs 莱万特 赛后复盘：略看好客胜，把握不大。方向概率、比分概率、赔率与赛果">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/review/2026-09-06-020.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797252789">
+<link rel="stylesheet" href="../assets/style.css?v=1797254310">
 <meta property="og:type" content="article">
 <meta property="og:title" content="马拉加 vs 莱万特 赛后复盘 2026-09-06 - Matlas">
 <meta property="og:description" content="西甲 马拉加 vs 莱万特 赛后复盘：略看好客胜，把握不大。方向概率、比分概率、赔率与赛果">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-09-06-020.html","url":"https://jinbigbig.github.io/matlas/review/2026-09-06-020.html","headline":"马拉加 vs 莱万特 赛后复盘 2026-09-06","description":"西甲 马拉加 vs 莱万特 赛后复盘：略看好客胜，把握不大。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-14T20:53:09","dateModified":"2026-12-14T20:53:09","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-09-06-020.html","url":"https://jinbigbig.github.io/matlas/review/2026-09-06-020.html","headline":"马拉加 vs 莱万特 赛后复盘 2026-09-06","description":"西甲 马拉加 vs 莱万特 赛后复盘：略看好客胜，把握不大。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-14T21:18:31","dateModified":"2026-12-14T21:18:31","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"马拉加 vs 莱万特","startDate":"","location":{"@type":"Place","name":"—"},"competition":"西甲","homeTeam":{"@type":"SportsTeam","name":"马拉加"},"awayTeam":{"@type":"SportsTeam","name":"莱万特"}}</script>
 </head>
 <body>
@@ -296,6 +298,88 @@ function markFollow() {
 window.markFollow = markFollow;
 injectStars();
 window.addEventListener("storage", injectStars);
+// ===== FotMob 比赛行：星标改为真实收藏 + 顶部「只看关注」筛选 =====
+function initFmStars() {
+  var stars = [].slice.call(document.querySelectorAll(".fm-match .fm-star"));
+  function syncOne(btn) {
+    var mid = btn.getAttribute("data-star-mid") || "";
+    var on = starGet().some(function (x) { return x.id === mid; });
+    btn.classList.toggle("on", on);
+    btn.textContent = on ? "★" : "☆";
+  }
+  stars.forEach(function (btn) {
+    if (btn._fmStarInit) { syncOne(btn); return; }
+    btn._fmStarInit = true;
+    syncOne(btn);
+    function act(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var mid = btn.getAttribute("data-star-mid") || "";
+      var list = starGet();
+      if (list.some(function (x) { return x.id === mid; })) {
+        list = list.filter(function (x) { return x.id !== mid; });
+      } else {
+        list.push({
+          id: mid,
+          home: btn.getAttribute("data-home") || "",
+          away: btn.getAttribute("data-away") || "",
+          comp: btn.getAttribute("data-comp") || "",
+          code: btn.getAttribute("data-code") || "",
+          time: btn.getAttribute("data-time") || "",
+          ts: Date.now()
+        });
+      }
+      starSet(list);
+      stars.forEach(syncOne);
+      window.dispatchEvent(new Event("matlas-star"));
+      applyFavFilter();
+    }
+    btn.addEventListener("click", act);
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") act(e);
+    });
+  });
+}
+function applyFavFilter() {
+  var btn = document.getElementById("fm-fav-filter");
+  if (!btn) return;
+  var on = btn.getAttribute("aria-pressed") === "true";
+  if (!on) {
+    [].slice.call(document.querySelectorAll(".fm-match, .fm-row.fm-pending"))
+      .forEach(function (el) { el.style.display = ""; });
+    return;
+  }
+  var starred = {}, teams = [], leagues = [];
+  starGet().forEach(function (x) { starred[x.id] = 1; });
+  try {
+    var f = JSON.parse(localStorage.getItem("matlas_follow_v1") || "{}") || {};
+    teams = f.teams || [];
+    leagues = f.leagues || [];
+  } catch (e) {}
+  [].slice.call(document.querySelectorAll(".fm-match")).forEach(function (el) {
+    var mid = el.getAttribute("data-live-card") || "";
+    var h = el.getAttribute("data-home") || "", a = el.getAttribute("data-away") || "";
+    var lg = el.getAttribute("data-comp") || "";
+    var hit = !!starred[mid] || teams.indexOf(h) >= 0 || teams.indexOf(a) >= 0 ||
+              leagues.indexOf(lg) >= 0;
+    el.style.display = hit ? "" : "none";
+  });
+  // 无单场页的赛程行（如周一001）无法收藏，筛选态下隐藏
+  [].slice.call(document.querySelectorAll(".fm-row.fm-pending"))
+    .forEach(function (el) { el.style.display = "none"; });
+}
+var fmFavBtn = document.getElementById("fm-fav-filter");
+if (fmFavBtn) {
+  fmFavBtn.addEventListener("click", function () {
+    var on = fmFavBtn.getAttribute("aria-pressed") !== "true";
+    fmFavBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    applyFavFilter();
+  });
+}
+window.addEventListener("matlas-star", function () { initFmStars(); applyFavFilter(); });
+window.addEventListener("storage", function () { initFmStars(); applyFavFilter(); });
+initFmStars();
+applyFavFilter();
 // 浏览历史：单场页自动记录（仅存本机）
 try {
   if (location.pathname.indexOf("/matches/") >= 0) {
@@ -328,7 +412,7 @@ window.LIVE_MODE = "remote";
   var HOST = location.hostname;
   var LOCAL = HOST === "127.0.0.1" || HOST === "localhost";
   var ROOT = "../";                                  // 站点根相对前缀，构建期注入
-  var CF = LOCAL ? "" : "https://www.matlas.top";
+  var CF = LOCAL ? "" : "https://jinbigbig.github.io/matlas";
   var GH = "https://jinbigbig.github.io/matlas";
   var ON_GH = HOST === "jinbigbig.github.io";
   function stamp() { return Date.now(); }
