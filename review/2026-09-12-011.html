@@ -8,13 +8,13 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/review/2026-09-12-011.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797313319">
+<link rel="stylesheet" href="../assets/style.css?v=1797315343">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:type" content="article">
 <meta property="og:title" content="霍芬海姆 vs 斯图加特 赛后复盘 2026-09-12 - Matlas">
 <meta property="og:description" content="德甲 霍芬海姆 vs 斯图加特 赛后复盘：冷门风险偏高，谨防意外。方向概率、比分概率、赔率与赛果">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-09-12-011.html","url":"https://jinbigbig.github.io/matlas/review/2026-09-12-011.html","headline":"霍芬海姆 vs 斯图加特 赛后复盘 2026-09-12","description":"德甲 霍芬海姆 vs 斯图加特 赛后复盘：冷门风险偏高，谨防意外。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-15T13:41:59","dateModified":"2026-12-15T13:41:59","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-09-12-011.html","url":"https://jinbigbig.github.io/matlas/review/2026-09-12-011.html","headline":"霍芬海姆 vs 斯图加特 赛后复盘 2026-09-12","description":"德甲 霍芬海姆 vs 斯图加特 赛后复盘：冷门风险偏高，谨防意外。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-15T14:15:44","dateModified":"2026-12-15T14:15:44","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"霍芬海姆 vs 斯图加特","startDate":"","location":{"@type":"Place","name":"—"},"competition":"德甲","homeTeam":{"@type":"SportsTeam","name":"霍芬海姆"},"awayTeam":{"@type":"SportsTeam","name":"斯图加特"}}</script>
 </head>
 <body>
@@ -1237,39 +1237,99 @@ function fmcalPaint() {
       var raw;
       try { raw = JSON.parse(host.getAttribute('data-mm') || '{}'); }
       catch (e) { return; }
-      var data = (raw.data || []).map(function (p) {
-        // FotMob value: 正=主队攻势(向下深蓝), 负=客队攻势(向上橙)
-        var v = Number(p[1]) || 0;
-        return { minute: Number(p[0]) || 0, home: -Math.max(0, v), away: Math.max(0, -v) };
+      // 目标站真实算法：数据前后补 0 点，缺失补 null 至 90 分钟
+      var rawData = (raw.data || []).map(function (p) {
+        return { minute: Number(p[0]) || 0, value: Number(p[1]) || 0 };
       });
+      var data = [{ minute: 0, value: 0 }].concat(rawData, [{ minute: 90.75, value: 0 }]);
       var marks = raw.marks || [];
       var hName = raw.home || '主队', aName = raw.away || '客队';
-      var HC = '#1e3a6d', AC = '#f59e0b';
-      var ticks = [{ value: 0, label: "0'" }, { value: 45, label: '半场' }, { value: 90, label: '全场' }];
-      var axisTick = function (v) { var t = ticks.filter(function (x) { return x.value === v; })[0]; return t ? t.label : ''; };
-      var dots = marks.map(function (mk) {
-        var color = mk[1] === 'goal' ? HC : mk[1] === 'yellow' ? '#f5c518' : '#dc2626';
-        return el(R.ReferenceDot, { key: 'm' + mk[0] + mk[1], x: mk[0], y: 0, r: 6,
-          fill: color, stroke: '#fff', strokeWidth: 2, isFront: true });
-      });
-      var chart = el(R.ResponsiveContainer, { width: '100%', height: '100%' },
-        (function () {
-          var kids = [
-            el(R.CartesianGrid, { key: 'g', vertical: false, stroke: '#ededed', strokeDasharray: '3 3' }),
-            el(R.XAxis, { key: 'x', dataKey: 'minute', type: 'number', domain: [0, 90],
-              ticks: ticks.map(function (t) { return t.value; }), tickFormatter: axisTick,
-              tickLine: false, axisLine: false, tick: { fontSize: 11, fill: '#999' } }),
-            el(R.YAxis, { key: 'y', hide: true, domain: [-100, 100] }),
-            el(R.ReferenceLine, { key: 'r0', y: 0, stroke: '#e3e3e3', strokeWidth: 1 }),
-            el(R.ReferenceLine, { key: 'r45', x: 45, stroke: '#c9ced6', strokeDasharray: '4 5' }),
-            el(R.Area, { key: 'h', type: 'monotone', dataKey: 'home', stroke: HC, fill: HC,
-              fillOpacity: 0.92, isAnimationActive: false, dot: false, strokeWidth: 1, name: hName }),
-            el(R.Area, { key: 'a', type: 'monotone', dataKey: 'away', stroke: AC, fill: AC,
-              fillOpacity: 0.92, isAnimationActive: false, dot: false, strokeWidth: 1, name: aName })
-          ].concat(dots);
-          return el(R.AreaChart, { data: data, margin: { top: 14, right: 0, bottom: 2, left: 0 } }, kids);
-        })()
-      );
+      // 目标站队色（取自球队真实 color 字段，随 payload 传入；回退深蓝/橙）
+      var HC = raw.hc || '#1e3a6d', AC = raw.ac || '#f59e0b';
+      // 渐变 offset：max / (max - min) —— 目标站 splitColor 算法
+      var vals = data.map(function (d) { return d.value; }).filter(function (v) { return typeof v === 'number'; });
+      var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
+      var split = (mx - mn) ? mx / (mx - mn) : 0.5;
+      // 目标站 tick：0' / HT / FT，补时 45'+
+      var breakMinutes = [0, 45, 90.75];
+      var axisTick = function (v) {
+        if (v === 45) return 'HT'; if (v === 90.75) return 'FT';
+        return v % 1 !== 0 ? Math.floor(v) + "''" : v + "'";
+      };
+      // 事件图标：目标站 GoalSvg 足球 / 黄牌 / 红牌，eventIconSize 18
+      var MarkerGlyph = function (props) {
+        var xa = props.xAxisMap, ya = props.yAxisMap;
+        if (!xa || !ya) return null;
+        var xk = Object.keys(xa)[0], yk = Object.keys(ya)[0];
+        if (!xk || !yk) return null;
+        var xs = xa[xk].scale, ys = ya[yk].scale;
+        return el('g', { className: 'mm-marks' }, marks.map(function (mk) {
+          var px = xs(mk[0]), py = ys(0);
+          if (typeof px !== 'number' || typeof py !== 'number') return null;
+          var kind = mk[1], goal = kind === 'goal';
+          var bg = goal ? '#fff' : (kind === 'yellow' ? '#facc15' : '#dc2626');
+          var glyph = goal
+            ? el('path', { d: 'M-4 0a4 4 0 1 0 8 0 4 4 0 1 0-8 0M0-2.2l1.6 1.2-.6 2h-2l-.6-2z',
+                fill: '#333', transform: 'translate(0,0)' })
+            : el('rect', { x: -2.5, y: -2.5, width: 5, height: 5, rx: 1, fill: '#fff' });
+          return el('g', { key: 'mk' + mk[0] + kind },
+            el('circle', { cx: px, cy: py, r: 9, fill: bg, stroke: goal ? '#999' : bg, strokeWidth: 1.5 }),
+            el('g', { transform: 'translate(' + px + ',' + py + ')' }, glyph));
+        }));
+      };
+      // 目标站交互：onMouseMove 记录 cursorMinute，ReferenceLine + 圆点十字线
+      var cursor = { minute: null, redraw: null };
+      var Crosshair = function (props) {
+        var cm = cursor.minute;
+        if (cm == null) return null;
+        var xa = props.xAxisMap, ya = props.yAxisMap;
+        if (!xa || !ya) return null;
+        var xs = xa[Object.keys(xa)[0]].scale, ys = ya[Object.keys(ya)[0]].scale;
+        var pt = data.filter(function (d) { return d.minute === cm; })[0];
+        var py = pt && typeof pt.value === 'number' ? ys(pt.value) : ys(0);
+        return el('g', { className: 'mm-crosshair' },
+          el('line', { x1: xs(cm), x2: xs(cm), y1: 0, y2: props.height || 160,
+            stroke: '#9aa0a8', strokeWidth: 1.5 }),
+          el('circle', { cx: xs(cm), cy: py, r: 4,
+            fill: (pt && pt.value >= 0) ? HC : AC, fillOpacity: .5, stroke: '#fff', strokeWidth: 1 }));
+      };
+      // Interactive 把 ResponsiveContainer 注入的宽高透传给 AreaChart
+      var Interactive = function (p) {
+        var tick = window.React.useState(0);
+        cursor.redraw = function () { tick[1](tick[0] ? 0 : 1); };
+        return el(R.AreaChart, {
+          width: p.width, height: p.height, data: data,
+          margin: { top: 0, right: 8, bottom: 0, left: 8 }, tabIndex: -1,
+          onMouseMove: function (e) {
+            cursor.minute = (e && e.activeLabel != null) ? Number(e.activeLabel) : null;
+            cursor.redraw();
+          },
+          onMouseLeave: function () {
+            cursor.minute = null;
+            cursor.redraw();
+          }
+        },
+          el('defs', { key: 'defs' },
+            el('linearGradient', { id: 'splitColor', x1: '0', y1: '0', x2: '0', y2: '1' },
+              el('stop', { offset: split, stopColor: HC, stopOpacity: 1 }),
+              el('stop', { offset: split, stopColor: AC, stopOpacity: 1 }))),
+          el(R.CartesianGrid, { key: 'g', vertical: false, stroke: '#e5e7eb', strokeDasharray: '3 5' }),
+          el(R.XAxis, { key: 'x', dataKey: 'minute', type: 'number', domain: [0, 90.75],
+            ticks: breakMinutes, tickFormatter: axisTick, reversed: true,
+            tickLine: false, axisLine: false, tick: { fontSize: 11, fill: '#9aa0a8' }, height: 30 }),
+          el(R.YAxis, { key: 'y', hide: true, domain: [-100, 100] }),
+          el(R.Tooltip, { key: 'tip', content: function () { return null; },
+            cursor: { stroke: 'transparent' }, wrapperStyle: { outline: 'none', pointerEvents: 'none' },
+            isAnimationActive: false }),
+          el(R.ReferenceLine, { key: 'r0', y: 0, stroke: '#e3e3e3', strokeWidth: 1 }),
+          el(R.Area, { key: 'm', type: 'linear', dataKey: 'value', stroke: 'url(#splitColor)',
+            fill: 'url(#splitColor)', fillOpacity: 0.9, activeDot: false,
+            isAnimationActive: false, dot: false }),
+          el(R.Customized, { key: 'mkg', component: MarkerGlyph }),
+          el(R.Customized, { key: 'cross', component: Crosshair })
+        );
+      };
+      var chart = el(R.ResponsiveContainer, { width: '100%', height: '100%' }, el(Interactive));
       try {
         window.ReactDOM.createRoot(host).render(chart);
       } catch (e) {}

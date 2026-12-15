@@ -1,4 +1,4 @@
-const VER = 'matlas-1797313319';
+const VER = 'matlas-1797315343';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(

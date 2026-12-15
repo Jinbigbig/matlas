@@ -269,17 +269,48 @@ a.card:hover { border-color: var(--accent2); text-decoration: none; }
 @media (max-width: 980px) { .fm-match-layout { grid-template-columns: 1fr; }
   .fm-match-side { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (max-width: 640px) { .fm-match-side { grid-template-columns: 1fr; } }
-/* 顶部比赛卡 */
+/* 顶部比赛卡（FotMob 1:1） */
 .fm-mh { padding: 0 !important; overflow: hidden; }
-.fm-mh-top { display: flex; align-items: center; gap: 12px; padding: 14px 18px;
+.fm-mh-top { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 18px;
   border-bottom: 1px solid var(--rule); }
-.fm-mh-back { font-size: 24px; line-height: 1; color: var(--ink); text-decoration: none; }
+.fm-mh-back { display: inline-flex; align-items: center; gap: 4px; font-size: 15px;
+  line-height: 1; color: var(--ink); text-decoration: none; font-weight: 600; }
 .fm-mh-back:hover { color: var(--accent); text-decoration: none; }
-.fm-mh-lg { font-weight: 700; font-size: 14px; color: var(--ink); }
+.fm-mh-lg { position: absolute; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 700;
+  font-size: 15px; color: var(--ink); white-space: nowrap; }
+.fm-mh-lg-icon { width: 22px; height: 22px; object-fit: contain; }
 .fm-mh-fav { margin-left: auto; background: #222; color: #fff; border-radius: 16px;
-  padding: 5px 14px; font-size: 12px; font-weight: 600; }
-.fm-mh-info { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 0 0; }
-.fm-mh .mc-teams { padding: 6px 0 20px; }
+  padding: 6px 16px; font-size: 12px; font-weight: 600; }
+.fm-mh-info { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px;
+  color: var(--muted); font-size: 12px; padding: 14px 12px 4px; }
+.fm-mh-meta-cell { display: inline-flex; align-items: center; gap: 6px; }
+.fm-mh-score { display: flex; align-items: center; justify-content: center;
+  gap: 22px; padding: 20px 18px 10px; }
+.fm-mh-team { display: inline-flex; align-items: center; gap: 12px; min-width: 150px; }
+.fm-mh-team.home { justify-content: flex-end; }
+.fm-mh-team.away { justify-content: flex-start; }
+.fm-mh-tname { font-size: 19px; font-weight: 600; color: #111; white-space: nowrap; }
+.fm-mh-crest { width: 40px; height: 40px; object-fit: contain; flex: 0 0 40px; }
+.fm-mh-crest-fb { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; }
+.fm-mh-crest-fb img { width: 40px; height: 40px; object-fit: contain; }
+.fm-mh-score-mid { position: relative; text-align: center; min-width: 90px; }
+.fm-mh-score-num { font-size: 32px; font-weight: 800; color: #111; line-height: 1; }
+.fm-mh-ft { display: block; font-size: 12px; color: #6b7280; margin-top: 6px; }
+.fm-mh-score-mid .fm-redcards { justify-content: center; margin-bottom: 6px; }
+.fm-mh-scorers { display: grid; grid-template-columns: 1fr 24px 1fr; align-items: start;
+  gap: 8px; padding: 4px 24px 20px; font-size: 12px; color: #4b5563; }
+.fm-mh-sc.col.home { text-align: right; }
+.fm-mh-sc.col.away { text-align: left; }
+.fm-mh-sc-ball { text-align: center; font-size: 12px; opacity: .7; }
+@media (max-width: 560px) {
+  .fm-mh-lg { position: static; transform: none; font-size: 13px; }
+  .fm-mh-team { min-width: 0; gap: 8px; }
+  .fm-mh-tname { font-size: 15px; }
+  .fm-mh-crest { width: 32px; height: 32px; flex-basis: 32px; }
+  .fm-mh-score { gap: 12px; }
+  .fm-mh-score-num { font-size: 26px; }
+}
 /* 一级 tabs（下划线）在两栏里贴在卡片下方 */
 .fm-match-main > .hc-tabs.tabs-top { margin: 0; }
 /* 右栏卡片 */
@@ -2872,7 +2903,7 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 }
 .md-live-col .md-sub-hd { margin: 0 0 12px; font-size: 14px; color: #222; font-weight: 700; text-align: center; }
 /* 比赛势头：连续波浪面积图，深蓝向下/橙向上，45' 竖虚线，图上事件图标 */
-.mm-chart { height: 150px; width: 100%; }
+.mm-chart { height: 248px; width: 100%; }
 .mm-chart .recharts-surface { display: block; }
 .mm-area { height: 132px; }
 .mm-area svg { width: 100%; height: 100%; display: block; overflow: visible; }
@@ -2887,6 +2918,10 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 .mm-legend { display: flex; gap: 16px; font-size: 11px; color: #888; margin-top: 8px; }
 .mm-legend .h::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #1e3a6d; border-radius: 2px; margin-right: 4px; }
 .mm-legend .a::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #f59e0b; border-radius: 2px; margin-right: 4px; }
+.mm-tip { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 5px 9px;
+  font-size: 11px; color: #374151; box-shadow: 0 2px 8px rgba(0,0,0,.08); white-space: nowrap; }
+.mm-tip b { color: #111; }
+.mm-marks { pointer-events: none; }
 /* 重点数据：控球率标签 + 大对比条 + 三行数值胶囊 */
 .kposs-lab { text-align: center; color: #777; font-size: 12px; margin-bottom: 8px; }
 .kposs { margin-bottom: 10px; }
@@ -2936,6 +2971,47 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
   border-top: 1px solid var(--rule); }
 .md-ev-half::before { left: 0; }
 .md-ev-half::after { right: 0; }
+/* ===== FotMob 事件面板：语义 class 与 CSS 值均取自目标站前端 =====
+   EventContainer = grid 1fr auto 1fr；EventTimeMain 32px 灰底胶囊；
+   进球比分绿(--EventIcons-green) / 换人上绿下红 / 助攻 12px 次文本。 */
+.md-timeline2 .MatchEventItemWrapper { display: block; padding: 8px 0; min-height: 56px; }
+.md-timeline2 .EventContainer { display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 16px; align-items: center; padding: 0 16px; }
+.md-timeline2 .EventContainer > .EventItemCSS.h,
+.md-timeline2 .EventContainer > ul:first-of-type { text-align: end; }
+.md-timeline2 .EventItemCSS { display: flex; flex-direction: column; min-width: 0; }
+.md-timeline2 .EventItemCSS.h { align-items: flex-end; text-align: end; }
+.md-timeline2 .EventItemCSS.a { align-items: flex-start; text-align: start; }
+.md-timeline2 .EventItemCSS.ph { visibility: hidden; }
+.md-timeline2 .GoalIconWrapper, .md-timeline2 .EventItemCSS > svg { display: inline-flex; }
+.md-timeline2 .NameAndSubheader { display: flex; flex-direction: column; gap: 2px; }
+.md-timeline2 .NameAndSubheader > span { display: flex; align-items: center;
+  line-height: 1.15; text-align: start; font-size: 13px; color: #2b2b2b; }
+.md-timeline2 .NameAndSubheader > span:first-child { justify-content: inherit; }
+.md-timeline2 .GoalStringCSS { line-height: 1.13; letter-spacing: .24px; white-space: nowrap; color: #6b7280; }
+.md-timeline2 .GoalScoreNumber { color: #16a34a; font-weight: 500; }
+.md-timeline2 .SecondaryText, .md-timeline2 .SubText { font-size: 12px; line-height: 14px;
+  font-weight: 500; color: #9aa0a8; }
+.md-timeline2 .SubInOutContainer { display: flex; flex-direction: column; align-items: flex-start; }
+.md-timeline2 .EventItemCSS.h .SubInOutContainer { align-items: flex-end; }
+.md-timeline2 .SubIn { color: #16a34a; font-weight: 500; }
+.md-timeline2 .SubOut { color: #dc2626; display: inline-flex; align-items: center; gap: 4px;
+  font-size: 13px; }
+.md-timeline2 .SubOut svg { width: 12px; height: 12px; }
+.md-timeline2 .CardIcon { display: inline-flex; margin-top: 2px; }
+.md-timeline2 .card-pill { display: inline-block; width: 11px; height: 15px; border-radius: 2px; }
+.md-timeline2 .card-pill.yellow { background: #facc15; }
+.md-timeline2 .card-pill.red { background: #dc2626; }
+.md-timeline2 .EventTimeWrapper { position: relative; }
+.md-timeline2 .EventTimeMain { display: flex; align-items: center; justify-content: center;
+  border-radius: 20px; color: #fff; background: #9ca3af; font-size: 12px; font-weight: 700;
+  width: 32px; height: 32px; }
+.md-timeline2 .md-ev-split { text-align: center; padding: 12px 0 6px; }
+@media (min-width: 840px) { .md-timeline2 .EventTimeMain { font-size: 14px; width: 40px; height: 40px; } }
+@media (max-width: 640px) {
+  .md-timeline2 .EventContainer { grid-template-columns: 1fr auto 1fr; gap: 8px; padding: 0 8px; }
+  .md-timeline2 .NameAndSubheader > span { font-size: 12px; }
+}
 .md-lineups { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .md-team-hd { display: flex; align-items: center; justify-content: space-between;
   font-weight: 700; font-size: 15px; color: #222; padding-bottom: 8px;
