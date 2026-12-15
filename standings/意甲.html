@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/standings/意甲.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797303907">
+<link rel="stylesheet" href="../assets/style.css?v=1797305022">
 <meta property="og:type" content="article">
 <meta property="og:title" content="意甲 积分榜 - Matlas">
 <meta property="og:description" content="意甲完整积分榜">
@@ -50,6 +50,36 @@
 <a class="back-top" id="back-top" href="#" aria-label="回顶部"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M6 11l6-6 6 6"></path></svg></a>
 <nav class="v4-bottom-nav-global"><a class="v4-nav-item active" href="../"><span class="v4-nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.2l4.6 3.3-1.8 5.4H9.2L7.4 10.5z"></path><path d="M12 3v4.2M3.6 9.4l3.8 1.1M20.4 9.4l-3.8 1.1M8 20l1.2-4.1M16 20l-1.2-4.1"></path></svg></span><span class="v4-nav-lbl">赛事</span></a><a class="v4-nav-item" href="../data.html"><span class="v4-nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V7M19 20v-9"></path><path d="M3 20h18"></path></svg></span><span class="v4-nav-lbl">数据</span></a><a class="v4-nav-item" href="../features.html"><span class="v4-nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"></rect></svg></span><span class="v4-nav-lbl">功能</span></a><a class="v4-nav-item" href="../me.html"><span class="v4-nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c0-3.9 3.4-6.2 7.5-6.2s7.5 2.3 7.5 6.2"></path></svg></span><span class="v4-nav-lbl">我的</span></a></nav>
 <script>
+// 历史错误域名/旧路径兜底：此前部分标签页被保存成 jimbigbig.github.io，
+// 且旧版跳转拼出 /days/matches/<id>.html（正确为 /matches/<id>.html）。
+// 页面一旦加载就自动纠正，避免点开收藏链接落到 GitHub Pages 404。
+(function () {
+  try {
+    var host = location.hostname.toLowerCase();
+    var path = location.pathname;
+    var fixed = false;
+    if (host === "jimbigbig.github.io") { host = "jinbigbig.github.io"; fixed = true; }
+    var m = path.match(/^(.*?\/)?days\/matches\/([^/]+\.html)$/);
+    if (m) { path = (m[1] || "/") + "matches/" + m[2]; fixed = true; }
+    if (fixed) {
+      location.replace(location.protocol + "//" + host + path + location.search + location.hash);
+      return;
+    }
+    // 已加载的正常页面里若仍有旧链接，统一修正（含浏览器缓存的旧 HTML）。
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a[href]");
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("jimbigbig.github.io") >= 0) {
+        a.setAttribute("href", href.replace(/jimbigbig\.github\.io/g, "jinbigbig.github.io"));
+      }
+      var mm = href.match(/^(.*?\/)?days\/matches\/([^/]+\.html)$/);
+      if (mm) {
+        a.setAttribute("href", (mm[1] || "/") + "matches/" + mm[2]);
+      }
+    }, true);
+  } catch (e) {}
+})();
 (function () {
   var btn = document.getElementById("back-top");
   if (!btn) return;
