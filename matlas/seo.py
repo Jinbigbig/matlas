@@ -155,12 +155,24 @@ def write_dataset(cfg: Config, days: list[Day]) -> Path:
     """把全部结构化结论导出成单个 JSON，方便第三方核验与二次分析。"""
     out_dir = cfg.out_dir / "data"
     out_dir.mkdir(parents=True, exist_ok=True)
+    def _slim(m):
+        """全量核验集剔除渲染辅助数据：FotMob 原始详情（逐球员/射门坐标/
+        逐分钟势头）体量大且已在 data/fotmob_details.json 独立留档，塞进来会把
+        dataset.json 顶到 30MB、超 CF Pages 单文件 25MB 上限导致部署失败。"""
+        row = m.to_dict()
+        ex = row.get("extras")
+        if isinstance(ex, dict) and "fotmob" in ex:
+            ex = dict(ex)
+            ex.pop("fotmob", None)
+            row["extras"] = ex or None
+        return row
+
     payload = {
         "schema": SCHEMA_VERSION,
         "site": cfg.site_name,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "days": [
-            {"date": d.date, "matches": [m.to_dict() for m in d.matches]}
+            {"date": d.date, "matches": [_slim(m) for m in d.matches]}
             for d in sorted(days, key=lambda x: x.date)
         ],
     }
