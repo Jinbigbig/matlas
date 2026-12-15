@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/news/2026-12-13-017-112340.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797298271">
+<link rel="stylesheet" href="../assets/style.css?v=1797299198">
 <meta property="og:type" content="article">
 <meta property="og:title" content="意甲第15轮前瞻：佛罗伦萨客战帕尔马，佩莱格里诺对阵旧主 - Matlas">
 <meta property="og:description" content="意甲第15轮前瞻：佛罗伦萨客战帕尔马，佩莱格里诺对阵旧主｜帕尔马 vs 佛罗伦萨">
@@ -989,6 +989,13 @@ function fmcalEnsure() {
     var cell = e.target.closest(".fmcal-cell");
     if (cell && !cell.disabled && !cell.classList.contains("muted")) {
       fmcalPick(cell.getAttribute("data-date"));
+    }
+  });
+  // ESC 关闭日历弹窗（只绑定一次；日历全生命周期复用同一个 mask）
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && mask.classList.contains("open")) {
+      mask.classList.remove("open");
+      e.preventDefault();
     }
   });
   return mask;

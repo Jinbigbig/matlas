@@ -8,12 +8,12 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/review/2026-09-13-009.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797298271">
+<link rel="stylesheet" href="../assets/style.css?v=1797299198">
 <meta property="og:type" content="article">
 <meta property="og:title" content="莱红牛 vs 汉堡 赛后复盘 2026-09-13 - Matlas">
 <meta property="og:description" content="德甲 莱红牛 vs 汉堡 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-09-13-009.html","url":"https://jinbigbig.github.io/matlas/review/2026-09-13-009.html","headline":"莱红牛 vs 汉堡 赛后复盘 2026-09-13","description":"德甲 莱红牛 vs 汉堡 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-15T09:31:12","dateModified":"2026-12-15T09:31:12","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-09-13-009.html","url":"https://jinbigbig.github.io/matlas/review/2026-09-13-009.html","headline":"莱红牛 vs 汉堡 赛后复盘 2026-09-13","description":"德甲 莱红牛 vs 汉堡 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-15T09:46:39","dateModified":"2026-12-15T09:46:39","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"莱红牛 vs 汉堡","startDate":"","location":{"@type":"Place","name":"—"},"competition":"德甲","homeTeam":{"@type":"SportsTeam","name":"莱红牛"},"awayTeam":{"@type":"SportsTeam","name":"汉堡"}}</script>
 </head>
 <body>
@@ -990,6 +990,13 @@ function fmcalEnsure() {
     var cell = e.target.closest(".fmcal-cell");
     if (cell && !cell.disabled && !cell.classList.contains("muted")) {
       fmcalPick(cell.getAttribute("data-date"));
+    }
+  });
+  // ESC 关闭日历弹窗（只绑定一次；日历全生命周期复用同一个 mask）
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && mask.classList.contains("open")) {
+      mask.classList.remove("open");
+      e.preventDefault();
     }
   });
   return mask;

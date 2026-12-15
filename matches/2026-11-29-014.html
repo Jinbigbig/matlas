@@ -8,12 +8,12 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/matches/2026-11-29-014.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797298271">
+<link rel="stylesheet" href="../assets/style.css?v=1797299198">
 <meta property="og:type" content="article">
 <meta property="og:title" content="弗赖堡 vs 莱红牛 · 德甲 - Matlas">
 <meta property="og:description" content="2026-11-29 德甲 周日014 弗赖堡 对阵 莱红牛 的赛前量化数据与结论">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-11-29-014.html","url":"https://jinbigbig.github.io/matlas/matches/2026-11-29-014.html","headline":"弗赖堡 vs 莱红牛 · 德甲","description":"2026-11-29 德甲 周日014 弗赖堡 对阵 莱红牛 的赛前量化数据与结论","datePublished":"2026-12-15T09:31:12","dateModified":"2026-12-15T09:31:12","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/matches/2026-11-29-014.html","url":"https://jinbigbig.github.io/matlas/matches/2026-11-29-014.html","headline":"弗赖堡 vs 莱红牛 · 德甲","description":"2026-11-29 德甲 周日014 弗赖堡 对阵 莱红牛 的赛前量化数据与结论","datePublished":"2026-12-15T09:46:39","dateModified":"2026-12-15T09:46:39","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"弗赖堡 vs 莱红牛","startDate":"","location":{"@type":"Place","name":"—"},"competition":"德甲","homeTeam":{"@type":"SportsTeam","name":"弗赖堡"},"awayTeam":{"@type":"SportsTeam","name":"莱红牛"}}</script>
 </head>
 <body>
@@ -1067,6 +1067,13 @@ function fmcalEnsure() {
     var cell = e.target.closest(".fmcal-cell");
     if (cell && !cell.disabled && !cell.classList.contains("muted")) {
       fmcalPick(cell.getAttribute("data-date"));
+    }
+  });
+  // ESC 关闭日历弹窗（只绑定一次；日历全生命周期复用同一个 mask）
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && mask.classList.contains("open")) {
+      mask.classList.remove("open");
+      e.preventDefault();
     }
   });
   return mask;
