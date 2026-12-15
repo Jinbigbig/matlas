@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Momentum from './Momentum';
 import Events from './Events';
+import MatchHeader from './MatchHeader';
 import './detail.css';
 
 /**
@@ -15,46 +16,11 @@ type Props = {
   match: any;
   fm: any; // FotMob 详情，可能为 null
   date: string;
+  leagueCrest?: string;
 };
 
 const DASH = '—';
 const val = (v: any) => (v === null || v === undefined || v === '' ? DASH : v);
-
-function TeamBadge({ name, crest }: { name: string; crest?: string }) {
-  if (!crest) return <span className="md-badge-ph">{(name || '?').slice(0, 1)}</span>;
-  return <img src={`/assets/logo/teams/${crest}`} alt="" />;
-}
-
-function Header({ match, fm }: Props) {
-  const home = match.home?.name || DASH;
-  const away = match.away?.name || DASH;
-  const result = match.result || {};
-  const score = result.full_score || '';
-  const half = result.half_score || '';
-  const colors = { home: '#bd0510', away: '#6bb5ea' }; // 目标站本次抓取值；无数据回退
-  return (
-    <div className="md-hero">
-      <div className="md-hero-top">
-        <span>{match.competition} · {match.code}</span>
-        <span>{match.kickoff}</span>
-      </div>
-      <div className="md-hero-score">
-        <div className="md-side h">
-          <TeamBadge name={home} crest={match.home?.crest} />
-          <span>{home}</span>
-        </div>
-        <div className="md-score">
-          <div className="md-score-main">{score ? score.replace('-', ' - ') : 'VS'}</div>
-          <div className="md-score-half">半场 {val(half)}</div>
-        </div>
-        <div className="md-side a">
-          <TeamBadge name={away} crest={match.away?.crest} />
-          <span>{away}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function LineupPanel({ fm }: { fm: any }) {
   const lu = fm?.lineup;
@@ -160,15 +126,24 @@ function IntelPanel({ match }: { match: any }) {
   );
 }
 
-export default function MatchDetail({ match, fm, date }: Props) {
+export default function MatchDetail({ match, fm, date, leagueCrest = '' }: Props) {
   const [tab, setTab] = useState('实况');
   const momentum = fm?.momentum || [];
   const events = fm?.events || [];
   const colors = fm?.teamColors || { home: '#bd0510', away: '#6bb5ea' };
 
+  // 进球者行可点击：切到实况 tab 并滚动到对应事件（目标站点击进球跳事件）
+  const onGoalClick = (g: any) => {
+    setTab('实况');
+    setTimeout(() => {
+      const el = document.getElementById(`event-${g.minute}`) || document.querySelector('[data-minute="' + g.minute + '"]');
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 60);
+  };
+
   return (
     <>
-      <Header match={match} fm={fm} date={date} />
+      <MatchHeader match={match} fm={fm} leagueCrest={leagueCrest} onGoalClick={onGoalClick} />
       <div className="md-tabs">
         {TABS.map((t) => (
           <button key={t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{t}</button>

@@ -492,6 +492,33 @@ def _export_next_data(cfg: Config, *, ordered, hist, board, boards,
                 })
     dump("news", news_items)
 
+    # 完整队徽映射：导出 logos.crest_url 的全部结果，供 Next.js 用同一映射显示队徽。
+    # 覆盖 TEAM_CREST + 自动补图映射 + 站内出现的所有队名，与旧站渲染完全同源。
+    try:
+        from . import logos as _logos
+        _names = set(_logos.TEAM_CREST.keys())
+        try:
+            _names |= set(_logos.crest_map.all_names())
+        except (AttributeError, TypeError):
+            pass
+        for _d in ordered:
+            for _m in _d.matches:
+                _names.add(_m.home.name)
+                _names.add(_m.away.name)
+        for _v in boards.values():
+            for _rs in _v.values():
+                for _r in _rs:
+                    if _r.get("name"):
+                        _names.add(_r["name"])
+        _crest_full = {}
+        for _n in _names:
+            _u = _logos.crest_url(_n)
+            if _u:
+                _crest_full[_n] = _u.rsplit("/", 1)[-1]
+        dump("crest_full", _crest_full)
+    except Exception as _crest_err:  # noqa: BLE001
+        print(f"[!] 队徽映射导出跳过：{_crest_err}")
+
     # power/board 与归档数据：直接落盘调用方已算好的对象
     dump("board", board)
     dump("standings", boards)

@@ -46,13 +46,16 @@ export default function MatchPage({ params }: { params: { id: string } }) {
   // 数据源：FotMob 赛后详情（xG/势头/阵容/事件/统计/场馆/裁判），只读不重算
   const fmAll = readJson('fotmob_details.json') || {};
   const fm = fmAll[params.id] || null;
-  // 补齐 crest 到 home/away（从 crest_map 读，与旧站同源）
-  const crestMap = readJson('crest_map.json') || {};
+  // 补齐 crest（从 pipeline 导出的完整映射读，786 队，与旧站 logos.crest_url 同源）
+  const crestMap = readJson('next/crest_full.json') || {};
+  const lgCrestMap = readJson('league_crest_map.json') || {};
   const match = {
     ...found.match,
-    home: { ...found.match.home, crest: crestMap[found.match.home?.name]?.file || '' },
-    away: { ...found.match.away, crest: crestMap[found.match.away?.name]?.file || '' },
+    home: { ...found.match.home, crest: crestMap[found.match.home?.name] || '' },
+    away: { ...found.match.away, crest: crestMap[found.match.away?.name] || '' },
   };
+  const leagueCrest = lgCrestMap[found.match.competition]
+    ? `/assets/logo/competitions/${lgCrestMap[found.match.competition]}.png` : '';
   return (
     <>
       <header className="site">
@@ -66,7 +69,7 @@ export default function MatchPage({ params }: { params: { id: string } }) {
         </div>
       </header>
       <main className="match-page" style={{ maxWidth: 900, paddingTop: 16 }}>
-        <MatchDetail match={match} fm={fm} date={found.date} />
+        <MatchDetail match={match} fm={fm} date={found.date} leagueCrest={leagueCrest} />
       </main>
     </>
   );

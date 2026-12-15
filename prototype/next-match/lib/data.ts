@@ -126,8 +126,10 @@ export function getSearchIndex(): any {
 
 /** 队徽/旗帜 URL（队徽已在 public/assets 下，路径与旧站一致） */
 export function crestUrl(name: string): string {
-  const map = readJson<Record<string, any>>('crest_map.json', {});
-  const f = map[name]?.file;
+  // 优先用 pipeline 导出的完整映射（logos.crest_url 同源，覆盖 786 队）；
+  // 回退到旧的 crest_map.json（只有 8 条，历史兼容）。
+  const full = getNextData<Record<string, string>>('crest_full', {});
+  const f = full[name] || readJson<Record<string, any>>('crest_map.json', {})[name]?.file;
   return f ? `/assets/logo/teams/${f}` : '';
 }
 
