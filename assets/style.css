@@ -1693,7 +1693,7 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-row { display: flex; align-items: center; gap: 9px; padding: 15px 14px;
   border-bottom: 1px solid #f5f5f5; text-decoration: none; color: inherit; font-size: 15px; }
 .fm-row:last-child { border-bottom: none; }
-.fm-row:hover { background: #fafafa; text-decoration: none; }
+.fm-row:hover { text-decoration: none; }
 .fm-row .fm-code { width: 50px; flex: none; font-size: 12.5px; color: #9f9f9f;
   font-weight: 600; white-space: nowrap; }
 .fm-row .fm-state { width: 46px; flex: none; font-size: 12.5px; color: #9f9f9f; font-weight: 600; }
@@ -1745,9 +1745,11 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-match { position: relative; background: #fff; border-radius: 14px;
   border: 1px solid #dcdcdc; margin-bottom: 10px; overflow: hidden;
   transition: background .12s, border-color .12s; }
-/* 鼠标选中整卡高亮灰（对齐 FotMob hover），边框同步加深，矩形轮廓更明显 */
-.fm-match:hover { background: #f2f2f2; border-color: #bdbdbd; }
-.fm-match:hover .fm-card-head { background: #ececec; }
+/* 鼠标选中整卡高亮灰（对齐 FotMob hover）：上下一体同一个色，不分层。
+   灰头与主客场行/预测行共用同一 hover 背景，矩形框整体变灰、边框加深。 */
+.fm-match:hover { background: #ededed; border-color: #bdbdbd; }
+.fm-match:hover .fm-card-head { background: #ededed; }
+.fm-match:hover .fm-row, .fm-match:hover .fm-pred { background: transparent; }
 .fm-match .fm-row { border-bottom: none; padding-right: 14px;
   min-height: 52px; padding-top: 18px; padding-bottom: 20px; }
 /* 有半场比分时再留一点底部空间，确保下方小字不贴卡片边缘 */
@@ -1764,13 +1766,6 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   flex-wrap: wrap; }
 .fm-pred .mc-tag { flex: none; text-align: center;
   font-size: 12.5px; padding: 4px 10px; }
-/* 首页比赛卡四个预测维度标签：全部高亮选中态（品牌蓝底 + 蓝字），
-   保留 ✓/× 真实命中图标，仅提亮底色表达“已选中”。 */
-.fm-pred .mc-tag, .fm-pred .mc-tag.miss, .fm-pred .mc-tag.hit {
-  background: #eaf1ff; color: #2563eb; border: 1px solid #b9cdf5; font-weight: 600; }
-.fm-pred .mc-tag .tag-state { color: #2563eb; }
-.fm-pred .mc-tag.miss .tag-state { color: #e0441a; }
-.fm-pred .mc-tag-ph { background: #eaf1ff; color: #2563eb; border: 1px dashed #b9cdf5; }
 .fm-pred .mc-footer { display: flex; flex-wrap: nowrap; min-width: 0;
   margin: 7px 0 0; padding: 7px 0 0; background: none;
   border-top: 1px dashed #f0f0f0; font-size: 12px; }
