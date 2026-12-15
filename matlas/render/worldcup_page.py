@@ -98,7 +98,7 @@ def render_worldcup(cfg: Config, data: dict) -> str:
     hero = (
         '<div class="wc-hero"><div class="wc-hero-glow"></div>'
         '<div class="wc-hero-inner">'
-        f'<div class="wc-crest"><img src="{pre}assets/logo/competitions/leagues/1.png" alt="世界杯"></div>'
+        f'<div class="wc-crest"><img src="{pre}assets/logo/competitions/leagues/77.png" alt="世界杯"></div>'
         '<div><div class="wc-title">World Cup</div><div class="wc-sub">International · 2026</div></div>'
         '<div class="wc-champ"><span class="wc-champ-trophy">🏆</span>'
         f'<div><span class="wc-champ-lab">冠军</span><span class="wc-champ-name">{_e(champion)}</span></div>'

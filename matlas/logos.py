@@ -855,13 +855,15 @@ LEAGUE_CREST: dict[str, str] = {
     "欧协联": "leagues/10216", "意大利杯": "leagues/141",
     "日联赛杯": "leagues/224", "解放者杯": "leagues/45",
     "亚运男足": "leagues/9833", "亚运女足": "leagues/9833",
-    "国际赛": "leagues/1",  # 世界杯（国家队赛事）
+    "国际赛": "leagues/77",  # 世界杯（FotMob leagueId 77，黑底金色大力神杯官方图标）
+    "世界杯": "leagues/77",
     "杯赛": "leagues/10703",  # 竞彩简称"杯赛"= FIFA Intercontinental Cup（FotMob leagueId 10703）
 }
 
 _LEAGUE_ALIAS = {
     "德国杯赛": "德国杯", "意杯": "意大利杯", "欧联": "欧罗巴",
     "欧协": "欧协联", "瑞典超": "瑞超", "英锦赛": "英锦标赛",
+    "World Cup": "世界杯", "FIFA World Cup": "世界杯",
 }
 
 

@@ -70,6 +70,7 @@ import urllib.request
 
 ROOT = _pathlib.Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "data" / "fotmob_details.json"
+ROUNDS = ROOT / "data" / "fotmob_rounds.json"
 DETAILS = ROOT / "data" / "match_details.json"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -361,8 +362,12 @@ def _extract(d: dict, our_id: str) -> dict | None:
 
     if not (top or lineup.get("home", {}).get("starters") or shots):
         return None
+    general = d.get("general") or {}
     return {
-        "match_id": str((d.get("general") or {}).get("matchId") or ""),
+        "match_id": str(general.get("matchId") or ""),
+        "league_id": str(general.get("leagueId") or ""),
+        "league_name": str(general.get("leagueName") or ""),
+        "round": str(general.get("matchRound") or general.get("leagueRoundName") or ""),
         "fetched_at": dt.datetime.now().isoformat(timespec="seconds"),
         "teams": teams, "top_stats": top, "all_stats": all_stats,
         "momentum": [{"minute": p.get("minute"), "value": p.get("value")}
@@ -380,6 +385,65 @@ def load_existing() -> dict:
         except (ValueError, OSError):
             pass
     return {}
+
+
+def load_rounds() -> dict:
+    """读取联赛赛程缓存 {leagueId: {fetched_at, matches:[...]}}。"""
+    if ROUNDS.exists():
+        try:
+            return json.loads(ROUNDS.read_text(encoding="utf-8")) or {}
+        except (ValueError, OSError):
+            return {}
+    return {}
+
+
+def fetch_league_fixtures(league_ids: set[str], rounds: dict) -> dict:
+    """按 leagueId 拉取联赛全季赛程（含轮次/比分），缓存到 ROUNDS。
+
+    目标站右栏「同轮比分」来自这里：matchDetails 本身不含同轮其他场次，
+    必须用 /api/data/leagues?id=<leagueId> 的 fixtures.allMatches 补。
+    """
+    changed = False
+    for lid in sorted(league_ids):
+        if not lid or not lid.isdigit():
+            continue
+        cached = rounds.get(lid) or {}
+        fresh = cached.get("fetched_at") or ""
+        try:
+            age_h = (dt.datetime.now() - dt.datetime.fromisoformat(fresh)).total_seconds() / 3600
+        except (ValueError, TypeError):
+            age_h = 999
+        if cached.get("matches") and age_h < 24:
+            continue
+        d = api(f"/api/data/leagues?id={lid}", timeout=40)
+        if not d:
+            continue
+        matches = ((d.get("fixtures") or {}).get("allMatches") or [])
+        slim = []
+        for m in matches:
+            h, a = m.get("home") or {}, m.get("away") or {}
+            st = m.get("status") or {}
+            if not (h.get("name") and a.get("name")):
+                continue
+            slim.append({
+                "id": str(m.get("id") or ""),
+                "round": str(m.get("round") or ""),
+                "home": h.get("shortName") or h.get("name"),
+                "away": a.get("shortName") or a.get("name"),
+                "home_name": h.get("name"), "away_name": a.get("name"),
+                "home_id": str(h.get("id") or ""), "away_id": str(a.get("id") or ""),
+                "score": st.get("scoreStr") or "",
+                "finished": bool(st.get("finished")),
+            })
+        rounds[lid] = {"fetched_at": dt.datetime.now().isoformat(timespec="seconds"),
+                       "league_name": str((d.get("details") or {}).get("name") or ""),
+                       "matches": slim}
+        changed = True
+        print(f"[i] 联赛 {lid} 赛程：{len(slim)} 场")
+    if changed:
+        ROUNDS.write_text(json.dumps(rounds, ensure_ascii=False,
+                                     separators=(",", ":")), encoding="utf-8")
+    return rounds
 
 
 def main() -> int:
@@ -404,6 +468,8 @@ def main() -> int:
         existing[ns.id] = obj
         OUT.write_text(json.dumps(existing, ensure_ascii=False,
                                   separators=(",", ":")), encoding="utf-8")
+        if obj.get("league_id"):
+            fetch_league_fixtures({obj["league_id"]}, load_rounds())
         print(f"[✓] 已写入 {ns.id} ← FotMob {ns.match}")
         return 0
 
@@ -446,6 +512,7 @@ def main() -> int:
     search_cache: dict[str, list] = {}
     done = 0
     failed = 0
+    league_ids: set[str] = set()
     lock = threading.Lock()
 
     def work(t: tuple) -> None:
@@ -461,6 +528,8 @@ def main() -> int:
         with lock:
             if obj:
                 existing[mid] = obj
+                if obj.get("league_id"):
+                    league_ids.add(obj["league_id"])
                 done += 1
             else:
                 failed += 1
@@ -473,6 +542,11 @@ def main() -> int:
 
     OUT.write_text(json.dumps(existing, ensure_ascii=False,
                               separators=(",", ":")), encoding="utf-8")
+    # 补同轮比分：本批采到的联赛 + 现有数据里所有联赛（覆盖已缓存场次）
+    league_ids |= {str(x.get("league_id") or "") for x in existing.values()
+                   if isinstance(x, dict) and x.get("league_id")}
+    if league_ids:
+        fetch_league_fixtures(league_ids, load_rounds())
     print(f"[✓] 完成：{done} 场新增/更新，{failed} 场未匹配，"
           f"文件共 {len(existing)} 场 → {OUT.relative_to(ROOT)}")
     return 0

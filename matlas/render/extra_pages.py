@@ -433,18 +433,36 @@ def render_league_index(cfg: Config, rows: list[A.LeagueRow],
             f'<span class="lgx-foot">大球率 {_pct(r.over3_rate, 0)}</span>'
             "</a>"
         )
-    # 世界杯是一项国际赛事，归入联赛体系：在此置顶专题卡，取代功能页的独立入口。
-    worldcup_card = (
-        '<a class="lgx-wc" href="../worldcup/">'
-        '<span class="lgx-wc-ico">🏆</span>'
-        '<span class="lgx-wc-txt"><b>世界杯 2026</b>'
-        '<small>淘汰赛对阵图 · 12 小组积分榜 · 赛后自动更新</small></span>'
-        '<span class="lgx-wc-arrow">→</span></a>'
-    )
+    # 世界杯与其他联赛同等对待：作为一张普通联赛卡进入网格，不单独置顶。
+    # 统计口径与英超等完全一致（场次/场均进球/大球率），数据来自 worldcup.json 真实赛果。
+    try:
+        import json as _json
+        from pathlib import Path as _Path
+        _wc = _json.loads((_Path(__file__).resolve().parents[2] / "data" / "worldcup.json")
+                          .read_text(encoding="utf-8"))
+        _wcm = [x for x in (_wc.get("matches") or []) if x.get("final")]
+        if _wcm:
+            _n = len(_wcm)
+            _goals = sum(int(x.get("hs") or 0) + int(x.get("as") or 0) for x in _wcm)
+            _over3 = sum(1 for x in _wcm if (int(x.get("hs") or 0) + int(x.get("as") or 0)) > 3)
+            _wc_row = A.LeagueRow(name="世界杯", n=_n, goals=_goals, over3=_over3)
+            _crest = logos.league_crest_url("世界杯")
+            _ic = (f'<img src="../{_e(_crest)}" alt="" loading="lazy">' if _crest else "")
+            _wc_card = (
+                '<a class="lgx-card" href="../worldcup/">'
+                f'<span class="lgx-top">{_ic}<b>世界杯</b></span>'
+                f'<span class="lgx-sub">{_n} 场 · 场均 {_f(_wc_row.goals_pg, 2)} 球</span>'
+                f'<span class="lgx-foot">大球率 {_pct(_wc_row.over3_rate, 0)}</span>'
+                '</a>')
+            # 按场次插入网格正确位置（与 rows 同口径排序）
+            _pos = sum(1 for r in rows if r.n > _n)
+            cards.insert(min(_pos, len(cards)), _wc_card)
+    except (OSError, ValueError, TypeError):
+        pass
+
     body = (
         f"<h1 class='page-h1'>{L.ICON_TROPHY} 所有联赛</h1>"
         '<p class="page-sub">按已收录场次排序，点联赛查看积分榜、赛程与逐场分析。</p>'
-        + worldcup_card
         + '<div class="lgx-grid">' + "".join(cards) + "</div>"
     )
     return L.page(

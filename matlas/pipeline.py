@@ -368,8 +368,15 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
         if _lg_board is None:
             _bk = _standings_alias.get(lg)
             _lg_board = _boards.get(_bk) if _bk else None
-        L.write(cfg, f"leagues/{lg}.html",
-                P.render_league(cfg, lg, ms, _dir_stats(ms), board=_lg_board))
+        # FotMob 数据齐全的联赛用目标站 6 板块版；其余回退旧版（保证所有联赛有页）
+        from .render import league_page as LP
+        if LP.has(lg):
+            _fm_lg = LP.load_leagues()[lg]
+            L.write(cfg, f"leagues/{lg}.html",
+                    LP.render_league_fotmob(cfg, lg, _fm_lg, _dir_stats(ms)))
+        else:
+            L.write(cfg, f"leagues/{lg}.html",
+                    P.render_league(cfg, lg, ms, _dir_stats(ms), board=_lg_board))
         stats["files"] += 1
     for tm, ms in sorted(tm_matches.items()):
         if not tm:

@@ -62,6 +62,8 @@ TASKS: dict[int, list[tuple[str, str]]] = {
         ("世界杯赛果", "_fetch_worldcup.py"),  # ESPN fifa.world：赛后重算积分榜/淘汰赛树
         ("单场赛后详情", "_fetch_match_details.py"),  # ESPN summary：阵容/技术统计/实况事件
         ("FotMob赛后数据", "_fetch_fotmob_details.py"),  # FotMob 官方：xG/势头/评分/站位/裁判/解析/射门坐标
+        ("FotMob球员头像", "_fetch_fotmob_players.py"),  # 真人头像：按新采到的球员 id 增量下载（幂等）
+        ("FotMob联赛专题", "_fetch_fotmob_leagues.py"),  # 联赛页 6 板块：积分榜五维/射手评分助攻榜/统计/转会/赛季（含离线队徽）
         ("ESPN全联赛积分", "_fetch_espn_standings.py"),  # 赛果驱动的积分榜，覆盖中小联赛
     ],
 }
