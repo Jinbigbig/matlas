@@ -1949,44 +1949,168 @@ def _settled_panel(m: Match) -> str:
 
 
 
-def _detail_timeline_panel(det: dict, m: Match) -> str:
-    """ESPN 逐分钟实况事件 → FotMob 风格时间线。
+# ESPN 事件类型 → 中文标签 + 图标类（FotMob 事件行：球员名 + 事件类型小标 + 分钟）
+_MD_EV = {
+    "goal":            ("进球", "goal"),
+    "goal---header":   ("头球破门", "goal"),
+    "goal---volley":   ("凌空破门", "goal"),
+    "goal---free-kick": ("任意球破门", "goal"),
+    "own-goal":        ("乌龙球", "goal"),
+    "penalty---scored": ("点球命中", "goal"),
+    "penalty---saved": ("点球被扑", "other"),
+    "penalty---missed": ("点球罚失", "other"),
+    "penalty---hit-woodwork": ("点球中框", "other"),
+    "yellow-card":     ("黄牌", "yellow"),
+    "red-card":        ("红牌", "red"),
+    "substitution":    ("换人", "sub"),
+}
+# 流程/延误类非实质事件：目标站事件列表不展示，渲染时过滤（数据仍保留在 JSON）
+_MD_EV_SKIP = {
+    "start-delay", "end-delay", "kickoff", "halftime", "start-2nd-half",
+    "end-regular-time", "start-shootout", "end-match", "whistle",
+}
 
-    ESPN 事件 text 是英文原句且自带 "Goal at 6'" 尾巴：左侧已有分钟、徽标已有
-    事件类型，因此这里去掉冗余尾巴并把英文队名换成中文队名；球员名保留 ESPN
-    原名（与 FotMob 一致）。映射来自采集器缓存的 header competitors，不靠猜。
+
+def _md_ev_meta(e: dict) -> tuple[str, str]:
+    """从 ESPN 事件取 (中文标签, 图标类)。先按 type_key 精确匹配，再按原文兜底。"""
+    key = str(e.get("type_key") or "").lower()
+    if key in _MD_EV:
+        return _MD_EV[key]
+    typ = str(e.get("type") or "")
+    tl = typ.lower()
+    if key in _MD_EV_SKIP or any(
+        s in tl for s in ("delay", "kickoff", "halftime", "2nd half",
+                          "regular time", "shootout", "end match", "whistle")
+    ):
+        return ("", "skip")
+    if "goal" in tl:
+        return ("进球", "goal")
+    if "yellow" in tl:
+        return ("黄牌", "yellow")
+    if "red" in tl:
+        return ("红牌", "red")
+    if "substitut" in tl:
+        return ("换人", "sub")
+    if "half" in tl or "whistle" in tl or "kickoff" in tl:
+        return (typ, "other")
+    return (typ, "other")
+
+
+def _detail_key_stats(det: dict, m: Match) -> str:
+    """FotMob「重点数据」：ESPN 真实统计的主客对比条（无 xG/禁区触球则不臆造）。"""
+    stats = det.get("stats") or []
+    if not stats:
+        return ""
+    prefer = ["控球率", "射门", "射正", "射正率", "角球", "传球成功率"]
+    by = {s.get("label"): s for s in stats}
+    items = []
+    for lab in prefer:
+        s = by.get(lab)
+        if not s:
+            continue
+        hs, as_ = str(s.get("home") or ""), str(s.get("away") or "")
+        unit = str(s.get("unit") or "")
+        try:
+            hv, av = float(hs or 0), float(as_ or 0)
+        except ValueError:
+            hv = av = 0.0
+        tot = hv + av
+        hp = (hv / tot * 100) if tot else 50.0
+        items.append(
+            '<div class="kstat"><div class="kstat-l">'
+            f'<span class="kstat-v h">{C.esc(hs)}{C.esc(unit)}</span>'
+            f'<span class="kstat-lab">{C.esc(lab)}</span>'
+            f'<span class="kstat-v a">{C.esc(as_)}{C.esc(unit)}</span></div>'
+            '<div class="kstat-bar"><i class="h" style="width:'
+            f'{hp:.1f}%"></i><i class="a" style="width:{100 - hp:.1f}%"></i></div></div>')
+    if not items:
+        return ""
+    return ('<div class="md-kstats"><div class="md-sub-hd">重点数据</div>'
+            + "".join(items) + "</div>")
+
+
+def _detail_momentum(det: dict, m: Match) -> str:
+    """FotMob「比赛势头」骨架：用真实事件的发生时间密度画时间轴柱（非伪造攻势值）。
+
+    ESPN 不提供逐分钟攻势/xG，按“不臆造”原则不画虚构波峰；这里把真实事件
+    按分钟（取 clock 显示的分钟整数）归到 0/15/30/45/60/75/90+ 八段，主客分色，
+    tooltip 明确标注“事件密度”。这样视觉对齐目标站，数据全部真实可追溯。
+    """
+    events = det.get("events") or []
+    en2cn = {}
+    for side, cn in (("home", m.home.name), ("away", m.away.name)):
+        en = str((det.get("espn_teams") or {}).get(side) or "")
+        if en:
+            en2cn[en] = cn
+    buckets = [{"h": 0, "a": 0} for _ in range(8)]
+    for e in events:
+        _, ecls = _md_ev_meta(e)
+        if ecls == "skip":
+            continue
+        mm = re.search(r"(\d+)", str(e.get("minute") or ""))
+        if not mm:
+            continue
+        minute = int(mm.group(1))
+        idx = min(7, (minute - 1) // 15 if minute > 0 else 0)
+        team = str(e.get("team") or "")
+        side = "h" if team == en2cn.get("home") or team == (det.get("espn_teams") or {}).get("home") else "a"
+        buckets[idx][side] += 1
+    peak = max((max(b["h"], b["a"]) for b in buckets), default=1) or 1
+    labels = ["0'", "15'", "30'", "45'", "60'", "75'", "90'"]
+    cols = []
+    for i, b in enumerate(buckets):
+        hh = b["h"] / peak * 100
+        aa = b["a"] / peak * 100
+        cols.append(
+            '<div class="mm-col"><span class="mm-bar h" style="height:'
+            f'{hh:.0f}%"></span><span class="mm-bar a" style="height:{aa:.0f}%"></span></div>')
+    return (
+        '<div class="md-momentum"><div class="md-sub-hd">比赛势头 <small>真实事件密度</small></div>'
+        '<div class="mm-chart">' + "".join(cols) + "</div>"
+        '<div class="mm-axis">' + "".join(f'<span>{x}</span>' for x in labels) + "</div>"
+        '<div class="mm-legend"><span class="h">· ' + C.esc(m.home.name)
+        + '</span><span class="a">· ' + C.esc(m.away.name) + "</span></div></div>")
+
+
+def _detail_timeline_panel(det: dict, m: Match) -> str:
+    """ESPN 赛后数据 → FotMob 风格实况页：势头 + 重点数据 + 事件列表。
+
+    事件行：球员名 + 事件中文类型小标 + 分钟灰徽章（对齐目标站截图）。
+    英文队名按采集器缓存的 header competitors 换成中文；球员名保留 ESPN 原名。
     """
     events = det.get("events") or []
     if not events:
         return ""
-    # 英文队名 → 中文队名（来自 data/days 的本场主客队，和 ESPN 侧一一对应）
     en2cn: dict[str, str] = {}
     for side, cn in (("home", m.home.name), ("away", m.away.name)):
         en = str((det.get("espn_teams") or {}).get(side) or "")
         if en:
             en2cn[en] = cn
+
     rows = []
     for e in events:
-        typ = str(e.get("type") or "")
-        badge_cls = "md-ev-goal" if "goal" in typ.lower() else (
-            "md-ev-card" if "card" in typ.lower() else (
-                "md-ev-sub" if "substitut" in typ.lower() else "md-ev-other"))
-        minute = C.esc(e.get("minute") or "")
-        text = str(e.get("text") or typ)
-        # 去掉 ESPN 原句尾部的 "… Goal at 6'" / "… Yellow Card at 15'"，
-        # 保留 "球员名 (球队名)"；球员名多为英文原名，按 FotMob 习惯保留。
-        text = re.sub(r"\s+(Goal|Yellow Card|Red Card|Substitution|Penalty|Corner Kick|"
-                      r"Offside|Kickoff|Whistle|End of (?:Half|Period)|Start of (?:Half|Period))"
-                      r"\s+at\s+[\d'\+]+\s*$", "", text, flags=re.I).strip()
-        text = re.sub(r"\s*\(?(?:1st|2nd) Half\)?\s*$", "", text, flags=re.I).strip()
+        label, ecls = _md_ev_meta(e)
+        if ecls == "skip":
+            continue
+        minute = str(e.get("minute") or "")
+        player = str(e.get("player") or "")
+        text = str(e.get("text") or "")
+        if not player:
+            # 采集器无 player 的老数据：从 text 里剥出 "Name (Team) Event at N'"
+            player = re.sub(r"\s*\(.*?\).*$", "", text).strip()
         for en, cn in en2cn.items():
-            text = text.replace(en, cn)
+            player = player.replace(en, cn)
         rows.append(
-            f'<li class="md-ev"><span class="md-ev-min">{minute}</span>'
-            f'<span class="md-ev-badge {badge_cls}">{C.esc(typ)}</span>'
-            f'<span class="md-ev-text">{C.esc(text)}</span></li>')
-    return C.panel("比赛实况", f'<ul class="md-timeline">{"".join(rows)}</ul>',
-                   hint="逐分钟事件来自 ESPN 赛后数据，赛后自动更新")
+            '<li class="md-ev2"><span class="md-ev2-name">'
+            + C.esc(player or "—") + "</span>"
+            + f'<span class="md-ev2-type {ecls}">{C.esc(label)}</span>'
+            + f'<span class="md-ev2-min">{C.esc(minute)}</span></li>')
+
+    top = ('<div class="md-live-top">'
+           + _detail_momentum(det, m) + _detail_key_stats(det, m) + "</div>")
+    body = top + ('<div class="md-sub-hd md-events-hd">事件</div>'
+                  f'<ul class="md-timeline2">{"".join(rows)}</ul>')
+    return C.panel("比赛实况", body, hint="事件与统计来自 ESPN 赛后数据，赛后自动更新")
 
 
 # ESPN 位置缩写 → 球场分层（0 门将 / 1 后卫 / 2 中场 / 3 前锋）
@@ -2399,28 +2523,126 @@ def _fm_match_hero(m: Match, pre: str = "") -> str:
     )
 
 
-def _fm_match_side(m: Match, pre: str = "") -> str:
-    """FotMob 单场右栏：场馆 / 天气 / 裁判 / 联赛卡（数据全部来自站内 extras）。"""
-    ex = m.extras or {}
-    venue = str(getattr(m, "venue", "") or ex.get("venue") or "").strip()
-    cards = ""
-    if venue:
-        cards += ('<div class="fm-ms card"><div class="fm-ms-t">'
-                  + L.ICON_HOME + ' ' + C.esc(venue) + "</div></div>")
-    w = _weather_panel(m)
-    if w:
-        cards += f'<div class="fm-ms card">{w}</div>'
-    r = _referee_panel(m)
-    if r:
-        cards += f'<div class="fm-ms card">{r}</div>'
+_SIDE_DAY_CACHE: dict[str, list[dict]] = {}
+
+
+def _side_same_league(m: Match, det: dict) -> list[dict]:
+    """同日同联赛其他场次（含比分），来自已落盘的 data/days/<day>.json。"""
+    import json as _j
+    from pathlib import Path as _P
+    day = str(m.day or "")
+    if not day:
+        return []
+    if day not in _SIDE_DAY_CACHE:
+        p = _P(__file__).resolve().parents[2] / "data" / "days" / f"{day}.json"
+        try:
+            _SIDE_DAY_CACHE[day] = (_j.loads(p.read_text(encoding="utf-8")).get("matches") or [])
+        except (OSError, ValueError):
+            _SIDE_DAY_CACHE[day] = []
+    rows = []
+    for x in _SIDE_DAY_CACHE[day]:
+        if x.get("match_id") == m.match_id or x.get("competition") != m.competition:
+            continue
+        res = x.get("result") or {}
+        score = res.get("full_score") or ""
+        # 只列已结束（有比分）的场次，对齐目标站同轮比分卡
+        if not score:
+            continue
+        h = (x.get("home") or {}).get("name") or ""
+        a = (x.get("away") or {}).get("name") or ""
+        ch = logos.crest_url(h)
+        ca = logos.crest_url(a)
+        rows.append({
+            "mid": x.get("match_id") or "",
+            "home": h, "away": a, "score": score,
+            "ch": ch, "ca": ca,
+        })
+    return rows[:6]
+
+
+def _fm_venue_card(m: Match, det: dict) -> str:
+    """场馆卡：名称 / 城市国家 / 观众人数（ESPN gameInfo 真实值）。缺项不臆造。"""
+    v = det.get("venue") or {}
+    name = str(v.get("name") or getattr(m, "venue", "") or (m.extras or {}).get("venue") or "").strip()
+    city = str(v.get("city") or "").strip()
+    country = str(v.get("country") or "").strip()
+    place = " · ".join(x for x in (city, country) if x)
+    if not name and not place:
+        return ""
+    att = v.get("attendance")
+    lines = []
+    if name:
+        lines.append(f'<div class="mvs-name">{L.ICON_HOME}<span>{C.esc(name)}</span></div>')
+    if place:
+        lines.append(f'<div class="mvs-place">{C.esc(place)}</div>')
+    if att:
+        lines.append(f'<div class="mvs-row"><span>观众人数</span><b>{C.esc(str(att))}</b></div>')
+    # 天气：本站 Open-Meteo/红彩真实数据，压缩成一行塞进场馆卡（对齐目标站底行）
+    w = (m.extras or {}).get("weather") or {}
+    t = w.get("t_actual")
+    wx = str(w.get("wx") or "").strip()
+    wc = []
+    if t is not None:
+        wc.append(f'{t}℃')
+    if wx:
+        wc.append(C.esc(wx))
+    if wc:
+        lines.append(f'<div class="mvs-row mvs-wx"><span>天气</span><b>{" / ".join(wc)}</b></div>')
+    return ('<div class="fm-ms card mvs">'
+            + "".join(lines) + "</div>")
+
+
+def _fm_ref_card(m: Match, det: dict) -> str:
+    """裁判卡：ESPN 英文名 + 本站执法统计。裁判头像/国籍 ESPN 无源，不臆造。"""
+    v = det.get("venue") or {}
+    en = str(v.get("referee_en") or "").strip()
+    r = (m.extras or {}).get("referee") or {}
+    cn = str(r.get("ref") or "").strip()
+    if not en and not cn:
+        return ""
+    shown = cn or en
+    sub = " / ".join(x for x in (cn, en) if x and x != shown)
+    return ('<div class="fm-ms card mref">'
+            '<div class="mref-hd">裁判</div>'
+            '<div class="mref-row"><span class="mref-av">' + (shown[:1] or "裁") + '</span>'
+            f'<span class="mref-nm"><b>{C.esc(shown)}</b>'
+            + (f'<small>{C.esc(sub)}</small>' if sub else "") + "</span></div></div>")
+
+
+def _fm_league_card(m: Match, det: dict, pre: str) -> str:
+    """联赛卡：联赛名 / 轮次 / 徽标 / 同日同联赛已结束场次比分。"""
     crest = logos.league_crest_url(m.competition)
     ic = (f'<img src="{pre}{crest}" alt="" loading="lazy">' if crest else "")
-    cards += (
-        '<div class="fm-ms card"><div class="fm-ms-lg">'
-        f'{ic}<span>{C.esc(m.competition)}</span></div>'
-        f'<a class="fm-ms-more" href="{pre}leagues/{C.esc(m.competition)}.html">联赛专题 →</a>'
-        "</div>"
-    )
+    round_txt = str(m.round or "").strip()
+    hd = ('<div class="mlg-hd">' + ic
+          + f'<span><b>{C.esc(m.competition)}</b>'
+          + (f'<small>{C.esc(round_txt)}</small>' if round_txt else "") + "</span></div>")
+    rows = ""
+    for r in _side_same_league(m, det):
+        gh = (f'<img src="{pre}{r["ch"]}" alt="" loading="lazy">' if r["ch"] else "")
+        ga = (f'<img src="{pre}{r["ca"]}" alt="" loading="lazy">' if r["ca"] else "")
+        parts = str(r["score"]).split("-")
+        hs = parts[0].strip() if len(parts) == 2 else ""
+        as_ = parts[1].strip() if len(parts) == 2 else ""
+        rows += (
+            f'<a class="mlg-match" href="{pre}matches/{C.esc(r["mid"])}.html">'
+            f'<span class="mlg-line"><span class="mlg-team">{gh}<span>{C.esc(r["home"])}</span></span>'
+            f'<span class="mlg-score">{C.esc(hs)}</span></span>'
+            f'<span class="mlg-line"><span class="mlg-team">{ga}<span>{C.esc(r["away"])}</span></span>'
+            f'<span class="mlg-score">{C.esc(as_)}</span></span>'
+            '<span class="mlg-ft">全场</span></a>')
+    more = (f'<a class="fm-ms-more" href="{pre}leagues/{C.esc(m.competition)}.html">'
+            '联赛专题 →</a>')
+    return '<div class="fm-ms card mlg">' + hd + rows + more + "</div>"
+
+
+def _fm_match_side(m: Match, pre: str = "") -> str:
+    """FotMob 单场右栏：场馆 / 裁判 / 联赛同轮比分（数据全部真实，缺项不臆造）。"""
+    ex = m.extras or {}
+    det = ex.get("match_detail") or {}
+    cards = _fm_venue_card(m, det)
+    cards += _fm_ref_card(m, det)
+    cards += _fm_league_card(m, det, pre)
     return f'<aside class="fm-match-side">{cards}</aside>'
 
 

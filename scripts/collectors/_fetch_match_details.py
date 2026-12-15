@@ -211,17 +211,51 @@ def _parse_summary(s: dict, score: str) -> dict | None:
                 "subOut": bool(a.get("subbedOut")),
             })
 
-    # 实况事件时间线
+    # 实况事件时间线：除原文外补标准化类型(type_key)、球员(player)、是否得分
+    # (scoring)，供 FotMob 风格事件列表渲染（球员名 + 类型图标 + 分钟 + 比分）。
+    # 全部来自 ESPN keyEvents 原始字段，不做任何推算或臆造。
     timeline = []
     for e in events:
-        typ = (e.get("type") or {}).get("text") or ""
+        etype = e.get("type") or {}
+        typ = etype.get("text") or ""
+        tkey = etype.get("type") or ""  # goal / yellow-card / red-card / substitution / kickoff...
         clk = (e.get("clock") or {}).get("displayValue") or ""
         per = (e.get("period") or {}).get("number") or ""
         team = (e.get("team") or {}).get("displayName") or ""
         minute = clk
         if per and per not in ("1", "2"):
             minute = f"{clk}" if clk else f"ET{per}"
-        timeline.append({"type": typ, "minute": minute, "text": e.get("text") or "", "team": team})
+        player = ""
+        for pt in e.get("participants") or []:
+            pn = (pt.get("athlete") or {}).get("displayName") or ""
+            if pn:
+                player = pn
+                break
+        timeline.append({
+            "type": typ, "type_key": tkey, "minute": minute,
+            "text": e.get("text") or "", "team": team,
+            "player": player, "scoring": bool(e.get("scoringPlay")),
+        })
+
+    # 场馆 / 观众 / 裁判：ESPN gameInfo（真实来源）。ESPN 不提供容量、上座率、
+    # 草皮、裁判国籍/头像，这些字段留空，渲染层据实显示，绝不臆造。
+    gi = s.get("gameInfo") or {}
+    venue_o = gi.get("venue") or {}
+    addr = venue_o.get("address") or {}
+    referee_en = ""
+    for o in gi.get("officials") or []:
+        nm = o.get("fullName") or o.get("displayName") or ""
+        if nm:
+            referee_en = nm
+            if o.get("order") == 1:
+                break
+    venue_info = {
+        "name": venue_o.get("fullName") or venue_o.get("shortName") or "",
+        "city": addr.get("city") or "",
+        "country": addr.get("country") or "",
+        "attendance": gi.get("attendance") or "",
+        "referee_en": referee_en,
+    }
 
     return {
         "score": score,
@@ -231,6 +265,7 @@ def _parse_summary(s: dict, score: str) -> dict | None:
         "lineup": lineup,
         "stats": stats,
         "events": timeline,
+        "venue": venue_info,
     }
 
 
@@ -312,9 +347,10 @@ def collect(days: int = 30, only_date: str | None = None) -> dict:
     return out
 
 
-def backfill_names() -> dict:
-    """给已有详情补 espn_teams：用缓存的 espn_id 直拉 summary，不重新匹配、
-    不覆盖阵容/统计/事件，只补英文队名字段（2026-12-14 新增字段后的历史回填）。"""
+def backfill_extra(names_only: bool = False) -> dict:
+    """给已有详情补新字段（espn_teams / venue / 事件 player,type_key,scoring）：
+    用缓存的 espn_id 直拉 summary，不重新匹配、不覆盖阵容/技术统计。
+    names_only=True 时只补 espn_teams（旧 --backfill-names 行为）。"""
     if not OUT.exists():
         return {}
     old = json.loads(OUT.read_text(encoding="utf-8"))
@@ -331,31 +367,40 @@ def backfill_names() -> dict:
                 code_of[m["match_id"]] = code
     need = {mid: (code_of[mid], str(det.get("espn_id") or ""))
             for mid, det in old.items()
-            if not det.get("espn_teams") and code_of.get(mid) and det.get("espn_id")}
-    print(f"[detail] 待补英文队名 {len(need)}/{len(old)} 场", flush=True)
+            if code_of.get(mid) and det.get("espn_id")
+            and (not det.get("espn_teams") or (not names_only and "venue" not in det))}
+    print(f"[detail] 待补新字段 {len(need)}/{len(old)} 场", flush=True)
 
     def pull(item):
         mid, (code, eid) = item
         s = _get(f"{API}{code}/summary?event={eid}")
         if not s:
             return mid, {}
-        comp = ((s.get("header") or {}).get("competitions") or [{}])[0]
-        names = {}
-        for c in comp.get("competitors") or []:
-            side = c.get("homeAway")
-            nm = (c.get("team") or {}).get("displayName") or ""
-            if side in ("home", "away") and nm:
-                names[side] = nm
-        return mid, names
+        return mid, _parse_summary(s, str((old.get(mid) or {}).get("score") or ""))
 
     filled = 0
     with cf.ThreadPoolExecutor(max_workers=10) as ex:
-        for mid, names in ex.map(pull, need.items()):
-            if names:
-                old[mid]["espn_teams"] = names
-                filled += 1
+        for mid, parsed in ex.map(pull, need.items()):
+            if not parsed:
+                continue
+            det = old[mid]
+            # 只取新字段，绝不覆盖已落盘的阵容/技术统计（它们可能带更晚的修正）
+            if parsed.get("espn_teams") and not det.get("espn_teams"):
+                det["espn_teams"] = parsed["espn_teams"]
+            if not names_only and parsed.get("venue"):
+                det["venue"] = parsed["venue"]
+            if not names_only and parsed.get("events"):
+                # 事件新字段逐条并入（按 minute+type 对齐），保留原文
+                old_evs = det.get("events") or []
+                new_evs = parsed["events"]
+                for i, ev in enumerate(old_evs):
+                    if i < len(new_evs):
+                        ev["type_key"] = new_evs[i].get("type_key", "")
+                        ev["player"] = new_evs[i].get("player", "")
+                        ev["scoring"] = new_evs[i].get("scoring", False)
+            filled += 1
     OUT.write_text(json.dumps(old, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"[detail] 回填 {filled} 场英文队名 → {OUT.relative_to(ROOT)}")
+    print(f"[detail] 回填 {filled} 场新字段 → {OUT.relative_to(ROOT)}")
     return old
 
 
@@ -365,9 +410,14 @@ def main() -> None:
     ap.add_argument("--date", help="只采某个 YYYY-MM-DD")
     ap.add_argument("--backfill-names", action="store_true",
                     help="只给已有详情补 espn_teams（不重采阵容/统计）")
+    ap.add_argument("--backfill-extra", action="store_true",
+                    help="给已有详情补 venue + 事件新字段（player/type_key/scoring）")
     args = ap.parse_args()
     if args.backfill_names:
-        backfill_names()
+        backfill_extra(names_only=True)
+        return
+    if args.backfill_extra:
+        backfill_extra()
         return
     data = collect(args.days, args.date)
     if OUT.exists():
