@@ -120,6 +120,37 @@
   旧路径 `/matlas/matches/2026-12-15-001` 自动跳转到 `/matlas/match/2026-12-15-001/`（404 重定向生效）；
   `data/live/2026-12-15.json` 正常（周二001 = 0-1 已结束），`/matlas/matches/` 返回 200。
 
+### 第 4 块：一级 tabs 六 pane（数据/实况/阵容/积分榜/技术统计/分析）+ 进球可点已 React 化（2026-12-15 23:40）
+- 一级 tabs-top 共 7 个直属 pane：p1 数据 / p2 实况 / p3 阵容 / p4 积分榜 / p5 技术统计 / p6 分析 / p7 情报。
+  p7 情报已于第 3 块接管；本块把剩余 p1–p6 全部 React 化。
+- 新增 `lib/matchPanes.ts`：用深度栈只取 tabs-top **直属** pane（二级 tabs 内也有 p1–p4，简单正则会串 pane），
+  按顶层 section/div 拆成片段，URL 改写复用 `rewriteLegacyFragment`，与迁移桥同口径；不重算、不臆造。
+- 新增 `components/MatchPanes.tsx`（真实 section/div + dangerouslySetInnerHTML 承载，与 MatchIntel 同构）
+  与 `components/PaneSlot.tsx`（SSR 保留旧 DOM，hydration 后按 `data-pane-slot="N"` 逐 pane 清空并接管，移除标记）。
+- `lib/legacy.ts`：新增 `markTopPanes`，用深度栈精确给直属 p1–p6 打 `data-pane-slot="N"`，不误伤嵌套 pane；
+  修复早先 `<=0` 提前 break 只标到 p1 的 bug（改为 `<0` 等容器自身闭合）。
+- **进球可点**（用户点名缺陷，阶段2重写 header 时曾回退成纯文本，本块恢复）：`matchHeader.ts::buildScorers`
+  保留每球分钟数；`MatchHero.tsx` 进球行渲染成 `<a class="fm-goal-link" href="#event-{min}" data-goal-min="{min}">`，
+  文案与 `pages.py::_fm_goal_scorers` 逐字一致；`HeaderSlot.tsx` 加点击委托：阻止默认锚点 → 选中一级「实况」radio
+  （tab-{id}-2）→ 按分钟定位 `.MatchEventItemWrapper .EventTimeMain` 滚动。SSR 仍是旧站纯文本（1:1），仅接管后变可点。
+- 顺手修 `SidebarSlot.tsx` 遗漏的 `removeAttribute('data-sidebar-slot')`（与 HeaderSlot/IntelSlot 对齐，最终 DOM 无残留标记）。
+
+**验证证据（Playwright，三样例 × 六 pane）：**
+- 采用「禁 JS 的纯 SSR DOM vs 正常 hydrate 的 LIVE DOM」双页面比对（两者均为浏览器序列化，可直接逐字节比）：
+  - `2026-11-15-008`（已赛含进球/实况/阵容/技术统计）、`2026-12-15-001`（未赛占位）、`2026-09-05-004`（历史无明细）
+  - p1–p6 共 18 组全部 `LIVE==SSR` 逐字节一致（如 11-15-008 p3 = 113526 字节、p5 = 12746 字节完全一致）。
+  - 四类标记（pane/header/sidebar/intel）全部 0 残留；0 页面错误。
+- 进球可点：11-15-008 实测 9 条 `.fm-goal-link`，首条 `Svanbäck 8'` / `href="#event-8"`，点击后实况 radio checkedIndex=1。
+- 一级 tab 切换：点「阵容」→ p3 display:block（radio index 2）；点「技术统计」→ p5 display:block（index 4）。
+- 生产构建通过：3536 页；`/match/[id]` 单页 JS 正常。
+
+**发布与线上验收（2026-12-15 23:45）：**
+- GH 站源码提交 `9` 文件（含本块+进球可点）；gh-pages 发布提交 `bbc219b9d9`，远端已同步，实时快照 7 个文件未动。
+- 线上浏览器复查（no-cache）：chunk 为新版 `page-ce50507b7ddcab0c.js`；11-15-008 进球可点 9 条、
+  四类标记全 0、7 个 pane、0 报错；`data/live/2026-12-15.json` 正常（周二001 = 0-1）。
+- 发布流程踩坑：`sync_next.ps1` 的 robocopy 步骤偶发未执行导致 `_next/static` 为空 → hydration 失效、标记不清除；
+  已通过单独复制 static 修复并重验。发布后务必核对发布目录 static 文件数（48）与 HTML 引用的 chunk 名一致。
+
 ## 目标与执行策略（2026-12-15 19:16 用户最终确认，最高优先级）
 
 - **目标是就地改造现有站点**，不是另起炉灶建平行站。分两步：
