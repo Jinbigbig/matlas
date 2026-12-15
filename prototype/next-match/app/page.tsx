@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import StandingsCarousel from '../components/StandingsCarousel';
 import {
-  getDates, getDay, getStandings, getLeagueNames, getLeagueMap,
-  getSearchIndex, crestUrl, leagueCrestUrl, dash, Match,
+  getDates, getDay, getNextData, getLeagueNames,
+  crestUrl, leagueCrestUrl, dash, Match,
 } from '../lib/data';
 import './home.css';
 
@@ -72,40 +73,128 @@ function MatchCard({ m }: { m: Match }) {
   );
 }
 
-function StandingsPanel({ standings }: { standings: any }) {
-  // 真实结构：standings[league].groups[0].teams
-  const leagueName = standings?.['英超'] ? '英超' : Object.keys(standings || {})[0];
-  const league = standings?.[leagueName];
-  const rows: any[] = league?.groups?.[0]?.teams || [];
+// 与 pages.py::_fm_standings_carousel 同源：主流联赛顺序、国家英文名。
+const FEATURED_STANDINGS: [string, string][] = [
+  ['英超', 'England'], ['西甲', 'Spain'], ['意甲', 'Italy'],
+  ['德甲', 'Germany'], ['法甲', 'France'],
+];
+
+type StandingRow = Record<string, any>;
+
+/**
+ * 与 pages.py 的选源/合并/排序逐行对齐：
+ * 1) 多源积分只取单一最优组（优先有进失球 -> 场次多 -> 行数多）；
+ * 2) 按队名合并字段，避免同名两次上榜；
+ * 3) gd 字符串归一为数字，缺失时由 gf-ga 现算，不臆造；
+ * 4) 按名次排序，取前 13 行。
+ */
+function bestStandingRows(groups: Record<string, StandingRow[]>): StandingRow[] {
+  let best: StandingRow[] = [];
+  let bestScore: [number, number, number] | null = null;
+  for (const rows of Object.values(groups || {})) {
+    if (!rows || !rows.length) continue;
+    const hasGa = rows.some((r) => r.ga != null) ? 1 : 0;
+    const maxP = rows.reduce((a, r) => Math.max(a, Number(r.p) || 0), 0);
+    const score: [number, number, number] = [hasGa, maxP, rows.length];
+    const greater = !bestScore || score[0] > bestScore[0]
+      || (score[0] === bestScore[0] && (score[1] > bestScore[1]
+        || (score[1] === bestScore[1] && score[2] > bestScore[2])));
+    if (greater) { bestScore = score; best = rows; }
+  }
+  const merged = new Map<string, StandingRow>();
+  for (const r of best) {
+    const name = String(r.name || '').trim();
+    if (!name) continue;
+    const cur = merged.get(name) || {};
+    for (const k of ['rank', 'p', 'w', 'd', 'l', 'gf', 'ga', 'gd', 'pts']) {
+      if (r[k] != null && cur[k] == null) cur[k] = r[k];
+    }
+    cur.name = name;
+    merged.set(name, cur);
+  }
+  const rows = Array.from(merged.values());
+  for (const r of rows) {
+    let gd = r.gd;
+    if (typeof gd === 'string' && gd.trim()) {
+      const n = Number(gd.trim().replace(/^\+/, ''));
+      gd = Number.isFinite(n) ? n : gd;
+    }
+    if (gd == null && r.gf != null && r.ga != null) {
+      gd = Number(r.gf) - Number(r.ga);
+      if (!Number.isFinite(gd)) gd = null;
+    }
+    r.gd = gd;
+  }
+  return rows
+    .sort((a, b) => (a.rank == null ? 1 : b.rank == null ? -1 : Number(a.rank) - Number(b.rank)))
+    .slice(0, 13);
+}
+
+function gdText(v: any): string {
+  const n = typeof v === 'number' ? v : Number(v);
+  if (v == null || v === '' || !Number.isFinite(n)) return '—';
+  return n >= 0 ? `+${n}` : String(n);
+}
+
+function StandingsPanel({ boards }: { boards: any }) {
+  const cards = FEATURED_STANDINGS
+    .map(([lg, country]) => ({ lg, country, rows: bestStandingRows(boards?.[lg] || {}) }))
+    .filter((c) => c.rows.length > 0);
+  const n = cards.length;
+  if (!n) return <aside className="fm-col fm-col-news" />;
   return (
-    <aside className="fm-side">
-      <div className="fm-side-nav"><span>‹</span><span>‹</span></div>
-      <div className="fm-side-title">{leagueName || '积分榜'}</div>
-      <div className="fm-side-sub">{league?.type === 'league' ? 'League' : ''}</div>
-      <table className="fm-st-tbl">
-        <thead><tr><th>#</th><th>球队</th><th>场</th><th>净</th><th>分</th></tr></thead>
-        <tbody>
-          {rows.length ? rows.slice(0, 13).map((r: any, i: number) => (
-            <tr key={i}>
-              <td>{dash(r.rank ?? r.pos ?? i + 1)}</td>
-              <td className="fm-st-tm">
-                {crestUrl(r.name || r.team) ? (
-                  <img src={crestUrl(r.name || r.team)} alt="" />
-                ) : null}
-                {dash(r.name || r.team)}
-              </td>
-              <td>{dash(r.p ?? r.played)}</td>
-              <td className="fm-st-gd">
-                {dash(r.gd ?? (r.gf != null && r.ga != null ? r.gf - r.ga : null))}
-              </td>
-              <td className="fm-st-pts">{dash(r.pts ?? r.points)}</td>
-            </tr>
-          )) : (
-            <tr><td colSpan={5} className="fm-all-empty">—</td></tr>
-          )}
-        </tbody>
-      </table>
-      <Link className="fm-st-more" href="/standings">完整积分榜 →</Link>
+    <aside className="fm-col fm-col-news">
+      <StandingsCarousel>
+      <div className="fm-st-carousel" style={{ '--fm-st-n': n } as any}>
+        {cards.map((_, i) => (
+          <input key={i} type="radio" name="fm-st" id={`fm-st-${i + 1}`}
+                 defaultChecked={i === 0} className="fm-st-radio" />
+        ))}
+        <div className="fm-st-nav">
+          <label htmlFor={`fm-st-${n}`} className="fm-st-arrow fm-st-prev" aria-label="上一个">‹</label>
+          <div className="fm-st-dots">
+            {cards.map((c, i) => (
+              <label key={c.lg} htmlFor={`fm-st-${i + 1}`} className="fm-st-dot" aria-label={c.lg}></label>
+            ))}
+          </div>
+          <label htmlFor="fm-st-1" className="fm-st-arrow fm-st-next" aria-label="下一个">›</label>
+        </div>
+        <div className="fm-st-panes">
+          {cards.map((c, i) => (
+            <div key={c.lg} className={`fm-st-card p${i + 1}`}>
+              <div className="fm-st-head">
+                <div><b>{c.lg}</b><small>{c.country}</small></div>
+                {leagueCrestUrl(c.lg) ? <img src={leagueCrestUrl(c.lg)} alt="" loading="lazy" /> : null}
+              </div>
+              <table className="fm-st-tbl">
+                <thead><tr><th>#</th><th></th><th>场</th><th>净</th><th>分</th></tr></thead>
+                <tbody>
+                  {c.rows.map((r: StandingRow, j: number) => {
+                    const name = String(r.name || '');
+                    const crest = crestUrl(name);
+                    return (
+                      <tr key={j}>
+                        <td className="fm-st-rk">{r.rank || ''}</td>
+                        <td className="fm-st-tm">
+                          <span className="fm-st-wrap">
+                            {crest ? <img src={crest} alt="" loading="lazy" /> : <span className="fm-st-ph"></span>}
+                            <span>{name}</span>
+                          </span>
+                        </td>
+                        <td className="fm-st-p">{r.p || '—'}</td>
+                        <td className="fm-st-gd">{gdText(r.gd)}</td>
+                        <td className="fm-st-pts">{r.pts || '—'}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              <Link className="fm-st-more" href={`/standings/${encodeURIComponent(c.lg)}`}>完整积分榜 →</Link>
+            </div>
+          ))}
+        </div>
+      </div>
+      </StandingsCarousel>
     </aside>
   );
 }
@@ -117,7 +206,8 @@ export default function HomePage() {
   const displayDate = dates.slice().reverse().find((d) => (getDay(d)?.matches || []).length > 0) || latest;
   const day = displayDate ? getDay(displayDate) : null;
   const matches = day?.matches || [];
-  const standings = getStandings();
+  // 与旧站首页右栏同源：pages.py 的 boards = standings_pages._load_boards()
+  const boards = getNextData('standings', {});
   const idx = dates.indexOf(displayDate);
   const prev = idx >= 0 && idx < dates.length - 1 ? dates[idx + 1] : null;
   const next = idx > 0 ? dates[idx - 1] : null;
@@ -160,6 +250,7 @@ export default function HomePage() {
         </nav>
 
         <main className="fm-col fm-col-main">
+          <h1 className="sr-only">{displayDate} 赛事量化分析</h1>
           <div className="v4-filter-bar">
             <div className="v4-date-nav">
               {prev ? <Link className="v4-day-arrow" href={`/?date=${prev}`}>‹</Link> : <span className="v4-day-arrow off">‹</span>}
@@ -174,7 +265,7 @@ export default function HomePage() {
           </div>
         </main>
 
-        <StandingsPanel standings={standings} />
+        <StandingsPanel boards={boards} />
       </div>
     </>
   );

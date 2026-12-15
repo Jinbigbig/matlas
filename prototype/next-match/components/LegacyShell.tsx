@@ -36,6 +36,12 @@ export default function LegacyShell({ active, children }: { active?: string; chi
     return () => { window.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onClick); };
   }, []);
 
+  // 搜索索引里的图标是相对 _site 根目录的路径；Next 路由层级不同，统一改成站点绝对路径
+  const iconUrl = (u?: string) => {
+    if (!u) return '';
+    if (/^(https?:)?\/\//.test(u) || u.startsWith('/')) return u;
+    return '/' + u.replace(/^\.\//, '').replace(/^(\.\.\/)+/, '');
+  };
   const term = q.trim().toLowerCase();
   const match = (s?: string) => !!s && s.toLowerCase().includes(term);
   const teams = (index.teams || []).filter((x) => !term || match(x.n));
@@ -66,8 +72,8 @@ export default function LegacyShell({ active, children }: { active?: string; chi
                 ))}
               </div>
               <div className="nsp-body" id="nsp-body">
-                {showTeams && teams.slice(0, 6).map((x, i) => <Link key={'t' + i} className="nsp-item" href={'/' + (x.u || '')}>{x.ic && <img src={x.ic} alt="" />}{x.n}</Link>)}
-                {showLeagues && leagues.slice(0, 6).map((x, i) => <Link key={'l' + i} className="nsp-item" href={'/' + (x.u || '')}>{x.ic && <img src={x.ic} alt="" />}{x.n}</Link>)}
+                {showTeams && teams.slice(0, 6).map((x, i) => <Link key={'t' + i} className="nsp-item" href={'/' + (x.u || '')}>{x.ic && <img src={iconUrl(x.ic)} alt="" />}{x.n}</Link>)}
+                {showLeagues && leagues.slice(0, 6).map((x, i) => <Link key={'l' + i} className="nsp-item" href={'/' + (x.u || '')}>{x.ic && <img src={iconUrl(x.ic)} alt="" />}{x.n}</Link>)}
                 {showMatches && matches.slice(0, 8).map((x, i) => <Link key={'m' + i} className="nsp-item" href={'/' + (x.u || '')}><span className="nsp-meta">{x.d} · {x.lg}</span>{x.h} vs {x.a}</Link>)}
                 {term && !teams.length && !leagues.length && !matches.length && <div className="nsp-empty">无匹配结果</div>}
               </div>
