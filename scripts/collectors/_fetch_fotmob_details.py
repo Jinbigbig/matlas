@@ -289,15 +289,42 @@ def _extract(d: dict, our_id: str) -> dict | None:
         typ = e.get("type") or ""
         if typ not in ("Card", "Goal", "Substitution", "Half", "FullTime"):
             continue
-        events.append({
-            "minute": e.get("timeStr") or e.get("time"),
-            "type": typ, "card": e.get("card") or "",
+        # 助攻/进球后比分/乌龙球/短名：目标站事件面板的真实字段
+        assist = e.get("assistStr") or ""
+        if not assist and e.get("assist"):
+            a = e["assist"]
+            assist = a.get("nameStr") or (a.get("player") or {}).get("name") or ""
+        new_score = e.get("newScore") or []
+        # 保留目标站原始 camelCase 字段（代码级 1:1），同时给渲染层 snake_case 别名
+        clean_assist = assist.replace("assist by ", "").strip()
+        ev_out = {
+            # —— 目标站原始字段（FotMob matchFacts.events.events 同名同值）——
+            "timeStr": e.get("timeStr"), "time": e.get("time"), "type": typ,
             "player": (e.get("player") or {}).get("name") or e.get("nameStr") or "",
+            "nameStr": e.get("nameStr") or "", "firstName": e.get("firstName") or "",
+            "lastName": e.get("lastName") or "", "fullName": e.get("fullName") or "",
+            "playerId": e.get("playerId"), "isHome": bool(e.get("isHome")),
+            "homeScore": e.get("homeScore"), "awayScore": e.get("awayScore"),
+            "newScore": new_score, "ownGoal": e.get("ownGoal"),
+            "assistStr": assist, "assistPlayerId": e.get("assistPlayerId"),
+            "goalDescription": e.get("goalDescription"), "suffix": e.get("suffix"),
+            "card": e.get("card") or "",
+            "cardReason": e.get("cardReason") or {},
+            "swapRaw": e.get("swap") or [],
+            # —— 本站渲染别名（snake_case，兼容现有消费端）——
+            "minute": e.get("timeStr") or e.get("time"),
+            "short": e.get("lastName") or e.get("firstName") or "",
             "is_home": bool(e.get("isHome")),
             "home_score": e.get("homeScore"), "away_score": e.get("awayScore"),
+            "new_home": new_score[0] if len(new_score) > 0 else None,
+            "new_away": new_score[1] if len(new_score) > 1 else None,
+            "assist": clean_assist,
+            "own_goal": bool(e.get("ownGoal")),
+            "card_reason": ((e.get("cardReason") or {}).get("defaultText") or ""),
             "swap": [{"name": s.get("name") or "", "id": str(s.get("id") or "")}
                      for s in (e.get("swap") or [])],
-        })
+        }
+        events.append(ev_out)
 
     # 射门地图（真实坐标 + 每脚 xG）
     shots = []

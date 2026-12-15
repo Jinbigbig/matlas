@@ -19,6 +19,23 @@ from . import layout as L
 # 联赛展示名：内部标识/文件名/数据源保持原名，仅显示层做同义改写。
 _LG_LABEL = {"国际赛": "世界杯", "杯赛": "国际足联洲际杯"}
 
+# 本站中文联赛 → FotMob leagueId（用于顶部赛事徽标，取 images.fotmob.com 官方联赛标）
+_FM_LEAGUE_ID = {
+    "英超": 47, "英冠": 48, "英联杯": 133, "英锦标赛": 142, "足总杯": 132,
+    "西甲": 87, "西乙": 140, "国王杯": 138,
+    "意甲": 55, "意乙": 86, "意大利杯": 141,
+    "德甲": 54, "德乙": 146, "德国杯": 209,
+    "法甲": 53, "法乙": 110, "法国杯": 134,
+    "荷甲": 57, "荷乙": 111, "荷兰杯": 235, "葡超": 61,
+    "巴甲": 268, "巴西杯": 9067, "解放者杯": 45,
+    "日职联": 223, "日职乙": 8974, "日联赛杯": 224,
+    "澳超": 113, "挪超": 59, "瑞超": 67, "美职联": 130,
+    "沙特联": 536, "韩K联": 9080,
+    "欧冠": 42, "欧罗巴": 73, "欧协联": 10216, "欧国联": 9806,
+    "世界杯": 77, "国际赛": 77, "杯赛": 10703,
+    "亚冠精英": 525, "亚冠乙": 9469, "亚运男足": 9833,
+}
+
 
 def _lg_label(name: str) -> str:
     return _LG_LABEL.get(name, name)
@@ -2128,7 +2145,9 @@ def _detail_momentum(det: dict, m: Match) -> str:
         marks.append([round(mi, 1), cls, bool(e.get("is_home"))])
 
     payload = {"data": seq, "marks": marks,
-               "home": m.home.name, "away": m.away.name, "src": src}
+               "home": m.home.name, "away": m.away.name, "src": src,
+               "hc": _team_color(fm, "home", "#1e3a6d"),
+               "ac": _team_color(fm, "away", "#f59e0b")}
     return (
         '<div class="md-sub-hd">比赛势头</div>'
         '<div class="mm-chart" data-mm=\'' + C.esc(json.dumps(payload, ensure_ascii=False))
@@ -2137,9 +2156,30 @@ def _detail_momentum(det: dict, m: Match) -> str:
         + '</span><span class="a">· ' + C.esc(m.away.name) + '</span></div>')
 
 
+# 目标站事件图标 SVG（取自 FotMob 前端 DOM，代码级一致）
+_FM_GOAL_ICON = ('<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14">'
+    '<circle cx="7" cy="7" r="6" fill="none" stroke="#333" stroke-width="1.2"/>'
+    '<path d="M7 3.6l2.1 1.5-.8 2.5H5.7l-.8-2.5z" fill="#333"/></svg>')
+_FM_SUB_IN_ICON = ('<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none">'
+    '<path d="M6 10V2M3 5l3-3 3 3" stroke="currentColor" stroke-width="1.6" '
+    'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+_FM_YELLOW_ICON = '<span class="card-pill yellow"></span>'
+_FM_RED_ICON = '<span class="card-pill red"></span>'
+
+
+def _clean_assist(text: str) -> str:
+    """助攻文本清洗：保留球员名，去掉 'with a through ball' 等方式描述。"""
+    text = str(text or "").strip()
+    text = re.sub(r"^assist(ed)? by\s+", "", text, flags=re.I)
+    text = re.split(r"\s+with\s+|\s+following\s+|\s+after\s+", text)[0].strip()
+    return text.rstrip(".,")
+
+
 def _fm_events_rows(m: Match, hc: str, ac: str) -> list[str]:
-    """FotMob 事件 → 目标站事件行：分钟胶囊 / 球员名+类型 / 事件图标。
-    换人显示「上场 ← 下场」双人（各自球队色），进球带实时累计比分。"""
+    """FotMob 事件面板代码级 1:1：中轴分钟胶囊，主队事件在左（右对齐）、
+    客队事件在右（左对齐）。进球带进球后比分+助攻副文本，换人带上场/下场
+    双人（球队色），牌带图标+原因。全部取自 FotMob 官方真实字段。
+    """
     fm = _fm_data(m)
     events = fm.get("events") or []
     rows: list[str] = []
@@ -2147,10 +2187,13 @@ def _fm_events_rows(m: Match, hc: str, ac: str) -> list[str]:
     extra_seen: set[str] = set()
     for e in events:
         typ = str(e.get("type") or "")
-        minute = str(e.get("minute") or "")
+        raw_min = str(e.get("minute") or "")
+        mmin = re.search(r"(\d+)", raw_min)
+        minute = mmin.group(1) if mmin else raw_min
         is_h = bool(e.get("is_home"))
+        side = "h" if is_h else "a"
         # 补时标记
-        ex = re.search(r"\+(\d+)", minute)
+        ex = re.search(r"\+(\d+)", raw_min)
         if ex:
             tag = ex.group(1)
             if tag not in extra_seen:
@@ -2164,48 +2207,92 @@ def _fm_events_rows(m: Match, hc: str, ac: str) -> list[str]:
             continue
 
         ecls, label = "", ""
-        name_html = ""
+        main_html = ""
+        sub_html = ""
         if typ == "Goal":
-            if e.get("home_score") is not None and e.get("away_score") is not None:
-                gh, ga = int(e["home_score"] or 0), int(e["away_score"] or 0)
-            ecls, label = "goal", "进球"
-            name_html = (C.esc(str(e.get("player") or "")) or "—")
-            name_html += f' <span class="md-ev2-score">({gh} - {ga})</span>'
+            # 进球后比分：优先采集的 new_home/new_away，回退本地累计
+            nh, na = e.get("new_home"), e.get("new_away")
+            if nh is not None and na is not None:
+                gh, ga = int(nh), int(na)
+            elif is_h:
+                gh += 1
+            else:
+                ga += 1
+            own = bool(e.get("own_goal"))
+            ecls = "goal"
+            label = "乌龙球" if own else "进球"
+            pname = e.get("short") or str(e.get("player") or "").split()[-1]
+            main_html = C.esc(pname) + f' <span class="md-ev-score">({gh} - {ga})</span>'
+            assist = _clean_assist(e.get("assist") or "")
+            if assist and not own:
+                sub_html = f'<span class="md-ev-assist">{C.esc(assist)}的助攻</span>'
         elif typ == "Card":
             card = str(e.get("card") or "")
             ecls = "red" if card in ("Red", "RedYellow") else "yellow"
             label = "红牌" if ecls == "red" else "黄牌"
-            name_html = C.esc(str(e.get("player") or "")) or "—"
+            pname = e.get("short") or str(e.get("player") or "").split()[-1]
+            main_html = C.esc(pname)
+            reason = str(e.get("card_reason") or "").strip()
+            sub_html = f'<span class="md-ev-assist">{C.esc(reason)}</span>' if reason else ""
         elif typ == "Substitution":
             ecls, label = "sub", "换人"
             swap = e.get("swap") or []
             if len(swap) >= 2:
                 inn, out = swap[0], swap[1]
-                side_c = hc if is_h else ac
-                name_html = (
-                    f'<span class="md-ev2-sub-in" style="color:{side_c}">'
-                    f'↑ {C.esc(str(inn.get("name") or ""))}</span>'
-                    f'<span class="md-ev2-sub-arrow">⇄</span>'
-                    f'<span class="md-ev2-sub-out">↓ {C.esc(str(out.get("name") or ""))}</span>')
+                inn_n = str(inn.get("name") or "").split()[-1]
+                out_n = str(out.get("name") or "").split()[-1]
+                main_html = (
+                    f'<span class="md-ev-sub-in" style="color:{hc if is_h else ac}">'
+                    f'↑ {C.esc(inn_n)}</span>'
+                    f'<span class="md-ev-sub-arrow">⇄</span>'
+                    f'<span class="md-ev-sub-out">↓ {C.esc(out_n)}</span>')
             else:
-                name_html = C.esc(str((swap[0].get("name") if swap else e.get("player")) or "")) or "—"
+                main_html = C.esc(str((swap[0].get("name") if swap else e.get("player")) or "").split()[-1]) or "—"
         else:
             continue
 
-        # 目标站：球员名+类型+卡片图标成组靠右，分钟胶囊最右
-        icon_html = (f'<span class="md-ev-ico {ecls}"></span>'
-                     if ecls in ("goal", "yellow", "red") else "")
-        side_dot = (f'<i class="md-ev2-side" style="background:{hc if is_h else ac}"></i>'
-                    if ecls == "sub" else "")
-        name_line = ('<span class="md-ev2-name-line">' + side_dot + name_html
-                     + icon_html + '</span>')
-        rows.append(
-            '<li class="md-ev2">'
-            '<span class="md-ev2-mid">'
-            + name_line
-            + f'<span class="md-ev2-type {ecls}">{C.esc(label)}</span></span>'
-            + f'<span class="md-ev2-min">{C.esc(minute)}</span>'
-            + '</li>')
+        # 目标站语义 class（取自 FotMob 前端 emotion 组件名，代码级对齐）
+        if ecls == "goal":
+            # 进球：足球SVG + 绿色进球后比分 + 助攻副文本(SecondaryText)
+            score_bits = ""
+            nh, na = e.get("new_home"), e.get("new_away")
+            if nh is not None and na is not None:
+                score_bits = (f' <span class="GoalStringCSS">('
+                    f'<span class="GoalScoreNumber">{int(nh)}</span> - '
+                    f'<span class="GoalScoreNumber">{int(na)}</span>)</span>')
+            icon = _FM_GOAL_ICON
+            inner = ('<span class="NameAndSubheader">'
+                     f'<span>{C.esc(e.get("short") or str(e.get("player") or "").split()[-1])}{score_bits}</span>'
+                     + (f'<span class="SecondaryText">{C.esc(_clean_assist(e.get("assist") or ""))}</span>'
+                        if e.get("assist") and not e.get("own_goal") else "")
+                     + "</span>")
+            content = (f'<span class="EventItemCSS {side}">'
+                       f'<span class="GoalIconWrapper">{icon}</span>{inner}</span>')
+        elif ecls == "sub":
+            swap = e.get("swap") or []
+            inn_n = str((swap[0] if swap else {}).get("name") or "").split()[-1]
+            out_n = str((swap[1] if len(swap) > 1 else {}).get("name") or "").split()[-1]
+            content = (f'<span class="EventItemCSS {side}"><span class="SubInOutContainer">'
+                       f'<span class="SubIn">{C.esc(inn_n)}</span>'
+                       f'<span class="SubOut">{_FM_SUB_IN_ICON}{C.esc(out_n)}</span>'
+                       '</span></span>')
+        else:  # Card
+            card_cls = "yellow" if ecls == "yellow" else "red"
+            icon = _FM_YELLOW_ICON if ecls == "yellow" else _FM_RED_ICON
+            reason = str(e.get("card_reason") or "").strip()
+            content = (f'<span class="EventItemCSS {side}"><span class="NameAndSubheader">'
+                       f'<span>{C.esc(e.get("short") or str(e.get("player") or "").split()[-1])}</span>'
+                       + (f'<span class="SubText">{C.esc(reason)}</span>' if reason else "")
+                       + f'</span><span class="CardIcon {card_cls}">{icon}</span></span>')
+        # 中轴分钟胶囊：EventTimeWrapper > EventTimeMain（目标站 32px 灰底）
+        minute_cell = (f'<span class="EventTimeWrapper"><span class="EventTimeMain">'
+                       f'{C.esc(minute)}</span></span>')
+        # MatchEventItemWrapper：grid 1fr auto 1fr，主队左/客队右，空侧占位
+        left = content if is_h else '<span class="EventItemCSS h ph"></span>'
+        right = '<span class="EventItemCSS a ph"></span>' if is_h else content
+        rows.append('<li class="MatchEventItemWrapper">'
+                    '<span class="EventContainer">' + left + minute_cell + right
+                    + '</span></li>')
     return rows
 
 
@@ -3005,31 +3092,143 @@ def _mc_teams(m: Match, pre: str = "") -> str:
     return f'<div class="mc-teams">{cell(m.home)}{score}{cell(m.away)}</div>'
 
 
-def _fm_match_hero(m: Match, pre: str = "") -> str:
-    """FotMob 风格顶部比赛卡：返回箭头 + 联赛轮次 + 关注 + 日期/场馆 + 大比分。
+def _fm_goal_scorers(m: Match, det: dict, pre: str = "") -> str:
+    """顶部比分下方的进球球员行（主队 | ⚽ | 客队）。
 
-    复用 _mc_teams 的队徽/比分结构，只在外层套 FotMob 头部与信息行；
-    既不改动原有数据，也让新增的一级 tabs 紧贴在卡片下方。
+    数据来自 FotMob events 的 Goal 事件，球员名取姓（对齐目标站短名）；
+    乌龙球按真实阵容判定：进球者在主队阵容却记客队得分（或反之）即为乌龙，
+    Gatti 87' 这类由真实数据推断而非臆造。无进球事件时不渲染。
     """
+    fm = _fm_data(m)
+    events = fm.get("events") or det.get("events") or []
+    lu = fm.get("lineup") or det.get("lineup") or {}
+    home_names: set[str] = set()
+    away_names: set[str] = set()
+    for side, bucket in (("home", home_names), ("away", away_names)):
+        node = lu.get(side) or {}
+        for p in (node.get("starters") or []) + (node.get("subs") or []):
+            if p.get("name"):
+                bucket.add(str(p["name"]).strip())
+    home_goals: list[str] = []
+    away_goals: list[str] = []
+    for e in events:
+        if e.get("type") != "Goal" or not e.get("player"):
+            continue
+        name = str(e["player"]).strip()
+        minute = e.get("minute")
+        short = e.get("short") or (name.split()[-1] if name else name)
+        own = bool(e.get("own_goal")) or (
+            (name in home_names and not e.get("is_home"))
+            or (name in away_names and e.get("is_home")))
+        label = f"{short} {minute}'"
+        if own:
+            label += "（乌龙球）"
+        (home_goals if e.get("is_home") else away_goals).append(label)
+    if not home_goals and not away_goals:
+        return ""
+    def col(items: list[str], is_home: bool) -> str:
+        inner = "<br>".join(C.esc(x) for x in items) if items else ""
+        return f'<div class="fm-mh-sc col {"home" if is_home else "away"}">{inner}</div>'
+    return (
+        '<div class="fm-mh-scorers">'
+        + col(home_goals, True)
+        + '<span class="fm-mh-sc-ball">⚽</span>'
+        + col(away_goals, False)
+        + "</div>"
+    )
+
+
+def _fm_match_hero(m: Match, pre: str = "") -> str:
+    """FotMob 顶部比赛卡 1:1：返回+比赛 / 赛事徽标+联赛轮次 / 关注，
+    日历+日期时间、场馆图标+场馆，外侧队名内侧队徽+大比分+全场、进球球员行。
+    数据取自真实字段（FotMob details / days），无真实源处显示 —，不臆造。
+    """
+    import datetime as _dt
     ex = m.extras or {}
-    round_txt = str(m.round or ex.get("round") or "").strip()
-    league_line = f'{C.esc(m.competition)}'
+    det = _fm_data(m)
+    round_txt = str(m.round or ex.get("round") or det.get("round") or "").strip()
+    league_line = C.esc(m.competition)
     if round_txt:
-        league_line += f' · {C.esc(round_txt)}'
-    date_txt = str(m.kickoff or "")[:16]
-    venue = str(getattr(m, "venue", "") or ex.get("venue") or "").strip()
-    info = " · ".join(x for x in (date_txt, venue) if x)
-    teams = _mc_teams(m, pre=pre)
-    # 顶部保留返回入口（赛事列表）与关注按钮（沿用站内关注语义，纯展示锚点）
+        rnum = "".join(ch for ch in round_txt if ch.isdigit())
+        league_line += f' 第{C.esc(rnum or round_txt)}轮' if rnum else f' · {C.esc(round_txt)}'
+    # 日期时间：2026-12-15 03:45 -> 12月15日周二, 03:45
+    date_txt = ""
+    ko = str(m.kickoff or "")[:16]
+    try:
+        d = _dt.datetime.strptime(ko, "%Y-%m-%d %H:%M")
+        date_txt = f'{d.month}月{d.day}日周{"一二三四五六日"[d.weekday()]}, {d:%H:%M}'
+    except (ValueError, TypeError):
+        date_txt = ko
+    # 场馆：FotMob details 优先（目标站同源），其次本站字段
+    fv = det.get("venue") or {}
+    venue = str(fv.get("name") or getattr(m, "venue", "") or ex.get("venue") or "").strip()
+    # 赛事徽标：优先 FotMob 官方联赛标（目标站同源），回退本站 ESPN 映射
+    import pathlib as _pl
+    _fid = _FM_LEAGUE_ID.get(m.competition)
+    fm_crest = f"assets/logo/competitions/leagues/{_fid}.png" if _fid else ""
+    lg_crest = (fm_crest if (fm_crest and (_pl.Path(__file__).resolve().parents[2] / fm_crest).exists())
+                else logos.league_crest_url(m.competition))
+    lg_icon = (f'<img class="fm-mh-lg-icon" src="{pre}{C.esc(lg_crest)}" alt="">'
+               if lg_crest else "")
+    # 外侧队名 · 内侧队徽 · 大比分 · 全场（仅已结算场次标"全场"）
+    fm_teams = det.get("teams") or {}
+    def side_img(side_key: str, team_name: str) -> str:
+        fid = str((fm_teams.get(side_key) or {}).get("id") or "")
+        if fid.isdigit():
+            return f'<img class="fm-mh-crest" src="{pre}assets/logo/fmteams/{fid}.png" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+        c = C.crest_img(m.home if side_key == "home" else m.away, pre=pre)
+        return f'<span class="fm-mh-crest fm-mh-crest-fb">{c}</span>'
+    finished = bool(m.result and m.result.full_score)
+    score_top = C.esc(m.result.full_score) if finished else "VS"
+    # 复用 _mc_teams 的红牌标记口径（当场红牌方块，真实数据）
+    rc = ex.get("red_cards") or {}
+    try:
+        rh_, ra_ = int(rc.get("home") or 0), int(rc.get("away") or 0)
+    except (TypeError, ValueError):
+        rh_ = ra_ = 0
+    def _bar(n: int) -> str:
+        return "".join('<i class="fm-rc-bar"></i>' for _ in range(min(n, 5)))
+    red_html = ""
+    if rh_ or ra_:
+        red_html = ('<span class="fm-redcards">'
+                    f'<span class="fm-rc-side home">{_bar(rh_)}</span>'
+                    f'<span class="fm-rc-side away">{_bar(ra_)}</span></span>')
+    score_area = (
+        '<div class="fm-mh-score">'
+        f'<span class="fm-mh-team home"><span class="fm-mh-tname">{C.esc(m.home.name)}</span>{side_img("home", m.home.name)}</span>'
+        '<span class="fm-mh-score-mid">'
+        + red_html
+        + f'<span class="fm-mh-score-num">{score_top}</span>'
+        + (f'<span class="fm-mh-ft">{"全场" if finished else C.esc(m.result.half_score) if m.result and m.result.half_score else "未开赛"}</span>' if finished else "")
+        + "</span>"
+        f'<span class="fm-mh-team away">{side_img("away", m.away.name)}<span class="fm-mh-tname">{C.esc(m.away.name)}</span></span>'
+        "</div>"
+    )
+    scorers = _fm_goal_scorers(m, det, pre) if finished else ""
+    info_bits = ""
+    if date_txt or venue:
+        parts = ""
+        if date_txt:
+            parts += (f'<span class="fm-mh-meta-cell">'
+                      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 10h18"></path></svg>'
+                      f'{C.esc(date_txt)}</span>')
+        if venue:
+            parts += (f'<span class="fm-mh-meta-cell">'
+                      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11"></path><path d="M2 20h20M8 20v-6M16 20v-6M8 11h.01M16 11h.01"></path></svg>'
+                      f'{C.esc(venue)}</span>')
+        info_bits = f'<div class="fm-mh-info">{parts}</div>'
     return (
         '<div class="fm-mh card" data-live-match="' + C.esc(m.match_id) + '">'
         '<div class="fm-mh-top">'
-        f'<a class="fm-mh-back" href="{pre}matches.html" aria-label="返回比赛列表">‹</a>'
-        f'<span class="fm-mh-lg">{league_line}</span>'
+        f'<a class="fm-mh-back" href="{pre}matches.html" aria-label="返回比赛列表">'
+        '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>'
+        '<span>比赛</span></a>'
+        f'<span class="fm-mh-lg">{lg_icon}<span>{league_line}</span></span>'
         '<span class="fm-mh-fav">关注</span>'
         "</div>"
-        + (f'<div class="fm-mh-info">{C.esc(info)}</div>' if info else "")
-        + teams
+        + info_bits
+        + score_area
+        + scorers
         + "</div>"
     )
 
@@ -3998,9 +4197,16 @@ def _fm_standings_carousel(boards: dict[str, dict[str, list[dict]]],
                 if r.get(k) is not None and cur.get(k) is None:
                     cur[k] = r[k]
             cur["name"] = name
-        # 净胜球：数据源多无 gd 字段，从 gf-ga 现算（与联赛专题页同口径）
+        # 净胜球：数据源 gd 可能是字符串（如 "+13"），先归一成数字；
+        # 缺失时从 gf-ga 现算（与联赛专题页同口径）。都不臆造。
         for r in merged.values():
-            if r.get("gd") is None and r.get("gf") is not None and r.get("ga") is not None:
+            gdv = r.get("gd")
+            if isinstance(gdv, str) and gdv.strip():
+                try:
+                    r["gd"] = int(float(gdv.strip().lstrip("+")))
+                except (ValueError, TypeError):
+                    pass
+            elif gdv is None and r.get("gf") is not None and r.get("ga") is not None:
                 try:
                     r["gd"] = int(float(r["gf"]) - float(r["ga"]))
                 except (ValueError, TypeError):

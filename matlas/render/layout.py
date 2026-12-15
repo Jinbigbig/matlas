@@ -287,17 +287,48 @@ a.card:hover { border-color: var(--accent2); text-decoration: none; }
 @media (max-width: 980px) { .fm-match-layout { grid-template-columns: 1fr; }
   .fm-match-side { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (max-width: 640px) { .fm-match-side { grid-template-columns: 1fr; } }
-/* 顶部比赛卡 */
+/* 顶部比赛卡（FotMob 1:1） */
 .fm-mh { padding: 0 !important; overflow: hidden; }
-.fm-mh-top { display: flex; align-items: center; gap: 12px; padding: 14px 18px;
+.fm-mh-top { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 18px;
   border-bottom: 1px solid var(--rule); }
-.fm-mh-back { font-size: 24px; line-height: 1; color: var(--ink); text-decoration: none; }
+.fm-mh-back { display: inline-flex; align-items: center; gap: 4px; font-size: 15px;
+  line-height: 1; color: var(--ink); text-decoration: none; font-weight: 600; }
 .fm-mh-back:hover { color: var(--accent); text-decoration: none; }
-.fm-mh-lg { font-weight: 700; font-size: 14px; color: var(--ink); }
+.fm-mh-lg { position: absolute; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 700;
+  font-size: 15px; color: var(--ink); white-space: nowrap; }
+.fm-mh-lg-icon { width: 22px; height: 22px; object-fit: contain; }
 .fm-mh-fav { margin-left: auto; background: #222; color: #fff; border-radius: 16px;
-  padding: 5px 14px; font-size: 12px; font-weight: 600; }
-.fm-mh-info { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 0 0; }
-.fm-mh .mc-teams { padding: 6px 0 20px; }
+  padding: 6px 16px; font-size: 12px; font-weight: 600; }
+.fm-mh-info { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px;
+  color: var(--muted); font-size: 12px; padding: 14px 12px 4px; }
+.fm-mh-meta-cell { display: inline-flex; align-items: center; gap: 6px; }
+.fm-mh-score { display: flex; align-items: center; justify-content: center;
+  gap: 22px; padding: 20px 18px 10px; }
+.fm-mh-team { display: inline-flex; align-items: center; gap: 12px; min-width: 150px; }
+.fm-mh-team.home { justify-content: flex-end; }
+.fm-mh-team.away { justify-content: flex-start; }
+.fm-mh-tname { font-size: 19px; font-weight: 600; color: #111; white-space: nowrap; }
+.fm-mh-crest { width: 40px; height: 40px; object-fit: contain; flex: 0 0 40px; }
+.fm-mh-crest-fb { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; }
+.fm-mh-crest-fb img { width: 40px; height: 40px; object-fit: contain; }
+.fm-mh-score-mid { position: relative; text-align: center; min-width: 90px; }
+.fm-mh-score-num { font-size: 32px; font-weight: 800; color: #111; line-height: 1; }
+.fm-mh-ft { display: block; font-size: 12px; color: #6b7280; margin-top: 6px; }
+.fm-mh-score-mid .fm-redcards { justify-content: center; margin-bottom: 6px; }
+.fm-mh-scorers { display: grid; grid-template-columns: 1fr 24px 1fr; align-items: start;
+  gap: 8px; padding: 4px 24px 20px; font-size: 12px; color: #4b5563; }
+.fm-mh-sc.col.home { text-align: right; }
+.fm-mh-sc.col.away { text-align: left; }
+.fm-mh-sc-ball { text-align: center; font-size: 12px; opacity: .7; }
+@media (max-width: 560px) {
+  .fm-mh-lg { position: static; transform: none; font-size: 13px; }
+  .fm-mh-team { min-width: 0; gap: 8px; }
+  .fm-mh-tname { font-size: 15px; }
+  .fm-mh-crest { width: 32px; height: 32px; flex-basis: 32px; }
+  .fm-mh-score { gap: 12px; }
+  .fm-mh-score-num { font-size: 26px; }
+}
 /* 一级 tabs（下划线）在两栏里贴在卡片下方 */
 .fm-match-main > .hc-tabs.tabs-top { margin: 0; }
 /* 右栏卡片 */
@@ -2890,7 +2921,7 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 }
 .md-live-col .md-sub-hd { margin: 0 0 12px; font-size: 14px; color: #222; font-weight: 700; text-align: center; }
 /* 比赛势头：连续波浪面积图，深蓝向下/橙向上，45' 竖虚线，图上事件图标 */
-.mm-chart { height: 150px; width: 100%; }
+.mm-chart { height: 248px; width: 100%; }
 .mm-chart .recharts-surface { display: block; }
 .mm-area { height: 132px; }
 .mm-area svg { width: 100%; height: 100%; display: block; overflow: visible; }
@@ -2905,6 +2936,10 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 .mm-legend { display: flex; gap: 16px; font-size: 11px; color: #888; margin-top: 8px; }
 .mm-legend .h::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #1e3a6d; border-radius: 2px; margin-right: 4px; }
 .mm-legend .a::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #f59e0b; border-radius: 2px; margin-right: 4px; }
+.mm-tip { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 5px 9px;
+  font-size: 11px; color: #374151; box-shadow: 0 2px 8px rgba(0,0,0,.08); white-space: nowrap; }
+.mm-tip b { color: #111; }
+.mm-marks { pointer-events: none; }
 /* 重点数据：控球率标签 + 大对比条 + 三行数值胶囊 */
 .kposs-lab { text-align: center; color: #777; font-size: 12px; margin-bottom: 8px; }
 .kposs { margin-bottom: 10px; }
@@ -2954,6 +2989,47 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
   border-top: 1px solid var(--rule); }
 .md-ev-half::before { left: 0; }
 .md-ev-half::after { right: 0; }
+/* ===== FotMob 事件面板：语义 class 与 CSS 值均取自目标站前端 =====
+   EventContainer = grid 1fr auto 1fr；EventTimeMain 32px 灰底胶囊；
+   进球比分绿(--EventIcons-green) / 换人上绿下红 / 助攻 12px 次文本。 */
+.md-timeline2 .MatchEventItemWrapper { display: block; padding: 8px 0; min-height: 56px; }
+.md-timeline2 .EventContainer { display: grid; grid-template-columns: 1fr auto 1fr;
+  gap: 16px; align-items: center; padding: 0 16px; }
+.md-timeline2 .EventContainer > .EventItemCSS.h,
+.md-timeline2 .EventContainer > ul:first-of-type { text-align: end; }
+.md-timeline2 .EventItemCSS { display: flex; flex-direction: column; min-width: 0; }
+.md-timeline2 .EventItemCSS.h { align-items: flex-end; text-align: end; }
+.md-timeline2 .EventItemCSS.a { align-items: flex-start; text-align: start; }
+.md-timeline2 .EventItemCSS.ph { visibility: hidden; }
+.md-timeline2 .GoalIconWrapper, .md-timeline2 .EventItemCSS > svg { display: inline-flex; }
+.md-timeline2 .NameAndSubheader { display: flex; flex-direction: column; gap: 2px; }
+.md-timeline2 .NameAndSubheader > span { display: flex; align-items: center;
+  line-height: 1.15; text-align: start; font-size: 13px; color: #2b2b2b; }
+.md-timeline2 .NameAndSubheader > span:first-child { justify-content: inherit; }
+.md-timeline2 .GoalStringCSS { line-height: 1.13; letter-spacing: .24px; white-space: nowrap; color: #6b7280; }
+.md-timeline2 .GoalScoreNumber { color: #16a34a; font-weight: 500; }
+.md-timeline2 .SecondaryText, .md-timeline2 .SubText { font-size: 12px; line-height: 14px;
+  font-weight: 500; color: #9aa0a8; }
+.md-timeline2 .SubInOutContainer { display: flex; flex-direction: column; align-items: flex-start; }
+.md-timeline2 .EventItemCSS.h .SubInOutContainer { align-items: flex-end; }
+.md-timeline2 .SubIn { color: #16a34a; font-weight: 500; }
+.md-timeline2 .SubOut { color: #dc2626; display: inline-flex; align-items: center; gap: 4px;
+  font-size: 13px; }
+.md-timeline2 .SubOut svg { width: 12px; height: 12px; }
+.md-timeline2 .CardIcon { display: inline-flex; margin-top: 2px; }
+.md-timeline2 .card-pill { display: inline-block; width: 11px; height: 15px; border-radius: 2px; }
+.md-timeline2 .card-pill.yellow { background: #facc15; }
+.md-timeline2 .card-pill.red { background: #dc2626; }
+.md-timeline2 .EventTimeWrapper { position: relative; }
+.md-timeline2 .EventTimeMain { display: flex; align-items: center; justify-content: center;
+  border-radius: 20px; color: #fff; background: #9ca3af; font-size: 12px; font-weight: 700;
+  width: 32px; height: 32px; }
+.md-timeline2 .md-ev-split { text-align: center; padding: 12px 0 6px; }
+@media (min-width: 840px) { .md-timeline2 .EventTimeMain { font-size: 14px; width: 40px; height: 40px; } }
+@media (max-width: 640px) {
+  .md-timeline2 .EventContainer { grid-template-columns: 1fr auto 1fr; gap: 8px; padding: 0 8px; }
+  .md-timeline2 .NameAndSubheader > span { font-size: 12px; }
+}
 .md-lineups { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .md-team-hd { display: flex; align-items: center; justify-content: space-between;
   font-weight: 700; font-size: 15px; color: #222; padding-bottom: 8px;
@@ -3958,39 +4034,99 @@ _CHART_JS = r"""
       var raw;
       try { raw = JSON.parse(host.getAttribute('data-mm') || '{}'); }
       catch (e) { return; }
-      var data = (raw.data || []).map(function (p) {
-        // FotMob value: 正=主队攻势(向下深蓝), 负=客队攻势(向上橙)
-        var v = Number(p[1]) || 0;
-        return { minute: Number(p[0]) || 0, home: -Math.max(0, v), away: Math.max(0, -v) };
+      // 目标站真实算法：数据前后补 0 点，缺失补 null 至 90 分钟
+      var rawData = (raw.data || []).map(function (p) {
+        return { minute: Number(p[0]) || 0, value: Number(p[1]) || 0 };
       });
+      var data = [{ minute: 0, value: 0 }].concat(rawData, [{ minute: 90.75, value: 0 }]);
       var marks = raw.marks || [];
       var hName = raw.home || '主队', aName = raw.away || '客队';
-      var HC = '#1e3a6d', AC = '#f59e0b';
-      var ticks = [{ value: 0, label: "0'" }, { value: 45, label: '半场' }, { value: 90, label: '全场' }];
-      var axisTick = function (v) { var t = ticks.filter(function (x) { return x.value === v; })[0]; return t ? t.label : ''; };
-      var dots = marks.map(function (mk) {
-        var color = mk[1] === 'goal' ? HC : mk[1] === 'yellow' ? '#f5c518' : '#dc2626';
-        return el(R.ReferenceDot, { key: 'm' + mk[0] + mk[1], x: mk[0], y: 0, r: 6,
-          fill: color, stroke: '#fff', strokeWidth: 2, isFront: true });
-      });
-      var chart = el(R.ResponsiveContainer, { width: '100%', height: '100%' },
-        (function () {
-          var kids = [
-            el(R.CartesianGrid, { key: 'g', vertical: false, stroke: '#ededed', strokeDasharray: '3 3' }),
-            el(R.XAxis, { key: 'x', dataKey: 'minute', type: 'number', domain: [0, 90],
-              ticks: ticks.map(function (t) { return t.value; }), tickFormatter: axisTick,
-              tickLine: false, axisLine: false, tick: { fontSize: 11, fill: '#999' } }),
-            el(R.YAxis, { key: 'y', hide: true, domain: [-100, 100] }),
-            el(R.ReferenceLine, { key: 'r0', y: 0, stroke: '#e3e3e3', strokeWidth: 1 }),
-            el(R.ReferenceLine, { key: 'r45', x: 45, stroke: '#c9ced6', strokeDasharray: '4 5' }),
-            el(R.Area, { key: 'h', type: 'monotone', dataKey: 'home', stroke: HC, fill: HC,
-              fillOpacity: 0.92, isAnimationActive: false, dot: false, strokeWidth: 1, name: hName }),
-            el(R.Area, { key: 'a', type: 'monotone', dataKey: 'away', stroke: AC, fill: AC,
-              fillOpacity: 0.92, isAnimationActive: false, dot: false, strokeWidth: 1, name: aName })
-          ].concat(dots);
-          return el(R.AreaChart, { data: data, margin: { top: 14, right: 0, bottom: 2, left: 0 } }, kids);
-        })()
-      );
+      // 目标站队色（取自球队真实 color 字段，随 payload 传入；回退深蓝/橙）
+      var HC = raw.hc || '#1e3a6d', AC = raw.ac || '#f59e0b';
+      // 渐变 offset：max / (max - min) —— 目标站 splitColor 算法
+      var vals = data.map(function (d) { return d.value; }).filter(function (v) { return typeof v === 'number'; });
+      var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
+      var split = (mx - mn) ? mx / (mx - mn) : 0.5;
+      // 目标站 tick：0' / HT / FT，补时 45'+
+      var breakMinutes = [0, 45, 90.75];
+      var axisTick = function (v) {
+        if (v === 45) return 'HT'; if (v === 90.75) return 'FT';
+        return v % 1 !== 0 ? Math.floor(v) + "''" : v + "'";
+      };
+      // 事件图标：目标站 GoalSvg 足球 / 黄牌 / 红牌，eventIconSize 18
+      var MarkerGlyph = function (props) {
+        var xa = props.xAxisMap, ya = props.yAxisMap;
+        if (!xa || !ya) return null;
+        var xk = Object.keys(xa)[0], yk = Object.keys(ya)[0];
+        if (!xk || !yk) return null;
+        var xs = xa[xk].scale, ys = ya[yk].scale;
+        return el('g', { className: 'mm-marks' }, marks.map(function (mk) {
+          var px = xs(mk[0]), py = ys(0);
+          if (typeof px !== 'number' || typeof py !== 'number') return null;
+          var kind = mk[1], goal = kind === 'goal';
+          var bg = goal ? '#fff' : (kind === 'yellow' ? '#facc15' : '#dc2626');
+          var glyph = goal
+            ? el('path', { d: 'M-4 0a4 4 0 1 0 8 0 4 4 0 1 0-8 0M0-2.2l1.6 1.2-.6 2h-2l-.6-2z',
+                fill: '#333', transform: 'translate(0,0)' })
+            : el('rect', { x: -2.5, y: -2.5, width: 5, height: 5, rx: 1, fill: '#fff' });
+          return el('g', { key: 'mk' + mk[0] + kind },
+            el('circle', { cx: px, cy: py, r: 9, fill: bg, stroke: goal ? '#999' : bg, strokeWidth: 1.5 }),
+            el('g', { transform: 'translate(' + px + ',' + py + ')' }, glyph));
+        }));
+      };
+      // 目标站交互：onMouseMove 记录 cursorMinute，ReferenceLine + 圆点十字线
+      var cursor = { minute: null, redraw: null };
+      var Crosshair = function (props) {
+        var cm = cursor.minute;
+        if (cm == null) return null;
+        var xa = props.xAxisMap, ya = props.yAxisMap;
+        if (!xa || !ya) return null;
+        var xs = xa[Object.keys(xa)[0]].scale, ys = ya[Object.keys(ya)[0]].scale;
+        var pt = data.filter(function (d) { return d.minute === cm; })[0];
+        var py = pt && typeof pt.value === 'number' ? ys(pt.value) : ys(0);
+        return el('g', { className: 'mm-crosshair' },
+          el('line', { x1: xs(cm), x2: xs(cm), y1: 0, y2: props.height || 160,
+            stroke: '#9aa0a8', strokeWidth: 1.5 }),
+          el('circle', { cx: xs(cm), cy: py, r: 4,
+            fill: (pt && pt.value >= 0) ? HC : AC, fillOpacity: .5, stroke: '#fff', strokeWidth: 1 }));
+      };
+      // Interactive 把 ResponsiveContainer 注入的宽高透传给 AreaChart
+      var Interactive = function (p) {
+        var tick = window.React.useState(0);
+        cursor.redraw = function () { tick[1](tick[0] ? 0 : 1); };
+        return el(R.AreaChart, {
+          width: p.width, height: p.height, data: data,
+          margin: { top: 0, right: 8, bottom: 0, left: 8 }, tabIndex: -1,
+          onMouseMove: function (e) {
+            cursor.minute = (e && e.activeLabel != null) ? Number(e.activeLabel) : null;
+            cursor.redraw();
+          },
+          onMouseLeave: function () {
+            cursor.minute = null;
+            cursor.redraw();
+          }
+        },
+          el('defs', { key: 'defs' },
+            el('linearGradient', { id: 'splitColor', x1: '0', y1: '0', x2: '0', y2: '1' },
+              el('stop', { offset: split, stopColor: HC, stopOpacity: 1 }),
+              el('stop', { offset: split, stopColor: AC, stopOpacity: 1 }))),
+          el(R.CartesianGrid, { key: 'g', vertical: false, stroke: '#e5e7eb', strokeDasharray: '3 5' }),
+          el(R.XAxis, { key: 'x', dataKey: 'minute', type: 'number', domain: [0, 90.75],
+            ticks: breakMinutes, tickFormatter: axisTick, reversed: true,
+            tickLine: false, axisLine: false, tick: { fontSize: 11, fill: '#9aa0a8' }, height: 30 }),
+          el(R.YAxis, { key: 'y', hide: true, domain: [-100, 100] }),
+          el(R.Tooltip, { key: 'tip', content: function () { return null; },
+            cursor: { stroke: 'transparent' }, wrapperStyle: { outline: 'none', pointerEvents: 'none' },
+            isAnimationActive: false }),
+          el(R.ReferenceLine, { key: 'r0', y: 0, stroke: '#e3e3e3', strokeWidth: 1 }),
+          el(R.Area, { key: 'm', type: 'linear', dataKey: 'value', stroke: 'url(#splitColor)',
+            fill: 'url(#splitColor)', fillOpacity: 0.9, activeDot: false,
+            isAnimationActive: false, dot: false }),
+          el(R.Customized, { key: 'mkg', component: MarkerGlyph }),
+          el(R.Customized, { key: 'cross', component: Crosshair })
+        );
+      };
+      var chart = el(R.ResponsiveContainer, { width: '100%', height: '100%' }, el(Interactive));
       try {
         window.ReactDOM.createRoot(host).render(chart);
       } catch (e) {}
