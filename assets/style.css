@@ -324,6 +324,7 @@ a.card:hover { border-color: var(--accent2); text-decoration: none; }
 .mlg-match { position: relative; display: block; padding: 8px 44px 8px 0;
   border-bottom: 1px solid #fafafa; text-decoration: none; }
 .mlg-match:last-of-type { border-bottom: none; }
+.mlg-match.cur { background: #f7f8fa; border-radius: 6px; }
 .mlg-line { display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 2px 0; font-size: 12px; }
 .mlg-team { display: flex; align-items: center; gap: 6px; color: #333; min-width: 0; }
@@ -1547,6 +1548,117 @@ html { scroll-behavior: smooth; }
 @media (max-width: 900px) { .lg-grid { grid-template-columns: 1fr; }
   .lg-tabbar { gap: 18px; overflow-x: auto; } }
 
+/* ===== FotMob 联赛专题页 6 板块（代码级复刻，数据来自 FotMob 官方） ===== */
+.lg6-page { display: flex; flex-direction: column; gap: 12px; }
+.lg6-hero { background: #fff; border-radius: 16px; padding: 18px 20px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.lg6-hero-crest { width: 48px; height: 48px; object-fit: contain; flex: none; }
+.lg6-ph { display: flex; align-items: center; justify-content: center; border-radius: 12px;
+  background: #f5f5f5; font-size: 20px; font-weight: 700; color: #9f9f9f; }
+.lg6-hero-txt { flex: 1 1 auto; min-width: 0; }
+.lg6-hero-title { font-size: 23px; font-weight: 700; color: #111; line-height: 1.25; }
+.lg6-hero-sub { font-size: 14px; color: #717171; margin-top: 2px; }
+.lg6-badge { background: #eff6ff; color: #2563eb; border-radius: 999px;
+  padding: 5px 11px; font-size: 12px; font-weight: 600; }
+.lg6-badge b { font-size: 13px; }
+.lg6-pill { display: inline-flex; align-items: center; padding: 7px 13px;
+  border: 1px solid #e6e6e6; border-radius: 999px; font-size: 13px; color: #383838;
+  background: #fff; text-decoration: none; white-space: nowrap; }
+.lg6-pill:hover { background: #f5f5f5; text-decoration: none; }
+
+.lg6-root { background: #fff; border-radius: 16px; overflow: hidden; }
+.lg6-root > input, .lg6-tabs > input { position: fixed; top: 0; left: 0;
+  width: 1px; height: 1px; opacity: 0; }
+.lg6-focus:focus-visible + label { outline: 2px solid #2563eb; outline-offset: 2px; }
+.lg6-tabbar { display: flex; gap: 24px; padding: 0 20px; border-bottom: 1px solid #ededed;
+  overflow-x: auto; }
+.lg6-tabbar label { padding: 14px 0 13px; font-size: 15px; color: #717171; cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.lg6-tabbar label:hover { color: #222; }
+.lg6-panes .lg6-pane-wrap { display: none; padding: 16px 20px 20px; }
+
+.lg6-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .lg6-grid { grid-template-columns: 1fr; } }
+.lg6-card { background: #fff; border: 1px solid #f0f0f0; border-radius: 14px; overflow: hidden; }
+.lg6-card.lg6-pad { padding: 8px 4px; }
+.lg6-maincol, .lg6-sidecol { min-width: 0; }
+.lg6-sidecol { display: flex; flex-direction: column; gap: 12px; }
+
+.lg6-tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.lg6-tbl th { font-size: 11px; font-weight: 500; color: #9f9f9f; text-align: center;
+  padding: 9px 4px; border-bottom: 1px solid #ededed; white-space: nowrap; }
+.lg6-tbl td { padding: 9px 4px; text-align: center; border-bottom: 1px solid #f5f5f5; color: #383838; }
+.lg6-tbl tr:last-child td { border-bottom: none; }
+.lg6-tbl tbody tr:hover { background: #fafafa; }
+.lg6-tbl .lg6-rk { width: 34px; position: relative; color: #717171; font-weight: 600; }
+.lg6-tbl .lg6-rk i { position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; }
+.lg6-tbl .lg6-team { text-align: left; min-width: 140px; white-space: nowrap; }
+.lg6-tbl .lg6-team .lg6-crest { width: 20px; height: 20px; object-fit: contain;
+  vertical-align: middle; margin-right: 7px; }
+.lg6-tbl .lg6-gd { color: #717171; }
+.lg6-tbl .lg6-pts { font-weight: 700; color: #111; }
+.lg6-form { display: inline-flex; gap: 2px; }
+.lg6-form i { width: 17px; height: 17px; border-radius: 3px; font-style: normal; font-size: 10px;
+  font-weight: 700; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.lg6-form i.w { background: #2563eb; } .lg6-form i.d { background: #bdbdbd; }
+.lg6-form i.l { background: #dd3636; }
+.lg6-none { color: #9f9f9f; font-size: 12px; }
+
+.lg6-tabs .lg6-pane { display: none; }  /* 维度表默认隐藏，由 #lg6-dN:checked 显示对应 pane */
+.lg6-dimlabel { display: flex; gap: 22px; padding: 0 16px; border-bottom: 1px solid #ededed; }
+.lg6-dimlabel label { padding: 10px 0 9px; font-size: 13px; color: #717171; cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.lg6-dimlabel label:hover { color: #222; }
+.lg6-legend { display: flex; gap: 16px; flex-wrap: wrap; padding: 12px 16px 2px; }
+.lg6-leg { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #717171; }
+.lg6-leg i { width: 10px; height: 10px; border-radius: 2px; }
+
+.lg6-mini { background: #fff; border: 1px solid #f0f0f0; border-radius: 14px; padding: 12px 14px; }
+.lg6-mini-h { font-size: 14px; font-weight: 700; color: #111; padding-bottom: 6px; }
+.lg6-toprow { display: flex; align-items: center; gap: 8px; padding: 7px 0;
+  border-bottom: 1px solid #f5f5f5; }
+.lg6-toprow:last-child { border-bottom: none; }
+.lg6-rank { width: 16px; color: #9f9f9f; font-size: 12px; font-weight: 600; }
+.lg6-head { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: #f5f5f5; flex: none; }
+.lg6-tn { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 5px; }
+.lg6-tn b { font-size: 13px; color: #222; font-weight: 600; }
+.lg6-tn small { width: 100%; font-size: 11px; color: #9f9f9f; }
+.lg6-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.lg6-tv { font-size: 14px; font-weight: 700; color: #2563eb; }
+
+.lg6-fixrow { display: grid; grid-template-columns: 60px 1fr 70px 1fr; align-items: center;
+  gap: 6px; padding: 10px 12px; border-bottom: 1px solid #f5f5f5; font-size: 13px; }
+.lg6-fixrow:last-child { border-bottom: none; }
+.lg6-fixstatus { font-size: 11px; color: #9f9f9f; }
+.lg6-fixteam { display: inline-flex; align-items: center; gap: 6px; color: #222; }
+.lg6-fixteam:last-child { justify-content: flex-end; }
+.lg6-fixteam .lg6-crest { width: 18px; height: 18px; object-fit: contain; }
+.lg6-fixscore { text-align: center; font-weight: 700; color: #111; }
+
+.lg6-sec-h { font-size: 16px; font-weight: 700; color: #111; margin: 4px 0 10px; }
+.lg6-statgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px; margin-bottom: 18px; }
+.lg6-statcard { background: #fff; border: 1px solid #f0f0f0; border-radius: 12px; padding: 12px; }
+.lg6-sc-h { font-size: 12px; color: #717171; margin-bottom: 6px; }
+.lg6-sc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.lg6-sc-top b { font-size: 14px; color: #222; }
+.lg6-sc-v { font-size: 16px; font-weight: 700; color: #2563eb; }
+.lg6-sc-sub { font-size: 11px; color: #9f9f9f; margin-top: 6px; line-height: 1.5; }
+
+.lg6-trrow { display: grid; grid-template-columns: minmax(120px, 1.4fr) 1fr 24px 1fr auto;
+  align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #f5f5f5; font-size: 13px; }
+.lg6-trrow:last-child { border-bottom: none; }
+.lg6-trname { color: #222; font-weight: 600; }
+.lg6-trname small { color: #9f9f9f; font-weight: 400; }
+.lg6-trfrom, .lg6-trto { color: #383838; }
+.lg6-trarrow { color: #2563eb; text-align: center; }
+.lg6-trfee { font-weight: 600; color: #111; }
+.lg6-seasons { display: flex; flex-wrap: wrap; gap: 8px; }
+.lg6-season { border: 1px solid #e6e6e6; border-radius: 999px; padding: 6px 12px;
+  font-size: 13px; color: #383838; }
+.lg6-season small { color: #9f9f9f; margin-left: 4px; }
+.lg6-note { font-size: 12px; color: #9f9f9f; line-height: 1.6; padding: 0 4px; }
+
 /* ---------- 联赛 / 球队专题页：头部对齐对方 .lt-header（徽章 + 标题 + 统计） ---------- */
 .lt-header { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   padding: 22px 24px; display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
@@ -2760,6 +2872,8 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 }
 .md-live-col .md-sub-hd { margin: 0 0 12px; font-size: 14px; color: #222; font-weight: 700; text-align: center; }
 /* 比赛势头：连续波浪面积图，深蓝向下/橙向上，45' 竖虚线，图上事件图标 */
+.mm-chart { height: 150px; width: 100%; }
+.mm-chart .recharts-surface { display: block; }
 .mm-area { height: 132px; }
 .mm-area svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .mm-base { stroke: #dfe3e8; stroke-width: 1; }
@@ -2795,22 +2909,27 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 /* 事件卡：分钟胶囊在左 / 球员名+类型在中间 / 图标在右（目标图2） */
 .md-events-hd { font-size: 15px; color: #222; font-weight: 700; padding: 2px 2px 10px; text-align: center; }
 .md-timeline2 { list-style: none; margin: 0; padding: 0; }
-.md-ev2 { display: grid; grid-template-columns: 44px 1fr 22px; align-items: center; gap: 10px;
+.md-ev2 { display: grid; grid-template-columns: 1fr 44px; align-items: center; gap: 10px;
   padding: 9px 2px; border-bottom: 1px solid #f4f4f4; font-size: 13px; }
 .md-ev2:last-child { border-bottom: none; }
-.md-ev2-min { text-align: center; background: #f1f2f4; color: #6b7280;
+.md-ev2-min { grid-column: 2; grid-row: 1; text-align: center; background: #f1f2f4; color: #6b7280;
   font-size: 12px; font-weight: 700; padding: 6px 0; border-radius: 12px;
   font-variant-numeric: tabular-nums; }
-.md-ev2-mid { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; }
-.md-ev2-name { color: #333; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.md-ev2-mid { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: flex-end;
+  gap: 1px; min-width: 0; }
+.md-ev2-name { color: #333; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
 .md-ev2-score { color: #888; font-size: 11px; }
 .md-ev-ico { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
 .md-ev-ico.goal { background: #1e3a6d; border-radius: 50%; }
 .md-ev-ico.yellow { background: #f5c518; }
 .md-ev-ico.red { background: #dc2626; }
 .md-ev-ico.sub { background: #22a06b; border-radius: 50%; }
-.md-ev2-type { font-size: 11px; color: #999; white-space: nowrap; }
-.md-ev-split { text-align: center; padding: 10px 0 4px; font-size: 12px; color: #999; }
+.md-ev2-type { font-size: 11px; color: #999; white-space: nowrap; text-align: right; }
+.md-ev2-name-line { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; max-width: 100%; }
+.md-ev2-name-line .md-ev-ico { flex: 0 0 14px; }
+.md-ev2-name { color: #333; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.md-ev2-sub-in, .md-ev2-sub-out, .md-ev2-sub-arrow { white-space: nowrap; }
+.md-ev-split { text-align: right; padding: 10px 44px 4px 0; font-size: 12px; color: #999; }
 .md-ev-extra { color: #888; }
 .md-ev-half { color: #555; font-weight: 600; position: relative; margin-top: 4px; }
 .md-ev-half::before, .md-ev-half::after { content: ''; position: absolute; top: 50%; width: 28%;
@@ -3016,4 +3135,6 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
   border-bottom: 1px solid #f4f4f4; font-size: 12px; color: #444; line-height: 1.45; }
 .mins .mins-row:last-child { border-bottom: 0; }
 .mins-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; }
+.mins-bar { flex: none; width: 3px; align-self: stretch; min-height: 26px; border-radius: 2px; }
+.mins-en { line-height: 1.5; }
 .ts-shot.goal { stroke: #111; stroke-width: 2; }

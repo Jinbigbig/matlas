@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/teams/布鲁马波.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797307813">
+<link rel="stylesheet" href="../assets/style.css?v=1797313319">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta property="og:type" content="article">
 <meta property="og:title" content="布鲁马波 赛事专题 - Matlas">
@@ -636,7 +636,7 @@ window.LIVE_MODE = "remote";
   var HOST = location.hostname;
   var LOCAL = HOST === "127.0.0.1" || HOST === "localhost";
   var ROOT = "../";                                  // 站点根相对前缀，构建期注入
-  var CF = LOCAL ? "" : "https://jinbigbig.github.io/matlas";
+  var CF = LOCAL ? "" : "https://www.matlas.top";
   var GH = "https://jinbigbig.github.io/matlas";
   var ON_GH = HOST === "jinbigbig.github.io";
   function stamp() { return Date.now(); }
@@ -1209,6 +1209,74 @@ function fmcalPaint() {
   }
   _fmcalMask.querySelector(".fmcal-grid").innerHTML = html;
 }
+</script>
+<script>
+
+(function () {
+  var hosts = [].slice.call(document.querySelectorAll('.mm-chart'));
+  if (!hosts.length) return;
+  var PREFIX = '../';
+  var V = PREFIX + 'assets/vendor/';
+  var files = ['react.production.min.js', 'prop-types.min.js',
+               'react-dom.production.min.js', 'Recharts.js'];
+  function loadScript(src, done) {
+    var s = document.createElement('script');
+    s.src = src; s.async = false;
+    s.onload = done; s.onerror = done;
+    document.head.appendChild(s);
+  }
+  function loadAll(i, cb) {
+    if (i >= files.length) { cb(); return; }
+    loadScript(V + files[i], function () { loadAll(i + 1, cb); });
+  }
+  function ready() {
+    if (!window.React || !window.ReactDOM || !window.Recharts) return;
+    var React = window.React, R = window.Recharts, el = React.createElement;
+    hosts.forEach(function (host) {
+      var raw;
+      try { raw = JSON.parse(host.getAttribute('data-mm') || '{}'); }
+      catch (e) { return; }
+      var data = (raw.data || []).map(function (p) {
+        // FotMob value: 正=主队攻势(向下深蓝), 负=客队攻势(向上橙)
+        var v = Number(p[1]) || 0;
+        return { minute: Number(p[0]) || 0, home: -Math.max(0, v), away: Math.max(0, -v) };
+      });
+      var marks = raw.marks || [];
+      var hName = raw.home || '主队', aName = raw.away || '客队';
+      var HC = '#1e3a6d', AC = '#f59e0b';
+      var ticks = [{ value: 0, label: "0'" }, { value: 45, label: '半场' }, { value: 90, label: '全场' }];
+      var axisTick = function (v) { var t = ticks.filter(function (x) { return x.value === v; })[0]; return t ? t.label : ''; };
+      var dots = marks.map(function (mk) {
+        var color = mk[1] === 'goal' ? HC : mk[1] === 'yellow' ? '#f5c518' : '#dc2626';
+        return el(R.ReferenceDot, { key: 'm' + mk[0] + mk[1], x: mk[0], y: 0, r: 6,
+          fill: color, stroke: '#fff', strokeWidth: 2, isFront: true });
+      });
+      var chart = el(R.ResponsiveContainer, { width: '100%', height: '100%' },
+        (function () {
+          var kids = [
+            el(R.CartesianGrid, { key: 'g', vertical: false, stroke: '#ededed', strokeDasharray: '3 3' }),
+            el(R.XAxis, { key: 'x', dataKey: 'minute', type: 'number', domain: [0, 90],
+              ticks: ticks.map(function (t) { return t.value; }), tickFormatter: axisTick,
+              tickLine: false, axisLine: false, tick: { fontSize: 11, fill: '#999' } }),
+            el(R.YAxis, { key: 'y', hide: true, domain: [-100, 100] }),
+            el(R.ReferenceLine, { key: 'r0', y: 0, stroke: '#e3e3e3', strokeWidth: 1 }),
+            el(R.ReferenceLine, { key: 'r45', x: 45, stroke: '#c9ced6', strokeDasharray: '4 5' }),
+            el(R.Area, { key: 'h', type: 'monotone', dataKey: 'home', stroke: HC, fill: HC,
+              fillOpacity: 0.92, isAnimationActive: false, dot: false, strokeWidth: 1, name: hName }),
+            el(R.Area, { key: 'a', type: 'monotone', dataKey: 'away', stroke: AC, fill: AC,
+              fillOpacity: 0.92, isAnimationActive: false, dot: false, strokeWidth: 1, name: aName })
+          ].concat(dots);
+          return el(R.AreaChart, { data: data, margin: { top: 14, right: 0, bottom: 2, left: 0 } }, kids);
+        })()
+      );
+      try {
+        window.ReactDOM.createRoot(host).render(chart);
+      } catch (e) {}
+    });
+  }
+  if (window.React && window.ReactDOM && window.Recharts) { ready(); }
+  else { loadAll(0, ready); }
+})();
 </script>
 </body>
 </html>
