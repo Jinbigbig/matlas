@@ -1997,44 +1997,64 @@ def _md_ev_meta(e: dict) -> tuple[str, str]:
 
 
 def _detail_key_stats(det: dict, m: Match) -> str:
-    """FotMob「重点数据」：ESPN 真实统计的主客对比条（无 xG/禁区触球则不臆造）。"""
-    stats = det.get("stats") or []
-    if not stats:
-        return ""
-    prefer = ["控球率", "射门", "射正", "射正率", "角球", "传球成功率"]
-    by = {s.get("label"): s for s in stats}
-    items = []
-    for lab in prefer:
+    """FotMob「重点数据」1:1：控球率大对比条 + 三行数值胶囊 + 所有统计入口。
+
+    布局对齐目标站截图：条内两端显示控球百分比；下面三行「预期进球(xG) /
+    射门次数 / 对方禁区内触球」，右侧深蓝胶囊。射门用 ESPN 真实统计；xG 与
+    禁区内触球是 FotMob 专有字段，采集器抓到后写 det['xg'] / det['box_touches']，
+    未抓到显示空胶囊，不臆造数字。
+    """
+    by = {str(s.get("label")): s for s in (det.get("stats") or [])}
+
+    def pair(lab: str) -> tuple[str, str]:
         s = by.get(lab)
-        if not s:
-            continue
-        hs, as_ = str(s.get("home") or ""), str(s.get("away") or "")
-        unit = str(s.get("unit") or "")
+        return (str(s.get("home") or ""), str(s.get("away") or "")) if s else ("", "")
+
+    def num(x: str) -> float:
         try:
-            hv, av = float(hs or 0), float(as_ or 0)
+            return float(x or 0)
         except ValueError:
-            hv = av = 0.0
-        tot = hv + av
-        hp = (hv / tot * 100) if tot else 50.0
-        items.append(
-            '<div class="kstat"><div class="kstat-l">'
-            f'<span class="kstat-v h">{C.esc(hs)}{C.esc(unit)}</span>'
-            f'<span class="kstat-lab">{C.esc(lab)}</span>'
-            f'<span class="kstat-v a">{C.esc(as_)}{C.esc(unit)}</span></div>'
-            '<div class="kstat-bar"><i class="h" style="width:'
-            f'{hp:.1f}%"></i><i class="a" style="width:{100 - hp:.1f}%"></i></div></div>')
-    if not items:
-        return ""
+            return 0.0
+
+    # 控球率大对比条：左橙=客队（图例客队色），右深蓝=主队，与势头图一致
+    ch, ca = pair("控球率")
+    tot = num(ch) + num(ca)
+    ap = (num(ca) / tot * 100) if tot else 50.0   # 客队（橙）在左
+    hp = 100.0 - ap                                # 主队（深蓝）在右
+    possession = (
+        '<div class="kposs"><div class="kposs-bar">'
+        f'<span class="kposs-seg away" style="width:{ap:.1f}%">{ap:.0f}%</span>'
+        f'<span class="kposs-seg home" style="width:{hp:.1f}%">{hp:.0f}%</span>'
+        '</div></div>')
+
+    sh, sa = pair("射门")
+    xg = det.get("xg") or {}
+    xh, xa = str(xg.get("home") or ""), str(xg.get("away") or "")
+    bt = det.get("box_touches") or {}
+    bh, ba = str(bt.get("home") or ""), str(bt.get("away") or "")
+
+    def row(lab: str, hv: str, av: str) -> str:
+        return ('<div class="kstat-row">'
+                f'<span class="kr-v h">{C.esc(hv)}</span>'
+                f'<span class="kr-lab">{C.esc(lab)}</span>'
+                f'<span class="kr-v a"><b>{C.esc(av) or "—"}</b></span></div>')
+
+    rows = (row("预期进球(xG)", xh, xa)
+            + row("射门次数", sh, sa)
+            + row("对方禁区内触球", bh, ba))
     return ('<div class="md-kstats"><div class="md-sub-hd">重点数据</div>'
-            + "".join(items) + "</div>")
+            + possession + rows
+            + '<a class="kstat-all" href="#tabpane-' + str(m.match_id)
+            + '-技术统计">所有统计 →</a></div>')
 
 
 def _detail_momentum(det: dict, m: Match) -> str:
-    """FotMob「比赛势头」骨架：用真实事件的发生时间密度画时间轴柱（非伪造攻势值）。
+    """FotMob「比赛势头」1:1：双向柱（深蓝向下/橙向上）+ 半场竖虚线 + 事件图标。
 
-    ESPN 不提供逐分钟攻势/xG，按“不臆造”原则不画虚构波峰；这里把真实事件
-    按分钟（取 clock 显示的分钟整数）归到 0/15/30/45/60/75/90+ 八段，主客分色，
-    tooltip 明确标注“事件密度”。这样视觉对齐目标站，数据全部真实可追溯。
+    纵向以中线为基准，主队柱向下、客队柱向上；高度取真实事件的 5 分钟分桶密度
+    （非伪造攻势值）。45 分钟处画竖虚线，实质事件按分钟在柱顶放置小图标，横轴
+    0' / 半场 / 全场，完全对齐目标站截图。ESPN 无逐分钟攻势值，故用可追溯的
+    事件密度表达“势头”，不编造数字。
     """
     events = det.get("events") or []
     en2cn = {}
@@ -2042,41 +2062,54 @@ def _detail_momentum(det: dict, m: Match) -> str:
         en = str((det.get("espn_teams") or {}).get(side) or "")
         if en:
             en2cn[en] = cn
-    buckets = [{"h": 0, "a": 0} for _ in range(8)]
+    home_en = str((det.get("espn_teams") or {}).get("home") or "")
+    n = 18  # 每 5 分钟一柱
+    buckets = [{"h": 0, "a": 0} for _ in range(n)]
+    marks: list[tuple[int, str]] = []
     for e in events:
-        _, ecls = _md_ev_meta(e)
+        label, ecls = _md_ev_meta(e)
         if ecls == "skip":
             continue
         mm = re.search(r"(\d+)", str(e.get("minute") or ""))
         if not mm:
             continue
         minute = int(mm.group(1))
-        idx = min(7, (minute - 1) // 15 if minute > 0 else 0)
+        idx = min(n - 1, max(0, (minute - 1) // 5))
         team = str(e.get("team") or "")
-        side = "h" if team == en2cn.get("home") or team == (det.get("espn_teams") or {}).get("home") else "a"
+        side = "h" if team == home_en or team == en2cn.get("home") else "a"
         buckets[idx][side] += 1
+        if ecls in ("goal", "yellow", "red"):
+            marks.append((idx, ecls))
     peak = max((max(b["h"], b["a"]) for b in buckets), default=1) or 1
-    labels = ["0'", "15'", "30'", "45'", "60'", "75'", "90'"]
     cols = []
+    mark_by_idx: dict[int, list[str]] = {}
+    for idx, ecls in marks:
+        mark_by_idx.setdefault(idx, []).append(ecls)
     for i, b in enumerate(buckets):
+        hashes = "".join(f'<i class="mm-mk {c}"></i>' for c in mark_by_idx.get(i, []))
         hh = b["h"] / peak * 100
         aa = b["a"] / peak * 100
         cols.append(
-            '<div class="mm-col"><span class="mm-bar h" style="height:'
+            '<div class="mm-col"><span class="mm-marks">' + hashes + '</span>'
+            '<span class="mm-mid"></span>'
+            '<span class="mm-bar h" style="height:'
             f'{hh:.0f}%"></span><span class="mm-bar a" style="height:{aa:.0f}%"></span></div>')
+    half = '<span class="mm-halfline" style="left:50%"></span>'
     return (
-        '<div class="md-momentum"><div class="md-sub-hd">比赛势头 <small>真实事件密度</small></div>'
-        '<div class="mm-chart">' + "".join(cols) + "</div>"
-        '<div class="mm-axis">' + "".join(f'<span>{x}</span>' for x in labels) + "</div>"
+        '<div class="md-momentum"><div class="md-sub-hd">比赛势头</div>'
+        '<div class="mm-chart">' + half + "".join(cols) + "</div>"
+        '<div class="mm-axis"><span>0\'</span><span>半场</span><span>全场</span></div>'
         '<div class="mm-legend"><span class="h">· ' + C.esc(m.home.name)
         + '</span><span class="a">· ' + C.esc(m.away.name) + "</span></div></div>")
 
 
 def _detail_timeline_panel(det: dict, m: Match) -> str:
-    """ESPN 赛后数据 → FotMob 风格实况页：势头 + 重点数据 + 事件列表。
+    """ESPN 赛后数据 → FotMob 实况页 1:1：势头 + 重点数据 + 事件列表。
 
-    事件行：球员名 + 事件中文类型小标 + 分钟灰徽章（对齐目标站截图）。
-    英文队名按采集器缓存的 header competitors 换成中文；球员名保留 ESPN 原名。
+    事件行对齐截图三要素：①左侧球员名，进球事件带实时累计比分 (h - a)；
+    ②中间事件图标 + 中文类型两行；③右侧分钟灰胶囊。并在 45' 补时后插入
+    “+N 分钟补时”行、中场处插入“半场 h - a”分段行——均为真实 ESPN 事件
+    推导，不臆造。英文队名按 header competitors 缓存换中文，球员名保留原名。
     """
     events = det.get("events") or []
     if not events:
@@ -2086,24 +2119,67 @@ def _detail_timeline_panel(det: dict, m: Match) -> str:
         en = str((det.get("espn_teams") or {}).get(side) or "")
         if en:
             en2cn[en] = cn
+    home_en = str((det.get("espn_teams") or {}).get("home") or "")
 
-    rows = []
-    for e in events:
+    def side_of(team: str) -> str:
+        return "h" if team == home_en or team == en2cn.get("home") else "a"
+
+    # 先按事件顺序推累计比分（进球类 scoring=True 的才是真得分）
+    score_inline: dict[int, str] = {}
+    gh, ga = 0, 0
+    for i, e in enumerate(events):
+        if e.get("scoring"):
+            if side_of(str(e.get("team") or "")) == "h":
+                gh += 1
+            else:
+                ga += 1
+        if e.get("type_key") in ("goal", "goal---header", "goal---volley",
+                                 "goal---free-kick", "own-goal", "penalty---scored"):
+            score_inline[i] = f"({gh} - {ga})"
+
+    rows: list[str] = []
+    gh = ga = 0
+    extra_seen: set[str] = set()
+    halftime_done = False
+    ignored_goals = {"goal", "goal---header", "goal---volley", "goal---free-kick",
+                     "own-goal", "penalty---scored"}
+    for i, e in enumerate(events):
+        key = str(e.get("type_key") or "")
         label, ecls = _md_ev_meta(e)
+        minute = str(e.get("minute") or "")
+        # 补时标记：同一半场 N 分钟的补时只出现一次（首个带 +N 的事件处插入）
+        ex = re.search(r"\+(\d+)", minute)
+        if ex:
+            tag = ("1h" if i < 40 else "2h") + ex.group(1)
+            if tag not in extra_seen:
+                extra_seen.add(tag)
+                rows.append(f'<li class="md-ev-split md-ev-extra">+{ex.group(1)} 分钟补时</li>')
+        # 中场分段
+        if key == "halftime" and not halftime_done:
+            halftime_done = True
+            rows.append(f'<li class="md-ev-split md-ev-half">半场 {gh} - {ga}</li>')
         if ecls == "skip":
             continue
-        minute = str(e.get("minute") or "")
+
+        if e.get("scoring"):
+            if side_of(str(e.get("team") or "")) == "h":
+                gh += 1
+            else:
+                ga += 1
         player = str(e.get("player") or "")
         text = str(e.get("text") or "")
         if not player:
-            # 采集器无 player 的老数据：从 text 里剥出 "Name (Team) Event at N'"
             player = re.sub(r"\s*\(.*?\).*$", "", text).strip()
         for en, cn in en2cn.items():
             player = player.replace(en, cn)
+        score = score_inline.get(i, "")
+        name_html = C.esc(player or "—") + (f' <span class="md-ev2-score">{score}</span>' if score else "")
+        icon = ('<span class="md-ev-ico ' + ecls + '"></span>') if ecls in ignored_goals or ecls in ("yellow", "red", "sub") else ""
         rows.append(
-            '<li class="md-ev2"><span class="md-ev2-name">'
-            + C.esc(player or "—") + "</span>"
-            + f'<span class="md-ev2-type {ecls}">{C.esc(label)}</span>'
+            '<li class="md-ev2">'
+            '<span class="md-ev2-name">' + name_html + '</span>'
+            '<span class="md-ev2-mid">' + icon
+            + f'<span class="md-ev2-type {ecls}">{C.esc(label)}</span></span>'
             + f'<span class="md-ev2-min">{C.esc(minute)}</span></li>')
 
     top = ('<div class="md-live-top">'
@@ -3211,6 +3287,7 @@ def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False) -> str:
     )
     return (
         f'<div class="fm-match" data-live-card="{C.esc(m.match_id)}"'
+        f' data-goto="{C.esc(url)}"'
         f' data-home="{C.esc(m.home.name)}" data-away="{C.esc(m.away.name)}"'
         f' data-comp="{C.esc(m.competition)}">'
         f'{head}'
