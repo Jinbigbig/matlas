@@ -44,40 +44,70 @@ def _gd(v: object) -> str:
 
 
 def _load_boards(data_dir: Path) -> dict[str, dict[str, list[dict]]]:
-    """读取四源积分 → {联赛: {组名: [row, ...]}}。"""
+    """读取多源积分 → {联赛: {组名: [row, ...]}}。
+
+    同一联赛只用一份权威榜单，杜绝中英混排导致的「一队两行」：
+    前四源（qq / fox / uefa / 体彩）有数据时优先，且它们是全中文、队名规范；
+    ESPN 是兜底源，只在该联赛前四源完全缺失时整份采用（ESPN displayName 部分是
+    英文，但此时无中文源与之重复，且目标站本身也用英文队名，不会出现重复行）。
+    """
     boards: dict[str, dict[str, list[dict]]] = {}
+    cn_leagues: set[str] = set()  # 已有中文源覆盖的联赛，ESPN 不再拼入
+    qq_leagues: set[str] = set()  # qq 已覆盖的联赛：体彩简称源不再拼入（qq 队名更规范）
+
+    # 中文简称 → 规范名（同一球队不同源写法归一，避免「布赖顿/布莱顿」两行）
+    alias = dict(getattr(logos, "_ALIAS", {}) or {})
+    alias.update({
+        "布赖顿": "布莱顿", "布伦特": "布伦特福德", "维拉": "阿斯顿维拉",
+        "纽卡斯尔": "纽卡斯尔联", "热刺": "托特纳姆热刺",
+        "诺丁汉": "诺丁汉森林", "伊普斯": "伊普斯维奇",
+    })
+
+    def norm(name: str) -> str:
+        return alias.get(name, name)
 
     def put(lg: str, group: str, row: dict) -> None:
         if not lg or not isinstance(row, dict):
             return
         boards.setdefault(lg, {}).setdefault(group or "", []).append(row)
 
-    def load(path: Path, groups: bool, key: str = "name") -> None:
+    def load(path: Path, groups: bool, key: str = "name", *, mark_cn: bool = True,
+             skip_if: set[str] | None = None, mark_qq: bool = False) -> None:
         try:
             d = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return
         for lg, v in (d.get("leagues") or {}).items():
+            if skip_if and lg in skip_if:
+                continue
+            rows_seen = 0
             if groups:
                 for g in v.get("groups") or []:
                     gname = str(g.get("name") or "")
                     for t in g.get("teams") or []:
-                        name = to_simplified(str(t.get(key) or t.get("name") or "").strip())
+                        name = norm(to_simplified(str(t.get(key) or t.get("name") or "").strip()))
                         if name:
                             put(lg, gname, {**t, "name": name})
+                            rows_seen += 1
             else:
                 for t in v.get("teams") or []:
-                    name = to_simplified(str(t.get("name") or "").strip())
+                    name = norm(to_simplified(str(t.get("name") or "").strip()))
                     if name:
                         put(lg, "", {**t, "name": name})
+                        rows_seen += 1
+            if rows_seen:
+                if mark_cn:
+                    cn_leagues.add(lg)
+                if mark_qq:
+                    qq_leagues.add(lg)
 
-    load(data_dir / "standings" / "qq.json", groups=False)
+    load(data_dir / "standings" / "qq.json", groups=False, mark_qq=True)
     load(data_dir / "standings" / "fox.json", groups=True, key="zh")
     load(data_dir / "standings" / "uefa.json", groups=True, key="zh")
-    load(data_dir / "sporttery_standings.json", groups=True)
-    # ESPN 全联赛积分（第五源）：覆盖四源缺失的中小联赛，让每个联赛专题页
-    # 都有真实、赛果驱动、每小时可更新的积分榜（对齐世界杯小组积分的完整度）。
-    # 放在最后：已有四源数据优先，ESPN 只补空缺，不覆盖更精确的既有数据。
+    # 体彩简称源：qq 已覆盖的联赛跳过，避免「布赖顿/布莱顿」同队两行
+    load(data_dir / "sporttery_standings.json", groups=True, skip_if=qq_leagues)
+    # ESPN 兜底源：只补前四源完全未覆盖的联赛，避免中英同一球队重复成两行
+    # （如英超「曼城」+「Manchester City」）。中小联赛 ESPN 是唯一源时整份采用。
     espn_path = data_dir / "standings" / "espn.json"
     if espn_path.exists():
         try:
@@ -85,16 +115,18 @@ def _load_boards(data_dir: Path) -> dict[str, dict[str, list[dict]]]:
         except (OSError, ValueError):
             espn = {}
         for lg, v in (espn.get("leagues") or {}).items():
+            if lg in cn_leagues:
+                continue
             if "groups" in v:
                 for g in v["groups"] or []:
                     gname = str(g.get("name") or "")
                     for t in g.get("teams") or []:
-                        name = to_simplified(str(t.get("name") or "").strip())
+                        name = norm(to_simplified(str(t.get("name") or "").strip()))
                         if name:
                             put(lg, gname, {**t, "name": name})
             else:
                 for t in v.get("teams") or []:
-                    name = to_simplified(str(t.get("name") or "").strip())
+                    name = norm(to_simplified(str(t.get("name") or "").strip()))
                     if name:
                         put(lg, "", {**t, "name": name})
     return boards

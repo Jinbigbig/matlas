@@ -3571,6 +3571,13 @@ function fmcalEnsure() {
       fmcalPick(cell.getAttribute("data-date"));
     }
   });
+  // ESC 关闭日历弹窗（只绑定一次；日历全生命周期复用同一个 mask）
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && mask.classList.contains("open")) {
+      mask.classList.remove("open");
+      e.preventDefault();
+    }
+  });
   return mask;
 }
 function fmcalTodayStr() { var d=new Date(); return d.getFullYear()+-+String(d.getMonth()+1).padStart(2,0)+-+String(d.getDate()).padStart(2,0); }
