@@ -3174,8 +3174,10 @@ def _fm_match_hero(m: Match, pre: str = "") -> str:
     fm_teams = det.get("teams") or {}
     def side_img(side_key: str, team_name: str) -> str:
         fid = str((fm_teams.get(side_key) or {}).get("id") or "")
-        if fid.isdigit():
-            return f'<img class="fm-mh-crest" src="{pre}assets/logo/fmteams/{fid}.png" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+        fm_path = (_pl.Path(__file__).resolve().parents[2] / "assets" / "logo" / "fmteams" / f"{fid}.png"
+                   if fid.isdigit() else None)
+        if fm_path is not None and fm_path.exists():
+            return f'<img class="fm-mh-crest" src="{pre}assets/logo/fmteams/{fid}.png" alt="" loading="lazy">'
         c = C.crest_img(m.home if side_key == "home" else m.away, pre=pre)
         return f'<span class="fm-mh-crest fm-mh-crest-fb">{c}</span>'
     finished = bool(m.result and m.result.full_score)

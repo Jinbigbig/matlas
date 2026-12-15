@@ -94,7 +94,23 @@ function leagueCrestMap(): Record<string, string> {
   return leagueCrestCache;
 }
 
+let fmTeamIdCache: Record<string, string> | null = null;
+function fmTeamIdMap(): Record<string, string> {
+  if (!fmTeamIdCache) fmTeamIdCache = readJson('fotmob_team_ids.json') || {};
+  return fmTeamIdCache;
+}
+
+const officialTeamCrest = (name: string): string => {
+  const fid = String(fmTeamIdMap()[name] || '').trim();
+  if (!/^\d+$/.test(fid)) return '';
+  const rel = `assets/logo/fmteams/${fid}.png`;
+  const candidates = [path.join(ROOT, rel), path.join(process.cwd(), 'public', rel)];
+  return candidates.some((p) => fs.existsSync(p)) ? `${BASE}/${rel}` : '';
+};
+
 const teamCrest = (name: string): string => {
+  const official = officialTeamCrest(name);
+  if (official) return official;
   const file = crestMap()[name];
   return file ? `${BASE}/assets/logo/teams/${file}` : '';
 };

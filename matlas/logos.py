@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import functools
+import json
 from pathlib import Path
 
 from . import crest_map
@@ -775,6 +776,26 @@ for _short, _full in _ALIAS.items():
 
 
 _TEAM_DIR = Path(__file__).resolve().parent.parent / "assets" / "logo" / "teams"
+_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+_FM_TEAM_DIR = Path(__file__).resolve().parent.parent / "assets" / "logo" / "fmteams"
+
+
+@functools.lru_cache(maxsize=1)
+def _fm_team_ids() -> dict[str, str]:
+    """中文队名 → FotMob 官方 teamId（由官方采集数据多源投票生成）。"""
+    try:
+        raw = json.loads((_DATA_DIR / "fotmob_team_ids.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {str(k): str(v) for k, v in raw.items() if str(v).isdigit()}
+
+
+def _fm_crest_url(name: str) -> str:
+    """有官方 teamId 且素材已落盘时返回 FotMob 官方队徽；否则空串。"""
+    fid = _fm_team_ids().get((name or "").strip(), "")
+    if fid and (_FM_TEAM_DIR / f"{fid}.png").exists():
+        return f"assets/logo/fmteams/{fid}.png"
+    return ""
 
 
 @functools.lru_cache(maxsize=4096)
@@ -795,6 +816,11 @@ def crest_url(name: str) -> str:
     （调用方退化为首字占位圆）。
     """
     key = (name or "").strip()
+    # FotMob 官方 teamId 优先，和单场页 header 的官方队徽完全同源；
+    # 官方素材没落盘时再退到球小策编号，避免把错徽章写成“官方”。
+    fm = _fm_crest_url(key)
+    if fm:
+        return fm
     tid = TEAM_CREST.get(key)
     if tid:
         return f"assets/logo/teams/{tid}.png"
@@ -820,44 +846,53 @@ def apply(days) -> int:
 # 来源：qiuxiaoce 侧栏 rank-logo 按 id 离线（assets/logo/competitions/）。
 # 覆盖面随抓取逐步补充；无映射联赛退化为首字占位圆（同队徽机制）。
 LEAGUE_CREST: dict[str, str] = {
-    "亚冠乙": "leagues/18",
-    "亚冠精英": "leagues/17",
-    "巴甲": "leagues/71",
-    "巴西杯": "cups/73",
-    "德乙": "leagues/79",
-    "德国杯": "leagues/81",
-    "德甲": "leagues/78",
-    "意甲": "leagues/135",
-    "挪超": "leagues/103",
-    "日职乙": "leagues/99",
-    "日职联": "leagues/98",
-    "欧冠": "leagues/2",
-    "欧国联": "leagues/5",
-    "欧罗巴": "leagues/3",
-    "沙特联": "leagues/307",
-    "法乙": "leagues/62",
-    "法甲": "leagues/61",
-    "澳超": "leagues/188",
-    "瑞超": "leagues/113",
-    "美职联": "leagues/253",
-    "芬超": "leagues/244",
-    "英冠": "leagues/40",
-    "英联杯": "leagues/48",
-    "英超": "leagues/39",
-    "英锦标赛": "leagues/46",
-    "荷乙": "leagues/89",
-    "荷兰杯": "leagues/90",
-    "荷甲": "leagues/88",
-    "葡超": "leagues/94",
-    "西甲": "leagues/140",
-    "韩K联": "leagues/292",
-    # 2026-12-14 从 FotMob 补齐的联赛徽章
-    "欧协联": "leagues/10216", "意大利杯": "leagues/141",
-    "日联赛杯": "leagues/224", "解放者杯": "leagues/45",
-    "亚运男足": "leagues/9833", "亚运女足": "leagues/9833",
-    "国际赛": "leagues/77",  # 世界杯（FotMob leagueId 77，黑底金色大力神杯官方图标）
+    # 2026-12-16：统一为 FotMob 官方 leagueId，与 pages.py::_FM_LEAGUE_ID 同源。
+    # 官方图片未落盘的赛事（如亚运女足 10269）保留本站旧图，绝不写空图。
+    "亚冠乙": "leagues/9469",
+    "亚冠精英": "leagues/525",
+    "巴甲": "leagues/268",
+    "巴西杯": "leagues/9067",
+    "德乙": "leagues/146",
+    "德国杯": "leagues/209",
+    "德甲": "leagues/54",
+    "意甲": "leagues/55",
+    "意乙": "leagues/86",
+    "意大利杯": "leagues/141",
+    "挪超": "leagues/59",
+    "日职乙": "leagues/8974",
+    "日职联": "leagues/223",
+    "欧冠": "leagues/42",
+    "欧国联": "leagues/9806",
+    "欧罗巴": "leagues/73",
+    "欧协联": "leagues/10216",
+    "沙特联": "leagues/536",
+    "法乙": "leagues/110",
+    "法甲": "leagues/53",
+    "法国杯": "leagues/134",
+    "澳超": "leagues/113",
+    "瑞超": "leagues/67",
+    "美职联": "leagues/130",
+    "芬超": "leagues/244",  # 官方 ID 未在已落盘数据中出现，保留本站旧图
+    "英冠": "leagues/48",
+    "英联杯": "leagues/133",
+    "英超": "leagues/47",
+    "英锦标赛": "leagues/142",
+    "足总杯": "leagues/132",
+    "西甲": "leagues/87",
+    "西乙": "leagues/140",
+    "国王杯": "leagues/138",
+    "荷乙": "leagues/111",
+    "荷兰杯": "leagues/235",
+    "荷甲": "leagues/57",
+    "葡超": "leagues/61",
+    "韩K联": "leagues/9080",
+    "日联赛杯": "leagues/224",
+    "解放者杯": "leagues/45",
+    "亚运男足": "leagues/9833",
+    "亚运女足": "leagues/9833",  # 官方 10269 图片未落盘，沿用同组旧图
+    "国际赛": "leagues/77",
     "世界杯": "leagues/77",
-    "杯赛": "leagues/10703",  # 竞彩简称"杯赛"= FIFA Intercontinental Cup（FotMob leagueId 10703）
+    "杯赛": "leagues/10703",
 }
 
 _LEAGUE_ALIAS = {

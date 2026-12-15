@@ -98,6 +98,24 @@ function leagueCrestMap(): Record<string, string> {
   return leagueCrestCache;
 }
 
+let fmTeamIdCache: Record<string, string> | null = null;
+function fmTeamIdMap(): Record<string, string> {
+  if (!fmTeamIdCache) fmTeamIdCache = readJson('fotmob_team_ids.json') || {};
+  return fmTeamIdCache;
+}
+
+/** 官方 teamId 对应图片存在才返回 src；缺图时不写死 URL，退到本站映射。 */
+function officialTeamCrestSrc(fid: any): string {
+  const id = str(fid);
+  if (!/^\d+$/.test(id)) return '';
+  const rel = `assets/logo/fmteams/${id}.png`;
+  const candidates = [
+    path.join(ROOT, rel),
+    path.join(process.cwd(), 'public', rel),
+  ];
+  return candidates.some((p) => fs.existsSync(p)) ? `${BASE}/${rel}` : '';
+}
+
 /** 联赛徽标：优先 FotMob 官方 id（目标站同源），文件缺失时回退本站映射，再缺失不渲染。 */
 function leagueIconFor(competition: string): string {
   const fid = FM_LEAGUE_ID[competition];
@@ -115,6 +133,10 @@ function leagueIconFor(competition: string): string {
 
 /** 队徽 HTML：与 components.py::crest_img 同口径（有 logo 出 img，无则首字占位圆）。 */
 function crestImgHtml(name: string): string {
+  const official = officialTeamCrestSrc(fmTeamIdMap()[name]);
+  if (official) {
+    return `<img class="crest" src="${escAttr(official)}" alt="${escAttr(name)}队徽" loading="lazy" width="48" height="48">`;
+  }
   const file = crestMap()[name];
   if (file) {
     const src = `${BASE}/assets/logo/teams/${file}`;
@@ -124,12 +146,11 @@ function crestImgHtml(name: string): string {
   return `<div class="crest crest-ph" aria-hidden="true">${escHtml(initial)}</div>`;
 }
 
-/** 单侧队徽槽：FotMob 有数字 id 用 fmteams 官方图，否则用本站队徽 fb 容器。 */
+/** 单侧队徽槽：FotMob 有数字 id 且图片落盘用官方图，否则用本站队徽 fb 容器。 */
 function sideCrestHtml(fmTeams: any, side: 'home' | 'away', name: string): string {
-  const fid = str((fmTeams || {})[side]?.id);
-  if (/^\d+$/.test(fid)) {
-    const src = `${BASE}/assets/logo/fmteams/${fid}.png`;
-    return `<img class="fm-mh-crest" src="${escAttr(src)}" alt="" loading="lazy" onerror="this.style.display='none'">`;
+  const official = officialTeamCrestSrc((fmTeams || {})[side]?.id);
+  if (official) {
+    return `<img class="fm-mh-crest" src="${escAttr(official)}" alt="" loading="lazy">`;
   }
   return `<span class="fm-mh-crest fm-mh-crest-fb">${crestImgHtml(name)}</span>`;
 }

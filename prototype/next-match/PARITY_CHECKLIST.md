@@ -247,6 +247,14 @@
 | preview 索引 | 标题与列表结构不同 | 「每日赛事前瞻」+ 年/月折叠树 `pv-year`/`pv-month`/`pv-day` | DOM 全字段 MATCH：5 个 details ✓ |
 | worldcup | 旧站 15 张旗帜破图 | `flagImg()` 检查文件，缺失显示首字占位；复刻 `wc-tabs` 双 tab 与 Group A–L 顺序 | 12 表 / 48 行 / 2 radio / Group A–L 顺序一致；Next 0 破图（刻意不保留旧站破图，符合「无真实数据显示 —」）✓ |
 
+## 队徽映射修正（2026-12-16 完成）
+- **根因**：`matlas/render/pages.py::_FM_LEAGUE_ID` 已是 FotMob 官方 leagueId，但 `matlas/logos.py::LEAGUE_CREST`、`data/league_crest_map.json` 和 `data/next/crest_full.json` 仍混用球小策旧编号；官方 61=葡超、本地旧 61=法甲，导致法乙/法甲/葡超等成片错配。
+- **联赛徽章**：按 `data/fotmob_leagues.json` 的官方 leagueId 重建 `data/league_crest_map.json`（45 项），并同步 `logos.LEAGUE_CREST`；官方图片未落盘的赛事保留旧图，不写空 ID。法乙 110、法甲 53、葡超 61、英超 47、西甲 87、德甲 54、意甲 55 已全部对齐。
+- **球队队徽**：新增 `scripts/collectors/_build_fotmob_crest_map.py`，只使用仓库已落盘的真实 FotMob 数据（积分榜官方 teamId、单场中英对齐、既有研究稿 ID）+ 明确的人工校正，生成 `data/fotmob_team_ids.json`：486 个中文队名拿到官方 teamId，其中 466 个官方图片已在库。Python `logos.crest_url()`、Next `lib/data.ts` / `matchHeader.ts` / `matchSidebar.ts` 全部改为「官方 teamId 优先、旧映射仅回退」。
+- **验证**：`python build.py --strict` 红线 0 违规；Next.js 3543 页生产构建通过；法乙页本地/线上均为 `leagues/110.png` × 3、`leagues/62.png` × 0、`fmteams/9853.png`（圣埃蒂安）× 12。法甲/葡超/英超/西甲同样无旧 ID 残留。
+- **发布**：GH `6fceec283d`（gh-pages 已同步，Last-Modified 已越过提交时间，线上已生效）；CF Pages `matlas` 项目已用无 basePath 的 Next.js 产物重新部署，`/_next/static` 存在、`/api/live` 返回 200，法乙页官方徽章生效。
+- **已知非阻断问题**：WorkBuddy 分享链接通道上传产物返回 413（文件数过多），本次未通过那条通道发布；站点本身已通过 Cloudflare Pages 原生通道上线，不影响 `www.matlas.top`。
+
 ## 说明
 - 首页/联赛/球队的结构差异是"tab 化 vs 平铺"的形态差异，用户已在早期确认采用 tab 化（FotMob 版型）。行数差异需确认是数据缺失还是展示维度不同。
 - 最终比对：7 页中 6 页 DOM 全字段完全一致；worldcup 唯一差异是旧站 15 张破图、Next 0 破图（刻意以占位替代，符合用户「无真实数据显示 —」原则）。

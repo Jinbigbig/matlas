@@ -124,10 +124,29 @@ export function getSearchIndex(): any {
   return readJson('search_index.json', { teams: [], leagues: [], matches: [] });
 }
 
-/** 队徽/旗帜 URL（队徽已在 public/assets 下，路径与旧站一致） */
+let fmTeamIdCache: Record<string, string> | null = null;
+function fmTeamIdMap(): Record<string, string> {
+  if (!fmTeamIdCache) fmTeamIdCache = readJson<Record<string, string>>('fotmob_team_ids.json', {});
+  return fmTeamIdCache;
+}
+
+/** 官方 teamId 对应图片已落盘时返回文件名（构建期只读，不猜图）。 */
+function fmTeamCrestFile(name: string): string {
+  const fid = String(fmTeamIdMap()[name] || '').trim();
+  if (!/^\d+$/.test(fid)) return '';
+  const file = `${fid}.png`;
+  const roots = [
+    path.resolve(process.cwd(), 'public', 'assets', 'logo', 'fmteams', file),
+    path.resolve(DATA_DIR, '..', 'assets', 'logo', 'fmteams', file),
+  ];
+  return roots.some((p) => fs.existsSync(p)) ? file : '';
+}
+
+/** 队徽/旗帜 URL（FotMob 官方 teamId 优先，旧站映射仅回退） */
 export function crestUrl(name: string): string {
-  // 优先用 pipeline 导出的完整映射（logos.crest_url 同源，覆盖 786 队）；
-  // 回退到旧的 crest_map.json（只有 8 条，历史兼容）。
+  const fm = fmTeamCrestFile(name);
+  if (fm) return `/assets/logo/fmteams/${fm}`;
+  // 回退到 pipeline 导出的旧映射（logos.crest_url 同源），再回退历史 crest_map。
   const full = getNextData<Record<string, string>>('crest_full', {});
   const f = full[name] || readJson<Record<string, any>>('crest_map.json', {})[name]?.file;
   return f ? `/assets/logo/teams/${f}` : '';
