@@ -1,4 +1,4 @@
-import type { HeaderData } from '../lib/matchHeader';
+import type { HeaderData, Scorer } from '../lib/matchHeader';
 
 /**
  * 阶段 2：比赛详情页顶部比赛卡（fm-mh）内容。
@@ -38,8 +38,12 @@ export default function MatchHero(props: HeaderData) {
     ? `<span class="fm-redcards"><span class="fm-rc-side home">${redBars(redHome)}</span><span class="fm-rc-side away">${redBars(redAway)}</span></span>`
     : '';
 
-  const scorerCol = (items: string[], side: 'home' | 'away') =>
-    `<div class="fm-mh-sc col ${side}">${items.map(esc).join('<br>')}</div>`;
+  // 进球可点（用户点名改动）：每个进球渲染成 <a>，点击由 HeaderSlot 委托切实况 tab
+  // 并滚动到对应分钟事件。文案仍与 pages.py::_fm_goal_scorers 逐字一致。
+  const scorerCol = (items: Scorer[], side: 'home' | 'away') =>
+    `<div class="fm-mh-sc col ${side}">${items.map((s) =>
+      `<a class="fm-goal-link" href="#event-${esc(s.minute)}" data-goal-min="${esc(s.minute)}">${esc(s.label)}</a>`
+    ).join('<br>')}</div>`;
   const hasScorers = homeScorers.length > 0 || awayScorers.length > 0;
   // 队徽/红牌直接落在各自容器下（无额外包裹），与 pages.py 输出逐字节一致。
   const homeTeamHtml = `<span class="fm-mh-tname">${esc(homeName)}</span>${homeCrestHtml}`;

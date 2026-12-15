@@ -6,7 +6,9 @@ import { getMatchHeaderData } from '../../../lib/matchHeader';
 import SidebarSlot from '../../../components/SidebarSlot';
 import HeaderSlot from '../../../components/HeaderSlot';
 import IntelSlot from '../../../components/IntelSlot';
+import PaneSlot from '../../../components/PaneSlot';
 import { getMatchIntel } from '../../../lib/matchIntel';
+import { getMatchPanes } from '../../../lib/matchPanes';
 
 export const dynamic = 'force-static';
 
@@ -46,7 +48,9 @@ export function generateStaticParams() {
  */
 export default function MatchPage({ params }: { params: { id: string } }) {
   // 阶段 2：SSR 保留旧站顶部比赛卡、右栏与情报块 DOM，hydration 后由 React 组件接管同一容器。
-  const page = legacyPage(`matches/${params.id}.html`, { markSidebar: true, markHeader: true, markIntel: true });
+  const page = legacyPage(`matches/${params.id}.html`, {
+    markSidebar: true, markHeader: true, markIntel: true, markPanes: true,
+  });
   if (!page) {
     // 旧站没有该 id 的落地页时，退回数据层判断是否存在，给出明确占位（不臆造）
     return <div style={{ padding: 40 }}>该场比赛暂无详情数据 —</div>;
@@ -56,6 +60,7 @@ export default function MatchPage({ params }: { params: { id: string } }) {
       <div dangerouslySetInnerHTML={{ __html: page.body }} />
       <HeaderSlot {...getMatchHeaderData(params.id)} />
       <SidebarSlot {...getMatchSidebarData(params.id)} />
+      <PaneSlot panes={getMatchPanes(params.id)} />
       <IntelSlot {...getMatchIntel(params.id)} />
       {page.scripts.map((code, i) => (
         <script key={i} dangerouslySetInnerHTML={{ __html: code }} />

@@ -24,5 +24,39 @@ export default function HeaderSlot(props: HeaderData) {
     setSlot(el);
   }, []);
 
+  // 进球可点（用户点名改动）：SSR 进球行仍是旧站纯文本，hydration 接管后 MatchHero
+  // 渲染为 <a class="fm-goal-link">。点击时阻止默认锚点，切到一级「实况」tab（第 2 个
+  // radio），再按进球分钟定位事件行滚动——与旧版 MatchHeader 的 onGoalClick 同语义。
+  useEffect(() => {
+    const onClick = (ev: MouseEvent) => {
+      const link = (ev.target as HTMLElement)?.closest?.('.fm-goal-link') as HTMLAnchorElement | null;
+      if (!link) return;
+      ev.preventDefault();
+      const minute = (link.getAttribute('data-goal-min') || '').trim();
+      const top = document.querySelector<HTMLElement>('.hc-tabs.tabs-top');
+      if (top) {
+        const radios = top.querySelectorAll<HTMLInputElement>('input[type="radio"]');
+        if (radios[1]) {
+          radios[1].checked = true;
+          radios[1].dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+      requestAnimationFrame(() => {
+        const pane = document.querySelector<HTMLElement>('.hc-tabs.tabs-top > .hc-pane.p2')
+          || document.querySelector<HTMLElement>('.hc-pane.p2');
+        if (!pane) return;
+        let target: Element | null = null;
+        const items = pane.querySelectorAll('.MatchEventItemWrapper');
+        for (const it of items) {
+          const mc = it.querySelector('.EventTimeMain');
+          if (mc && (mc.textContent || '').trim() === minute) { target = it; break; }
+        }
+        (target || pane).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, []);
+
   return slot ? createPortal(<MatchHero {...props} />, slot) : null;
 }

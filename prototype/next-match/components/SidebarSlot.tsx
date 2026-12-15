@@ -18,6 +18,8 @@ export default function SidebarSlot(props: SidebarData) {
     const el = document.querySelector<HTMLElement>('[data-sidebar-slot="1"]');
     if (!el) return;
     el.replaceChildren();
+    // 与 HeaderSlot/IntelSlot 对齐：接管后移除标记，最终 DOM 与旧站完全一致。
+    el.removeAttribute('data-sidebar-slot');
     setSlot(el);
   }, []);
 

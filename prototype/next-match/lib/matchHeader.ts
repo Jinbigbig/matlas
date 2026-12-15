@@ -51,9 +51,12 @@ export type HeaderData = {
   ftText: string;
   redHome: number;
   redAway: number;
-  homeScorers: string[];
-  awayScorers: string[];
+  homeScorers: Scorer[];
+  awayScorers: Scorer[];
 };
+
+/** 进球者显示项：label 与旧站逐字一致，minute 供「进球可点」定位事件行。 */
+export type Scorer = { label: string; minute: string };
 
 function readJson(rel: string): any {
   const p = path.join(DATA_DIR, rel);
@@ -148,7 +151,7 @@ function intOr0(v: any): number {
 }
 
 /** 进球球员行：与 pages.py::_fm_goal_scorers 同口径，含真实阵容推断的乌龙球。 */
-function buildScorers(fm: any): { home: string[]; away: string[] } {
+function buildScorers(fm: any): { home: Scorer[]; away: Scorer[] } {
   const events: any[] = fm?.events || [];
   const lu = fm?.lineup || {};
   const names = (side: string): Set<string> => {
@@ -161,15 +164,16 @@ function buildScorers(fm: any): { home: string[]; away: string[] } {
   };
   const homeNames = names('home');
   const awayNames = names('away');
-  const home: string[] = [];
-  const away: string[] = [];
+  const home: Scorer[] = [];
+  const away: Scorer[] = [];
   for (const e of events) {
     if (e?.type !== 'Goal' || !e?.player) continue;
     const name = String(e.player).trim();
     const short = str(e.short) || (name ? name.split(/\s+/).pop() || name : name);
     const own = !!e.own_goal || (homeNames.has(name) && !e.is_home) || (awayNames.has(name) && !!e.is_home);
-    const label = `${short} ${e.minute}'` + (own ? '（乌龙球）' : '');
-    (e.is_home ? home : away).push(label);
+    const minute = str(e.minute);
+    const label = `${short} ${minute}'` + (own ? '（乌龙球）' : '');
+    (e.is_home ? home : away).push({ label, minute });
   }
   return { home, away };
 }

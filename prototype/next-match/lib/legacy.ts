@@ -30,6 +30,49 @@ const HEADER_OPEN_RE = /<div\b([^>]*class="(?:[^"]*\s)?fm-mh(?:\s[^"]*)?"[^>]*)>
 /** 阶段 2：给情报 pane（顶层 hc-pane p7）打标记，供 IntelSlot 客户端接管。 */
 const INTEL_OPEN_RE = /<div\b([^>]*class="[^"]*\bhc-pane\b[^"]*\bp7\b[^"]*"[^>]*)>/i;
 
+/**
+ * 阶段 2：给一级 tabs-top 容器里的直属 hc-pane p1..p6 打标记，供 PaneSlot 接管。
+ * 必须用深度栈只取直属层——二级 tabs 内也有 p1..p4，简单正则会误伤。
+ */
+function markTopPanes(body: string): string {
+  const top = body.search(/<div\b[^>]*class="[^"]*\bhc-tabs\b[^"]*\btabs-top\b[^"]*"[^>]*>/i);
+  if (top < 0) return body;
+  const openEnd = body.indexOf('>', top);
+  if (openEnd < 0) return body;
+  const re = /<(\/?)div\b[^>]*>/gi;
+  re.lastIndex = openEnd + 1;
+  const inserts: { pos: number; p: number }[] = [];
+  let localDepth = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(body)) !== null) {
+    if (m[1] !== '/') {
+      if (localDepth === 0) {
+        const cm = /class="([^"]*)"/i.exec(m[0]);
+        const cls = cm ? cm[1] : '';
+        if (/\bhc-pane\b/.test(cls)) {
+          const pm = /\bp(\d+)\b/.exec(cls);
+          if (pm) {
+            const n = Number(pm[1]);
+            if (n >= 1 && n <= 6) inserts.push({ pos: m.index + m[0].length, p: n });
+          }
+        }
+      }
+      localDepth += 1;
+    } else {
+      localDepth -= 1;
+      // 从容器开标签之后开始扫描：直属 pane 闭合是 1→0（继续下一个 pane），
+      // 容器自身闭合才是 0→-1（停止）。用 <=0 会在第一个 pane 处提前 break。
+      if (localDepth < 0) break; // 容器自身闭合
+    }
+  }
+  // 从后往前插入，避免前面的插入改变后面位置
+  for (let i = inserts.length - 1; i >= 0; i--) {
+    const { pos, p } = inserts[i];
+    body = body.slice(0, pos) + ` data-pane-slot="${p}"` + body.slice(pos);
+  }
+  return body;
+}
+
 /** 旧站内部 .html 链接 → Next.js 路由路径，保证迁移后站内跳转仍可用 */
 function rewriteLinks(html: string): string {
   return html.replace(/(\b(?:href|data-goto)=")([^"]*?)\.html"/g, (_m, pre: string, url: string) => {
@@ -100,7 +143,7 @@ export function rewriteLegacyFragment(html: string): string {
   return prefixHref(rewriteLinks(absUrls(html)));
 }
 
-export function legacyPage(rel: string, options: { markSidebar?: boolean; markHeader?: boolean; markIntel?: boolean } = {}): LegacyPage | null {
+export function legacyPage(rel: string, options: { markSidebar?: boolean; markHeader?: boolean; markIntel?: boolean; markPanes?: boolean } = {}): LegacyPage | null {
   const p = path.join(SITE, rel);
   if (!fs.existsSync(p)) return null;
   const html = fs.readFileSync(p, 'utf-8');
@@ -135,6 +178,10 @@ export function legacyPage(rel: string, options: { markSidebar?: boolean; markHe
   // 阶段 2：给情报 pane（顶层 hc-pane p7）打标记；SSR 保留旧 DOM，客户端由 React 接管。
   if (options.markIntel) {
     body = body.replace(INTEL_OPEN_RE, (_m, attrs: string) => `<div${attrs} data-intel-slot="1">`);
+  }
+  // 阶段 2：给一级 tabs 的直属 pane p1..p6 打标记；SSR 保留旧 DOM，客户端由 PaneSlot 接管。
+  if (options.markPanes) {
+    body = markTopPanes(body);
   }
 
   // 内联脚本里的 ROOT 同样改成站点根，保证脚本内 fetch('data/live/...') 命中部署根
