@@ -26,6 +26,17 @@ CF_BASE="${CF_BASE:-https://www.matlas.top}"
 
 cd "$ROOT"
 
+# 清理历史发布临时快照：每次发布都把旧产物 mv 到 %TEMP%/matlas-gh-* 与
+# matlas-publish-trash，从不清理会累积到十几个 GB 把盘塞满（2026-12-15 实测
+# 发布因 No space left 失败）。只删 3 天前的，保留最近的，不影响本次发布。
+_TMPROOT="${TMPDIR:-/tmp}"
+find "$_TMPROOT" -maxdepth 1 -type d \( -name 'matlas-gh-*' -o -name 'matlas-cf-live-*' \) -mtime +3 -print 2>/dev/null | while IFS= read -r d; do
+  rm -rf "$d" 2>/dev/null || true
+done
+if [ -d "$_TMPROOT/matlas-publish-trash" ]; then
+  find "$_TMPROOT/matlas-publish-trash" -mindepth 1 -maxdepth 1 -mtime +3 -exec rm -rf {} + 2>/dev/null || true
+fi
+
 if [ "$SKIP_BUILD" -eq 0 ]; then
   echo "[1/5] 构建 CF 产物（红线自检 strict）"
   "$PY" build.py --strict
