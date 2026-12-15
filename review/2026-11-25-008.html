@@ -8,12 +8,12 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/review/2026-11-25-008.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797299894">
+<link rel="stylesheet" href="../assets/style.css?v=1797301934">
 <meta property="og:type" content="article">
 <meta property="og:title" content="马竞 vs 维京 赛后复盘 2026-11-25 - Matlas">
 <meta property="og:description" content="欧冠 马竞 vs 维京 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-11-25-008.html","url":"https://jinbigbig.github.io/matlas/review/2026-11-25-008.html","headline":"马竞 vs 维京 赛后复盘 2026-11-25","description":"欧冠 马竞 vs 维京 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-15T09:58:15","dateModified":"2026-12-15T09:58:15","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-11-25-008.html","url":"https://jinbigbig.github.io/matlas/review/2026-11-25-008.html","headline":"马竞 vs 维京 赛后复盘 2026-11-25","description":"欧冠 马竞 vs 维京 赛后复盘：让球盘口存在价值。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-15T10:32:15","dateModified":"2026-12-15T10:32:15","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"马竞 vs 维京","startDate":"","location":{"@type":"Place","name":"—"},"competition":"欧冠","homeTeam":{"@type":"SportsTeam","name":"马竞"},"awayTeam":{"@type":"SportsTeam","name":"维京"}}</script>
 </head>
 <body>
@@ -83,6 +83,40 @@ function snapDate(arr, v) {
   });
   return prev || next || v;
 }
+// 日期原地切换：不整页跳转、不改标签标题。fetch 目标归档页，取其中的
+// .fm-home 整块替换当前页的同名容器，再用 replaceState 更新地址栏（title 不动）。
+// 这样选日期后仍是同一个标签页，符合「标签页不要跟着变」。
+function fmJumpToDate(dateStr, pre, fromChange) {
+  var url = pre + "days/" + dateStr + ".html";
+  var cur = document.querySelector(".fm-home");
+  fetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : null; })
+    .then(function (html) {
+      if (!html || !cur) { window.location.href = url; return; }
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      var next = doc.querySelector(".fm-home");
+      if (!next) { window.location.href = url; return; }
+      cur.replaceWith(next);
+      // 地址栏同步到目标日期，但 document.title 保持不变（标签标题不随日期变）。
+      try { history.replaceState(null, "", url); } catch (e) {}
+      // 重跑替换后需要的初始化（均为幂等或事件委托）。
+      if (window.initFmStars) window.initFmStars();
+      if (window.applyFavFilter) window.applyFavFilter();
+      if (window.injectStars) window.injectStars();
+      window.dispatchEvent(new Event("matlas-star"));
+      window.scrollTo({ top: 0, behavior: "auto" });
+    })
+    .catch(function () { window.location.href = url; });
+}
+// 前后翻日箭头：拦截为原地切换（首页 .fm-arrow / 归档页 .v4-day-arrow 都是 <a href=days/...>）。
+document.addEventListener("click", function (e) {
+  var a = e.target.closest(".fm-arrow, .v4-day-arrow");
+  if (!a || !a.getAttribute("href")) return;
+  var m = a.getAttribute("href").match(/days\/(\d{4}-\d{2}-\d{2})\.html/);
+  if (!m) return;
+  e.preventDefault();
+  var pre = a.getAttribute("href").indexOf("../") === 0 ? "../" : "";
+  fmJumpToDate(m[1], pre, false);
+});
 document.addEventListener("change", function (e) {
   var c = e.target.closest(".date-cal");
   if (!c || !c.value) return;
@@ -93,7 +127,7 @@ document.addEventListener("change", function (e) {
   c.value = t;
   var mode = c.getAttribute("data-mode");
   if (mode === "jump") {
-    window.location.href = (c.getAttribute("data-pre") || "") + "days/" + t + ".html";
+    fmJumpToDate(t, c.getAttribute("data-pre") || "", true);
   } else if (mode === "ai") {
     var r = document.getElementById("aid-" + dates.indexOf(t));
     if (r) r.checked = true;
@@ -935,13 +969,14 @@ window.LIVE_MODE = "remote";
 
   // 日期条：点任意处打开 FotMob 风格自定义日历（样式全可控，替代浏览器原生日历）。
   // 透明 input[type=date] 仍保留作为数据载体与无障碍回退。
-  document.querySelectorAll(".fm-day").forEach(function (bar) {
+  // 用事件委托（而非逐节点绑定）：日期原地 AJAX 切页后 .fm-day 会被替换，委托仍生效。
+  document.addEventListener("click", function (e) {
+    var bar = e.target.closest(".fm-day");
+    if (!bar) return;
     var inp = bar.querySelector("input.date-cal");
     if (!inp) return;
-    bar.addEventListener("click", function (e) {
-      e.preventDefault();
-      fmcalOpen(inp);
-    });
+    e.preventDefault();
+    fmcalOpen(inp);
   });
   // 其它页面的普通 .date-cal（赔率/bets 等）也统一用自定义日历。
   document.addEventListener("click", function (e) {
