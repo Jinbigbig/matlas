@@ -151,6 +151,17 @@
 - 发布流程踩坑：`sync_next.ps1` 的 robocopy 步骤偶发未执行导致 `_next/static` 为空 → hydration 失效、标记不清除；
   已通过单独复制 static 修复并重验。发布后务必核对发布目录 static 文件数（48）与 HTML 引用的 chunk 名一致。
 
+### 第 5 块：用户点名问题批修（2026-12-16 00:45）
+- **pane 标记文本泄漏**（上一块隐藏 bug）：`legacy.ts::markTopPanes` 把 `data-pane-slot="N"` 插到 `<div>` 的 `>` 之后成了可见文本节点 → querySelector 找不到、p1–p6 实际从未被 React 接管；且页面可见该文本。修为插到 `>` 前作属性。双页面（禁 JS SSR vs hydrate LIVE）验证已赛/未赛/历史三场 p1–p6 DOM 逐字节一致、标记全清、无泄漏文本。
+- **返回按钮改回赛事首页**：`pages.py::_fm_match_hero` href `matches.html→index.html`、aria `返回比赛列表→返回赛事首页`（可见文案仍"比赛"）；`matchHeader.ts` backHref `${BASE}/matches→${BASE}/`；`legacy.ts` 加 `index→/` 改写；MatchHero aria 同步。实测 href=/matlas/。
+- **"技术统计"改"统计"**：`pages.py` 一级 tab 标签 + live_labels + 面板标题三处；实测 7 标签为 数据/实况/阵容/积分榜/统计/分析/情报。
+- **移动端 features 超屏**：根因 `.feat-item` 的 `aspect-ratio:1/1` 让 4 列被内容撑到 427px>375。`layout.py`+`_site/style.css` 移动端改 `minmax(0,1fr)`、`aspect-ratio:auto`、图标 max 56px。实测 sw=vw=375、over=0。
+- **页脚不居中**：根因 `globals.css` 的 `.site .wrap{display:flex;height:56px}` 误伤 `footer.site .wrap`（footer 也有 class site）。改为 `header.site .wrap`。实测 1440→center720、375→center188。
+- **旧比赛路径静默跳转**：`public/404.html` 去掉"该地址为旧版…返回首页"描述文字与空页，改纯静默 `location.replace` + 非 matches 的 404 兜底回首页。线上实测 `/matches/ID`→`/match/ID/`、无描述页。
+- **实时赛果未显示（周二001）**：多个叠加根因——①  header 比分号无 `data-live="score"`，实时脚本找不到容器；② `layout.py` 脚本更新分支里 `var mid=sc.parentNode` 因 var 提升覆盖了外层比赛 ID（致 `if(!m)return`）→改名 `scoreMid`；③ React hydration 的 `replaceChildren` 擦掉脚本首次注入 → HeaderSlot 接管后在 hydration 窗口多次（0/600/1800/3500ms）重跑 `__livePollSingle`。`pages.py`+`MatchHero` 比分号加 data-live=score。线上连续采样 VS,VS,VS,0-1,0-1,0-1,0-1,0-1（hydration 后稳定，无回退闪烁）。
+- 发布：gh-pages `e4f11bcca1`→`a42fba48a6`（稳定版）；main `12772cb`→`51975024a6`；两分支 0 分歧。
+- **未修（诚实记录）**：① 联赛/球队队徽映射——`logos.py::LEAGUE_CREST`（qiuxiaoce 老 ID）与 `_FM_LEAGUE_ID`（FotMob 官方 ID）两套冲突，且部分本地 png 内容与 FotMob 官方 CDN 不符（如本地 61=法甲、官方 61=葡超）；需以 FotMob 官方逐图核对重建。② 周一002"比赛势头"——fotmob_details 有逐分钟 momentum（93 点），但渲染层 `Match.momentum` 用本站自算近 8 场进球走势（依赖历史样本），样本不足则空；需把 FotMob 真实 momentum 转成 home/away 两列（不能直接臆造换算）。③ 右侧栏完整性——需逐项对照 FotMob 补齐。
+
 ## 目标与执行策略（2026-12-15 19:16 用户最终确认，最高优先级）
 
 - **目标是就地改造现有站点**，不是另起炉灶建平行站。分两步：
