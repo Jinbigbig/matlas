@@ -1,5 +1,70 @@
 # 1:1 复刻逐元素核对清单
 
+## 迁移阶段 1 完成记录（2026-12-15 21:00）
+
+**已完成：全站在 Next.js 上 1:1 承载旧站 DOM，GH 站验证通过。**
+
+机制（关键，后续逐块 React 化必须遵守）：
+- `lib/legacy.ts` 迁移桥：构建期读取 `_site/*.html`，原样取出 `<body>` DOM + 内联脚本；
+  class/DOM/文案全部来自旧站 render，因此天然 1:1。首页 `app/page.tsx`、详情 `app/match/[id]`
+  及其余 28 个路由（`gen_legacy_routes.py` 生成）都走这个桥。
+- **样式**：`app/layout.tsx` 引入完整 `assets/style.css`（207KB），不另起设计。
+- **实时数据方式完全不变**：内联脚本（实时轮询 data/live + CF /api/live、轮播、收藏、跳转）
+  用真实 `<script dangerouslySetInnerHTML>` 输出并执行（innerHTML 注入的 script 不会执行）。
+- 原跑偏的 React 组件版备份在 `app/page.react.backup.tsx`、`app/match/[id]/page.react.backup.tsx`、
+  `.tmp/legacy_routes_backup_*`，逐块替换时参考。
+
+**发布流程（改动后必按此顺序，否则线上不变）：**
+1. `cd prototype/next-match && NEXT_DIST_DIR=.next-live-final [NEXT_BASE=matlas] npm run build`
+   - GH 站必须带 `NEXT_BASE=matlas`（basePath，GH 部署在 /matlas/ 子路径）；CF 站不带（根路径）。
+   - 注意 Git Bash 会把 `/matlas` 转成 Windows 路径，故传 `matlas`（无斜杠），配置里补。
+2. `powershell -ExecutionPolicy Bypass -File sync_next.ps1`
+   - 组装到 `.publish/matlas-site`（3536 页）。脚本每次先删 `_next/static` 再 robocopy，
+     否则残留旧 chunk 导致 webpack 404 → 破图 + 实时失效（已踩坑）。
+3. `python deploy_gh.py sync`
+   - 组装到 gh-pages 工作树 `.publish`，**保护 data/live 唯一实时快照**（移出→覆盖→移回）。
+4. `cd .publish && git add -A && commit && push origin gh-pages`，等 GH Pages 部署约 1 分钟。
+5. 验证：浏览器 `waitUntil:networkidle` 后截图（太早检查图片会误判破图）；
+   确认实时比分（周二001 = 0-1）、队徽、三栏布局。
+
+**下一步（阶段 2）**：按下方"已改造功能清单"逐条把迁移桥里的旧 DOM 块替换成 React 组件，
+每替换一块都与目标站 FotMob 对齐并截图验证；CF 站待 GH 全部验收后再用不带 NEXT_BASE 的构建发布。
+
+## 阶段 2 进度（2026-12-15 22:00）
+
+### 第 1 块：单场详情右侧常驻栏已 React 化
+- 新增 `components/MatchSidebar.tsx`：按 `matlas/render/pages.py::_fm_match_side` 逐项复刻
+  场馆 / 裁判 / 同轮比分 / 解析四张卡，class、文案、图片、链接均由真实 `data/*.json` 驱动。
+- 新增 `lib/matchSidebar.ts`：只读数据层，计算口径与 Python 渲染层一致；无真实数据不渲染对应卡。
+- 新增 `components/SidebarSlot.tsx`：SSR 仍输出旧站 aside（保证首屏与无 JS 环境 1:1），
+  hydration 后清空该 aside 并用 React 组件接管同构 DOM；不触碰实时脚本与布局位置。
+- `lib/legacy.ts` 给右栏 aside 打 `data-sidebar-slot="1"` 标记；顺手修掉迁移桥把
+  `../matches/ID.html` 改写成 `/matlas/matches/ID` 的路由错误，现统一为 `/matlas/match/ID`。
+
+**验证证据：**
+- 生产构建通过：3538 页全部生成，`/match/[id]` 单页 JS 8.33 kB。
+- 浏览器（Playwright）比对 SSR 与 React 接管后的右栏：
+  - `2026-09-05-004`（含联赛同轮比分卡）DOM 完全一致，11 张队徽、6 条比赛链接正确；
+  - `2026-12-15-001`（未赛、右栏应为空）DOM 完全一致，无多余空卡；
+  - `2026-12-14-002`（已赛）结构一致，唯一内容差异是当前数据新增「点球 3」裁判统计，
+    属于数据源刷新（Python 同逻辑同样会输出），非组件回归。
+- 截图：`.tmp/phase2-match-page.png`（1440×1000，右栏三卡完整显示）。
+- 全量页面检查：构建产物中 `data-sidebar-slot="1"` 每页 1 处，`/matlas/matches/` 双重错误路径 0 处。
+
+## 目标与执行策略（2026-12-15 19:16 用户最终确认，最高优先级）
+
+- **目标是就地改造现有站点**，不是另起炉灶建平行站。分两步：
+  1. 把现有 Python 站（`matlas/` + `_site/`）逐页迁移到 Next.js，数据方式不变（Python 采集/结算/定时任务照常跑，Next.js 只读）。
+  2. 在迁移后的 Next.js 基础上，以现有站点**已按 FotMob 改造好的功能**为起点，继续 1:1 复刻目标站，并优化现有不足。
+- **已改造功能清单（继承并深化，不限于此）**：单场详情右侧常驻栏 1:1；情报用原方式原内容；实况/阵容赛中赛后才出现、未开赛不显示；实况用对方数据页内容；阵容/技术统计对齐目标站；净胜球；模型视角/进球威胁度走势/形势分析放最下方；"对决"改"分析"；左上角返回赛事；下方进球可点。
+- **硬约束**：实时数据、定时任务等现有能力改造后必须照常工作，数据方式不变。
+- **执行策略：代码一起改（一次改造、两站同源），发布先 GH 后 CF**：
+  - 源码改造一次，两站共用同一套产物；数据同一份。
+  - 先发布 GH 站验证（纯静态、回滚简单），确认页面与实时轮询正常。
+  - GH 通过后同一套产物发布 CF 站，额外验证其特有的 Cloudflare KV + Functions `/api/live`（KV 挂时回退读 GH 静态）。
+  - 两站最终同一份代码、同一份数据，只各自保留实时投递机制。
+- **注意**：此前 WorkBuddy 上的 Next.js 原型是跑偏的产物（与旧站功能/数据机制都不同），不是旧站的升级版。本文件下方旧的"基准=FotMob 全站从零重画"表述仅作历史参考，以上述就地改造策略为准。
+
 ## 基准与原则（2026-12-15 用户最终确认）
 
 - **唯一复刻基准 = FotMob 目标站全站**，不是 Matlas 旧站。此前把旧站当基准的比对结论作废。

@@ -2,12 +2,23 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Matlas Next.js 原型',
+  title: 'Matlas · 足球赛事量化图谱',
 };
 
+/**
+ * 就地迁移：全站统一叠加现有 Python 站的完整样式表（assets/style.css，207KB）。
+ * 该文件经 public/assets → _site/assets 符号链接提供，构建后同步到发布目录。
+ * globals.css 是它的子集，保留只为兼容尚未迁移的原型页；style.css 后置覆盖，
+ * 保证已迁移页面字体/颜色/尺寸/宽度与现有站点逐像素一致。
+ */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const base = process.env.NEXT_BASE ? '/' + process.env.NEXT_BASE.replace(/^\/+|\/+$/g, '') : '';
   return (
     <html lang="zh-CN">
+      <head>
+        <link rel="stylesheet" href={`${base}/assets/style.css`} />
+        <link rel="icon" type="image/png" href={`${base}/assets/favicon.png`} />
+      </head>
       <body>{children}</body>
     </html>
   );

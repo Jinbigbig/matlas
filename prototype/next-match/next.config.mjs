@@ -2,6 +2,9 @@
 const nextConfig = {
   // 允许用环境变量指定独立构建目录，避免与 dev server 共用 .next 触发缓存清理冲突
   distDir: process.env.NEXT_DIST_DIR || '.next',
+  // GH Pages 部署在 /matlas/ 子路径；CF 站点在根路径，构建时不传 NEXT_BASE。
+  // 传 'matlas'（Git Bash 会把 '/matlas' 误转成 Windows 路径），这里补前导斜杠。
+  basePath: process.env.NEXT_BASE ? '/' + process.env.NEXT_BASE.replace(/^\/+/, '') : '',
   reactStrictMode: true,
   compiler: {
     // 关键：让 emotion 生成 css-<hash>-<Label> 类名，对齐目标站

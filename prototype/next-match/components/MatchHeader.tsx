@@ -103,7 +103,7 @@ export default function MatchHeader({
   return (
     <HeaderContainer>
       <TopBar>
-        <BackButton href="/matches">‹ 比赛</BackButton>
+        <BackButton href="/">‹ 赛事</BackButton>
         <LeagueBlock>
           {leagueCrest && <img src={leagueCrest} alt="" width={20} height={20} />}
           <span>{val(match.competition)}{round ? ` 第${round}轮` : ''}</span>
