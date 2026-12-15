@@ -1,0 +1,482 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+
+"""FotMob 官方公开接口采集（与 App/站点同源）→ data/fotmob_details.json
+
+此前「实况 / 阵容 / 技术统计」只能用 ESPN，FotMob 专有的 xG / 对方禁区触球 /
+球员评分 / 年龄 / 国籍 / 真实比赛势头 / 逐脚射门坐标 一直是「—」。本采集器补上这一块。
+
+接口来源：FotMob 网页版自身调用的两个公开接口（抓包同源，App 亦同源）：
+
+  GET https://www.fotmob.com/api/data/search/suggest?term=<队名>&hits=30&lang=en
+      → 返回该队近期比赛（含 matchId / 日期 / 双方队名 / 比分）
+
+  GET https://www.fotmob.com/api/data/matchDetails?matchId=<id>
+      → content.stats / momentum / lineup / playerStats / shotmap / matchFacts.events
+
+签名：FotMob 前端对 /api/data/* 请求加 `x-mas` 头。密钥/构建号写在官方
+pages/_app-<hash>.js 里，本脚本每次运行动态提取（FotMob 部署更新后自动适配，
+无需手改硬编码）：
+
+  body = {"url": <完整URL>, "code": <Date.now()+60000>,
+          "foo": <production:hash>, "buildTime": <buildTime>}
+  signature = MD5( JSON.stringify(body, 紧凑) + SECRET ).upper()
+  x-mas = base64( JSON.stringify({"body": body, "signature": signature}) )
+  另加请求头 fotmob-client: web
+
+匹配策略（不臆造）：
+  用 data/match_details.json 里 ESPN 的英文队名 (espn_teams) + 本站日期 +
+  全场比分，在 search suggest 里定位唯一 matchId；匹配不上就不写，宁缺勿错。
+
+输出 data/fotmob_details.json（按本站 match_id 索引，字段全部来自真实数据）：
+{
+  "<match_id>": {
+    "match_id": 5803343, "fetched_at": "...",
+    "teams": {"home": {"id":9874,"name":"Sochaux","color":"#004088"}, ...},
+    "top_stats": {"xg":["0.59","0.50"], "box_touches":[9,17], ...},
+    "all_stats": [[{"title", "key", "stats":[...], "format"}], ...],  # 分节
+    "momentum": [{"minute":0,"value":0}, ...],
+    "lineup": {"home": {"rating":7,"formation":"5-3-2","coach":{...},
+                        "starters":[{id,name,age,country,shirt,rating,x,y,market_value}],
+                        "subs":[...]}, "away": {...}},
+    "events": [{"minute":31,"type":"Card","card":"Yellow","player":"...",
+                "is_home":true,"home_score":0,"away_score":0,"swap":[...]}],
+    "shots": [{"x":85.8,"y":24.7,"min":3,"xg":0.042,"on_target":false,
+               "is_goal":false,"player":"...","team_color":"#..."}],
+    "player_stats": {"<fotmob_player_id>": {"name":..., "rating":..., "groups":[...]}}
+  }
+}
+
+用法：
+    python scripts/collectors/_fetch_fotmob_details.py                # 近 30 天
+    python scripts/collectors/_fetch_fotmob_details.py --days 90
+    python scripts/collectors/_fetch_fotmob_details.py --date 2026-12-14
+    python scripts/collectors/_fetch_fotmob_details.py --match 5803343 --id 2026-12-14-003
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import concurrent.futures as cf
+import datetime as dt
+import hashlib
+import json
+import pathlib as _pathlib
+import re
+import threading
+import time
+import urllib.parse
+import urllib.request
+
+ROOT = _pathlib.Path(__file__).resolve().parent.parent.parent
+OUT = ROOT / "data" / "fotmob_details.json"
+DETAILS = ROOT / "data" / "match_details.json"
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+
+# ---- 签名参数（运行时从官方 JS 动态提取，失效自动刷新）----
+_SIGN: dict[str, str] = {}
+_SIGN_LOCK = threading.Lock()
+
+# 备用值：官网结构变动、动态提取失败时兜底（2026-12-15 抓取）
+_FALLBACK = {
+    "foo": "production:552e165d2b73d50bd96d690629ccd2857d1dfe56",
+    "buildTime": "1797259977821",
+    "secret": "090907ea690f19a2349327ccba1800a58985d36021a4d4f982d9e63f3bbe1b59",
+}
+
+
+def _http(url: str, headers: dict[str, str] | None = None, timeout: int = 25) -> str:
+    h = {"User-Agent": UA, "Accept": "application/json, text/plain, */*",
+         "Accept-Language": "en-US,en;q=0.9"}
+    if headers:
+        h.update(headers)
+    with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout) as r:
+        return r.read().decode("utf-8", "ignore")
+
+
+def _load_sign() -> None:
+    """从 FotMob 官网首页 + _app JS 动态提取签名所需常量。"""
+    with _SIGN_LOCK:
+        if _SIGN:
+            return
+        sign = dict(_FALLBACK)
+        try:
+            home = _http("https://www.fotmob.com", timeout=25)
+            apps = re.findall(r'<script[^>]+src="([^"]*pages/_app-[^"]+\.js)"', home)
+            if apps:
+                js = _http(apps[0], timeout=25)
+                m_foo = re.search(r'foo:"(production:[0-9a-f]+)"', js)
+                m_build = re.search(r'buildTime:"(\d+)"', js)
+                m_secret = re.search(r'JSON\.stringify\(n\)`([0-9a-f]{64})`', js)
+                if m_foo:
+                    sign["foo"] = m_foo.group(1)
+                if m_build:
+                    sign["buildTime"] = m_build.group(1)
+                if m_secret:
+                    sign["secret"] = m_secret.group(1)
+        except Exception:  # noqa: BLE001 - 兜底常量继续
+            pass
+        _SIGN.update(sign)
+        print(f"[i] FotMob 签名：foo={_SIGN['foo'][:24]}… buildTime={_SIGN['buildTime']}")
+
+
+def _signed_headers(url: str) -> dict[str, str]:
+    _load_sign()
+    body = {
+        "url": url,
+        "code": int(time.time() * 1000) + 60000,
+        "foo": _SIGN["foo"],
+        "buildTime": _SIGN["buildTime"],
+    }
+    raw = json.dumps(body, separators=(",", ":")) + _SIGN["secret"]
+    signature = hashlib.md5(raw.encode("utf-8")).hexdigest().upper()
+    xmas = base64.b64encode(
+        json.dumps({"body": body, "signature": signature},
+                   separators=(",", ":")).encode("utf-8")).decode("ascii")
+    return {"x-mas": xmas, "fotmob-client": "web"}
+
+
+def api(path: str, timeout: int = 25) -> dict | list | None:
+    url = "https://www.fotmob.com" + path
+    try:
+        raw = _http(url, _signed_headers(url), timeout=timeout)
+        return json.loads(raw)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _norm(s: str) -> str:
+    """队名归一：去空格/连字符/变音，便于中英来源之间比对。"""
+    s = str(s or "").lower()
+    s = (s.replace("fc", "").replace("club", "").replace(" cf", "")
+         .replace("-", "").replace(" ", "").replace(".", ""))
+    for a, b in (("à", "a"), ("á", "a"), ("â", "a"), ("ä", "a"),
+                 ("é", "e"), ("è", "e"), ("ë", "e"), ("í", "i"),
+                 ("ò", "o"), ("ó", "o"), ("ö", "o"), ("ù", "u"),
+                 ("ü", "u"), ("ñ", "n"), ("ç", "c"), ("ý", "y")):
+        s = s.replace(a, b)
+    return s
+
+
+def find_match_id(day: str, home_en: str, away_en: str,
+                  score: str, cache: dict[str, list]) -> str | None:
+    """用 ESPN 英文队名 + 日期 + 比分定位 FotMob matchId。"""
+    cands: list[dict] = []
+    for term in (home_en, away_en):
+        key = _norm(term)
+        if key in cache:
+            cands.extend(cache[key])
+            continue
+        res = api(f"/api/data/search/suggest?term={urllib.parse.quote(term)}"
+                  f"&hits=30&lang=en")
+        hits = []
+        for grp in (res or []) if isinstance(res, list) else []:
+            for x in (grp.get("suggestions") or []):
+                if x.get("type") == "match":
+                    hits.append(x)
+        cache[key] = hits
+        cands.extend(hits)
+        time.sleep(0.12)
+
+    hn, an, nscore = _norm(home_en), _norm(away_en), _norm(score)
+    seen: set[str] = set()
+    for c in cands:
+        mid = str(c.get("id") or "")
+        if not mid or mid in seen:
+            continue
+        seen.add(mid)
+        md = str(c.get("matchDate") or "")
+        if not md.startswith(day):
+            continue
+        h = _norm(c.get("homeTeamName"))
+        a = _norm(c.get("awayTeamName"))
+        # 双方队名至少各有一端对上（ESPN / FotMob 英文写法略有差异）
+        home_ok = hn in h or h in hn or an in h or h in an
+        away_ok = an in a or a in an or hn in a or a in hn
+        if not (home_ok and away_ok):
+            continue
+        sc = _norm(c.get("status", {}).get("scoreStr") or "")
+        if nscore and nscore not in sc and sc not in nscore:
+            continue
+        return mid
+    return None
+
+
+def _stat_value(stat: dict) -> str:
+    st = stat.get("stat") or {}
+    v = st.get("value")
+    if v is None:
+        return ""
+    if st.get("type") == "double":
+        return f"{float(v):.2f}"
+    return str(v)
+
+
+def _extract(d: dict, our_id: str) -> dict | None:
+    c = d.get("content") or {}
+    header = d.get("header") or {}
+    # 队名/队色：优先 lineup 里的 teamData，其次 shotmap
+    colors: dict[str, str] = {}
+    for sh in ((c.get("shotmap") or {}).get("shots") or []):
+        tid = str(sh.get("teamId") or "")
+        if tid and sh.get("teamColor"):
+            colors[tid] = sh["teamColor"]
+    teams: dict[str, dict] = {}
+    comps = (header.get("competitions") or [{}])[0]
+    for side in ("home", "away"):
+        lu = (c.get("lineup") or {}).get(side + "Team") or {}
+        tid = str(lu.get("id") or "")
+        teams[side] = {"id": tid, "name": lu.get("name") or "",
+                       "color": colors.get(tid, ""),
+                       "rating": lu.get("rating"),
+                       "formation": lu.get("formation")}
+
+    # Top stats → 扁平字典（key 是 FotMob 官方字段 key）
+    top: dict[str, list] = {}
+    periods = ((c.get("stats") or {}).get("Periods") or {})
+    for grp in (periods.get("All") or {}).get("stats") or []:
+        for st in (grp.get("stats") or []):
+            k = str(st.get("key") or "")
+            if not k or not st.get("stats"):
+                continue
+            top[k] = [_stat_value(x) if isinstance(x, dict) else x
+                      for x in (st.get("stats") or [])]
+    all_stats = []
+    for grp in (periods.get("All") or {}).get("stats") or []:
+        rows = []
+        for st in (grp.get("stats") or []):
+            rows.append({"title": st.get("title") or "", "key": st.get("key") or "",
+                         "stats": [_stat_value(x) if isinstance(x, dict) else x
+                                   for x in (st.get("stats") or [])],
+                         "format": st.get("format") or ""})
+        if rows:
+            all_stats.append({"title": grp.get("title") or "", "rows": rows})
+
+    # 阵容（评分 / 年龄 / 国籍 / 市场价值 / 站位 / 换人）
+    lineup: dict[str, dict] = {}
+    for side in ("home", "away"):
+        lu = (c.get("lineup") or {}).get(side + "Team") or {}
+
+        def player(p: dict) -> dict:
+            perf = p.get("performance") or {}
+            hl = p.get("horizontalLayout") or {}
+            subs = [e for e in (perf.get("substitutionEvents") or [])
+                    if e.get("type") == "subIn"]
+            return {
+                "id": str(p.get("id") or ""), "name": p.get("name") or "",
+                "age": p.get("age"), "country": p.get("countryName") or "",
+                "shirt": str(p.get("shirtNumber") or ""),
+                "rating": perf.get("rating"), "season_rating": perf.get("seasonRating"),
+                "market_value": p.get("marketValue"),
+                "x": hl.get("x"), "y": hl.get("y"),
+                "sub_in": subs[0].get("time") if subs else None,
+            }
+
+        coach = lu.get("coach") or {}
+        lineup[side] = {
+            "rating": lu.get("rating"), "formation": lu.get("formation"),
+            "coach": {"name": coach.get("name") or "", "age": coach.get("age"),
+                      "country": coach.get("countryName") or ""},
+            "starters": [player(p) for p in (lu.get("starters") or [])],
+            "subs": [player(p) for p in (lu.get("subs") or [])],
+        }
+
+    # 事件（换人带 swap 双人；牌带 card；进球带比分）
+    events = []
+    for e in ((c.get("matchFacts") or {}).get("events") or {}).get("events") or []:
+        typ = e.get("type") or ""
+        if typ not in ("Card", "Goal", "Substitution", "Half", "FullTime"):
+            continue
+        events.append({
+            "minute": e.get("timeStr") or e.get("time"),
+            "type": typ, "card": e.get("card") or "",
+            "player": (e.get("player") or {}).get("name") or e.get("nameStr") or "",
+            "is_home": bool(e.get("isHome")),
+            "home_score": e.get("homeScore"), "away_score": e.get("awayScore"),
+            "swap": [{"name": s.get("name") or "", "id": str(s.get("id") or "")}
+                     for s in (e.get("swap") or [])],
+        })
+
+    # 射门地图（真实坐标 + 每脚 xG）
+    shots = []
+    for s in ((c.get("shotmap") or {}).get("shots") or []):
+        shots.append({
+            "x": s.get("x"), "y": s.get("y"),
+            "min": s.get("min"), "player": s.get("playerName") or "",
+            "xg": round(float(s.get("expectedGoals") or 0), 3),
+            "on_target": bool(s.get("isOnTarget")),
+            "is_goal": s.get("eventType") in ("Goal", "OwnGoal"),
+            "is_own_goal": bool(s.get("isOwnGoal")),
+            "team_color": s.get("teamColor") or "",
+            "team_id": str(s.get("teamId") or ""),
+            "situation": s.get("situation") or "",
+        })
+
+    # 逐球员统计（精简为 key→value，供弹窗）
+    pstats: dict[str, dict] = {}
+    for pid, pv in (c.get("playerStats") or {}).items():
+        groups = []
+        for g in (pv.get("stats") or []):
+            rows = {}
+            for title, item in (g.get("stats") or {}).items():
+                st = item.get("stat") or {}
+                v = st.get("value")
+                if v is not None:
+                    rows[title] = {"v": v, "total": st.get("total")}
+            if rows:
+                groups.append({"title": g.get("title") or "", "rows": rows})
+        pstats[str(pid)] = {"name": pv.get("name") or "", "groups": groups,
+                            "shirt": str(pv.get("shirtNumber") or ""),
+                            "shotmap": pv.get("shotmap") or []}
+
+    # infoBox → 场馆（容量/草皮）/ 裁判（头像/国籍/执法统计）/ 观众人数
+    ib = (c.get("matchFacts") or {}).get("infoBox") or {}
+    stadium = ib.get("Stadium") or {}
+    ref = ib.get("Referee") or {}
+    venue = {
+        "name": stadium.get("name") or "", "city": stadium.get("city") or "",
+        "country": stadium.get("country") or "", "capacity": stadium.get("capacity"),
+        "surface": stadium.get("surface") or "",
+        "attendance": ib.get("Attendance"),
+    }
+    referee = {
+        "name": ref.get("text") or "", "country": ref.get("country") or "",
+        "country_code": ref.get("countryCode") or "", "img": ref.get("imgUrl") or "",
+        "stats": [{"type": s.get("type"), "value": s.get("value"),
+                   "valueType": s.get("valueType"), "average": s.get("average")}
+                  for s in (ref.get("stats") or [])],
+    }
+    # insights → 赛事解读文本（右栏「解析」卡片）
+    insights = []
+    for ins in ((c.get("matchFacts") or {}).get("insights") or []):
+        txt = str(ins.get("text") or "").strip()
+        if txt:
+            insights.append({"text": txt, "color": ins.get("color") or "",
+                             "priority": ins.get("priority") or 0,
+                             "tpl": ins.get("localizedTextId") or "",
+                             "values": [s.get("value") if isinstance(s, dict) else s
+                                        for s in (ins.get("statValues") or [])]})
+    insights.sort(key=lambda x: -x["priority"])
+
+    if not (top or lineup.get("home", {}).get("starters") or shots):
+        return None
+    return {
+        "match_id": str((d.get("general") or {}).get("matchId") or ""),
+        "fetched_at": dt.datetime.now().isoformat(timespec="seconds"),
+        "teams": teams, "top_stats": top, "all_stats": all_stats,
+        "momentum": [{"minute": p.get("minute"), "value": p.get("value")}
+                     for p in ((c.get("momentum") or {}).get("main") or {}).get("data") or []],
+        "lineup": lineup, "events": events, "shots": shots,
+        "player_stats": pstats,
+        "venue": venue, "referee": referee, "insights": insights,
+    }
+
+
+def load_existing() -> dict:
+    if OUT.exists():
+        try:
+            return json.loads(OUT.read_text(encoding="utf-8")) or {}
+        except (ValueError, OSError):
+            pass
+    return {}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="FotMob 官方接口采集体测数据")
+    ap.add_argument("--date", help="只采某个日期 YYYY-MM-DD")
+    ap.add_argument("--days", type=int, default=14, help="近 N 天（默认 14）")
+    ap.add_argument("--match", help="直接指定 FotMob matchId")
+    ap.add_argument("--id", help="配合 --match，指定本站 match_id")
+    ap.add_argument("--force", action="store_true", help="强制重采已存在的场次")
+    ns = ap.parse_args()
+
+    existing = load_existing()
+    if ns.match and ns.id:
+        d = api(f"/api/data/matchDetails?matchId={ns.match}", timeout=40)
+        if not d:
+            print("[!] FotMob matchDetails 拉取失败")
+            return 1
+        obj = _extract(d, ns.id)
+        if not obj:
+            print("[!] 数据解析为空")
+            return 1
+        existing[ns.id] = obj
+        OUT.write_text(json.dumps(existing, ensure_ascii=False,
+                                  separators=(",", ":")), encoding="utf-8")
+        print(f"[✓] 已写入 {ns.id} ← FotMob {ns.match}")
+        return 0
+
+    if not DETAILS.exists():
+        print("[!] 缺少 data/match_details.json，先跑 ESPN 采集")
+        return 1
+    espn = json.loads(DETAILS.read_text(encoding="utf-8"))
+    # 本站日期索引
+    date_of: dict[str, str] = {}
+    for p in (ROOT / "data" / "days").glob("*.json"):
+        try:
+            day = json.loads(p.read_text(encoding="utf-8")).get("date") or ""
+        except (ValueError, OSError):
+            continue
+        if not day:
+            continue
+        for m in (json.loads(p.read_text(encoding="utf-8")).get("matches") or []):
+            date_of[str(m.get("match_id") or "")] = day
+
+    cutoff = ns.date or (dt.date.today() - dt.timedelta(days=ns.days)).isoformat()
+    targets = []
+    for mid, det in espn.items():
+        if not ns.force and mid in existing:
+            continue
+        day = date_of.get(mid, "")
+        if ns.date:
+            if day != ns.date:
+                continue
+        elif day < cutoff:
+            continue
+        score = str(det.get("score") or "")
+        teams = det.get("espn_teams") or {}
+        h, a = str(teams.get("home") or ""), str(teams.get("away") or "")
+        if h and a and score:
+            targets.append((mid, day, h, a, score))
+
+    targets.sort(key=lambda x: x[1], reverse=True)
+    print(f"[i] 待采 {len(targets)} 场（{cutoff} 起）")
+
+    search_cache: dict[str, list] = {}
+    done = 0
+    failed = 0
+    lock = threading.Lock()
+
+    def work(t: tuple) -> None:
+        nonlocal done, failed
+        mid, day, h, a, score = t
+        fid = find_match_id(day, h, a, score, search_cache)
+        if not fid:
+            with lock:
+                failed += 1
+            return
+        raw = api(f"/api/data/matchDetails?matchId={fid}", timeout=40)
+        obj = _extract(raw, mid) if raw else None
+        with lock:
+            if obj:
+                existing[mid] = obj
+                done += 1
+            else:
+                failed += 1
+            if (done + failed) % 10 == 0:
+                OUT.write_text(json.dumps(existing, ensure_ascii=False,
+                                          separators=(",", ":")), encoding="utf-8")
+
+    with cf.ThreadPoolExecutor(max_workers=4) as ex:
+        list(ex.map(work, targets))
+
+    OUT.write_text(json.dumps(existing, ensure_ascii=False,
+                              separators=(",", ":")), encoding="utf-8")
+    print(f"[✓] 完成：{done} 场新增/更新，{failed} 场未匹配，"
+          f"文件共 {len(existing)} 场 → {OUT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
