@@ -88,6 +88,38 @@
   header 标记已清除、0 页面错误；`/matlas/matches/` 返回 200；
   实时数据 `data/live/2026-12-15.json` 正常（周二001 = 0-1 已结束）。
 
+### 第 3 块：情报 tab 已 React 化（2026-12-15 22:55）
+- 情报块由 Python `pages.py::_intel_section` 生成五子面板（伤停/重点关注/新闻动态/首发阵容/
+  核心球员评分），含跨源去重、队名别名防串场、模板套话裁剪、裸百分比转全角等大量业务口径；
+  用户要求「情报用原来方式内容」且 1:1 最高优先。
+- 新增 `lib/matchIntel.ts`：从 `_site/matches/<id>.html` 顶层 tabs-top 容器内抽取情报 pane（p7），
+  按顶层 `<section>` 拆分交给 React，URL 改写复用 `legacy.ts::rewriteLegacyFragment`（与迁移桥同口径）。
+  与 `lib/article.ts` 同一模式：直接承载 Python 已渲染好的内容，不重算、不臆造；数据仍来自同一份 data。
+- 新增 `components/MatchIntel.tsx`：用真实 `<section class="panel">` 元素 + dangerouslySetInnerHTML
+  逐块承载旧站 DOM；新增 `components/IntelSlot.tsx`：SSR 保留旧 DOM，hydration 后清空该 pane 用 React 接管并移除标记。
+- `lib/legacy.ts`：抽出共享 URL 改写 `rewriteLegacyFragment` 供各数据层复用；给情报 pane 打 `data-intel-slot="1"`。
+- 顺手加 `public/404.html`：旧版 `/matches/ID`（复数）自动重定向到新版 `/match/ID`；
+  `sync_next.ps1` 每版都把 404.html 带入发布产物（GH Pages 自定义 404 需在根）。
+
+**验证证据：**
+- 生产构建通过：3538 页，`/match/[id]` 单页 JS 9.23 kB（较 header 版 +0.08 kB 为 intel 组件）。
+- 浏览器（Playwright）比对 React 接管后 vs 旧站 vs SSR 三方情报 pane DOM：
+  - `2026-12-14-002`（含 4 面板 + 新闻缩略图 + 懂球帝稿）LIVE==SSR 逐字节一致；LIVE==OLD 唯一差异是
+    本站把 `/news/xxx.html` 写成 Next 路由 `/news/xxx`（去 .html，与 header/sidebar 同口径），
+    归一化 .html 后三方完全一致（lens 7980）；
+  - `2026-12-15-001`（含伤停表）三方逐字节一致（lens 6287）；
+  - `2026-09-05-004`（无情报数据，仅"暂无伤停记录"）三方一致（lens 111）。
+  - 残留标记 0、0 页面错误；一级 tab 点击「情报」后 pane display:block、4 个 section 全部可见。
+- 截图：`.tmp/phase2-intel-tab-open.png`（情报 tab 展开，四面板完整）。
+- 全量产物检查：三样例 intel/header/side 标记每页各 1 处，`/matlas/matches/` 双重路径 0 处。
+
+**发布与线上验收（2026-12-15 22:58）：**
+- GH 站已发布：`.publish` 提交 `dc2d98bfa0`（变基到最新实时数据提交之上），远端 `gh-pages` 已同步，
+  实时快照 7 个文件未改动。
+- 线上浏览器复查（no-cache）：三场均 200，情报 section 数 4/4/1、链接/图片数正确、标记已清除、0 报错；
+  旧路径 `/matlas/matches/2026-12-15-001` 自动跳转到 `/matlas/match/2026-12-15-001/`（404 重定向生效）；
+  `data/live/2026-12-15.json` 正常（周二001 = 0-1 已结束），`/matlas/matches/` 返回 200。
+
 ## 目标与执行策略（2026-12-15 19:16 用户最终确认，最高优先级）
 
 - **目标是就地改造现有站点**，不是另起炉灶建平行站。分两步：

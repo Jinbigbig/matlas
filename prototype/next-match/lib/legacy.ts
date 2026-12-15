@@ -27,6 +27,9 @@ export type LegacyPage = { body: string; scripts: string[]; title: string; descr
 /** 阶段 2：给顶部比赛卡打标记，供 HeaderSlot 客户端接管；SSR 保留旧 DOM。 */
 const HEADER_OPEN_RE = /<div\b([^>]*class="(?:[^"]*\s)?fm-mh(?:\s[^"]*)?"[^>]*)>/i;
 
+/** 阶段 2：给情报 pane（顶层 hc-pane p7）打标记，供 IntelSlot 客户端接管。 */
+const INTEL_OPEN_RE = /<div\b([^>]*class="[^"]*\bhc-pane\b[^"]*\bp7\b[^"]*"[^>]*)>/i;
+
 /** 旧站内部 .html 链接 → Next.js 路由路径，保证迁移后站内跳转仍可用 */
 function rewriteLinks(html: string): string {
   return html.replace(/(\b(?:href|data-goto)=")([^"]*?)\.html"/g, (_m, pre: string, url: string) => {
@@ -71,7 +74,33 @@ export function legacyRoute(segments: string[]): LegacyPage | null {
   return null;
 }
 
-export function legacyPage(rel: string, options: { markSidebar?: boolean; markHeader?: boolean } = {}): LegacyPage | null {
+/** 相对资源/链接统一改成站点根绝对路径（阶段 2 各数据层复用，保证与迁移桥同口径）。 */
+function absUrls(s: string): string {
+  return s
+    .replace(/src="\.\.\//g, `src="${BASE}/`)
+    .replace(/href="\.\.\//g, `href="${BASE}/`)
+    .replace(/src="\.\//g, `src="${BASE}/`)
+    .replace(/href="\.\//g, `href="${BASE}/`);
+}
+
+/** href 绝对路径统一补部署前缀；已带前缀的不重复添加。 */
+function prefixHref(html: string): string {
+  return html.replace(/\bhref="\/([^"]*)"/g, (_m, rest: string) => {
+    const bare = BASE.replace(/^\//, '');
+    if (BASE && (rest === bare || rest.startsWith(bare + '/'))) return `href="/${rest}"`;
+    return `href="${BASE}/${rest}"`;
+  });
+}
+
+/**
+ * 阶段 2：对从 _site 抽取的 HTML 片段做与迁移桥完全一致的链接/资源改写。
+ * 供 MatchIntel 等组件的数据层复用，保证接管后 DOM 与 SSR 逐字节一致。
+ */
+export function rewriteLegacyFragment(html: string): string {
+  return prefixHref(rewriteLinks(absUrls(html)));
+}
+
+export function legacyPage(rel: string, options: { markSidebar?: boolean; markHeader?: boolean; markIntel?: boolean } = {}): LegacyPage | null {
   const p = path.join(SITE, rel);
   if (!fs.existsSync(p)) return null;
   const html = fs.readFileSync(p, 'utf-8');
@@ -93,25 +122,8 @@ export function legacyPage(rel: string, options: { markSidebar?: boolean; markHe
     return '';
   });
 
-  // 相对资源前缀统一改成站点根绝对路径：
-  // 旧站详情页在 matches/xxx.html 用 ../assets/...，迁移到 Next.js 路径化目录
-  // /match/xxx/index.html 层级虽同为两级，但 Yoga/静态托管对 ../ 解析不稳定，
-  // 统一成 /assets/... 在任何层级都正确。
-  const abs = (s: string) => s
-    .replace(/src="\.\.\//g, `src="${BASE}/`)
-    .replace(/href="\.\.\//g, `href="${BASE}/`)
-    .replace(/src="\.\//g, `src="${BASE}/`)
-    .replace(/href="\.\//g, `href="${BASE}/`);
-
-  body = abs(body);
-  body = rewriteLinks(body);
-  // href 绝对路径统一补部署前缀；已经带前缀的不再重复添加（避免 /matlas/matlas/...）
-  const prefixHref = (html: string) => html.replace(/\bhref="\/([^"]*)"/g, (_m, rest: string) => {
-    const bare = BASE.replace(/^\//, '');
-    if (BASE && (rest === bare || rest.startsWith(bare + '/'))) return `href="/${rest}"`;
-    return `href="${BASE}/${rest}"`;
-  });
-  body = prefixHref(body);
+  // 相对资源前缀统一改成站点根绝对路径（见 rewriteLegacyFragment 注释）。
+  body = rewriteLegacyFragment(body);
   // 阶段 2：给右栏 aside 打标记；保留 SSR 旧 DOM，客户端由 React 组件接管。
   if (options.markSidebar) {
     body = body.replace(SIDEBAR_OPEN_RE, (_m, attrs: string) => `<aside${attrs} data-sidebar-slot="1">`);
@@ -119,6 +131,10 @@ export function legacyPage(rel: string, options: { markSidebar?: boolean; markHe
   // 阶段 2：给顶部比赛卡打标记；外层容器与 data-live-match 保留，React 仅接管子节点。
   if (options.markHeader) {
     body = body.replace(HEADER_OPEN_RE, (_m, attrs: string) => `<div${attrs} data-header-slot="1">`);
+  }
+  // 阶段 2：给情报 pane（顶层 hc-pane p7）打标记；SSR 保留旧 DOM，客户端由 React 接管。
+  if (options.markIntel) {
+    body = body.replace(INTEL_OPEN_RE, (_m, attrs: string) => `<div${attrs} data-intel-slot="1">`);
   }
 
   // 内联脚本里的 ROOT 同样改成站点根，保证脚本内 fetch('data/live/...') 命中部署根

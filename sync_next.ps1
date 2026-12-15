@@ -42,10 +42,14 @@ robocopy "$ROOT\prototype\next-match\.next-live-final\static" "$nextStatic" /E /
 Write-Output "[4/5] assets（队徽/字体/style.css）"
 robocopy "$SITE\assets" "$PUB\assets" /E /NFL /NDL /NJH /NJS /NP | Out-Null
 
-Write-Output "[5/5] data/odds + search_index"
+Write-Output "[5/5] data/odds + search_index + 404"
 robocopy "$SITE\data\odds" "$PUB\data\odds" /E /NFL /NDL /NJH /NJS /NP | Out-Null
 if (Test-Path -LiteralPath "$ROOT\prototype\next-match\public\search_index.json") {
   Copy-Item -LiteralPath "$ROOT\prototype\next-match\public\search_index.json" -Destination "$PUB\search_index.json" -Force
+}
+# GH Pages 自定义 404：旧版 /matches/ID 自动重定向到 /match/ID
+if (Test-Path -LiteralPath "$ROOT\prototype\next-match\public\404.html") {
+  Copy-Item -LiteralPath "$ROOT\prototype\next-match\public\404.html" -Destination "$PUB\404.html" -Force
 }
 
 Write-Output "[√] 完成：$PUB ($n 页)"
