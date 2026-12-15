@@ -8,7 +8,8 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/odds.html">
-<link rel="stylesheet" href="assets/style.css?v=1797305022">
+<link rel="stylesheet" href="assets/style.css?v=1797307544">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="article">
 <meta property="og:title" content="赔率 - Matlas">
 <meta property="og:description" content="竞彩全玩法赔率快照、模型与市场分歧：胜平负、让球、比分、总进球、半全场，完赛对照高亮">
@@ -44,7 +45,7 @@
 <main class="wrap">
 <h1 class='page-h1'><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg> 赔率</h1><input type="date" class="date-cal" id="odds-dates" data-mode="odds" value="2026-12-15" min="2026-09-05" max="2026-12-15" data-dates='["2026-12-15","2026-12-14","2026-12-13","2026-12-12","2026-12-11","2026-12-10","2026-12-09","2026-12-08","2026-12-07","2026-12-06","2026-12-05","2026-12-04","2026-12-03","2026-12-02","2026-12-01","2026-11-30","2026-11-29","2026-11-28","2026-11-27","2026-11-26","2026-11-25","2026-11-24","2026-11-23","2026-11-22","2026-11-21","2026-11-20","2026-11-19","2026-11-18","2026-11-17","2026-11-16","2026-11-15","2026-11-14","2026-11-13","2026-11-12","2026-11-11","2026-11-10","2026-11-08","2026-11-07","2026-11-06","2026-11-05","2026-11-04","2026-11-03","2026-11-02","2026-11-01","2026-10-31","2026-10-30","2026-10-29","2026-10-28","2026-10-27","2026-10-26","2026-10-25","2026-10-24","2026-10-23","2026-10-22","2026-10-21","2026-10-20","2026-10-19","2026-10-18","2026-10-15","2026-10-14","2026-10-13","2026-10-12","2026-10-11","2026-10-10","2026-10-09","2026-10-08","2026-10-07","2026-10-06","2026-10-05","2026-10-01","2026-09-30","2026-09-29","2026-09-28","2026-09-27","2026-09-26","2026-09-25","2026-09-24","2026-09-23","2026-09-22","2026-09-21","2026-09-20","2026-09-19","2026-09-18","2026-09-17","2026-09-16","2026-09-15","2026-09-14","2026-09-13","2026-09-12","2026-09-11","2026-09-10","2026-09-09","2026-09-08","2026-09-07","2026-09-06","2026-09-05"]'><div id="odds-out"></div><script>
 (function () {
-  var DATA = {"dates":["2026-12-15","2026-12-14","2026-12-13","2026-12-12","2026-12-11","2026-12-10","2026-12-09","2026-12-08","2026-12-07","2026-12-06","2026-12-05","2026-12-04","2026-12-03","2026-12-02","2026-12-01","2026-11-30","2026-11-29","2026-11-28","2026-11-27","2026-11-26","2026-11-25","2026-11-24","2026-11-23","2026-11-22","2026-11-21","2026-11-20","2026-11-19","2026-11-18","2026-11-17","2026-11-16","2026-11-15","2026-11-14","2026-11-13","2026-11-12","2026-11-11","2026-11-10","2026-11-08","2026-11-07","2026-11-06","2026-11-05","2026-11-04","2026-11-03","2026-11-02","2026-11-01","2026-10-31","2026-10-30","2026-10-29","2026-10-28","2026-10-27","2026-10-26","2026-10-25","2026-10-24","2026-10-23","2026-10-22","2026-10-21","2026-10-20","2026-10-19","2026-10-18","2026-10-15","2026-10-14","2026-10-13","2026-10-12","2026-10-11","2026-10-10","2026-10-09","2026-10-08","2026-10-07","2026-10-06","2026-10-05","2026-10-01","2026-09-30","2026-09-29","2026-09-28","2026-09-27","2026-09-26","2026-09-25","2026-09-24","2026-09-23","2026-09-22","2026-09-21","2026-09-20","2026-09-19","2026-09-18","2026-09-17","2026-09-16","2026-09-15","2026-09-14","2026-09-13","2026-09-12","2026-09-11","2026-09-10","2026-09-09","2026-09-08","2026-09-07","2026-09-06","2026-09-05"],"rows":[{"d":"2026-12-15","id":"2026-12-15-001","c":"周二001","lg":"澳超","h":"阿德莱德","a":"布里斯班","tm":"16:30","gh":null,"ga":null,"hh":null,"ha":null,"of":{"spf":{"胜":"1.96","平":"3.56","负":"2.87"},"rq":[{"handicap":"-1","胜":"3.77","平":"3.95","负":"1.61"}],"score":{"0:0":"21.00","0:1":"14.00","0:2":"19.00","0:3":"36.00","0:4":"90.00","0:5":"300.0","1:0":"11.00","1:1":"7.25","1:2":"9.55","1:3":"21.00","1:4":"50.00","1:5":"175.0","2:0":"12.00","2:1":"7.00","2:2":"9.50","2:3":"21.00","2:4":"55.00","2:5":"175.0","3:0":"19.00","3:1":"12.50","3:2":"15.00","3:3":"32.00","4:0":"40.00","4:1":"27.00","4:2":"35.00","5:0":"90.00","5:1":"65.00","5:2":"80.00","胜其他":"28.00","平其他":"100.0","负其他":"33.00"},"goals":{"0":"21.00","1":"7.00","2":"4.25","3":"3.70","4":"4.30","5":"6.55","6":"10.50","7+":"13.00"},"htft":{"胜胜":"3.25","胜平":"13.50","胜负":"24.00","平胜":"5.25","平平":"6.00","平负":"7.25","负胜":"19.00","负平":"13.50","负负":"4.80"},"kickoff":""}}]};
+  var DATA = {"dates":["2026-12-15","2026-12-14","2026-12-13","2026-12-12","2026-12-11","2026-12-10","2026-12-09","2026-12-08","2026-12-07","2026-12-06","2026-12-05","2026-12-04","2026-12-03","2026-12-02","2026-12-01","2026-11-30","2026-11-29","2026-11-28","2026-11-27","2026-11-26","2026-11-25","2026-11-24","2026-11-23","2026-11-22","2026-11-21","2026-11-20","2026-11-19","2026-11-18","2026-11-17","2026-11-16","2026-11-15","2026-11-14","2026-11-13","2026-11-12","2026-11-11","2026-11-10","2026-11-08","2026-11-07","2026-11-06","2026-11-05","2026-11-04","2026-11-03","2026-11-02","2026-11-01","2026-10-31","2026-10-30","2026-10-29","2026-10-28","2026-10-27","2026-10-26","2026-10-25","2026-10-24","2026-10-23","2026-10-22","2026-10-21","2026-10-20","2026-10-19","2026-10-18","2026-10-15","2026-10-14","2026-10-13","2026-10-12","2026-10-11","2026-10-10","2026-10-09","2026-10-08","2026-10-07","2026-10-06","2026-10-05","2026-10-01","2026-09-30","2026-09-29","2026-09-28","2026-09-27","2026-09-26","2026-09-25","2026-09-24","2026-09-23","2026-09-22","2026-09-21","2026-09-20","2026-09-19","2026-09-18","2026-09-17","2026-09-16","2026-09-15","2026-09-14","2026-09-13","2026-09-12","2026-09-11","2026-09-10","2026-09-09","2026-09-08","2026-09-07","2026-09-06","2026-09-05"],"rows":[{"d":"2026-12-15","id":"2026-12-15-001","c":"周二001","lg":"澳超","h":"阿德莱德","a":"布里斯班","tm":"16:30","gh":null,"ga":null,"hh":null,"ha":null,"of":{"spf":{"胜":"2.04","平":"3.52","负":"2.74"},"rq":[{"handicap":"-1","胜":"3.90","平":"4.00","负":"1.58"}],"score":{"0:0":"21.00","0:1":"13.00","0:2":"17.00","0:3":"33.00","0:4":"90.00","0:5":"275.0","1:0":"11.00","1:1":"7.00","1:2":"9.00","1:3":"19.00","1:4":"50.00","1:5":"150.0","2:0":"12.50","2:1":"7.25","2:2":"9.50","2:3":"21.00","2:4":"55.00","2:5":"150.0","3:0":"20.00","3:1":"13.50","3:2":"17.00","3:3":"32.00","4:0":"45.00","4:1":"30.00","4:2":"38.00","5:0":"90.00","5:1":"70.00","5:2":"80.00","胜其他":"28.00","平其他":"90.00","负其他":"33.00"},"goals":{"0":"21.00","1":"7.00","2":"4.40","3":"3.80","4":"4.30","5":"6.35","6":"10.00","7+":"12.00"},"htft":{"胜胜":"3.45","胜平":"13.00","胜负":"22.00","平胜":"6.10","平平":"6.10","平负":"6.80","负胜":"18.00","负平":"13.00","负负":"4.25"},"kickoff":""}}]};
   var out = document.getElementById("odds-out");
   var loading = {};
   if (!DATA.dates.length) { out.innerHTML = '<p class="sub">暂无盘口数据。</p>'; return; }
@@ -172,6 +173,13 @@
 <a class="back-top" id="back-top" href="#" aria-label="回顶部"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="M6 11l6-6 6 6"></path></svg></a>
 <nav class="v4-bottom-nav-global"><a class="v4-nav-item active" href="./"><span class="v4-nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.2l4.6 3.3-1.8 5.4H9.2L7.4 10.5z"></path><path d="M12 3v4.2M3.6 9.4l3.8 1.1M20.4 9.4l-3.8 1.1M8 20l1.2-4.1M16 20l-1.2-4.1"></path></svg></span><span class="v4-nav-lbl">赛事</span></a><a class="v4-nav-item" href="data.html"><span class="v4-nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M12 20V7M19 20v-9"></path><path d="M3 20h18"></path></svg></span><span class="v4-nav-lbl">数据</span></a><a class="v4-nav-item" href="features.html"><span class="v4-nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"></rect><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"></rect><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"></rect></svg></span><span class="v4-nav-lbl">功能</span></a><a class="v4-nav-item" href="me.html"><span class="v4-nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21c0-3.9 3.4-6.2 7.5-6.2s7.5 2.3 7.5 6.2"></path></svg></span><span class="v4-nav-lbl">我的</span></a></nav>
 <script>
+// 注册 Service Worker：球员头像/队徽等图片 cache-first，刷新不再重复请求；
+// 失败不影响站点（本地 file:// 或不支持时静默跳过）。
+if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
 // 历史错误域名/旧路径兜底：此前部分标签页被保存成 jimbigbig.github.io，
 // 且旧版跳转拼出 /days/matches/<id>.html（正确为 /matches/<id>.html）。
 // 页面一旦加载就自动纠正，避免点开收藏链接落到 GitHub Pages 404。
@@ -224,16 +232,69 @@ document.addEventListener("click", function (e) {
   e.stopPropagation();
   window.location.href = t.getAttribute("data-goto");
 });
-// 球员详情弹窗（FotMob 1:1）：点阵容球员打开浮层，左右箭头切换
+// 阵容筛选按钮：切换球员徽章显示值（评分/转会价值/年龄/国家/Fantasy数据）
+document.addEventListener("click", function (e) {
+  var b = e.target.closest(".mf-filters button[data-mf-filter]");
+  if (!b) return;
+  var wrap = b.closest(".mf-wrap"); if (!wrap) return;
+  var key = b.getAttribute("data-mf-filter");
+  b.parentNode.querySelectorAll("button[data-mf-filter]").forEach(function (x) {
+    x.classList.toggle("on", x === b);
+  });
+  wrap.querySelectorAll(".md-fv").forEach(function (el) {
+    el.style.display = el.getAttribute("data-fv") === key ? "inline-flex" : "none";
+  });
+});
+// 技术统计半场筛选：隐藏/显示带 data-period 的射门点
+document.addEventListener("click", function (e) {
+  var b = e.target.closest(".ts-filters button[data-ts]");
+  if (!b) return;
+  var card = b.closest(".md-stats-wrap") || b.closest(".panel") || document;
+  var per = b.getAttribute("data-ts");
+  b.parentNode.querySelectorAll("button[data-ts]").forEach(function (x) {
+    x.classList.toggle("on", x === b);
+  });
+  card.querySelectorAll(".ts-shot[data-period]").forEach(function (c) {
+    c.style.display = (per === "all" || c.getAttribute("data-period") === per) ? "" : "none";
+  });
+});
+// 球员详情弹窗（FotMob 1:1）：点阵容球员/替补打开浮层，左右箭头切换。
+// 评分/年龄/国家/逐球员统计来自 FotMob 数据源（data-p JSON），无源显示「—」。
 (function () {
   var players = [], cur = 0;
+  function P(v) { return v === undefined || v === null || v === "" ? "—" : String(v); }
+  function money(v) {
+    var n = Number(v); if (!n) return "—";
+    if (n >= 1e6) return "€" + (n/1e6).toFixed(1) + "M";
+    if (n >= 1e3) return "€" + Math.round(n/1e3) + "K";
+    return "€" + Math.round(n);
+  }
   function fill(p) {
     var box = document.querySelector(".pdl-box"); if (!box) return;
-    var nm = box.querySelector("#pdl-name"), pos = box.querySelector("#pdl-pos");
+    var set = function (id, val) { var el = box.querySelector("#" + id); if (el) el.textContent = P(val); };
+    set("pdl-name", p.name); set("pdl-pos", p.rating != null ? P(p.rating) : "—");
+    set("pdl-country", p.country); set("pdl-age", p.age);
     var img = box.querySelector("#pdl-img");
-    if (nm) nm.textContent = p.name || "—";
-    if (pos) pos.textContent = p.pos || "—";
     if (img) { if (p.img) img.src = p.img; else img.removeAttribute("src"); }
+    var hl = box.querySelector("#pdl-hl");
+    if (hl) hl.textContent = p.mv ? ("身价 " + money(p.mv) + " · 逐项数据来自 FotMob") : "逐项数据来自 FotMob";
+    var box2 = box.querySelector("#pdl-stats");
+    if (box2) {
+      var g = p.stats || [];
+      if (!g.length) {
+        box2.innerHTML = '<div class="pdl-row"><span>暂无该项数据</span><b>—</b></div>';
+      } else {
+        box2.innerHTML = g.map(function (grp) {
+          var rows = Object.keys(grp.rows || {}).map(function (k) {
+            var v = grp.rows[k];
+            var val = (v && typeof v === "object" && "v" in v) ? v.v : v;
+            if (v && v.total) val = val + "/" + v.total;
+            return '<div class="pdl-row"><span>' + k + '</span><b>' + val + '</b></div>';
+          }).join("");
+          return '<div class="pdl-subhd">' + grp.title + '</div>' + rows;
+        }).join("");
+      }
+    }
   }
   function show(idx) {
     var mask = document.getElementById("pdl-mask");
@@ -253,8 +314,7 @@ document.addEventListener("click", function (e) {
       players = nodes.map(function (n) {
         var raw = n.getAttribute("data-p");
         if (raw) { try { return JSON.parse(raw); } catch (err) {} }
-        return { name: (n.querySelector(".md-nm, .mf-bench-nm b") || {}).textContent || "—",
-                  pos: (n.querySelector(".mf-bench-nm small") || {}).textContent || "", img: "" };
+        return { name: (n.querySelector(".md-nm, .mf-bench-nm b") || {}).textContent || "—", img: "" };
       });
       var idx = nodes.indexOf(pl);
       e.preventDefault(); e.stopPropagation();
