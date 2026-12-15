@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fdays\u002F[date]","\u002Fleague\u002F[name]","\u002Fleagues\u002F[name]","\u002Fmatch\u002F[id]","\u002Fnews\u002F[slug]","\u002Fpreview\u002F[date]","\u002Freview\u002F[id]","\u002Fstandings\u002F[league]","\u002Fteam\u002F[name]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
