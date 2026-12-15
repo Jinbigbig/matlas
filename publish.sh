@@ -28,13 +28,23 @@ cd "$ROOT"
 
 # 清理历史发布临时快照：每次发布都把旧产物 mv 到 %TEMP%/matlas-gh-* 与
 # matlas-publish-trash，从不清理会累积到十几个 GB 把盘塞满（2026-12-15 实测
-# 发布因 No space left 失败）。只删 3 天前的，保留最近的，不影响本次发布。
+# 发布因 No space left 失败）。注意：这些目录是当天反复生成、mv 会刷新 mtime，
+# 用 -mtime +3 永远删不掉（2026-12-15 实测失效），改为「按数量保留最新 2 个」。
 _TMPROOT="${TMPDIR:-/tmp}"
-find "$_TMPROOT" -maxdepth 1 -type d \( -name 'matlas-gh-*' -o -name 'matlas-cf-live-*' \) -mtime +3 -print 2>/dev/null | while IFS= read -r d; do
-  rm -rf "$d" 2>/dev/null || true
+for _pat in 'matlas-gh-*' 'matlas-cf-live-*' 'matlas-gh-live-*'; do
+  # 目录名含时间戳，按名字倒序即时间倒序；保留最新 2 个，其余删除
+  _snaps=$(find "$_TMPROOT" -maxdepth 1 -type d -name "$_pat" -print 2>/dev/null | sort -r)
+  _i=0
+  echo "$_snaps" | while IFS= read -r _d; do
+    [ -z "$_d" ] && continue
+    _i=$((_i + 1))
+    [ "$_i" -le 2 ] && continue
+    rm -rf "$_d" 2>/dev/null || true
+  done
 done
+# 垃圾桶本身就是「待删除」的发布中间产物，直接整个清空（重建空目录供本次使用）
 if [ -d "$_TMPROOT/matlas-publish-trash" ]; then
-  find "$_TMPROOT/matlas-publish-trash" -mindepth 1 -maxdepth 1 -mtime +3 -exec rm -rf {} + 2>/dev/null || true
+  rm -rf "$_TMPROOT/matlas-publish-trash" 2>/dev/null || true
 fi
 
 if [ "$SKIP_BUILD" -eq 0 ]; then
