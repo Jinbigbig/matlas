@@ -24,6 +24,9 @@ const BASE = process.env.NEXT_BASE ? '/' + process.env.NEXT_BASE.replace(/^\/+|\
 
 export type LegacyPage = { body: string; scripts: string[]; title: string; description: string };
 
+/** 阶段 2：给顶部比赛卡打标记，供 HeaderSlot 客户端接管；SSR 保留旧 DOM。 */
+const HEADER_OPEN_RE = /<div\b([^>]*class="(?:[^"]*\s)?fm-mh(?:\s[^"]*)?"[^>]*)>/i;
+
 /** 旧站内部 .html 链接 → Next.js 路由路径，保证迁移后站内跳转仍可用 */
 function rewriteLinks(html: string): string {
   return html.replace(/(\b(?:href|data-goto)=")([^"]*?)\.html"/g, (_m, pre: string, url: string) => {
@@ -68,7 +71,7 @@ export function legacyRoute(segments: string[]): LegacyPage | null {
   return null;
 }
 
-export function legacyPage(rel: string, options: { markSidebar?: boolean } = {}): LegacyPage | null {
+export function legacyPage(rel: string, options: { markSidebar?: boolean; markHeader?: boolean } = {}): LegacyPage | null {
   const p = path.join(SITE, rel);
   if (!fs.existsSync(p)) return null;
   const html = fs.readFileSync(p, 'utf-8');
@@ -113,6 +116,11 @@ export function legacyPage(rel: string, options: { markSidebar?: boolean } = {})
   if (options.markSidebar) {
     body = body.replace(SIDEBAR_OPEN_RE, (_m, attrs: string) => `<aside${attrs} data-sidebar-slot="1">`);
   }
+  // 阶段 2：给顶部比赛卡打标记；外层容器与 data-live-match 保留，React 仅接管子节点。
+  if (options.markHeader) {
+    body = body.replace(HEADER_OPEN_RE, (_m, attrs: string) => `<div${attrs} data-header-slot="1">`);
+  }
+
   // 内联脚本里的 ROOT 同样改成站点根，保证脚本内 fetch('data/live/...') 命中部署根
   const absScript = (s: string) => s.replace(/var ROOT = "\.\.\/"/g, `var ROOT = "${BASE}/"`);
   return {

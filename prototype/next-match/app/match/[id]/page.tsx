@@ -2,7 +2,9 @@ import fs from 'fs';
 import path from 'path';
 import { legacyPage } from '../../../lib/legacy';
 import { getMatchSidebarData } from '../../../lib/matchSidebar';
+import { getMatchHeaderData } from '../../../lib/matchHeader';
 import SidebarSlot from '../../../components/SidebarSlot';
+import HeaderSlot from '../../../components/HeaderSlot';
 
 export const dynamic = 'force-static';
 
@@ -41,8 +43,8 @@ export function generateStaticParams() {
  * 数据方式不变：实时脚本仍轮询 data/live + /api/live。
  */
 export default function MatchPage({ params }: { params: { id: string } }) {
-  // 阶段 2：SSR 保留旧站右栏 DOM，hydration 后由 React 组件接管同一 aside。
-  const page = legacyPage(`matches/${params.id}.html`, { markSidebar: true });
+  // 阶段 2：SSR 保留旧站顶部比赛卡与右栏 DOM，hydration 后由 React 组件接管同一容器。
+  const page = legacyPage(`matches/${params.id}.html`, { markSidebar: true, markHeader: true });
   if (!page) {
     // 旧站没有该 id 的落地页时，退回数据层判断是否存在，给出明确占位（不臆造）
     return <div style={{ padding: 40 }}>该场比赛暂无详情数据 —</div>;
@@ -50,6 +52,7 @@ export default function MatchPage({ params }: { params: { id: string } }) {
   return (
     <>
       <div dangerouslySetInnerHTML={{ __html: page.body }} />
+      <HeaderSlot {...getMatchHeaderData(params.id)} />
       <SidebarSlot {...getMatchSidebarData(params.id)} />
       {page.scripts.map((code, i) => (
         <script key={i} dangerouslySetInnerHTML={{ __html: code }} />

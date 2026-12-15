@@ -60,6 +60,34 @@
   - `2026-12-15-001` 未赛页右栏为空，符合预期。
 - CDN 目录路径有旧缓存，验证时需带 `Cache-Control: no-cache` 或新查询参数；资源本身已正确。
 
+### 第 2 块：顶部比赛卡（header）与「返回赛事」已 React 化（2026-12-15 22:35）
+- 新增 `components/MatchHero.tsx`：按 `pages.py::_fm_match_hero` + `_fm_goal_scorers` 逐项复刻
+  返回赛事按钮 / 联赛徽标+赛事名 / 日期时间+场馆 / 外侧队名内侧队徽 / 大比分+红牌方块 / 进球球员行。
+  class、文案、SVG、图片、链接与旧站逐字节一致。
+- 新增 `lib/matchHeader.ts`：只读数据层，口径与 Python 渲染层同源（`_FM_LEAGUE_ID`、队徽映射、
+  日期格式化、乌龙球按真实阵容推断）；无真实源不渲染对应片段，不臆造。
+- 新增 `components/HeaderSlot.tsx`：SSR 保留旧站 `<div class="fm-mh card" data-live-match>`（首屏 1:1），
+  hydration 后清空其子节点用 React 接管；接管后移除内部标记使最终 DOM 与旧站完全一致。
+  外层容器与 `data-live-match` 不动，实时脚本、收藏/跳转等委托事件不受影响。
+- `lib/legacy.ts` 给 fm-mh 容器打 `data-header-slot="1"`（用独立 class token 匹配，避免误伤 fm-mh-top）。
+- 「返回赛事」按钮：`href` 由旧站 `../matches.html` 统一为 Next 路由 `/matlas/matches`（CF 为 `/matches`），
+  文案仍为「比赛」、aria-label「返回比赛列表」，与旧站一致。
+
+**验证证据：**
+- 生产构建通过：3538 页，`/match/[id]` 单页 JS 9.15 kB（较右栏版 +0.82 kB 为 header 组件）。
+- 浏览器（Playwright）比对 React 接管后 vs 旧站 vs SSR 三方 header DOM：
+  - `2026-12-15-001`（未赛，VS）：三方逐字节一致（lens 1390）；
+  - `2026-12-14-002`（已赛，含 Woltemade/Touré/Gatti 乌龙）：三方一致（lens 1840）；
+  - `2026-09-05-004`（已赛 2-2）：三方一致（lens 1116）。
+  - 归一化后 LIVE==OLD==SSR 全 true；返回链接 `/matlas/matches`、无双重路径、无残留标记、0 页面错误。
+- 截图：`.tmp/phase2-header-played.png`、`.tmp/phase2-header-upcoming.png`。
+
+**发布与线上验收（2026-12-15 22:38）：**
+- GH 站已发布：`.publish` 提交 `2d82c706`，远端 `gh-pages` 已同步，实时快照 7 个文件未改动。
+- 线上浏览器复查（no-cache）：三场 header 均 200，比分/联赛/进球球员正确，返回链接 `/matlas/matches`，
+  header 标记已清除、0 页面错误；`/matlas/matches/` 返回 200；
+  实时数据 `data/live/2026-12-15.json` 正常（周二001 = 0-1 已结束）。
+
 ## 目标与执行策略（2026-12-15 19:16 用户最终确认，最高优先级）
 
 - **目标是就地改造现有站点**，不是另起炉灶建平行站。分两步：
