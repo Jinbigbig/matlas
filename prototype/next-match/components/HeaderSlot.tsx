@@ -22,12 +22,14 @@ export default function HeaderSlot(props: HeaderData) {
     // 接管后移除内部标记，使最终 DOM 与旧站完全一致。
     el.removeAttribute('data-header-slot');
     setSlot(el);
-    // 实时脚本的首次轮询（1.5s）可能早于本次接管，注入的比分会被 replaceChildren 擦掉。
-    // 接管完成后立即让脚本再跑一次单场更新，恢复实时比分并放开赛中标签。
-    setTimeout(() => {
+    // 实时脚本首次轮询（1.5s）常早于 React hydration，注入的比分会被 replaceChildren 擦掉。
+    // 接管后在 hydration 窗口内多次触发脚本的单场更新，确保赛果/赛中状态在接管后稳定恢复。
+    const rePoll = () => {
       const fn = (window as unknown as { __livePollSingle?: () => void }).__livePollSingle;
       if (typeof fn === 'function') fn();
-    }, 0);
+    };
+    const timers = [0, 600, 1800, 3500].map((d) => window.setTimeout(rePoll, d));
+    return () => timers.forEach((t) => window.clearTimeout(t));
   }, []);
 
   // 进球可点（用户点名改动）：SSR 进球行仍是旧站纯文本，hydration 接管后 MatchHero
