@@ -53,6 +53,10 @@ def _write_headers(cfg: Config) -> None:
     永远拿不到文件（KV 配额耗尽后的回退通道就失效）。
     """
     headers = (
+        # Service Worker 与 manifest 必须 no-cache，否则浏览器/边缘留着旧 SW，
+        # 新缓存策略（图片 cache-first）永远不生效（2026-12-15 实测教训）。
+        "/sw.js\n  Cache-Control: no-cache, no-store, must-revalidate\n\n"
+        "/manifest.webmanifest\n  Cache-Control: public, max-age=3600\n\n"
         # 实时快照必须短缓存，否则部署后边缘会留着旧数据
         "/data/live/*\n  Cache-Control: public, max-age=20\n\n"
         "/\n  Cache-Control: public, max-age=300\n\n"

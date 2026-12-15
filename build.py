@@ -79,6 +79,26 @@ def build(cfg: Config, *, strict: bool = False, reference_date: str | None = Non
                 detail_filled += 1
     print(f"[i] 赛后详情：{detail_filled} 场有 ESPN 阵容/技术统计/实况（data/match_details.json）")
 
+    # FotMob 官方接口采集的专有字段（xG / 禁区触球 / 真实势头 / 球员评分年龄国籍 /
+    # 逐脚射门坐标 / 换人双人）——ESPN 不提供，作为第二数据源注入 extras['fotmob']。
+    # 采集器 scripts/collectors/_fetch_fotmob_details.py，按 match_id 索引，
+    # 未采集到的场次不写，渲染层据此回退到 ESPN / 显示「—」，不臆造。
+    fm_path = cfg.data_dir / "fotmob_details.json"
+    fm_map: dict = {}
+    if fm_path.exists():
+        try:
+            fm_map = json.loads(fm_path.read_text(encoding="utf-8")) or {}
+        except (json.JSONDecodeError, OSError):
+            fm_map = {}
+    fm_filled = 0
+    for d in days:
+        for m in d.matches:
+            fm = fm_map.get(m.match_id)
+            if fm:
+                m.extras["fotmob"] = fm
+                fm_filled += 1
+    print(f"[i] FotMob 数据：{fm_filled} 场有 xG/势头/球员评分/射门坐标（data/fotmob_details.json）")
+
     filled = logos.apply(days)
     print(f"[i] 队徽：{filled} 处按队名补齐（assets/logo/teams，共 {len(logos.TEAM_CREST)} 个队名可查）")
 

@@ -3009,6 +3009,32 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 .md-stat-bar i.h { background: #2563eb; }
 .md-stat-bar i.a { background: #f59e0b; }
 @media (max-width: 640px) { .md-lineups { grid-template-columns: 1fr; } }
+
+/* ---------- FotMob 1:1 补强：筛选按钮 / 球员徽章 / 换人双人 / 右栏解析 ---------- */
+.mf-filters button, .ts-filters button { font: inherit; cursor: pointer; border: 0; }
+.mf-filters button { font-size: 12px; color: #d8f3e6; padding: 5px 12px;
+  border-radius: 16px; background: rgba(255,255,255,.12); }
+.mf-filters button.on { background: #fff; color: #0a7a51; font-weight: 700; }
+.ts-filters button { font-size: 12px; padding: 6px 14px; border: 1px solid var(--rule);
+  border-radius: 18px; color: #666; background: #fff; }
+.ts-filters button.on { background: #1e3a6d; border-color: #1e3a6d; color: #fff; font-weight: 600; }
+.md-fvs { position: absolute; top: -6px; right: -7px; min-width: 18px; height: 18px;
+  padding: 0 3px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--badge, #1e3a6d); color: #fff; border-radius: 10px; font-size: 10px;
+  font-weight: 800; border: 1.5px solid rgba(255,255,255,.85); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.md-fv { font-style: normal; white-space: nowrap; }
+.md-ev2-sub-in { font-weight: 600; }
+.md-ev2-sub-out { color: #dc2626; }
+.md-ev2-sub-arrow { color: #9ca3af; margin: 0 4px; }
+.md-ev2-side { display: inline-block; width: 3px; height: 18px; border-radius: 2px; margin-right: 2px; }
+.mref-av img { width: 100%; height: 100%; object-fit: contain; }
+.mref-stats { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 4px; }
+.mref-stat { font-size: 10px; color: #555; background: #f2f4f7; padding: 1px 6px; border-radius: 8px; }
+.mins .mins-row { display: flex; gap: 8px; align-items: flex-start; padding: 7px 0;
+  border-bottom: 1px solid #f4f4f4; font-size: 12px; color: #444; line-height: 1.45; }
+.mins .mins-row:last-child { border-bottom: 0; }
+.mins-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; }
+.ts-shot.goal { stroke: #111; stroke-width: 2; }
 """
 
 
@@ -3123,6 +3149,55 @@ def _write_style(cfg: Config) -> None:
     s = cfg.out_dir / "assets"
     s.mkdir(parents=True, exist_ok=True)
     write_text_safe(s / "style.css", _CSS.strip() + "\n")
+    # Service Worker：球员头像/球衣图/队徽等图片走 cache-first，首次加载后
+    # 后续刷新直接读浏览器缓存，不再每次重新请求（用户反馈「每次刷新都重新
+    # 加载图标」）。HTML 走 network-first 保证赛果/数据更新能即时呈现。
+    # 缓存版本随 CSS 版本号变化 → 部署后自动清理旧缓存。
+    sw = """const VER = 'matlas-%s';
+self.addEventListener('install', e => { self.skipWaiting(); });
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(
+    keys.filter(k => k.startsWith('matlas-') && k !== VER).map(k => caches.delete(k))
+  )).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  // 图片（本站队徽 + ESPN 外链球员图）：cache-first，命中直接返回，不再联网。
+  const isImg = req.destination === 'image' ||
+    /\\.(png|jpe?g|gif|webp|svg|woff2?)(\\?|$)/i.test(url.pathname) ||
+    /stitcher\\.espn\\.com|a\\.espncdn\\.com/i.test(url.hostname);
+  if (isImg) {
+    e.respondWith(caches.open(VER).then(cache =>
+      cache.match(req).then(hit => hit || fetch(req).then(res => {
+        if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
+        return res;
+      }).catch(() => hit))));
+    return;
+  }
+  // HTML：network-first，离线回退缓存，保证内容更新与可用性兼顾。
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
+    e.respondWith(fetch(req).then(res => {
+      if (res && res.ok) caches.open(VER).then(c => c.put(req, res.clone()));
+      return res;
+    }).catch(() => caches.match(req)));
+  }
+});
+""" % _CSS_VER
+    write_text_safe(cfg.out_dir / "sw.js", sw)
+    # PWA manifest：让站点可作为应用安装，图片缓存策略随 SW 生效。
+    manifest = {
+        "name": cfg.site_name,
+        "short_name": cfg.site_name,
+        "start_url": cfg.base_url.rstrip("/") + "/",
+        "display": "standalone",
+        "background_color": "#fafafa",
+        "theme_color": "#2563eb",
+        "icons": [{"src": "assets/favicon.png", "sizes": "any", "type": "image/png"}],
+    }
+    write_text_safe(cfg.out_dir / "manifest.webmanifest",
+                    json.dumps(manifest, ensure_ascii=False))
 
 
 def _jsonld(blocks: list[dict[str, Any]]) -> str:
@@ -3788,6 +3863,7 @@ def page(
 <link rel="apple-touch-icon" href="{pre}assets/favicon.png">
 <link rel="canonical" href="{C.esc(canonical)}">
 <link rel="stylesheet" href="{pre}assets/style.css?v={_CSS_VER}">
+<link rel="manifest" href="{pre}manifest.webmanifest">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{C.esc(head_title)}">
 <meta property="og:description" content="{C.esc(description)}">
@@ -3829,6 +3905,13 @@ def page(
 <a class="back-top" id="back-top" href="#" aria-label="回顶部">{ICON_TOP}</a>
 {bottom_nav}
 <script>
+// 注册 Service Worker：球员头像/队徽等图片 cache-first，刷新不再重复请求；
+// 失败不影响站点（本地 file:// 或不支持时静默跳过）。
+if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {{
+  window.addEventListener("load", function () {{
+    navigator.serviceWorker.register("{pre}sw.js").catch(function () {{}});
+  }});
+}}
 // 历史错误域名/旧路径兜底：此前部分标签页被保存成 jimbigbig.github.io，
 // 且旧版跳转拼出 /days/matches/<id>.html（正确为 /matches/<id>.html）。
 // 页面一旦加载就自动纠正，避免点开收藏链接落到 GitHub Pages 404。
@@ -3881,16 +3964,69 @@ document.addEventListener("click", function (e) {{
   e.stopPropagation();
   window.location.href = t.getAttribute("data-goto");
 }});
-// 球员详情弹窗（FotMob 1:1）：点阵容球员打开浮层，左右箭头切换
+// 阵容筛选按钮：切换球员徽章显示值（评分/转会价值/年龄/国家/Fantasy数据）
+document.addEventListener("click", function (e) {{
+  var b = e.target.closest(".mf-filters button[data-mf-filter]");
+  if (!b) return;
+  var wrap = b.closest(".mf-wrap"); if (!wrap) return;
+  var key = b.getAttribute("data-mf-filter");
+  b.parentNode.querySelectorAll("button[data-mf-filter]").forEach(function (x) {{
+    x.classList.toggle("on", x === b);
+  }});
+  wrap.querySelectorAll(".md-fv").forEach(function (el) {{
+    el.style.display = el.getAttribute("data-fv") === key ? "inline-flex" : "none";
+  }});
+}});
+// 技术统计半场筛选：隐藏/显示带 data-period 的射门点
+document.addEventListener("click", function (e) {{
+  var b = e.target.closest(".ts-filters button[data-ts]");
+  if (!b) return;
+  var card = b.closest(".md-stats-wrap") || b.closest(".panel") || document;
+  var per = b.getAttribute("data-ts");
+  b.parentNode.querySelectorAll("button[data-ts]").forEach(function (x) {{
+    x.classList.toggle("on", x === b);
+  }});
+  card.querySelectorAll(".ts-shot[data-period]").forEach(function (c) {{
+    c.style.display = (per === "all" || c.getAttribute("data-period") === per) ? "" : "none";
+  }});
+}});
+// 球员详情弹窗（FotMob 1:1）：点阵容球员/替补打开浮层，左右箭头切换。
+// 评分/年龄/国家/逐球员统计来自 FotMob 数据源（data-p JSON），无源显示「—」。
 (function () {{
   var players = [], cur = 0;
+  function P(v) {{ return v === undefined || v === null || v === "" ? "—" : String(v); }}
+  function money(v) {{
+    var n = Number(v); if (!n) return "—";
+    if (n >= 1e6) return "€" + (n/1e6).toFixed(1) + "M";
+    if (n >= 1e3) return "€" + Math.round(n/1e3) + "K";
+    return "€" + Math.round(n);
+  }}
   function fill(p) {{
     var box = document.querySelector(".pdl-box"); if (!box) return;
-    var nm = box.querySelector("#pdl-name"), pos = box.querySelector("#pdl-pos");
+    var set = function (id, val) {{ var el = box.querySelector("#" + id); if (el) el.textContent = P(val); }};
+    set("pdl-name", p.name); set("pdl-pos", p.rating != null ? P(p.rating) : "—");
+    set("pdl-country", p.country); set("pdl-age", p.age);
     var img = box.querySelector("#pdl-img");
-    if (nm) nm.textContent = p.name || "—";
-    if (pos) pos.textContent = p.pos || "—";
     if (img) {{ if (p.img) img.src = p.img; else img.removeAttribute("src"); }}
+    var hl = box.querySelector("#pdl-hl");
+    if (hl) hl.textContent = p.mv ? ("身价 " + money(p.mv) + " · 逐项数据来自 FotMob") : "逐项数据来自 FotMob";
+    var box2 = box.querySelector("#pdl-stats");
+    if (box2) {{
+      var g = p.stats || [];
+      if (!g.length) {{
+        box2.innerHTML = '<div class="pdl-row"><span>暂无该项数据</span><b>—</b></div>';
+      }} else {{
+        box2.innerHTML = g.map(function (grp) {{
+          var rows = Object.keys(grp.rows || {{}}).map(function (k) {{
+            var v = grp.rows[k];
+            var val = (v && typeof v === "object" && "v" in v) ? v.v : v;
+            if (v && v.total) val = val + "/" + v.total;
+            return '<div class="pdl-row"><span>' + k + '</span><b>' + val + '</b></div>';
+          }}).join("");
+          return '<div class="pdl-subhd">' + grp.title + '</div>' + rows;
+        }}).join("");
+      }}
+    }}
   }}
   function show(idx) {{
     var mask = document.getElementById("pdl-mask");
@@ -3910,8 +4046,7 @@ document.addEventListener("click", function (e) {{
       players = nodes.map(function (n) {{
         var raw = n.getAttribute("data-p");
         if (raw) {{ try {{ return JSON.parse(raw); }} catch (err) {{}} }}
-        return {{ name: (n.querySelector(".md-nm, .mf-bench-nm b") || {{}}).textContent || "—",
-                  pos: (n.querySelector(".mf-bench-nm small") || {{}}).textContent || "", img: "" }};
+        return {{ name: (n.querySelector(".md-nm, .mf-bench-nm b") || {{}}).textContent || "—", img: "" }};
       }});
       var idx = nodes.indexOf(pl);
       e.preventDefault(); e.stopPropagation();
