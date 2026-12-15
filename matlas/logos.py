@@ -690,7 +690,7 @@ _ALIAS = {
     "布拉干RB": "布拉甘蒂诺红牛", "TPS图尔": "图尔库PS", "安养FC": "FC安养",
     "SBV精英": "精英", "伍尔弗": "狼队", "曼彻斯特联": "曼联",
 }
-TEAM_CREST.update({k: TEAM_CREST[v] for k, v in _ALIAS.items() if v in TEAM_CREST})
+# 别名注册延后到所有 TEAM_CREST 扩展完成后统一做（见文件下方 _FILL 之后）。
 
 # 2026-10-22 队徽库扩容：从球小策联赛专题页（55 个联赛/赛事项）二次采集，
 # name→编号直映；国家队/梯队/女队共用同足协徽章（含 23 队图）。源文件已
@@ -759,6 +759,15 @@ _FILL = {
     "比亚韦": "336",
 }
 TEAM_CREST.update({k: v for k, v in _FILL.items() if k not in TEAM_CREST})
+
+# 别名双向注册：简称(皇马)与全称(皇家马德里)指向同一队徽。
+# 必须在所有 TEAM_CREST 扩展之后——「皇马」由 _TOPIC 加入，早于此时尚未存在。
+# 积分榜等源用全称，若只注册简称则全称查不到队徽（2026-12-15 西甲实测）。
+for _short, _full in _ALIAS.items():
+    if _short in TEAM_CREST:
+        TEAM_CREST.setdefault(_full, TEAM_CREST[_short])
+    elif _full in TEAM_CREST:
+        TEAM_CREST.setdefault(_short, TEAM_CREST[_full])
 
 
 _TEAM_DIR = Path(__file__).resolve().parent.parent / "assets" / "logo" / "teams"

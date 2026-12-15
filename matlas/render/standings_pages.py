@@ -46,68 +46,128 @@ def _gd(v: object) -> str:
 def _load_boards(data_dir: Path) -> dict[str, dict[str, list[dict]]]:
     """读取多源积分 → {联赛: {组名: [row, ...]}}。
 
-    同一联赛只用一份权威榜单，杜绝中英混排导致的「一队两行」：
-    前四源（qq / fox / uefa / 体彩）有数据时优先，且它们是全中文、队名规范；
-    ESPN 是兜底源，只在该联赛前四源完全缺失时整份采用（ESPN displayName 部分是
-    英文，但此时无中文源与之重复，且目标站本身也用英文队名，不会出现重复行）。
+    多源全量加载，但在入库时按「归一化队名 + 归一化组名」合并字段而非简单 append：
+    这就是去重与补全的关键——qq 只有中文名/排名/积分、体彩用简称且带进失球、ESPN 部分
+    英文全称也带进失球。先把别名归一（皇马=皇家马德里=Real Madrid、布赖顿=布莱顿），
+    同一支球队的多源行合为一：字段互补（gf/ga/gd/pts 谁有就用谁），不会一队两行，
+    也不会因单源缺 gf/ga 导致净胜球显示「—」（2026-12-15 实测回归修复）。
     """
-    boards: dict[str, dict[str, list[dict]]] = {}
-    cn_leagues: set[str] = set()  # 已有中文源覆盖的联赛，ESPN 不再拼入
-    qq_leagues: set[str] = set()  # qq 已覆盖的联赛：体彩简称源不再拼入（qq 队名更规范）
+    boards: dict[str, dict[str, dict[str, dict]]] = {}  # lg -> group -> normname -> row
 
-    # 中文简称 → 规范名（同一球队不同源写法归一，避免「布赖顿/布莱顿」两行）
+    # 别名 → 规范名。中文简称 + 英文 ESPN 全称都归一到 qq 的中文规范名。
     alias = dict(getattr(logos, "_ALIAS", {}) or {})
     alias.update({
         "布赖顿": "布莱顿", "布伦特": "布伦特福德", "维拉": "阿斯顿维拉",
         "纽卡斯尔": "纽卡斯尔联", "热刺": "托特纳姆热刺",
         "诺丁汉": "诺丁汉森林", "伊普斯": "伊普斯维奇",
     })
+    # ESPN 英文全称 → 中文规范名（主流联赛，覆盖五大联赛+英冠）
+    alias.update({
+        "Manchester City": "曼城", "Manchester United": "曼联",
+        "Brighton & Hove Albion": "布莱顿", "AFC Bournemouth": "伯恩茅斯",
+        "Leeds United": "利兹联", "Newcastle United": "纽卡斯尔联",
+        "Tottenham Hotspur": "托特纳姆热刺", "Nottingham Forest": "诺丁汉森林",
+        "West Ham United": "西汉姆联", "Wolverhampton Wanderers": "狼队",
+        "Hull City": "赫尔城", "Ipswich Town": "伊普斯维奇",
+        "Arsenal": "阿森纳", "Chelsea": "切尔西", "Liverpool": "利物浦",
+        "Everton": "埃弗顿", "Fulham": "富勒姆", "Crystal Palace": "水晶宫",
+        "Brentford": "布伦特福德", "Sunderland": "桑德兰", "Burnley": "伯恩利",
+        "Aston Villa": "阿斯顿维拉", "Birmingham City": "伯明翰",
+        "Sheffield United": "谢菲尔德联", "Stoke City": "斯托克城",
+        "Middlesbrough": "米德尔斯堡", "Swansea City": "斯旺西",
+        "Coventry City": "考文垂", "West Bromwich Albion": "西布罗姆维奇",
+        "Real Madrid": "皇家马德里", "Barcelona": "巴塞罗那",
+        "Atlético Madrid": "马德里竞技", "Athletic Club": "毕尔巴鄂竞技",
+        "Real Betis": "皇家贝蒂斯", "Sevilla": "塞维利亚",
+        "Real Sociedad": "皇家社会", "Villarreal": "比利亚雷亚尔",
+        "Valencia": "瓦伦西亚", "Girona": "赫罗纳", "Getafe": "赫塔费",
+        "Osasuna": "奥萨苏纳", "Celta Vigo": "塞尔塔", "Rayo Vallecano": "巴列卡诺",
+        "Espanyol": "西班牙人", "Mallorca": "马略卡", "Alavés": "阿拉维斯",
+        "Inter Milan": "国际米兰", "Internazionale": "国际米兰",
+        "AC Milan": "AC米兰", "Juventus": "尤文图斯", "Napoli": "那不勒斯",
+        "AS Roma": "罗马", "Lazio": "拉齐奥", "Atalanta": "亚特兰大",
+        "Fiorentina": "佛罗伦萨", "Bologna": "博洛尼亚", "Torino": "都灵",
+        "Genoa": "热那亚", "Monza": "蒙扎", "Lecce": "莱切", "Como": "科莫",
+        "Bayern Munich": "拜仁慕尼黑", "Borussia Dortmund": "多特蒙德",
+        "Bayer Leverkusen": "勒沃库森", "RB Leipzig": "RB莱比锡",
+        "VfB Stuttgart": "斯图加特", "Eintracht Frankfurt": "法兰克福",
+        "Borussia Mönchengladbach": "门兴格拉德巴赫", "Werder Bremen": "云达不莱梅",
+        "SC Freiburg": "弗赖堡", "Mainz": "美因茨", "Union Berlin": "柏林联合",
+        "Paris Saint-Germain": "巴黎圣日耳曼", "Marseille": "马赛",
+        "AS Monaco": "摩纳哥", "Lyon": "里昂", "Lille": "里尔",
+        "Stade Rennais": "雷恩", "Nice": "尼斯", "Lens": "朗斯",
+        "Montpellier": "蒙彼利埃", "Toulouse": "图卢兹", "Strasbourg": "斯特拉斯堡",
+        "Nantes": "南特", "Le Havre AC": "勒阿弗尔", "Saint-Étienne": "圣埃蒂安",
+        "PSV Eindhoven": "PSV埃因霍温", "Ajax Amsterdam": "阿贾克斯",
+        "Feyenoord Rotterdam": "费耶诺德", "FC Twente": "特温特",
+        "SC Heerenveen": "海伦芬", "AZ Alkmaar": "AZ阿尔克马尔",
+        "FC Utrecht": "乌德勒支", "Go Ahead Eagles": "前进之鹰",
+        "NEC Nijmegen": "奈梅亨", "PEC Zwolle": "兹沃勒",
+        "FC Porto": "波尔图", "Benfica": "本菲卡", "Sporting CP": "葡萄牙体育",
+        "SC Braga": "布拉加", "Vitória de Guimaraes": "吉马良斯",
+        # 中小联赛/边缘队（补净胜球用）
+        "Deportivo La Coruña": "拉科鲁尼亚", "Racing Santander": "桑坦德竞技",
+        "Frosinone": "弗罗西诺内", "Cagliari": "卡利亚里",
+        "SV Elversberg": "埃弗斯堡", "TSG Hoffenheim": "霍芬海姆",
+        "Hamburg SV": "汉堡", "SC Paderborn 07": "帕德博恩",
+        "Schalke 04": "沙尔克04", "1. FC Union Berlin": "柏林联合",
+        "1. FC Heidenheim 1846": "海登海姆", "VfL Bochum": "波鸿",
+        "Dynamo Dresden": "德累斯顿", "Fortuna Düsseldorf": "杜塞尔多夫",
+        "Kaiserslautern": "凯泽斯劳滕", "SV Darmstadt 98": "达姆施塔特",
+        "Greuther Fürth": "菲尔特", "VfL Osnabruck": "奥斯纳布吕克",
+    })
 
     def norm(name: str) -> str:
         return alias.get(name, name)
 
-    def put(lg: str, group: str, row: dict) -> None:
+    base_leagues: set[str] = set()  # qq 已建立榜单基准的联赛
+
+    def put(lg: str, group: str, row: dict, *, base: bool = False) -> None:
         if not lg or not isinstance(row, dict):
             return
-        boards.setdefault(lg, {}).setdefault(group or "", []).append(row)
+        name = str(row.get("name") or "").strip()
+        if not name:
+            return
+        g = boards.setdefault(lg, {}).setdefault(group or "", {})
+        cur = g.get(name)
+        if cur is None:
+            if lg in base_leagues and not base:
+                return  # 基准已定：非基准源不得新增球队（防混入别赛季/别源多队）
+            g[name] = row
+        else:
+            # 同队多源：字段互补，不覆盖已有值（qq 优先，其它源补 gf/ga/gd）
+            for k, v in row.items():
+                if cur.get(k) is None and v is not None:
+                    cur[k] = v
 
-    def load(path: Path, groups: bool, key: str = "name", *, mark_cn: bool = True,
-             skip_if: set[str] | None = None, mark_qq: bool = False) -> None:
+    def load(path: Path, groups: bool, key: str = "name", *, is_base: bool = False) -> None:
         try:
             d = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return
         for lg, v in (d.get("leagues") or {}).items():
-            if skip_if and lg in skip_if:
-                continue
-            rows_seen = 0
             if groups:
                 for g in v.get("groups") or []:
                     gname = str(g.get("name") or "")
                     for t in g.get("teams") or []:
                         name = norm(to_simplified(str(t.get(key) or t.get("name") or "").strip()))
                         if name:
-                            put(lg, gname, {**t, "name": name})
-                            rows_seen += 1
+                            put(lg, gname, {**t, "name": name}, base=is_base)
+                            if is_base:
+                                base_leagues.add(lg)
             else:
                 for t in v.get("teams") or []:
                     name = norm(to_simplified(str(t.get("name") or "").strip()))
                     if name:
-                        put(lg, "", {**t, "name": name})
-                        rows_seen += 1
-            if rows_seen:
-                if mark_cn:
-                    cn_leagues.add(lg)
-                if mark_qq:
-                    qq_leagues.add(lg)
+                        put(lg, "", {**t, "name": name}, base=is_base)
+                        if is_base:
+                            base_leagues.add(lg)
 
-    load(data_dir / "standings" / "qq.json", groups=False, mark_qq=True)
+    # qq 先建榜单基准（全中文规范名 + 排名 + 积分），其余源只补字段不新增球队
+    load(data_dir / "standings" / "qq.json", groups=False, is_base=True)
     load(data_dir / "standings" / "fox.json", groups=True, key="zh")
     load(data_dir / "standings" / "uefa.json", groups=True, key="zh")
-    # 体彩简称源：qq 已覆盖的联赛跳过，避免「布赖顿/布莱顿」同队两行
-    load(data_dir / "sporttery_standings.json", groups=True, skip_if=qq_leagues)
-    # ESPN 兜底源：只补前四源完全未覆盖的联赛，避免中英同一球队重复成两行
-    # （如英超「曼城」+「Manchester City」）。中小联赛 ESPN 是唯一源时整份采用。
+    load(data_dir / "sporttery_standings.json", groups=True)
     espn_path = data_dir / "standings" / "espn.json"
     if espn_path.exists():
         try:
@@ -115,8 +175,6 @@ def _load_boards(data_dir: Path) -> dict[str, dict[str, list[dict]]]:
         except (OSError, ValueError):
             espn = {}
         for lg, v in (espn.get("leagues") or {}).items():
-            if lg in cn_leagues:
-                continue
             if "groups" in v:
                 for g in v["groups"] or []:
                     gname = str(g.get("name") or "")
@@ -129,7 +187,9 @@ def _load_boards(data_dir: Path) -> dict[str, dict[str, list[dict]]]:
                     name = norm(to_simplified(str(t.get("name") or "").strip()))
                     if name:
                         put(lg, "", {**t, "name": name})
-    return boards
+    # 归一化 dict → list（下游 _merge / 轮播按 list 处理）
+    return {lg: {g: list(rows.values()) for g, rows in groups.items()}
+            for lg, groups in boards.items()}
 
 
 def _merge(groups: dict[str, list[dict]]) -> list[dict]:
