@@ -14,6 +14,12 @@ export default function SearchPage() {
     fetch('/search_index.json').then((r) => (r.ok ? r.json() : null)).then((d) => d && setIndex(d)).catch(() => {});
   }, []);
 
+  // 搜索索引里的图标是相对 _site 根目录的路径；静态发布后路由层级不同，统一改成站点绝对路径
+  const iconUrl = (u?: string) => {
+    if (!u) return '';
+    if (/^(https?:)?\/\//.test(u) || u.startsWith('/')) return u;
+    return '/' + u.replace(/^\.\//, '').replace(/^(\.\.\/)+/, '');
+  };
   const term = q.trim().toLowerCase();
   const hit = (x: Item) => !term || JSON.stringify(x).toLowerCase().includes(term);
   const teams = index.teams.filter(hit).slice(0, 30);
@@ -38,7 +44,7 @@ export default function SearchPage() {
             {list.length ? list.map((x: Item, i: number) => (
               <Link className="md-kv" href={`/${String(x.u).replace(/\.html$/, '').replace(/^teams\//, 'team/').replace(/^leagues\//, 'league/').replace(/^matches\//, 'match/')}`} key={i}
                 style={{ textDecoration: 'none', color: 'inherit' }}>
-                <span>{x.ic && <img src={x.ic} alt="" style={{ width: 18, height: 18, marginRight: 8, verticalAlign: 'middle' }} />}
+                <span>{x.ic && <img src={iconUrl(x.ic)} alt="" style={{ width: 18, height: 18, marginRight: 8, verticalAlign: 'middle' }} />}
                   {x.n || `${x.h} vs ${x.a}`}</span>
                 <span style={{ color: '#9f9f9f', fontSize: 11 }}>{x.d || x.lg || ''}</span>
               </Link>
