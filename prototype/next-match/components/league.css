@@ -1,0 +1,30 @@
+.lg6-page { max-width: 1136px; margin: 16px auto; padding: 0 16px; }
+.lg6-hero { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 18px; margin-bottom: 12px; }
+.lg6-hero h1 { margin: 0; font-size: 22px; }
+.lg6-hero-meta { color: #9f9f9f; font-size: 12px; margin-top: 4px; }
+.lg6-tabs { display: flex; gap: 4px; background: #fff; border: 1px solid #e8e8e8; border-radius: 10px; padding: 4px; margin-bottom: 12px; overflow-x: auto; }
+.lg6-tabs button { flex: 1; min-width: 68px; padding: 9px 12px; border: none; background: transparent; color: #5b5b5b; font-size: 13px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
+.lg6-tabs button.active { background: #1d4ed8; color: #fff; font-weight: 600; }
+.lg6-content { min-height: 300px; }
+.lg6-panel, .lg6-top-card, .lg6-stat-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.lg6-panel h3 { margin: 0 0 12px; font-size: 15px; }
+.lg6-top-card h4, .lg6-stat-card h4 { margin: 0 0 10px; font-size: 13px; }
+.lg6-top-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.lg6-top-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid #f5f5f5; font-size: 12px; }
+.lg6-top-row b { margin-left: auto; }
+.lg6-rank { color: #9f9f9f; width: 16px; }
+.lg6-dot { width: 14px; height: 14px; border-radius: 50%; }
+.lg6-pname { flex: 1; }
+.lg6-team { color: #9f9f9f; font-size: 11px; }
+.lg6-empty { color: #9f9f9f; text-align: center; padding: 20px; }
+.lg6-dims { display: flex; gap: 6px; margin-bottom: 12px; }
+.lg6-dims button { padding: 5px 14px; border: 1px solid #e8e8e8; background: #fff; border-radius: 6px; font-size: 12px; cursor: pointer; }
+.lg6-dims button.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.lg6-table-wrap { overflow-x: auto; }
+.lg6-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.lg6-table th { text-align: left; color: #9f9f9f; font-weight: 400; padding: 8px 6px; border-bottom: 1px solid #eee; }
+.lg6-table td { padding: 9px 6px; border-bottom: 1px solid #f5f5f5; }
+.lg6-table .pts { font-weight: 700; }
+.lg6-fixture { display: grid; grid-template-columns: 100px 1fr auto 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid #f5f5f5; font-size: 13px; }
+.lg6-season { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #f5f5f5; font-size: 13px; }
+@media (max-width: 760px) { .lg6-fixture { grid-template-columns: 1fr auto 1fr; } .lg6-fixture span:first-child { grid-column: 1/-1; } }
