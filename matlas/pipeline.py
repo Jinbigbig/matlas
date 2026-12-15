@@ -396,7 +396,118 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     seo.write_dataset(cfg, ordered)
     stats["files"] += 5
 
+    # Next.js 数据桥：把上面已算好的中间结果原样导出成 JSON，供 React 页面只读渲染。
+    # 复用同一批对象（ordered / hist / board / _samples / _elo ...），不重算、不臆造，
+    # 与旧站渲染逐字同源。导出失败不影响旧站产物（try/except 兜底）。
+    try:
+        _export_next_data(
+            cfg, ordered=ordered, hist=hist, board=board, boards=_boards,
+            ranking=ranking, team_ranking=team_ranking, ai_digest=ai_digest,
+            all_leagues=_all_leagues, fixtures=fixtures, fx_all=_fx_all,
+            lg_stat=lg_stat, tm_stat=tm_stat,
+        )
+    except Exception as _exp_err:  # noqa: BLE001 - 桥接失败不阻断旧站构建
+        print(f"[!] Next.js 数据桥跳过：{_exp_err}")
+
     return stats
+
+
+def _export_next_data(cfg: Config, *, ordered, hist, board, boards,
+                      ranking, team_ranking, ai_digest, all_leagues,
+                      fixtures, fx_all, lg_stat, tm_stat) -> None:
+    """把构建期已算好的分析结果导出到 data/next/，供 Next.js 只读渲染。
+
+    关键约束：所有数值都复用本次 render 已经生成的同一批对象与同一套纯函数，
+    绝不在导出层重新实现任何计算——这样 Next.js 与旧站结果逐字一致。
+    """
+    import dataclasses as _dc
+
+    from . import analytics as AN
+    from . import insights
+
+    out = cfg.data_dir / "next"
+    out.mkdir(parents=True, exist_ok=True)
+
+    def plain(obj):
+        """递归把 dataclass / 容器转成纯 JSON 对象，避免 default=str 把嵌套对象转成字符串。"""
+        if _dc.is_dataclass(obj) and not isinstance(obj, type):
+            return {f.name: plain(getattr(obj, f.name)) for f in _dc.fields(obj)}
+        if isinstance(obj, dict):
+            return {str(k): plain(v) for k, v in obj.items()}
+        if isinstance(obj, (list, tuple)):
+            return [plain(v) for v in obj]
+        return obj
+
+    def dump(name: str, obj) -> None:
+        (out / f"{name}.json").write_text(
+            json.dumps(plain(obj), ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+
+    def rows(items) -> list:
+        return [plain(x) for x in items]
+
+    # analytics 依赖的样本/Elo 与 render 中完全一致
+    samples = AN.team_samples(ordered, hist)
+    elo = AN.elo_table(ordered, hist)
+
+    dump("screen", rows(AN.screen_rows(ordered, samples)))
+    dump("trends", rows(AN.trend_rows(ordered, samples, fx_all)))
+    dump("niche", rows(AN.niche_rows(ordered)))
+    dump("strategy", {
+        "tracks": rows(AN.backtest(ordered)),
+        "total": len(AN.settled(ordered)),
+    })
+    _difficulty = AN.schedule_difficulty(fx_all, elo)
+    dump("elo", {
+        "rows": {k: plain(v) for k, v in elo.items()},
+        "difficulty": {k: plain(v) for k, v in _difficulty.items()},
+    })
+    dump("leagues_board", rows(AN.league_board(ordered)))
+    dump("health", insights.data_health(cfg.data_dir, ordered))
+    dump("odds_alerts", insights.odds_alerts(ordered, cfg.data_dir))
+    dump("export_rows", AN.export_rows(ordered))
+
+    # 新闻聚合：按 matchId-topicId 索引，供 Next.js 新闻页数据驱动渲染（正文原样，不改写）
+    news_items: list[dict] = []
+    for _d in ordered:
+        for _m in _d.matches:
+            _news = (_m.extras or {}).get("hc_news") or []
+            _ana = (_m.extras or {}).get("hc_analyse") or {}
+            for _n in _news:
+                news_items.append({
+                    "slug": f"{_m.match_id}-{_n.get('id')}",
+                    "match_id": _m.match_id,
+                    "home": _m.home.name, "away": _m.away.name,
+                    "competition": _m.competition or "", "code": _m.code or "",
+                    "kickoff": _m.kickoff or "",
+                    "title": _n.get("title") or "", "content": _n.get("content") or "",
+                    "time": _n.get("time") or "", "source": _n.get("source") or "",
+                    "area": _n.get("area") or "", "comments": _n.get("comments"),
+                    "img": _n.get("img") or "",
+                    "analyse": _ana,
+                    "related": [{"title": str(x.get("title") or ""), "time": str(x.get("time") or ""),
+                                 "slug": f"{_m.match_id}-{x.get('id')}"}
+                                for x in _news if x is not _n][:6],
+                })
+    dump("news", news_items)
+
+    # power/board 与归档数据：直接落盘调用方已算好的对象
+    dump("board", board)
+    dump("standings", boards)
+    dump("ranking", ranking)
+    dump("team_ranking", team_ranking)
+    dump("ai_digest", ai_digest)
+    dump("all_leagues", all_leagues)
+    dump("fixtures", fixtures)
+    dump("archive", {
+        "dates": [d.date for d in ordered],
+        "leagues": [[k, v[0], v[1]] for k, v in
+                    sorted(lg_stat.items(), key=lambda x: -x[1][0])],
+        "teams": [[k, v[0], v[1]] for k, v in
+                  sorted(tm_stat.items(), key=lambda x: -x[1][0])],
+    })
+    print(f"[i] Next.js 数据桥：导出 {len(list(out.glob('*.json')))} 个 JSON 到 {out}")
 
 
 def stamp(m: Match) -> Match:

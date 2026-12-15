@@ -43,6 +43,7 @@ export type Match = {
   handicap: any;
   result: any;
   squad: any;
+  injuries?: { team: string; player: string }[];
 };
 
 export type DayData = { date: string; note: string; matches: Match[] };
@@ -135,4 +136,30 @@ export function leagueCrestUrl(name: string): string {
   const map = readJson<Record<string, string>>('league_crest_map.json', {});
   const rel = map[name];
   return rel ? `/assets/logo/competitions/${rel}.png` : '';
+}
+
+/**
+ * 分析页数据桥：读 Python pipeline 导出的 data/next/*.json。
+ * 这些值是构建期用同一套 analytics/insights 函数算好后落盘的，
+ * 前端只读呈现、不重算——与旧站逐字同源。
+ */
+export function getNextData<T = any>(name: string, fallback: T): T {
+  return readJson<T>(`next/${name}.json`, fallback);
+}
+
+/** 新闻聚合（pipeline 导出，正文原样不改写） */
+export type NewsItem = {
+  slug: string; match_id: string; home: string; away: string;
+  competition: string; code: string; kickoff: string;
+  title: string; content: string; time: string; source: string;
+  area: string; comments: any; img: string; analyse: any;
+  related: { title: string; time: string; slug: string }[];
+};
+export function getNews(): NewsItem[] {
+  return getNextData<NewsItem[]>('news', []);
+}
+
+/** 世界杯专题数据（ESPN 采集，真实淘汰赛树 + 小组积分） */
+export function getWorldCup(): any {
+  return readJson<any>('worldcup.json', {});
 }

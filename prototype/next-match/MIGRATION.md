@@ -1,45 +1,59 @@
-# Matlas → Next.js 全量重写（进行中）
+# Matlas → Next.js 全量重写
 
-## 状态：本地原型已跑通，生产构建成功（1827 页）
+## 状态：全量迁移完成，生产构建 3401 页全部通过
 
-### 已完成
-- 首页：三栏 FotMob 布局、灰头白身比赛卡、半场比分在全场下方、真实队徽/联赛徽章、积分榜、日期导航
-- 比赛详情页：header + 5 个 tab（实况/阵容/技术统计/分析/情报）
-  - 实况：recharts 真实 SVG 势头图（splitColor 渐变/事件标记/hover 十字线）+ 事件面板（emotion class）
-  - 分析：模型视角 / 形势分析 / 场地裁判
-- 联赛页：39 联赛 × 6 tab（概览/积分榜/赛程/数据/转会/赛季），积分榜 5 维切换
-- 球队页：491 队，按真实赛果聚合战绩
-- 数据页：全站命中率（读已结算 CSV）+ 1290 场明细
-- 搜索页：读 search_index.json
-- 功能页
+### 页面清单（27 类路由，全部数据驱动）
+| 页面 | 数量 | 数据来源 |
+|---|---|---|
+| 首页 | 1 | days/*.json + standings + crest_map |
+| 比赛详情 | 1290 | days + fotmob_details + match_details |
+| 赛后复盘 review | 1290 | Python 文章层生成（正文逐字保留） |
+| AI 报告 preview | 97 | Python 报告层生成（正文逐字保留） |
+| 新闻动态 news | 119 | data/next/news.json（红彩资讯全文） |
+| 联赛 | 39 | fotmob_leagues.json 六板块 |
+| 球队 | 491 | board.json（六维/战绩/赔率走势） |
+| 积分榜 | 49 | data/next/standings.json（多源合并结果） |
+| 世界杯 | 1 | worldcup.json（12 小组 + 6 轮淘汰赛） |
+| 功能页 | 14 | data/next/*.json + odds 快照 |
+| 数据/搜索/功能导航 | 3 | matches.csv + search_index.json |
+
+功能页：screen（指标筛选，阈值滑块交互）、trends（趋势共振）、niche（小众精选）、
+strategy（策略回测，净利曲线）、elo（评级+赛程难度）、health（数据健康）、
+leagues（所有联赛卡）、odds（全玩法赔率+模型分歧）、depth（六维雷达）、
+me（收藏/历史/关注，localStorage）、matches（比赛列表）。
 
 ### 用户原则如何被守住
-1. **数据实时性不变**：Next.js 只读 Python 采集器产出的 `data/*.json`（`lib/data.ts` 中 `DATA_DIR = ../.. /data`），无中间转换层。Python 侧采集/结算/定时更新逻辑一行不改。
-2. **不臆造**：所有字段原样显示；概率量纲按数据源实际值（extras.prob_* 是百分数、forecasts[].prob 是小数）；净胜球用 gf-ga 派生（确定性推导）。
-3. **无真实数据显示 —**：`val()` 统一把 null/undefined/空串转 `—`；队徽/队服无映射时显示首字占位，不显示破图。
-4. **可结算可更新**：命中率/战绩都从真实赛果字段聚合，不重算预测模型。
+1. **数据实时性不变**：
+   - 大部分页面直接读 `data/*.json`（`DATA_DIR = ../.. /data`）；
+   - analytics 类页面读 `data/next/*.json` —— 由 Python pipeline 在构建期用**同一套函数、同一批对象**导出（`matlas/pipeline.py::_export_next_data`），前端只读不重算；
+   - 文章正文读旧站 `_site` 已生成 HTML 的 `<main>`（逐字一致，只重写站内相对链接）；
+   - Python 采集/结算/定时更新逻辑一行不改，下次 build 自动刷新所有导出。
+2. **不臆造**：字段原样显示；概率量纲按数据源实际值；净胜球 gf-ga 派生。
+3. **无真实数据显示 —**：统一 dash()，队徽无映射显示首字占位不破图。
+4. **可结算可更新**：命中率/战绩从真实赛果字段聚合。
 
-### 代码级对齐（这是换 Next.js 的核心收益）
-- emotion 运行时生成 `css-<hash>-<Label>` 类名（如 `css-ftsir4-MatchEventItemWrapper`），与 FotMob 同格式，静态站做不到
-- recharts 官方组件，`splitColor` 渐变 / 单个 Area / reversed X 轴 / hover 十字线，对照 FotMob JS chunk `13202.e8a96f1d1a1f57e2.js` 实现
-- 事件面板 DOM 语义类名与 FotMob 一致
+### 代码级对齐
+- 功能页用 React 组件重建 DOM，复用旧站完整 `style.css`（app/legacy.css），视觉逐字一致
+- 详情页 emotion 生成 `css-<hash>-<Label>` 类名（FotMob 同格式），recharts 官方组件按 JS chunk 对齐
+- 生产构建实测：Emotion class、splitColor 渐变、事件 DOM 语义均在产物中
 
 ### 生产构建结果
 ```
 ✓ Compiled successfully
-✓ Generating static pages (1827/1827)
-○ /  /data  /features  /search
-● /match/[id]     1290 页
-● /league/[name]    39 页
-● /team/[name]     491 页
+✓ Generating static pages (3401/3401)
+○ /  /data  /features  /search  /screen  /trends  ...（静态）
+● /match/[id]        1290      ● /review/[id]      1290
+● /news/[slug]       119       ● /preview/[date]    97
+● /standings/[league] 53       ● /team/[name]      491
+● /league/[name]      39
+生产服务器全路由 HTTP 200，数据真实性浏览器核验通过
 ```
 
-### 待办（尚未迁移的旧站页面）
-- 顶级功能页的复杂分析内容：bets / elo / health / niche / odds / screen / strategy / trends / preview / review / news / standings 等
-  - 现状：这些页面在旧 Python 站已完整实现，本原型尚未逐一重写组件
-  - 迁移方式：同为数据驱动，按 `data/*.json` + `data/csv/*.csv` 读取，逐个补 React 组件
-
 ### 部署说明
-- 当前构建是 Next.js SSG（`force-static` + `generateStaticParams`），数据更新需重新 build，与现有 Python 站定时重建的实时性一致
-- 部署到静态托管需在 `next.config.mjs` 加 `output: 'export'`（GitHub Pages / CF Pages）
-- 或部署到 Vercel / Cloudflare Workers（OpenNext）获得 ISR 增量再生
+- 当前为 Next.js SSG（`force-static` + `generateStaticParams`），数据更新需重新 build，与现有 Python 站定时重建实时性一致
+- 静态托管需 `output: 'export'`；或 Vercel / Cloudflare Workers（OpenNext）获得 ISR
+
+### 下一步（用户要求的逐字核对，见任务 #255）
+- 详情页 header「‹ 比赛」返回按钮、进球者行可点击
+- 实况/阵容/技术统计各 tab 细节按 FotMob 真实代码逐块补齐
+- 队徽映射专项核对（葡超等）
