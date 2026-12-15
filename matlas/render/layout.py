@@ -138,8 +138,9 @@ a.feat-item:hover { transform: translateY(-3px); border-color: transparent;
   .feat-grid { grid-template-columns: repeat(5, 1fr); }
 }
 @media (max-width: 640px) {
-  .feat-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
-  .feat-item { gap: 6px; padding: 6px 2px; border-radius: 12px; }
+  .feat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .feat-item { gap: 6px; padding: 6px 2px; border-radius: 12px; aspect-ratio: auto; }
+  .feat-ico { width: 100%; max-width: 56px; }
   .feat-name { font-size: 12px; }
 }
 .site-sec { margin: 26px 0 10px; padding-top: 16px; border-top: 1px dashed var(--rule); }
@@ -3559,14 +3560,22 @@ window.LIVE_MODE = "remote";
         if (!m) return;
         var sc = card.querySelector("[data-live='score']");
         if (sc && m.score) {
-          var rcHtml = "";
-          var rcEl = sc.querySelector(".fm-redcards");
-          if (rcEl) rcHtml = rcEl.outerHTML;
-          // 单场 hero 大比分仍用 .main/.sub 两行；列表卡只写一行 + 半场小字。
-          sc.innerHTML = rcHtml + (card.classList.contains("fm-mh")
-            ? '<div class="main">' + m.score + '</div>'
-              + (m.half ? '<div class="sub">(' + m.half + ')</div>' : '')
-            : m.score + (m.half ? '<small class="fm-half">' + m.half + '</small>' : ''));
+          // 单场 hero 比分号：只更新文本，保留 .fm-mh-score-num 大字号与外层结构；
+          // 同时把「未开赛/VS」换成真实赛果，并在有半场比分时补一行小字。
+          if (sc.classList.contains("fm-mh-score-num")) {
+            sc.textContent = m.score;
+            // 注意：不要用变量名 mid——外层 IIFE 已用 mid 存比赛 ID，var 提升会将其覆盖，
+            // 导致 for 循环里 ms[i].match_id === mid 永远为假、实时数据被丢弃。
+            var scoreMid = sc.parentNode;
+            var ftEl = scoreMid && scoreMid.querySelector(".fm-mh-ft");
+            if (ftEl && m.half) ftEl.textContent = "(" + m.half + ")";
+          } else {
+            var rcHtml = "";
+            var rcEl = sc.querySelector(".fm-redcards");
+            if (rcEl) rcHtml = rcEl.outerHTML;
+            // 列表卡：一行比分 + 半场小字。
+            sc.innerHTML = rcHtml + m.score + (m.half ? '<small class="fm-half">' + m.half + '</small>' : '');
+          }
         }
         var tr = card.querySelector("[data-live='trend']");
         if (tr && m.trend_html) tr.outerHTML = m.trend_html;
@@ -3579,6 +3588,9 @@ window.LIVE_MODE = "remote";
         }
       });
     }
+    // React 接管 header 后可能擦掉首次注入的比分：暴露给 HeaderSlot 在接管完成后
+    // 立即重跑一次单场更新，避免要等下一个 60s 轮询才恢复实时比分/赛中标签。
+    window.__livePollSingle = pollSingle;
     loop(pollSingle);
     return;
   }

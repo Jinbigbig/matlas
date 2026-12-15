@@ -48,12 +48,12 @@ export default function MatchHero(props: HeaderData) {
   // 队徽/红牌直接落在各自容器下（无额外包裹），与 pages.py 输出逐字节一致。
   const homeTeamHtml = `<span class="fm-mh-tname">${esc(homeName)}</span>${homeCrestHtml}`;
   const awayTeamHtml = `${awayCrestHtml}<span class="fm-mh-tname">${esc(awayName)}</span>`;
-  const midHtml = `${redHtml}<span class="fm-mh-score-num">${esc(scoreTop)}</span>${ftText ? `<span class="fm-mh-ft">${esc(ftText)}</span>` : ''}`;
+  const midHtml = `${redHtml}<span class="fm-mh-score-num" data-live="score">${esc(scoreTop)}</span>${ftText ? `<span class="fm-mh-ft">${esc(ftText)}</span>` : ''}`;
 
   return (
     <>
       <div className="fm-mh-top">
-        <a className="fm-mh-back" href={backHref} aria-label="返回比赛列表">
+        <a className="fm-mh-back" href={backHref} aria-label="返回赛事首页">
           {BACK_SVG}
           <span>比赛</span>
         </a>

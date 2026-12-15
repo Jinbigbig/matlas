@@ -2878,7 +2878,7 @@ def _detail_stats_panel(det: dict, m: Match) -> str:
         blocks.append(f'<div class="md-stat-grp"><h4>其他</h4>{"".join(rows)}</div>')
 
     return C.panel(
-        "技术统计",
+        "统计",
         f'<div class="md-teams-name"><span>{C.esc(m.home.name)}</span>'
         f'<span>{C.esc(m.away.name)}</span></div>'
         + filters + ts_top + extras
@@ -2953,9 +2953,9 @@ def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = Non
     views = _hc_tabs(
         f"tab-{m.match_id}",
         [("数据", data_tab), ("实况", tab_live), ("阵容", tab_lineup),
-         ("积分榜", tab_standings), ("技术统计", tab_stats),
+         ("积分榜", tab_standings), ("统计", tab_stats),
          ("分析", tab_analysis), ("情报", intel_tab)],
-        top=True, live_labels={"实况", "阵容", "积分榜", "技术统计"},
+        top=True, live_labels={"实况", "阵容", "积分榜", "统计"},
     )
     hero = _fm_match_hero(m, pre="../")
     side = _fm_match_side(m, pre="../")
@@ -3198,7 +3198,7 @@ def _fm_match_hero(m: Match, pre: str = "") -> str:
         f'<span class="fm-mh-team home"><span class="fm-mh-tname">{C.esc(m.home.name)}</span>{side_img("home", m.home.name)}</span>'
         '<span class="fm-mh-score-mid">'
         + red_html
-        + f'<span class="fm-mh-score-num">{score_top}</span>'
+        + f'<span class="fm-mh-score-num" data-live="score">{score_top}</span>'
         + (f'<span class="fm-mh-ft">{"全场" if finished else C.esc(m.result.half_score) if m.result and m.result.half_score else "未开赛"}</span>' if finished else "")
         + "</span>"
         f'<span class="fm-mh-team away">{side_img("away", m.away.name)}<span class="fm-mh-tname">{C.esc(m.away.name)}</span></span>'
@@ -3220,7 +3220,7 @@ def _fm_match_hero(m: Match, pre: str = "") -> str:
     return (
         '<div class="fm-mh card" data-live-match="' + C.esc(m.match_id) + '">'
         '<div class="fm-mh-top">'
-        f'<a class="fm-mh-back" href="{pre}matches.html" aria-label="返回比赛列表">'
+        f'<a class="fm-mh-back" href="{pre}index.html" aria-label="返回赛事首页">'
         '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>'
         '<span>比赛</span></a>'
         f'<span class="fm-mh-lg">{lg_icon}<span>{league_line}</span></span>'

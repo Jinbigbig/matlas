@@ -181,7 +181,7 @@ function buildScorers(fm: any): { home: Scorer[]; away: Scorer[] } {
 export function getMatchHeaderData(id: string): HeaderData {
   const match = matchIndex().get(id);
   const empty: HeaderData = {
-    base: BASE, matchId: id, backHref: `${BASE}/matches`,
+    base: BASE, matchId: id, backHref: `${BASE}/`,
     leagueIcon: '', leagueLine: '', dateText: '', venue: '',
     homeName: '—', awayName: '—', homeCrestHtml: '', awayCrestHtml: '',
     finished: false, scoreTop: 'VS', ftText: '',
@@ -216,7 +216,7 @@ export function getMatchHeaderData(id: string): HeaderData {
   return {
     base: BASE,
     matchId: id,
-    backHref: `${BASE}/matches`,
+    backHref: `${BASE}/`,
     leagueIcon: leagueIconFor(competition),
     leagueLine,
     dateText,

@@ -53,7 +53,9 @@ function markTopPanes(body: string): string {
           const pm = /\bp(\d+)\b/.exec(cls);
           if (pm) {
             const n = Number(pm[1]);
-            if (n >= 1 && n <= 6) inserts.push({ pos: m.index + m[0].length, p: n });
+            // 标记必须作为属性插到开标签的 '>' 之前，不能放到标签之后——
+            // 否则会变成可见文本节点泄漏到页面，且 querySelector('[data-pane-slot=N]') 找不到元素。
+            if (n >= 1 && n <= 6) inserts.push({ pos: m.index + m[0].length - 1, p: n });
           }
         }
       }
@@ -81,6 +83,7 @@ function rewriteLinks(html: string): string {
     if (BASE && (u === BASE || u.startsWith(BASE + '/'))) u = u.slice(BASE.length) || '/';
     if (/^matches\//.test(u)) u = '/match/' + u.slice('matches/'.length);
     else if (/^\/matches\//.test(u)) u = '/match/' + u.slice('/matches/'.length);
+    else if (/^\/?index$/.test(u)) u = '/'; // 返回赛事首页：index.html -> 站点根
     else if (/^\.\.\//.test(u)) u = '/' + u.replace(/^\.\.\//, '');
     else if (/^\.\//.test(u)) u = u.slice(1);
     else if (!/^\//.test(u)) u = '/' + u;
