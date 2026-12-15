@@ -36,7 +36,7 @@
    "metrics_home": {
     "attack": 22,
     "defence": 100,
-    "control": 78,
+    "control": 81,
     "form": 81,
     "value": 78,
     "motivation": 59,
@@ -390,7 +390,7 @@
     "settled_at": "2026-11-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.621,
     "lam_away": 1.291,
@@ -1266,7 +1266,7 @@
    "metrics_home": {
     "attack": 81,
     "defence": 11,
-    "control": 59,
+    "control": 63,
     "form": 67,
     "value": 96,
     "motivation": 59,
@@ -1620,7 +1620,7 @@
     "settled_at": "2026-11-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 2.452,
     "lam_away": 1.463,
@@ -2824,7 +2824,7 @@
     "settled_at": "2026-11-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.325,
     "lam_away": 1.396,
@@ -4111,7 +4111,7 @@
     "settled_at": "2026-11-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 2.418,
     "lam_away": 1.536,
@@ -4979,7 +4979,7 @@
     "slug": "",
     "league": "荷乙",
     "country": "",
-    "rank": 11,
+    "rank": 12,
     "points": 26,
     "played": 19,
     "win": 8,
@@ -5247,7 +5247,7 @@
     "settled_at": "2026-11-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5318,17 +5318,28 @@
      },
      {
       "rank": 7,
-      "name": "埃门",
+      "name": "福伦丹",
       "pts": 28,
-      "p": 18,
+      "p": 19,
       "w": 9,
       "d": 1,
-      "l": 8,
-      "gf": 32,
-      "ga": 39
+      "l": 9,
+      "gf": 40,
+      "ga": 33
      },
      {
       "rank": 8,
+      "name": "埃门",
+      "pts": 28,
+      "p": 19,
+      "w": 9,
+      "d": 1,
+      "l": 9,
+      "gf": 34,
+      "ga": 42
+     },
+     {
+      "rank": 9,
       "name": "阿贾青年",
       "pts": 27,
       "p": 19,
@@ -5339,7 +5350,7 @@
       "ga": 38
      },
      {
-      "rank": 9,
+      "rank": 10,
       "name": "格拉夫",
       "pts": 27,
       "p": 19,
@@ -5350,7 +5361,7 @@
       "ga": 33
      },
      {
-      "rank": 10,
+      "rank": 11,
       "name": "奥斯",
       "pts": 26,
       "p": 19,
@@ -5361,7 +5372,7 @@
       "ga": 25
      },
      {
-      "rank": 11,
+      "rank": 12,
       "name": "马斯特里",
       "pts": 26,
       "p": 19,
@@ -5370,17 +5381,6 @@
       "l": 9,
       "gf": 25,
       "ga": 41
-     },
-     {
-      "rank": 12,
-      "name": "福伦丹",
-      "pts": 25,
-      "p": 18,
-      "w": 8,
-      "d": 1,
-      "l": 9,
-      "gf": 36,
-      "ga": 33
      },
      {
       "rank": 13,
@@ -5428,25 +5428,25 @@
      },
      {
       "rank": 17,
-      "name": "埃因FC",
-      "pts": 20,
-      "p": 18,
+      "name": "海尔蒙特",
+      "pts": 21,
+      "p": 19,
       "w": 6,
-      "d": 2,
+      "d": 3,
       "l": 10,
-      "gf": 24,
-      "ga": 36
+      "gf": 37,
+      "ga": 45
      },
      {
       "rank": 18,
-      "name": "海尔蒙特",
-      "pts": 18,
-      "p": 18,
-      "w": 5,
-      "d": 3,
-      "l": 10,
-      "gf": 34,
-      "ga": 43
+      "name": "埃因FC",
+      "pts": 20,
+      "p": 19,
+      "w": 6,
+      "d": 2,
+      "l": 11,
+      "gf": 24,
+      "ga": 40
      },
      {
       "rank": 19,
@@ -7061,76 +7061,119 @@
        "type": "Goal",
        "minute": "26'",
        "text": "Olivier Dumont (MVV Maastricht) Goal at 26'",
-       "team": "MVV Maastricht"
+       "team": "MVV Maastricht",
+       "type_key": "goal",
+       "player": "Olivier Dumont",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Nino Zonneveld (Vitesse) Substitution at 45'",
-       "team": "Vitesse"
+       "team": "Vitesse",
+       "type_key": "substitution",
+       "player": "Nino Zonneveld",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "55'",
        "text": "Elias Sierra (MVV Maastricht) Yellow Card at 55'",
-       "team": "MVV Maastricht"
+       "team": "MVV Maastricht",
+       "type_key": "yellow-card",
+       "player": "Elias Sierra",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Jeredy Hilterman (Vitesse) Substitution at 60'",
-       "team": "Vitesse"
+       "team": "Vitesse",
+       "type_key": "substitution",
+       "player": "Jeredy Hilterman",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Ricardo-Felipe Schwarz (Vitesse) Substitution at 60'",
-       "team": "Vitesse"
+       "team": "Vitesse",
+       "type_key": "substitution",
+       "player": "Ricardo-Felipe Schwarz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Toni Vinogradac (MVV Maastricht) Substitution at 68'",
-       "team": "MVV Maastricht"
+       "team": "MVV Maastricht",
+       "type_key": "substitution",
+       "player": "Toni Vinogradac",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Pontus Dahbo (Vitesse) Substitution at 79'",
-       "team": "Vitesse"
+       "team": "Vitesse",
+       "type_key": "substitution",
+       "player": "Pontus Dahbo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Mika Luijendijk (MVV Maastricht) Substitution at 79'",
-       "team": "MVV Maastricht"
+       "team": "MVV Maastricht",
+       "type_key": "substitution",
+       "player": "Mika Luijendijk",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Alexander Büttner (Vitesse) Substitution at 80'",
-       "team": "Vitesse"
+       "team": "Vitesse",
+       "type_key": "substitution",
+       "player": "Alexander Büttner",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "80'",
        "text": "Nino Zonneveld (Vitesse) Goal at 80'",
-       "team": "Vitesse"
+       "team": "Vitesse",
+       "type_key": "goal",
+       "player": "Nino Zonneveld",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "82'",
        "text": "Elias Sierra (MVV Maastricht) Goal at 82'",
-       "team": "MVV Maastricht"
+       "team": "MVV Maastricht",
+       "type_key": "goal",
+       "player": "Elias Sierra",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Onesime Zimuangana (MVV Maastricht) Substitution at 90'",
-       "team": "MVV Maastricht"
+       "team": "MVV Maastricht",
+       "type_key": "substitution",
+       "player": "Onesime Zimuangana",
+       "scoring": false
       }
      ],
-     "espn_id": "401875847"
+     "espn_id": "401875847",
+     "venue": {
+      "name": "De Geusselt",
+      "city": "Maastricht",
+      "country": "Netherlands",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -7480,7 +7523,7 @@
     "settled_at": "2026-11-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8050,7 +8093,7 @@
     "settled_at": "2026-11-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8560,7 +8603,7 @@
     "settled_at": "2026-11-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -9464,214 +9507,326 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "8'",
        "text": "Goal! Finland 1, San Marino 0. Adrian Svanbäck (Finland) right footed shot from the centre of the box to the bottom left corner. Assisted by Onni Valakari with a through ball.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "goal",
+       "player": "Adrian Svanbäck",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "12'",
        "text": "Lorenzo Lazzari (San Marino) is shown the yellow card for a bad foul.",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "yellow-card",
+       "player": "Lorenzo Lazzari",
+       "scoring": false
       },
       {
        "type": "Goal - Free-kick",
        "minute": "17'",
        "text": "Goal! Finland 2, San Marino 0. Leo Walta (Finland) from a free kick with a right footed shot to the top left corner.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "goal---free-kick",
+       "player": "Leo Walta",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "20'",
        "text": "Goal! Finland 3, San Marino 0. Adrian Svanbäck (Finland) right footed shot from the centre of the box to the bottom right corner. Assisted by Joel Pohjanpalo with a through ball.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "goal",
+       "player": "Adrian Svanbäck",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "22'",
        "text": "",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "26'",
        "text": "Goal! Finland 3, San Marino 1. Nicola Nanni (San Marino) converts the penalty with a right footed shot to the centre of the goal.",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "penalty---scored",
+       "player": "Nicola Nanni",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "31'",
        "text": "Marco Pasolini (San Marino) is shown the yellow card for a bad foul.",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "yellow-card",
+       "player": "Marco Pasolini",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "35'",
        "text": "Cristian Meloni (San Marino) is shown the yellow card for a bad foul.",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "yellow-card",
+       "player": "Cristian Meloni",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "36'",
        "text": "Goal! Finland 4, San Marino 1. Joel Pohjanpalo (Finland) right footed shot from the centre of the box to the high centre of the goal following a set piece situation.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "goal",
+       "player": "Joel Pohjanpalo",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "42'",
        "text": "Goal! Finland 5, San Marino 1. Joel Pohjanpalo (Finland) header from the centre of the box to the bottom right corner. Assisted by Leo Walta with a cross following a set piece situation.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "goal---header",
+       "player": "Joel Pohjanpalo",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Finland 5, San Marino 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Finland. Fredrik Jensen replaces Ville Koski.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "substitution",
+       "player": "Fredrik Oldrup Jensen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, San Marino. Enea Della Balda replaces Cristian Meloni.",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "substitution",
+       "player": "Enea Della Balda",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Finland. Ryan Mahuta replaces Topi Keskinen.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "substitution",
+       "player": "Ryan Mahuta",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Finland. Roman Eremenko replaces Leo Walta.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "substitution",
+       "player": "Roman Eremenko",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Finland 5, San Marino 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "47'",
        "text": "Robert Ivanov (Finland) is shown the yellow card for a bad foul.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "yellow-card",
+       "player": "Robert Ivanov",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "54'",
        "text": "Alessandro Tosi (San Marino) is shown the yellow card for a bad foul.",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "yellow-card",
+       "player": "Alessandro Tosi",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "55'",
        "text": "Delay in match because of an injury Naatan Skyttä (Finland).",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "55'",
        "text": "",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "56'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "56'",
        "text": "",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "56'",
        "text": "Substitution, Finland. Daniel Håkans replaces Naatan Skyttä because of an injury.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "substitution",
+       "player": "Daniel Håkans",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "60'",
        "text": "Ryan Mahuta (Finland) is shown the yellow card for a bad foul.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "yellow-card",
+       "player": "Ryan Mahuta",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, San Marino. Tommaso Benvenuti replaces Marco Pasolini.",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "substitution",
+       "player": "Tommaso Benvenuti",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, San Marino. Samuel Pancotti replaces Samuele Zannoni.",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "substitution",
+       "player": "Samuel Pancotti",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "70'",
        "text": "Goal! Finland 6, San Marino 1. Daniel Håkans (Finland) right footed shot from the right side of the box to the top right corner. Assisted by Santeri Väänänen.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "goal",
+       "player": "Daniel Håkans",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, San Marino. Alessandro Golinucci replaces Lorenzo Capicchioni.",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "substitution",
+       "player": "Alessandro Golinucci",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "76'",
        "text": "Goal! Finland 6, San Marino 2. Nicola Nanni (San Marino) right footed shot from the centre of the box to the top right corner. Assisted by Nicolas Giacopetti following a fast break.",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "goal",
+       "player": "Nicola Nanni",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "78'",
        "text": "Goal! Finland 7, San Marino 2. Adrian Svanbäck (Finland) left footed shot from the left side of the box to the bottom right corner. Assisted by Roman Eremenko.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "goal",
+       "player": "Adrian Svanbäck",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Finland. Oliver Antman replaces Adrian Svanbäck.",
-       "team": "Finland"
+       "team": "Finland",
+       "type_key": "substitution",
+       "player": "Oliver Antman",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, San Marino. Andrea Contadini replaces Nicolas Giacopetti.",
-       "team": "San Marino"
+       "team": "San Marino",
+       "type_key": "substitution",
+       "player": "Andrea Contadini",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "Second Half ends, Finland 7, San Marino 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861174"
+     "espn_id": "401861174",
+     "venue": {
+      "name": "Bolt Arena",
+      "city": "Helsinki",
+      "country": "Finland",
+      "attendance": 7153,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -10050,7 +10205,7 @@
     "settled_at": "2026-11-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10735,7 +10890,7 @@
     "settled_at": "2026-11-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -11781,196 +11936,299 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "14'",
        "text": "Declan Rice (England) is shown the yellow card for a bad foul.",
-       "team": "England"
+       "team": "England",
+       "type_key": "yellow-card",
+       "player": "Declan Rice",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "20'",
        "text": "Delay in match because of an injury Marc Pubill (Spain).",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "20'",
        "text": "",
-       "team": "England"
+       "team": "England",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "20'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "20'",
        "text": "",
-       "team": "England"
+       "team": "England",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "20'",
        "text": "Substitution, Spain. Pedro Porro replaces Marc Pubill because of an injury.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "substitution",
+       "player": "Pedro Porro",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "43'",
        "text": "Delay in match because of an injury Marc Cucurella (Spain).",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "43'",
        "text": "",
-       "team": "England"
+       "team": "England",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "44'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "44'",
        "text": "",
-       "team": "England"
+       "team": "England",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "45'",
        "text": "Goal! Spain 0, England 1. Harry Kane (England) converts the penalty with a right footed shot to the bottom right corner.",
-       "team": "England"
+       "team": "England",
+       "type_key": "penalty---scored",
+       "player": "Harry Kane",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, Spain 0, England 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Spain. Dean Huijsen replaces Pau Cubarsí.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "substitution",
+       "player": "Dean Huijsen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Spain. Pedri replaces Fabián Ruiz.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "substitution",
+       "player": "Pedri",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Spain. Fermín López replaces Mikel Merino.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "substitution",
+       "player": "Fermín López",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Spain 0, England 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "50'",
        "text": "Marc Cucurella (Spain) is shown the yellow card for a bad foul.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "yellow-card",
+       "player": "Marc Cucurella",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "53'",
        "text": "Goal! Spain 0, England 2. Ezri Konsa (England) header from very close range to the centre of the goal. Assisted by Declan Rice with a cross following a corner.",
-       "team": "England"
+       "team": "England",
+       "type_key": "goal---header",
+       "player": "Ezri Konsa",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "57'",
        "text": "Goal! Spain 0, England 3. Ben White (England) right footed shot from the centre of the box to the bottom right corner. Assisted by Jude Bellingham.",
-       "team": "England"
+       "team": "England",
+       "type_key": "goal",
+       "player": "Ben White",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "58'",
        "text": "Lamine Yamal (Spain) is shown the yellow card.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "yellow-card",
+       "player": "Lamine Yamal",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "63'",
        "text": "Elliot Anderson (England) is shown the red card.",
-       "team": "England"
+       "team": "England",
+       "type_key": "red-card",
+       "player": "Elliot Anderson",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "65'",
        "text": "Goal! Spain 1, England 3. Mikel Oyarzabal (Spain) converts the penalty with a left footed shot to the bottom right corner.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "penalty---scored",
+       "player": "Mikel Oyarzabal",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "67'",
        "text": "Djed Spence (England) is shown the yellow card.",
-       "team": "England"
+       "team": "England",
+       "type_key": "yellow-card",
+       "player": "Djed Spence",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "68'",
        "text": "Álex Baena (Spain) is shown the yellow card.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "yellow-card",
+       "player": "Álex Baena",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Spain. Nico Williams replaces Martín Zubimendi because of an injury.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "substitution",
+       "player": "Nico Williams",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "75'",
        "text": "Goal! Spain 2, England 3. Nico Williams (Spain) right footed shot from the centre of the box to the bottom left corner. Assisted by Lamine Yamal following a fast break.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "goal",
+       "player": "Nico Williams",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, England. Myles Lewis-Skelly replaces Harry Kane.",
-       "team": "England"
+       "team": "England",
+       "type_key": "substitution",
+       "player": "Myles Lewis-Skelly",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, England. Dominic Calvert-Lewin replaces Anthony Gordon.",
-       "team": "England"
+       "team": "England",
+       "type_key": "substitution",
+       "player": "Dominic Calvert-Lewin",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, England. Djed Spence replaces Jude Bellingham.",
-       "team": "England"
+       "team": "England",
+       "type_key": "substitution",
+       "player": "Djed Spence",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, England. Dan Burn replaces Ben White.",
-       "team": "England"
+       "team": "England",
+       "type_key": "substitution",
+       "player": "Dan Burn",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Spain 2, England 3.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861175"
+     "espn_id": "401861175",
+     "venue": {
+      "name": "Riyadh Air Metropolitano",
+      "city": "Madrid",
+      "country": "Spain",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -12340,7 +12598,7 @@
     "settled_at": "2026-11-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -13347,178 +13605,272 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "11'",
        "text": "Goal! Belgium 0, Italy 1. Francesco Pio Esposito (Italy) right footed shot from the centre of the box to the top left corner. Assisted by Michael Kayode with a cross.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "goal",
+       "player": "Pio Esposito",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "15'",
        "text": "Goal! Belgium 1, Italy 1. Maxim De Cuyper (Belgium) right footed shot from very close range to the centre of the goal. Assisted by Charles De Ketelaere.",
-       "team": "Belgium"
+       "team": "Belgium",
+       "type_key": "goal",
+       "player": "Maxim De Cuyper",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "19'",
        "text": "Delay in match (Belgium).",
-       "team": "Belgium"
+       "team": "Belgium",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "19'",
        "text": "",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "19'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Belgium"
+       "team": "Belgium",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "19'",
        "text": "",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "22'",
        "text": "Goal! Belgium 2, Italy 1. Nathan Ngoy (Belgium) right footed shot from very close range to the top left corner following a corner.",
-       "team": "Belgium"
+       "team": "Belgium",
+       "type_key": "goal",
+       "player": "Nathan Ngoy",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "26'",
        "text": "Goal! Belgium 3, Italy 1. Jérémy Doku (Belgium) left footed shot from the centre of the box to the bottom right corner. Assisted by Charles De Ketelaere.",
-       "team": "Belgium"
+       "team": "Belgium",
+       "type_key": "goal",
+       "player": "Jérémy Doku",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "45'+1'",
        "text": "Sandro Tonali (Italy) is shown the yellow card for a bad foul.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "yellow-card",
+       "player": "Sandro Tonali",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Italy. Federico Dimarco replaces Niccolò Pisilli.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "substitution",
+       "player": "Federico Dimarco",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Italy. Issa Doumbia replaces Nicolò Fagioli.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "substitution",
+       "player": "Issa Doumbia",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "51'",
        "text": "Giorgio Scalvini (Italy) is shown the yellow card for a bad foul.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "yellow-card",
+       "player": "Giorgio Scalvini",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Italy. Marco Palestra replaces Sandro Tonali.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "substitution",
+       "player": "Marco Palestra",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Italy. Alphadjo Cisse replaces Giorgio Scalvini.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "substitution",
+       "player": "Alphadjo Cissè",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Belgium. Nicolas Raskin replaces Roméo Lavia.",
-       "team": "Belgium"
+       "team": "Belgium",
+       "type_key": "substitution",
+       "player": "Nicolas Raskin",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Italy. Antonio Vergara replaces Luca Koleosho.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "substitution",
+       "player": "Antonio Vergara",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "80'",
        "text": "Goal! Belgium 4, Italy 1. Diego Moreira (Belgium) left footed shot from the centre of the box to the bottom left corner. Assisted by Kevin De Bruyne following a fast break.",
-       "team": "Belgium"
+       "team": "Belgium",
+       "type_key": "goal",
+       "player": "Diego Moreira",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "81'",
        "text": "Gianluigi Donnarumma (Italy) is shown the yellow card.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "yellow-card",
+       "player": "Gianluigi Donnarumma",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Belgium. Dodi Lukébakio replaces Diego Moreira.",
-       "team": "Belgium"
+       "team": "Belgium",
+       "type_key": "substitution",
+       "player": "Dodi Lukébakio",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Belgium. Leandro Trossard replaces Kevin De Bruyne.",
-       "team": "Belgium"
+       "team": "Belgium",
+       "type_key": "substitution",
+       "player": "Leandro Trossard",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Belgium. Arthur Theate replaces Nathan Ngoy.",
-       "team": "Belgium"
+       "team": "Belgium",
+       "type_key": "substitution",
+       "player": "Arthur Theate",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Belgium. Mika Godts replaces Jérémy Doku.",
-       "team": "Belgium"
+       "team": "Belgium",
+       "type_key": "substitution",
+       "player": "Mika Godts",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'",
        "text": "",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+1'",
        "text": "",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Saved",
        "minute": "90'+1'",
        "text": "Penalty saved. Francesco Pio Esposito (Italy) right footed shot saved in the bottom left corner by Senne Lammens (Belgium).",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "penalty---saved",
+       "player": "Pio Esposito",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861176"
+     "espn_id": "401861176",
+     "venue": {
+      "name": "King Baudouin Stadium",
+      "city": "Brussels",
+      "country": "Belgium",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

@@ -346,7 +346,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.886,
     "lam_away": 1.439,
@@ -1602,7 +1602,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.252,
     "lam_away": 1.422,
@@ -2863,7 +2863,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 2.071,
     "lam_away": 1.524,
@@ -4515,82 +4515,128 @@
        "type": "Goal",
        "minute": "40'",
        "text": "Hinata Yamauchi (Kashiwa Reysol) Goal at 40'",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "goal",
+       "player": "Hinata Yamauchi",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "44'",
        "text": "Pedro Romano (Kawasaki Frontale) Goal at 44'",
-       "team": "Kawasaki Frontale"
+       "team": "Kawasaki Frontale",
+       "type_key": "goal",
+       "player": "Pedro Romano",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "50'",
        "text": "Kento Tachibanada (Kawasaki Frontale) Yellow Card at 50'",
-       "team": "Kawasaki Frontale"
+       "team": "Kawasaki Frontale",
+       "type_key": "yellow-card",
+       "player": "Kento Tachibanada",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "52'",
        "text": "Hinata Yamauchi (Kashiwa Reysol) Goal at 52'",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "goal",
+       "player": "Hinata Yamauchi",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "So Kawahara (Kawasaki Frontale) Substitution at 61'",
-       "team": "Kawasaki Frontale"
+       "team": "Kawasaki Frontale",
+       "type_key": "substitution",
+       "player": "So Kawahara",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Yuki Yamamoto (Kawasaki Frontale) Substitution at 61'",
-       "team": "Kawasaki Frontale"
+       "team": "Kawasaki Frontale",
+       "type_key": "substitution",
+       "player": "Yuki Yamamoto",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Mao Hosoya (Kashiwa Reysol) Substitution at 63'",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "substitution",
+       "player": "Mao Hosoya",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Riki Harakawa (Kashiwa Reysol) Substitution at 63'",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "substitution",
+       "player": "Riki Harakawa",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Shuto Yamaichi (Kawasaki Frontale) Substitution at 71'",
-       "team": "Kawasaki Frontale"
+       "team": "Kawasaki Frontale",
+       "type_key": "substitution",
+       "player": "Shuto Yamaichi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Sota Miura (Kawasaki Frontale) Substitution at 71'",
-       "team": "Kawasaki Frontale"
+       "team": "Kawasaki Frontale",
+       "type_key": "substitution",
+       "player": "Sota Miura",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Yusuke Segawa (Kashiwa Reysol) Substitution at 72'",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "substitution",
+       "player": "Yusuke Segawa",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Tojiro Kubo (Kashiwa Reysol) Substitution at 72'",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "substitution",
+       "player": "Tojiro Kubo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Yu Kobayashi (Kawasaki Frontale) Substitution at 81'",
-       "team": "Kawasaki Frontale"
+       "team": "Kawasaki Frontale",
+       "type_key": "substitution",
+       "player": "Yu Kobayashi",
+       "scoring": false
       }
      ],
-     "espn_id": "401877560"
+     "espn_id": "401877560",
+     "venue": {
+      "name": "Sankyo Frontier Kashiwa Stadium",
+      "city": "Kashiwa",
+      "country": "Japan",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -4956,7 +5002,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.395,
     "lam_away": 1.41,
@@ -6204,7 +6250,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7384,7 +7430,7 @@
     "slug": "",
     "league": "英超",
     "country": "",
-    "rank": 6,
+    "rank": 7,
     "points": 24,
     "played": 15,
     "win": 6,
@@ -7400,10 +7446,10 @@
     "country": "",
     "rank": 12,
     "points": 20,
-    "played": 14,
+    "played": 15,
     "win": 5,
     "draw": 5,
-    "loss": 4,
+    "loss": 5,
     "form": "",
     "logo": "assets/logo/teams/47.png"
    },
@@ -7451,7 +7497,7 @@
    "metrics_away": {
     "attack": 57,
     "defence": 73,
-    "control": 74,
+    "control": 70,
     "form": 80,
     "value": 70,
     "motivation": 13,
@@ -7504,14 +7550,14 @@
      0.0
     ],
     "away": [
-     3.0,
      2.0,
      2.0,
      0.0,
      2.0,
      2.0,
      1.0,
-     1.0
+     1.0,
+     0.0
     ],
     "home_info": [
      "10-25 主 vs 桑德兰 0:0",
@@ -7524,14 +7570,14 @@
      "12-12 主 vs 利物浦 0:0"
     ],
     "away_info": [
-     "10-19 客 vs 考文垂 3:1",
      "10-24 客 vs 切尔西 2:0",
      "10-31 客 vs 水晶宫 2:0",
      "11-07 客 vs 利兹联 0:1",
      "11-21 客 vs 伊普斯 2:0",
      "11-29 客 vs 桑德兰 2:0",
      "12-03 客 vs 富勒姆 1:1",
-     "12-06 客 vs 阿森纳 1:1"
+     "12-06 客 vs 阿森纳 1:1",
+     "12-14 客 vs 赫尔城 0:2"
     ]
    },
    "forecasts": [
@@ -7763,7 +7809,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7832,6 +7878,17 @@
      },
      {
       "rank": 6,
+      "name": "赫尔城",
+      "pts": 24,
+      "p": 15,
+      "w": 6,
+      "d": 6,
+      "l": 3,
+      "gf": 21,
+      "ga": 14
+     },
+     {
+      "rank": 7,
       "name": "利兹联",
       "pts": 24,
       "p": 15,
@@ -7842,7 +7899,7 @@
       "ga": 12
      },
      {
-      "rank": 7,
+      "rank": 8,
       "name": "切尔西",
       "pts": 23,
       "p": 15,
@@ -7862,7 +7919,7 @@
       "l": 2
      },
      {
-      "rank": 8,
+      "rank": 9,
       "name": "维拉",
       "pts": 22,
       "p": 15,
@@ -7871,28 +7928,6 @@
       "l": 3,
       "gf": 27,
       "ga": 23
-     },
-     {
-      "rank": 9,
-      "name": "纽卡斯尔",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 20
-     },
-     {
-      "rank": 10,
-      "name": "伯恩茅斯",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 21
      },
      {
       "rank": 10,
@@ -7904,6 +7939,28 @@
       "l": 3
      },
      {
+      "rank": 10,
+      "name": "纽卡斯尔",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 20
+     },
+     {
+      "rank": 11,
+      "name": "伯恩茅斯",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 21
+     },
+     {
       "rank": 11,
       "name": "托特纳姆热刺",
       "pts": 12,
@@ -7911,17 +7968,6 @@
       "w": 3,
       "d": 3,
       "l": 4
-     },
-     {
-      "rank": 11,
-      "name": "赫尔城",
-      "pts": 21,
-      "p": 14,
-      "w": 5,
-      "d": 6,
-      "l": 3,
-      "gf": 19,
-      "ga": 14
      },
      {
       "rank": 12,
@@ -7936,12 +7982,12 @@
       "rank": 12,
       "name": "热刺",
       "pts": 20,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 5,
-      "l": 4,
+      "l": 5,
       "gf": 16,
-      "ga": 13
+      "ga": 15
      },
      {
       "rank": 13,
@@ -9325,7 +9371,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10489,250 +10535,380 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "1'",
        "text": "Delay in match (Stoke City).",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "1'",
        "text": "Delay in match (Portsmouth).",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "2'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "2'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "6'",
        "text": "Goal! Portsmouth 1, Stoke City 0. Tyrese Shade (Portsmouth) right footed shot from the left side of the box to the top right corner following a corner.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "goal",
+       "player": "Tyrese Shade",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "19'",
        "text": "Delay in match (Stoke City).",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "19'",
        "text": "Delay in match (Portsmouth).",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "20'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "20'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "22'",
        "text": "Ebou Adams (Portsmouth) is shown the yellow card for a bad foul.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "yellow-card",
+       "player": "Ebrima Adams",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "29'",
        "text": "Junior Tchamadeu (Stoke City) is shown the yellow card for a bad foul.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "yellow-card",
+       "player": "Junior Tchamadeu",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "37'",
        "text": "Delay in match (Portsmouth).",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "37'",
        "text": "",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "38'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "38'",
        "text": "",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'+1'",
        "text": "Regan Poole (Portsmouth) is shown the yellow card for a bad foul.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "yellow-card",
+       "player": "Regan Poole",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Portsmouth 1, Stoke City 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Portsmouth 1, Stoke City 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "55'",
        "text": "Róbert Bozeník (Stoke City) is shown the yellow card for a bad foul.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "yellow-card",
+       "player": "Róbert Bozeník",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Stoke City. Luca Bombino replaces Junior Tchamadeu.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "substitution",
+       "player": "Luca Bombino",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Stoke City. George Hirst replaces Róbert Bozeník.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "substitution",
+       "player": "George Hirst",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "59'",
        "text": "Goal! Portsmouth 1, Stoke City 1. Jack McGlynn (Stoke City) left footed shot from the centre of the box to the high centre of the goal. Assisted by Luca Bombino.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "goal",
+       "player": "Jack McGlynn",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Portsmouth. Thomas Waddingham replaces Adrian Segecic.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "substitution",
+       "player": "Thomas Waddingham",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "Delay in match because of an injury Terry Devlin (Portsmouth).",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "71'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "71'",
        "text": "",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "72'",
        "text": "Ethan Galbraith (Stoke City) is shown the yellow card for a bad foul.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "yellow-card",
+       "player": "Ethan Galbraith",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Portsmouth. Zak Swanson replaces Jayden Meghoma.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "substitution",
+       "player": "Zak Swanson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Portsmouth. Rocco Shein replaces Marlon Pack.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "substitution",
+       "player": "Rocco Robert Shein",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "77'",
        "text": "Goal! Portsmouth 1, Stoke City 2. Ben Wilmot (Stoke City) header from the centre of the box to the high centre of the goal following a set piece situation.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "goal---header",
+       "player": "Ben Wilmot",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Portsmouth. Josh Murphy replaces Odin Bailey.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "substitution",
+       "player": "Josh Murphy",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Portsmouth. Ryan Kavuma-McQueen replaces Abu Kamara.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "substitution",
+       "player": "Ryan Kavuma-Mcqueen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Stoke City. Justin Devenny replaces Million Manhoef.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "substitution",
+       "player": "Justin Devenny",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+4'",
        "text": "Terry Devlin (Portsmouth) is shown the yellow card.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "yellow-card",
+       "player": "Terry Devlin",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+4'",
        "text": "Delay in match because of an injury Luca Bombino (Stoke City).",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+4'",
        "text": "",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+6'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+6'",
        "text": "",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+7'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401880166"
+     "espn_id": "401880166",
+     "venue": {
+      "name": "Fratton Park",
+      "city": "Portsmouth",
+      "country": "England",
+      "attendance": 20306,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -10783,7 +10959,7 @@
    "metrics_home": {
     "attack": 9,
     "defence": 14,
-    "control": 7,
+    "control": 6,
     "form": 3,
     "value": 11,
     "motivation": 0,
@@ -10817,7 +10993,7 @@
    "metrics_away": {
     "attack": 59,
     "defence": 1,
-    "control": 6,
+    "control": 8,
     "form": 16,
     "value": 29,
     "motivation": 28,
@@ -11120,7 +11296,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -11329,6 +11505,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -11337,17 +11524,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -11363,13 +11539,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -12716,7 +12892,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -12798,12 +12974,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -12818,6 +12994,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -12828,26 +13015,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -12874,13 +13050,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -14060,7 +14236,7 @@
    "metrics_away": {
     "attack": 90,
     "defence": 49,
-    "control": 85,
+    "control": 86,
     "form": 68,
     "value": 33,
     "motivation": 81,
@@ -14363,7 +14539,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14445,12 +14621,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -14465,6 +14641,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -14475,26 +14662,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -14521,13 +14697,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -16389,178 +16565,272 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "13'",
        "text": "Gabriele Bracaglia (Frosinone) is shown the yellow card for a bad foul.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "yellow-card",
+       "player": "Gabriele Bracaglia",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "25'",
        "text": "Delay in match because of an injury Yael Trepy (Cagliari).",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "25'",
        "text": "",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "26'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "26'",
        "text": "",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "28'",
        "text": "Substitution, Cagliari. Alessandro Sugamele replaces Yael Trepy because of an injury.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "Alessandro Sugamele",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "38'",
        "text": "Goal! Cagliari 1, Frosinone 0. Michel Adopo (Cagliari) right footed shot from outside the box to the top right corner. Assisted by Paul Mendy following a fast break.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "goal",
+       "player": "Michel Adopo",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Cagliari 1, Frosinone 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Frosinone. Enzo Tchato replaces Gabriele Bracaglia.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Enzo Tchato",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "56'",
        "text": "Delay in match because of an injury Paul Mendy (Cagliari).",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "56'",
        "text": "",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "56'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "56'",
        "text": "",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "60'",
        "text": "Anthony Oyono (Frosinone) is shown the yellow card for a bad foul.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "yellow-card",
+       "player": "Anthony Oyono",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Cagliari. Kevin Carlos replaces Paul Mendy.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "Kevin Carlos",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Cagliari. Jacopo Fazzini replaces Daniel Maldini.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "Jacopo Fazzini",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Frosinone. Alessio Zerbin replaces Giorgi Kvernadze.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Alessio Zerbin",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Frosinone. Luis Hasa replaces Romano Schmid.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Luis Hasa",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "69'",
        "text": "Jacopo Fazzini (Cagliari) is shown the yellow card for a bad foul.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "yellow-card",
+       "player": "Jacopo Fazzini",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "70'",
        "text": "Nicola Grandu (Cagliari) is shown the yellow card for a bad foul.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "yellow-card",
+       "player": "Nicola Grandu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Frosinone. Tomás Bobcek replaces Anthony Oyono.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Tomas Bobcek",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Cagliari. Riccardo Ciervo replaces Alessandro Romano.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "Riccardo Ciervo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Cagliari. Joseph Liteta replaces Nicola Grandu.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "Joseph Liteta",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Frosinone. Seydou Fini replaces Matteo Cichella.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Seydou Fini",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "85'",
        "text": "Ilario Monterisi (Frosinone) is shown the yellow card for a bad foul.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "yellow-card",
+       "player": "Ilario Monterisi",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "87'",
        "text": "Zé Pedro (Cagliari) is shown the yellow card for a bad foul.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "yellow-card",
+       "player": "Zé Pedro",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401874791"
+     "espn_id": "401874791",
+     "venue": {
+      "name": "Unipol Domus",
+      "city": "Cagliari",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -16957,7 +17227,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -18902,166 +19172,254 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "1'",
        "text": "Goal! RB Leipzig 0, Augsburg 1. Anton Kade (Augsburg) right footed shot from the centre of the box to the bottom right corner.",
-       "team": "FC Augsburg"
+       "team": "FC Augsburg",
+       "type_key": "goal",
+       "player": "Anton Kade",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "19'",
        "text": "Delay in match because of an injury Finn Dahmen (Augsburg).",
-       "team": "FC Augsburg"
+       "team": "FC Augsburg",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "19'",
        "text": "",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "21'",
        "text": "Delay over. They are ready to continue.",
-       "team": "FC Augsburg"
+       "team": "FC Augsburg",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "21'",
        "text": "",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "26'",
        "text": "David Raum (RB Leipzig) is shown the yellow card for a bad foul.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "yellow-card",
+       "player": "David Raum",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "34'",
        "text": "Goal! RB Leipzig 1, Augsburg 1. Ezechiel Banzuzi (RB Leipzig) left footed shot from outside the box to the bottom right corner. Assisted by Brajan Gruda.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "goal",
+       "player": "Ezechiel Banzuzi",
+       "scoring": true
       },
       {
        "type": "Goal - Volley",
        "minute": "35'",
        "text": "Goal! RB Leipzig 2, Augsburg 1. Christopher Nkunku (RB Leipzig) left footed shot from the centre of the box to the high centre of the goal. Assisted by Brajan Gruda.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "goal---volley",
+       "player": "Christopher Nkunku",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Jeffrey Gouweleeuw (Augsburg) is shown the yellow card for a bad foul.",
-       "team": "FC Augsburg"
+       "team": "FC Augsburg",
+       "type_key": "yellow-card",
+       "player": "Jeffrey Gouweleeuw",
+       "scoring": false
       },
       {
        "type": "Goal - Free-kick",
        "minute": "45'+1'",
        "text": "Goal! RB Leipzig 3, Augsburg 1. David Raum (RB Leipzig) from a free kick with a left footed shot to the top right corner.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "goal---free-kick",
+       "player": "David Raum",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, RB Leipzig 3, Augsburg 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Augsburg. Alexis Claude-Maurice replaces Arijon Ibrahimovic.",
-       "team": "FC Augsburg"
+       "team": "FC Augsburg",
+       "type_key": "substitution",
+       "player": "Alexis Claude-Maurice",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "60'",
        "text": "Goal! RB Leipzig 4, Augsburg 1. Rômulo (RB Leipzig) left footed shot from very close range to the centre of the goal. Assisted by Christopher Nkunku.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "goal",
+       "player": "Rômulo",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, RB Leipzig. Christoph Baumgartner replaces Rômulo.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "substitution",
+       "player": "Christoph Baumgartner",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, RB Leipzig. Antonio Nusa replaces Brajan Gruda.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "substitution",
+       "player": "Antonio Nusa",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, RB Leipzig. Benjamin Henrichs replaces Ridle Baku.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "substitution",
+       "player": "Benjamin Henrichs",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "66'",
        "text": "Goal! RB Leipzig 5, Augsburg 1. Christoph Baumgartner (RB Leipzig) left footed shot from the centre of the box to the bottom left corner. Assisted by Antonio Nusa.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "goal",
+       "player": "Christoph Baumgartner",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "72'",
        "text": "Robin Fellhauer (Augsburg) is shown the yellow card for a bad foul.",
-       "team": "FC Augsburg"
+       "team": "FC Augsburg",
+       "type_key": "yellow-card",
+       "player": "Robin Fellhauer",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Augsburg. Tim Schnitzer replaces Han-Noah Massengo.",
-       "team": "FC Augsburg"
+       "team": "FC Augsburg",
+       "type_key": "substitution",
+       "player": "Tim Schnitzer",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Augsburg. Uchenna Ogundu replaces Rodrigo Ribeiro.",
-       "team": "FC Augsburg"
+       "team": "FC Augsburg",
+       "type_key": "substitution",
+       "player": "Uchenna Ogundu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, RB Leipzig. Abdoul Koné replaces Willi Orbán.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "substitution",
+       "player": "Abdoul Koné",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Maxime Estève (RB Leipzig) Substitution at 77'",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "substitution",
+       "player": "Maxime Estève",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Augsburg. Mert Kömür replaces Anton Kade.",
-       "team": "FC Augsburg"
+       "team": "FC Augsburg",
+       "type_key": "substitution",
+       "player": "Mert Kömür",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+2'",
        "text": "Goal! RB Leipzig 5, Augsburg 2. Uchenna Ogundu (Augsburg) left footed shot from the centre of the box to the bottom right corner. Assisted by Fabian Rieder with a through ball following a fast break.",
-       "team": "FC Augsburg"
+       "team": "FC Augsburg",
+       "type_key": "goal",
+       "player": "Uchenna Ogundu",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401884744"
+     "espn_id": "401884744",
+     "venue": {
+      "name": "Red Bull Arena",
+      "city": "Leipzig",
+      "country": "Germany",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -19449,7 +19807,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -21384,184 +21742,281 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "9'",
        "text": "Delay in match because of an injury Ansgar Knauff (Eintracht Frankfurt).",
-       "team": "Eintracht Frankfurt"
+       "team": "Eintracht Frankfurt",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "9'",
        "text": "Delay in match because of an injury Raphael Obermair (Paderborn).",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "11'",
        "text": "Delay over. They are ready to continue.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "11'",
        "text": "",
-       "team": "Eintracht Frankfurt"
+       "team": "Eintracht Frankfurt",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "23'",
        "text": "Goal! Paderborn 0, Eintracht Frankfurt 1. Jonathan Burkardt (Eintracht Frankfurt) left footed shot from the centre of the box to the bottom right corner. Assisted by Farès Chaïbi.",
-       "team": "Eintracht Frankfurt"
+       "team": "Eintracht Frankfurt",
+       "type_key": "goal",
+       "player": "Jonathan Burkardt",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "31'",
        "text": "Delay in match (Paderborn).",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "31'",
        "text": "",
-       "team": "Eintracht Frankfurt"
+       "team": "Eintracht Frankfurt",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "31'",
        "text": "Delay over. They are ready to continue.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "31'",
        "text": "",
-       "team": "Eintracht Frankfurt"
+       "team": "Eintracht Frankfurt",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "45'",
        "text": "Goal! Paderborn 1, Eintracht Frankfurt 1. Raphael Obermair (Paderborn) right footed shot from the centre of the box to the centre of the goal. Assisted by Ruben Müller following a corner.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "goal",
+       "player": "Raphael Obermair",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Eintracht Frankfurt. Nnamdi Collins replaces Ansgar Knauff.",
-       "team": "Eintracht Frankfurt"
+       "team": "Eintracht Frankfurt",
+       "type_key": "substitution",
+       "player": "Nnamdi Collins",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Eintracht Frankfurt. Oscar Højlund replaces Noël Aséko.",
-       "team": "Eintracht Frankfurt"
+       "team": "Eintracht Frankfurt",
+       "type_key": "substitution",
+       "player": "Oscar Højlund",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Paderborn. Deniz Zeitler replaces Gabriel Vidovic.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "substitution",
+       "player": "Deniz Zeitler",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "60'",
        "text": "Elias Baum (Eintracht Frankfurt) is shown the yellow card for a bad foul.",
-       "team": "Eintracht Frankfurt"
+       "team": "Eintracht Frankfurt",
+       "type_key": "yellow-card",
+       "player": "Elias Baum",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Eintracht Frankfurt. Younes Ebnoutalib replaces Can Uzun.",
-       "team": "Eintracht Frankfurt"
+       "team": "Eintracht Frankfurt",
+       "type_key": "substitution",
+       "player": "Younes Ebnoutalib",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Eintracht Frankfurt. Niko Ilicevic replaces Ritsu Doan.",
-       "team": "Eintracht Frankfurt"
+       "team": "Eintracht Frankfurt",
+       "type_key": "substitution",
+       "player": "Niko Iličević",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Paderborn. Marvin Pieringer replaces Ruben Müller.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "substitution",
+       "player": "Marvin Pieringer",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Paderborn. Clemens Lippmann replaces Raphael Obermair.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "substitution",
+       "player": "Clemens Lippmann",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "73'",
        "text": "Goal! Paderborn 2, Eintracht Frankfurt 1. Marvin Pieringer (Paderborn) converts the penalty with a right footed shot to the bottom left corner.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "penalty---scored",
+       "player": "Marvin Pieringer",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Paderborn. Rayan Philippe replaces Stefano Marino.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "substitution",
+       "player": "Rayan Philippe",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "75'",
        "text": "Second yellow card to Elias Baum (Eintracht Frankfurt) for a bad foul.",
-       "team": "Eintracht Frankfurt"
+       "team": "Eintracht Frankfurt",
+       "type_key": "red-card",
+       "player": "Elias Baum",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "80'",
        "text": "Deniz Zeitler (Paderborn) is shown the yellow card for a bad foul.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "yellow-card",
+       "player": "Deniz Zeitler",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Eintracht Frankfurt. Love Arrhov replaces Raphael Onyedika.",
-       "team": "Eintracht Frankfurt"
+       "team": "Eintracht Frankfurt",
+       "type_key": "substitution",
+       "player": "Love Arrhov",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "86'",
        "text": "Nnamdi Collins (Eintracht Frankfurt) is shown the yellow card for a bad foul.",
-       "team": "Eintracht Frankfurt"
+       "team": "Eintracht Frankfurt",
+       "type_key": "yellow-card",
+       "player": "Nnamdi Collins",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Paderborn. Steffen Tigges replaces Deniz Zeitler.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "substitution",
+       "player": "Steffen Tigges",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+3'",
        "text": "Goal! Paderborn 2, Eintracht Frankfurt 2. Jonathan Burkardt (Eintracht Frankfurt) right footed shot from very close range to the centre of the goal following a corner.",
-       "team": "Eintracht Frankfurt"
+       "team": "Eintracht Frankfurt",
+       "type_key": "goal",
+       "player": "Jonathan Burkardt",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401884737"
+     "espn_id": "401884737",
+     "venue": {
+      "name": "Home Deluxe Arena",
+      "city": "Paderborn",
+      "country": "Germany",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -21949,7 +22404,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -23416,7 +23871,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -24696,10 +25151,10 @@
     "slug": "",
     "league": "英超",
     "country": "",
-    "rank": 11,
-    "points": 21,
-    "played": 14,
-    "win": 5,
+    "rank": 6,
+    "points": 24,
+    "played": 15,
+    "win": 6,
     "draw": 6,
     "loss": 3,
     "form": "",
@@ -24715,7 +25170,7 @@
    "metrics_home": {
     "attack": 82,
     "defence": 95,
-    "control": 96,
+    "control": 95,
     "form": 92,
     "value": 94,
     "motivation": 100,
@@ -24749,7 +25204,7 @@
    "metrics_away": {
     "attack": 12,
     "defence": 66,
-    "control": 33,
+    "control": 35,
     "form": 4,
     "value": 3,
     "motivation": 35,
@@ -24802,13 +25257,13 @@
      1.0
     ],
     "away": [
-     2.0,
      0.0,
      1.0,
      2.0,
      0.0,
      3.0,
      1.0,
+     2.0,
      2.0
     ],
     "home_info": [
@@ -24822,14 +25277,14 @@
      "12-06 主 vs 热刺 1:1"
     ],
     "away_info": [
-     "10-11 客 vs 埃弗顿 2:2",
      "10-17 客 vs 富勒姆 0:1",
      "10-25 客 vs 布伦特 1:1",
      "10-31 客 vs 伊普斯 2:2",
      "11-07 客 vs 阿森纳 0:1",
      "11-29 客 vs 水晶宫 3:2",
      "12-02 客 vs 诺丁汉 1:1",
-     "12-05 客 vs 伯恩茅斯 2:0"
+     "12-05 客 vs 伯恩茅斯 2:0",
+     "12-14 客 vs 热刺 2:0"
     ]
    },
    "forecasts": [
@@ -25052,7 +25507,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -25121,6 +25576,17 @@
      },
      {
       "rank": 6,
+      "name": "赫尔城",
+      "pts": 24,
+      "p": 15,
+      "w": 6,
+      "d": 6,
+      "l": 3,
+      "gf": 21,
+      "ga": 14
+     },
+     {
+      "rank": 7,
       "name": "利兹联",
       "pts": 24,
       "p": 15,
@@ -25131,7 +25597,7 @@
       "ga": 12
      },
      {
-      "rank": 7,
+      "rank": 8,
       "name": "切尔西",
       "pts": 23,
       "p": 15,
@@ -25151,7 +25617,7 @@
       "l": 2
      },
      {
-      "rank": 8,
+      "rank": 9,
       "name": "维拉",
       "pts": 22,
       "p": 15,
@@ -25160,28 +25626,6 @@
       "l": 3,
       "gf": 27,
       "ga": 23
-     },
-     {
-      "rank": 9,
-      "name": "纽卡斯尔",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 20
-     },
-     {
-      "rank": 10,
-      "name": "伯恩茅斯",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 21
      },
      {
       "rank": 10,
@@ -25193,6 +25637,28 @@
       "l": 3
      },
      {
+      "rank": 10,
+      "name": "纽卡斯尔",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 20
+     },
+     {
+      "rank": 11,
+      "name": "伯恩茅斯",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 21
+     },
+     {
       "rank": 11,
       "name": "托特纳姆热刺",
       "pts": 12,
@@ -25200,17 +25666,6 @@
       "w": 3,
       "d": 3,
       "l": 4
-     },
-     {
-      "rank": 11,
-      "name": "赫尔城",
-      "pts": 21,
-      "p": 14,
-      "w": 5,
-      "d": 6,
-      "l": 3,
-      "gf": 19,
-      "ga": 14
      },
      {
       "rank": 12,
@@ -25225,12 +25680,12 @@
       "rank": 12,
       "name": "热刺",
       "pts": 20,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 5,
-      "l": 4,
+      "l": 5,
       "gf": 16,
-      "ga": 13
+      "ga": 15
      },
      {
       "rank": 13,
@@ -26378,7 +26833,7 @@
     "slug": "",
     "league": "英超",
     "country": "",
-    "rank": 9,
+    "rank": 10,
     "points": 22,
     "played": 15,
     "win": 6,
@@ -26431,7 +26886,7 @@
    "metrics_away": {
     "attack": 39,
     "defence": 13,
-    "control": 18,
+    "control": 24,
     "form": 4,
     "value": 74,
     "motivation": 29,
@@ -26743,7 +27198,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -26812,6 +27267,17 @@
      },
      {
       "rank": 6,
+      "name": "赫尔城",
+      "pts": 24,
+      "p": 15,
+      "w": 6,
+      "d": 6,
+      "l": 3,
+      "gf": 21,
+      "ga": 14
+     },
+     {
+      "rank": 7,
       "name": "利兹联",
       "pts": 24,
       "p": 15,
@@ -26822,7 +27288,7 @@
       "ga": 12
      },
      {
-      "rank": 7,
+      "rank": 8,
       "name": "切尔西",
       "pts": 23,
       "p": 15,
@@ -26842,7 +27308,7 @@
       "l": 2
      },
      {
-      "rank": 8,
+      "rank": 9,
       "name": "维拉",
       "pts": 22,
       "p": 15,
@@ -26851,28 +27317,6 @@
       "l": 3,
       "gf": 27,
       "ga": 23
-     },
-     {
-      "rank": 9,
-      "name": "纽卡斯尔",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 20
-     },
-     {
-      "rank": 10,
-      "name": "伯恩茅斯",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 21
      },
      {
       "rank": 10,
@@ -26884,6 +27328,28 @@
       "l": 3
      },
      {
+      "rank": 10,
+      "name": "纽卡斯尔",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 20
+     },
+     {
+      "rank": 11,
+      "name": "伯恩茅斯",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 21
+     },
+     {
       "rank": 11,
       "name": "托特纳姆热刺",
       "pts": 12,
@@ -26891,17 +27357,6 @@
       "w": 3,
       "d": 3,
       "l": 4
-     },
-     {
-      "rank": 11,
-      "name": "赫尔城",
-      "pts": 21,
-      "p": 14,
-      "w": 5,
-      "d": 6,
-      "l": 3,
-      "gf": 19,
-      "ga": 14
      },
      {
       "rank": 12,
@@ -26916,12 +27371,12 @@
       "rank": 12,
       "name": "热刺",
       "pts": 20,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 5,
-      "l": 4,
+      "l": 5,
       "gf": 16,
-      "ga": 13
+      "ga": 15
      },
      {
       "rank": 13,
@@ -28721,214 +29176,326 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "4'",
        "text": "Delay in match (Newcastle United).",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "4'",
        "text": "",
-       "team": "Fulham"
+       "team": "Fulham",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "4'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "4'",
        "text": "",
-       "team": "Fulham"
+       "team": "Fulham",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "26'",
        "text": "Delay in match (Fulham).",
-       "team": "Fulham"
+       "team": "Fulham",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "26'",
        "text": "",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "27'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Fulham"
+       "team": "Fulham",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "27'",
        "text": "",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Fulham 0, Newcastle United 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "52'",
        "text": "Delay in match because of an injury Sean Steur (Newcastle United).",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "52'",
        "text": "",
-       "team": "Fulham"
+       "team": "Fulham",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "54'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "54'",
        "text": "",
-       "team": "Fulham"
+       "team": "Fulham",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Newcastle United. Joe Willock replaces Yoane Wissa.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "substitution",
+       "player": "Joe Willock",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Newcastle United. Lewis Miley replaces Nico González.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "substitution",
+       "player": "Lewis Miley",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Fulham. Rodrigo Muniz replaces Gonzalo García.",
-       "team": "Fulham"
+       "team": "Fulham",
+       "type_key": "substitution",
+       "player": "Rodrigo Muniz",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "66'",
        "text": "",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "67'",
        "text": "",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Fulham. César Palacios replaces Josh King because of an injury.",
-       "team": "Fulham"
+       "team": "Fulham",
+       "type_key": "substitution",
+       "player": "César Palacios",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Newcastle United. Matias Fernandez-Pardo replaces Sean Steur.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "substitution",
+       "player": "Matias Fernandez-Pardo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Fulham. Kenny Tete replaces Timothy Castagne.",
-       "team": "Fulham"
+       "team": "Fulham",
+       "type_key": "substitution",
+       "player": "Kenny Tete",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Fulham. Ryan Sessegnon replaces Oscar Bobb.",
-       "team": "Fulham"
+       "team": "Fulham",
+       "type_key": "substitution",
+       "player": "Ryan Sessegnon",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "80'",
        "text": "Goal! Fulham 0, Newcastle United 1. Jacob Murphy (Newcastle United) left footed shot from outside the box to the bottom left corner.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "goal",
+       "player": "Jacob Murphy",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "83'",
        "text": "Goal! Fulham 1, Newcastle United 1. Rodrigo Muniz (Fulham) right footed shot from the left side of the six yard box to the bottom right corner.",
-       "team": "Fulham"
+       "team": "Fulham",
+       "type_key": "goal",
+       "player": "Rodrigo Muniz",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Newcastle United. Fabian Schär replaces Malick Thiaw because of an injury.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "substitution",
+       "player": "Fabian Schär",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Newcastle United. Anthony Elanga replaces William Osula.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "substitution",
+       "player": "Anthony Elanga",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'",
        "text": "Fabian Schär (Newcastle United) is shown the yellow card for a bad foul.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "yellow-card",
+       "player": "Fabian Schär",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+2'",
        "text": "Amar Dedic (Newcastle United) is shown the yellow card for a bad foul.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "yellow-card",
+       "player": "Amar Dedic",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+5'",
        "text": "Delay in match because of an injury Matias Fernandez-Pardo (Newcastle United).",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+5'",
        "text": "",
-       "team": "Fulham"
+       "team": "Fulham",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+7'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+7'",
        "text": "",
-       "team": "Fulham"
+       "team": "Fulham",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+8'",
        "text": "Second Half ends, Fulham 1, Newcastle United 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401879241"
+     "espn_id": "401879241",
+     "venue": {
+      "name": "Craven Cottage",
+      "city": "London",
+      "country": "England",
+      "attendance": 27367,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -29262,7 +29829,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -30041,7 +30608,7 @@
    ],
    "injuries": [],
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -30397,11 +30964,11 @@
     "slug": "",
     "league": "西甲",
     "country": "",
-    "rank": 14,
-    "points": 17,
-    "played": 15,
+    "rank": 13,
+    "points": 18,
+    "played": 16,
     "win": 4,
-    "draw": 5,
+    "draw": 6,
     "loss": 6,
     "form": "",
     "logo": "assets/logo/teams/540.png"
@@ -30507,14 +31074,14 @@
      "T-1"
     ],
     "home": [
-     1.0,
      0.0,
      1.0,
      1.0,
      0.0,
      1.0,
      0.0,
-     2.0
+     2.0,
+     1.0
     ],
     "away": [
      1.0,
@@ -30527,14 +31094,14 @@
      2.0
     ],
     "home_info": [
-     "10-09 主 vs 马拉加 1:1",
      "10-17 主 vs 马竞 0:1",
      "10-24 主 vs 桑坦德 1:2",
      "10-30 主 vs 比利亚雷 1:0",
      "11-07 主 vs 拉科 0:0",
      "11-20 主 vs 毕尔巴鄂 1:0",
      "11-30 主 vs 赫塔费 0:0",
-     "12-04 主 vs 阿拉维斯 2:2"
+     "12-04 主 vs 阿拉维斯 2:2",
+     "12-14 主 vs 塞尔塔 1:1"
     ],
     "away_info": [
      "09-20 客 vs 贝蒂斯 1:1",
@@ -30767,7 +31334,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -30976,6 +31543,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -30984,17 +31562,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -31010,13 +31577,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -32417,7 +32984,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -33994,7 +34561,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -34974,70 +35541,110 @@
        "type": "Substitution",
        "minute": "45'",
        "text": "Lucas Hedlund (GAIS) Substitution at 45'",
-       "team": "GAIS"
+       "team": "GAIS",
+       "type_key": "substitution",
+       "player": "Lucas Hedlund",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "57'",
        "text": "Dijan Vukojevic (Degerfors IF) Goal at 57'",
-       "team": "Degerfors IF"
+       "team": "Degerfors IF",
+       "type_key": "goal",
+       "player": "Dijan Vukojevic",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Joackim Åberg (GAIS) Substitution at 65'",
-       "team": "GAIS"
+       "team": "GAIS",
+       "type_key": "substitution",
+       "player": "Joackim Åberg",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Gustav Lundgren (GAIS) Substitution at 65'",
-       "team": "GAIS"
+       "team": "GAIS",
+       "type_key": "substitution",
+       "player": "Gustav Lundgren",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Jesús Hernández (Degerfors IF) Substitution at 70'",
-       "team": "Degerfors IF"
+       "team": "Degerfors IF",
+       "type_key": "substitution",
+       "player": "Jesús Hernández",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Jonas Lindberg (GAIS) Substitution at 74'",
-       "team": "GAIS"
+       "team": "GAIS",
+       "type_key": "substitution",
+       "player": "Jonas Lindberg",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Sebastian Ohlsson (Degerfors IF) Substitution at 78'",
-       "team": "Degerfors IF"
+       "team": "Degerfors IF",
+       "type_key": "substitution",
+       "player": "Sebastian Ohlsson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Armann Taranis (Degerfors IF) Substitution at 78'",
-       "team": "Degerfors IF"
+       "team": "Degerfors IF",
+       "type_key": "substitution",
+       "player": "Armann Taranis",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Simon Girke Jørgensen (GAIS) Substitution at 79'",
-       "team": "GAIS"
+       "team": "GAIS",
+       "type_key": "substitution",
+       "player": "Simon Girke Jørgensen",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "84'",
        "text": "Joackim Åberg (GAIS) Goal at 84'",
-       "team": "GAIS"
+       "team": "GAIS",
+       "type_key": "goal",
+       "player": "Joackim Åberg",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "90'+2'",
        "text": "Gustav Lundgren (GAIS) Goal at 90'+2'",
-       "team": "GAIS"
+       "team": "GAIS",
+       "type_key": "goal",
+       "player": "Gustav Lundgren",
+       "scoring": true
       }
      ],
-     "espn_id": "401842878"
+     "espn_id": "401842878",
+     "venue": {
+      "name": "Stora Valla",
+      "city": "Degerfors",
+      "country": "Sweden",
+      "attendance": 3114,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -35434,7 +36041,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -35516,12 +36123,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -35536,6 +36143,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -35546,26 +36164,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -35592,13 +36199,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -36672,7 +37279,7 @@
    "metrics_home": {
     "attack": 0,
     "defence": 39,
-    "control": 5,
+    "control": 4,
     "form": 0,
     "value": 23,
     "motivation": 42,
@@ -37018,7 +37625,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -37087,6 +37694,17 @@
      },
      {
       "rank": 6,
+      "name": "赫尔城",
+      "pts": 24,
+      "p": 15,
+      "w": 6,
+      "d": 6,
+      "l": 3,
+      "gf": 21,
+      "ga": 14
+     },
+     {
+      "rank": 7,
       "name": "利兹联",
       "pts": 24,
       "p": 15,
@@ -37097,7 +37715,7 @@
       "ga": 12
      },
      {
-      "rank": 7,
+      "rank": 8,
       "name": "切尔西",
       "pts": 23,
       "p": 15,
@@ -37117,7 +37735,7 @@
       "l": 2
      },
      {
-      "rank": 8,
+      "rank": 9,
       "name": "维拉",
       "pts": 22,
       "p": 15,
@@ -37126,28 +37744,6 @@
       "l": 3,
       "gf": 27,
       "ga": 23
-     },
-     {
-      "rank": 9,
-      "name": "纽卡斯尔",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 20
-     },
-     {
-      "rank": 10,
-      "name": "伯恩茅斯",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 21
      },
      {
       "rank": 10,
@@ -37159,6 +37755,28 @@
       "l": 3
      },
      {
+      "rank": 10,
+      "name": "纽卡斯尔",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 20
+     },
+     {
+      "rank": 11,
+      "name": "伯恩茅斯",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 21
+     },
+     {
       "rank": 11,
       "name": "托特纳姆热刺",
       "pts": 12,
@@ -37166,17 +37784,6 @@
       "w": 3,
       "d": 3,
       "l": 4
-     },
-     {
-      "rank": 11,
-      "name": "赫尔城",
-      "pts": 21,
-      "p": 14,
-      "w": 5,
-      "d": 6,
-      "l": 3,
-      "gf": 19,
-      "ga": 14
      },
      {
       "rank": 12,
@@ -37191,12 +37798,12 @@
       "rank": 12,
       "name": "热刺",
       "pts": 20,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 5,
-      "l": 4,
+      "l": 5,
       "gf": 16,
-      "ga": 13
+      "ga": 15
      },
      {
       "rank": 13,
@@ -38646,7 +39253,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -40611,148 +41218,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "7'",
        "text": "Goal! Stuttgart 1, Werder Bremen 0. Maximilian Mittelstädt (Stuttgart) left footed shot from the left side of the box to the top left corner. Assisted by Grischa Prömel.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "goal",
+       "player": "Maximilian Mittelstädt",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "24'",
        "text": "Niclas Füllkrug (Werder Bremen) is shown the yellow card for a bad foul.",
-       "team": "Werder Bremen"
+       "team": "Werder Bremen",
+       "type_key": "yellow-card",
+       "player": "Niclas Füllkrug",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "34'",
        "text": "Delay in match because of an injury Luca Jaquez (Stuttgart).",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "34'",
        "text": "",
-       "team": "Werder Bremen"
+       "team": "Werder Bremen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "35'",
        "text": "Delay over. They are ready to continue.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "35'",
        "text": "",
-       "team": "Werder Bremen"
+       "team": "Werder Bremen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Olivier Deman (Werder Bremen) is shown the yellow card.",
-       "team": "Werder Bremen"
+       "team": "Werder Bremen",
+       "type_key": "yellow-card",
+       "player": "Olivier Deman",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Stuttgart 1, Werder Bremen 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "53'",
        "text": "Marco Grüll (Werder Bremen) is shown the yellow card for a bad foul.",
-       "team": "Werder Bremen"
+       "team": "Werder Bremen",
+       "type_key": "yellow-card",
+       "player": "Marco Grüll",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "55'",
        "text": "Substitution, Stuttgart. Finn Jeltsch replaces Luca Jaquez.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Finn Jeltsch",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Stuttgart. Nikolas Nartey replaces Bilal El Khannouss.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Nikolas Nartey",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Stuttgart. Tiago Tomás replaces Jamie Leweling.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Tiago Tomás",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Werder Bremen. Justin Njinmah replaces Marco Grüll.",
-       "team": "Werder Bremen"
+       "team": "Werder Bremen",
+       "type_key": "substitution",
+       "player": "Justin Njinmah",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Werder Bremen. Chuki replaces Senne Lynen.",
-       "team": "Werder Bremen"
+       "team": "Werder Bremen",
+       "type_key": "substitution",
+       "player": "Chuki",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Stuttgart. Atakan Karazor replaces Yanik Spalt.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Atakan Karazor",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Stuttgart. Ermedin Demirovic replaces Chris Führich.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Ermedin Demirovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Werder Bremen. Cedric Itten replaces Eren Dinkçi.",
-       "team": "Werder Bremen"
+       "team": "Werder Bremen",
+       "type_key": "substitution",
+       "player": "Cedric Itten",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "89'",
        "text": "Delay in match (Werder Bremen).",
-       "team": "Werder Bremen"
+       "team": "Werder Bremen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "89'",
        "text": "",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "89'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Werder Bremen"
+       "team": "Werder Bremen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "89'",
        "text": "",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401884743"
+     "espn_id": "401884743",
+     "venue": {
+      "name": "MHPArena",
+      "city": "Stuttgart",
+      "country": "Germany",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -40803,7 +41489,7 @@
    "metrics_home": {
     "attack": 23,
     "defence": 4,
-    "control": 7,
+    "control": 6,
     "form": 16,
     "value": 24,
     "motivation": 21,
@@ -41157,7 +41843,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -41366,6 +42052,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -41374,17 +42071,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -41400,13 +42086,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -43129,148 +43815,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "10'",
        "text": "Delay in match (Osasuna).",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "10'",
        "text": "",
-       "team": "Athletic Club"
+       "team": "Athletic Club",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "11'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "11'",
        "text": "",
-       "team": "Athletic Club"
+       "team": "Athletic Club",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'+2'",
        "text": "Jon Moncayola (Osasuna) is shown the yellow card for a bad foul.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "yellow-card",
+       "player": "Jon Moncayola",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Osasuna 0, Athletic Club 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Osasuna 0, Athletic Club 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "54'",
        "text": "Ante Budimir (Osasuna) is shown the yellow card for a bad foul.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "yellow-card",
+       "player": "Ante Budimir",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Athletic Club. Oihan Sancet replaces Robert Navarro.",
-       "team": "Athletic Club"
+       "team": "Athletic Club",
+       "type_key": "substitution",
+       "player": "Oihan Sancet",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Athletic Club. Iñigo Ruiz de Galarreta replaces Beñat Gerenabarrena.",
-       "team": "Athletic Club"
+       "team": "Athletic Club",
+       "type_key": "substitution",
+       "player": "Iñigo Ruiz de Galarreta",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Osasuna. Asier Osambela replaces Jon Moncayola.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "substitution",
+       "player": "Asier Osambela",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Osasuna. Jonathan Dubasin replaces Raúl Moro.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "substitution",
+       "player": "Jonathan Dubasin",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Osasuna. Iker Muñoz replaces Moi Gómez.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "substitution",
+       "player": "Iker Muñoz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Osasuna. Raúl García replaces Ante Budimir.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "substitution",
+       "player": "Raúl García",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Osasuna. Kike Barja replaces Rubén García.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "substitution",
+       "player": "Enrique Barja",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "84'",
        "text": "Goal! Osasuna 0, Athletic Club 1. Nico Williams (Athletic Club) right footed shot from very close range to the bottom left corner following a fast break.",
-       "team": "Athletic Club"
+       "team": "Athletic Club",
+       "type_key": "goal",
+       "player": "Nico Williams",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Athletic Club. Beñat Prados replaces Peio Canales.",
-       "team": "Athletic Club"
+       "team": "Athletic Club",
+       "type_key": "substitution",
+       "player": "Beñat Prados",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Athletic Club. Johaneko Louis-Jean replaces Nico Williams because of an injury.",
-       "team": "Athletic Club"
+       "team": "Athletic Club",
+       "type_key": "substitution",
+       "player": "Johaneko Louis Jean",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Athletic Club. Yeray Álvarez replaces Alex Berenguer.",
-       "team": "Athletic Club"
+       "team": "Athletic Club",
+       "type_key": "substitution",
+       "player": "Yeray",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'",
        "text": "Goal! Osasuna 1, Athletic Club 1. Alejandro Catena (Osasuna) right footed shot from the centre of the box to the high centre of the goal following a corner.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "goal",
+       "player": "Alejandro Catena",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "90'+3'",
        "text": "Oihan Sancet (Athletic Club) is shown the yellow card for a bad foul.",
-       "team": "Athletic Club"
+       "team": "Athletic Club",
+       "type_key": "yellow-card",
+       "player": "Oihan Sancet",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+4'",
        "text": "Iker Muñoz (Osasuna) is shown the yellow card for a bad foul.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "yellow-card",
+       "player": "Iker Muñoz",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "Second Half ends, Osasuna 1, Athletic Club 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401882811"
+     "espn_id": "401882811",
+     "venue": {
+      "name": "El Sadar",
+      "city": "Pamplona",
+      "country": "Spain",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -43612,7 +44377,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -45534,148 +46299,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "4'",
        "text": "Delay in match because of an injury Hamari Traoré (Paris FC).",
-       "team": "Paris FC"
+       "team": "Paris FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "4'",
        "text": "Delay in match because of an injury Danny Namaso (Auxerre).",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "6'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Paris FC"
+       "team": "Paris FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "6'",
        "text": "",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "15'",
        "text": "Pierre Lees-Melou (Paris FC) is shown the yellow card.",
-       "team": "Paris FC"
+       "team": "Paris FC",
+       "type_key": "yellow-card",
+       "player": "Pierre Lees-Melou",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "15'",
        "text": "Cameron Archer (Auxerre) is shown the yellow card.",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "yellow-card",
+       "player": "Cameron Archer",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "16'",
        "text": "Sinaly Diomandé (Auxerre) is shown the yellow card for a bad foul.",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "yellow-card",
+       "player": "Sinaly Diomande",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "39'",
        "text": "",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "41'",
        "text": "",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Auxerre 0, Paris FC 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "63'",
        "text": "Goal! Auxerre 0, Paris FC 1. Lassine Sinayoko (Paris FC) right footed shot from the centre of the box to the bottom right corner. Assisted by Pablo Pagis.",
-       "team": "Paris FC"
+       "team": "Paris FC",
+       "type_key": "goal",
+       "player": "Lassine Sinayoko",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Auxerre. Clément Akpa replaces Telli Siwe.",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "substitution",
+       "player": "Clément Akpa",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Auxerre. Lamine Sy replaces Marvin Senaya.",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "substitution",
+       "player": "Lamine Sy",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Paris FC. Luca Koleosho replaces Moses Simon.",
-       "team": "Paris FC"
+       "team": "Paris FC",
+       "type_key": "substitution",
+       "player": "Luca Koleosho",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Paris FC. Patrick Zabi replaces Ilan Kebbal.",
-       "team": "Paris FC"
+       "team": "Paris FC",
+       "type_key": "substitution",
+       "player": "Zabi Gueu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Auxerre. Kévin Danois replaces Naouirou Ahamada.",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "substitution",
+       "player": "Kévin Danois",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Auxerre. Rémy Labeau Lascary replaces Danny Namaso.",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "substitution",
+       "player": "Remy Labeau Lascary",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Auxerre. Rayan Mandengue replaces Fredrik Oppegård.",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "substitution",
+       "player": "Rayan Mandengue",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "88'",
        "text": "Kévin Danois (Auxerre) is shown the yellow card for a bad foul.",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "yellow-card",
+       "player": "Kévin Danois",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Paris FC. Omar Sissoko replaces Lassine Sinayoko.",
-       "team": "Paris FC"
+       "team": "Paris FC",
+       "type_key": "substitution",
+       "player": "Omar Sissoko",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Paris FC. Moustapha Mbow replaces Pablo Pagis.",
-       "team": "Paris FC"
+       "team": "Paris FC",
+       "type_key": "substitution",
+       "player": "Moustapha Mbow",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401876411"
+     "espn_id": "401876411",
+     "venue": {
+      "name": "Stade de l'Abbé-Deschamps",
+      "city": "Auxerre",
+      "country": "France",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -45760,7 +46604,7 @@
    "metrics_away": {
     "attack": 5,
     "defence": 7,
-    "control": 10,
+    "control": 8,
     "form": 11,
     "value": 23,
     "motivation": 8,
@@ -46018,7 +46862,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -46035,13 +46879,13 @@
      {
       "rank": 2,
       "name": "本菲卡",
-      "pts": 34,
-      "p": 13,
-      "w": 11,
+      "pts": 37,
+      "p": 14,
+      "w": 12,
       "d": 1,
       "l": 1,
-      "gf": 38,
-      "ga": 10
+      "gf": 41,
+      "ga": 12
      },
      {
       "rank": 3,
@@ -46114,12 +46958,12 @@
       "rank": 8,
       "name": "布拉加",
       "pts": 21,
-      "p": 13,
+      "p": 14,
       "w": 6,
       "d": 3,
-      "l": 4,
-      "gf": 17,
-      "ga": 14
+      "l": 5,
+      "gf": 19,
+      "ga": 17
      },
      {
       "rank": 9,
@@ -47971,154 +48815,236 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "22'",
        "text": "Ian Luccas (Alverca) is shown the yellow card for a bad foul.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "yellow-card",
+       "player": "Ian Luccas",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "25'",
        "text": "Pedro Rosas (Casa Pia) is shown the yellow card for a bad foul.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "yellow-card",
+       "player": "Pedro Rosas",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "36'",
        "text": "Goal! Alverca 0, Casa Pia 1. Selvi Clua (Casa Pia) left footed shot from very close range to the centre of the goal. Assisted by Henrique Araújo with a cross.Goal confirmed following VAR Review.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "goal",
+       "player": "Silvi Clua",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "36'",
        "text": "",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "36'",
        "text": "",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "40'",
        "text": "Davy Gui (Alverca) is shown the yellow card for a bad foul.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "yellow-card",
+       "player": "Davy Gui",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "40'",
        "text": "Delay in match because of an injury João Rego (Casa Pia).",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "40'",
        "text": "",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "41'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "41'",
        "text": "",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "48'",
        "text": "Chiquinho (Alverca) is shown the yellow card for a bad foul.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "yellow-card",
+       "player": "Chiquinho",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "55'",
        "text": "Substitution, Casa Pia. Mohamed Salah replaces Jérémy Livolant.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "substitution",
+       "player": "Mohamed Salah El Boukammiri",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Alverca. André Vidigal replaces Francisco Chissumba.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "André Vidigal",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Alverca. Rayan Lucas replaces Davy Gui.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "Rayan Lucas",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "66'",
        "text": "Goal! Alverca 1, Casa Pia 1. Ian Luccas (Alverca) header from very close range to the high centre of the goal. Assisted by Chiquinho with a cross following a corner.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "goal---header",
+       "player": "Ian Luccas",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Alverca. Vivaldo Semedo replaces Dawda Camara.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "Vivaldo Semedo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Alverca. Matheus França replaces Figueiredo.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "Matheus França",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Casa Pia. Rochinha replaces Benjamin Pauwels.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "substitution",
+       "player": "Rochinha",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Casa Pia. Lawrence Ofori replaces Selvi Clua.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "substitution",
+       "player": "Lawrence Ofori",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Casa Pia. Cassiano replaces Henrique Araújo.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "substitution",
+       "player": "Cassiano",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Alverca. Cédric Nuozzi replaces Chiquinho.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "Cédric Nuozzi",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Alverca 1, Casa Pia 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401885402"
+     "espn_id": "401885402",
+     "venue": {
+      "name": "Complexo Desportivo FC Alverca",
+      "city": "Alverca do Ribatejo",
+      "country": "Portugal",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -48203,7 +49129,7 @@
    "metrics_away": {
     "attack": 61,
     "defence": 1,
-    "control": 18,
+    "control": 14,
     "form": 3,
     "value": 41,
     "motivation": 15,
@@ -48515,7 +49441,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -48597,12 +49523,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -48617,6 +49543,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -48627,26 +49564,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -48673,13 +49599,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -50551,118 +51477,182 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "27'",
        "text": "Goal! Roma 1, Sassuolo 0. Mario Hermoso (Roma) left footed shot from the centre of the box to the top left corner.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "goal",
+       "player": "Mario Hermoso",
+       "scoring": true
       },
       {
        "type": "Own Goal",
        "minute": "30'",
        "text": "Own Goal by Sebastian Walukiewicz, Sassuolo. Roma 2, Sassuolo 0.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "own-goal",
+       "player": "Sebastian Walukiewicz",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "45'",
        "text": "",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'",
        "text": "",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Sassuolo. Kieron Bowie replaces Nemanja Matic.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Kieron Bowie",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Sassuolo. Ignace Van der Brempt replaces Simone Cinquegrano.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Ignace van der Brempt",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "58'",
        "text": "Goal! Roma 3, Sassuolo 0. Rodrigo Mora (Roma) right footed shot from the centre of the box to the bottom left corner. Assisted by Donyell Malen.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "goal",
+       "player": "Rodrigo Mora",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Roma. Niccolò Pisilli replaces Rodrigo Mora.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Niccolò Pisilli",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Roma. Marten de Roon replaces Manu Koné.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Marten de Roon",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Sassuolo. Luca Lipani replaces Kristian Thorstvedt.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Luca Lipani",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Sassuolo. Vasilije Adzic replaces Sebastiano Esposito.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Vasilije Adzic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Roma. Santiago Castro replaces Donyell Malen.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Santiago Castro",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Roma. Konstantinos Koulierakis replaces Mario Hermoso.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Konstantinos Koulierakis",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Roma. Daniele Ghilardi replaces Leonardo Balerdi.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Daniele Ghilardi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Sassuolo. Fali Candé replaces Duje Caleta-Car.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Fali Candé",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401874803"
+     "espn_id": "401874803",
+     "venue": {
+      "name": "Olimpico",
+      "city": "Roma",
+      "country": "Italy",
+      "attendance": 64674,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -51033,7 +52023,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.975,
     "lam_away": 0.921,
@@ -52274,7 +53264,7 @@
     "settled_at": "2026-11-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.853,
     "lam_away": 1.141,

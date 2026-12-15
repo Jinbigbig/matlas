@@ -259,7 +259,7 @@
     "settled_at": "2026-09-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -882,7 +882,7 @@
     "settled_at": "2026-09-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1446,7 +1446,7 @@
     "settled_at": "2026-09-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2012,7 +2012,7 @@
     "settled_at": "2026-09-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2475,7 +2475,7 @@
     "settled_at": "2026-09-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2967,7 +2967,7 @@
     "settled_at": "2026-09-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3849,238 +3849,362 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "12'",
        "text": "",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "12'",
        "text": "",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "14'",
        "text": "",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "15'",
        "text": "",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "22'",
        "text": "Quinten Timber (Netherlands) is shown the yellow card for a bad foul.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "yellow-card",
+       "player": "Quinten Timber",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "24'",
        "text": "Jan Paul van Hecke (Netherlands) is shown the yellow card for a bad foul.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "yellow-card",
+       "player": "Jan Paul van Hecke",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "27'",
        "text": "Delay in match because of an injury Kai Havertz (Germany).",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "27'",
        "text": "",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "29'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "29'",
        "text": "",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "30'",
        "text": "Substitution, Germany. Younes Ebnoutalib replaces Kai Havertz because of an injury.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "substitution",
+       "player": "Younes Ebnoutalib",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "32'",
        "text": "Goal! Netherlands 0, Germany 1. Felix Nmecha (Germany) right footed shot from very close range to the bottom left corner. Assisted by Karim Adeyemi.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "goal",
+       "player": "Felix Nmecha",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "34'",
        "text": "Delay in match because of an injury Brian Brobbey (Netherlands).",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "34'",
        "text": "",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "34'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "34'",
        "text": "",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "35'",
        "text": "Substitution, Netherlands. Mexx Meerdink replaces Brian Brobbey because of an injury.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "substitution",
+       "player": "Mexx Meerdink",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Netherlands. Joey Veerman replaces Quinten Timber.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "substitution",
+       "player": "Joey Veerman",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Germany. Chris Führich replaces Kevin Schade.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "substitution",
+       "player": "Chris Führich",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Germany. Anton Stach replaces Felix Nmecha.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "substitution",
+       "player": "Anton Stach",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "68'",
        "text": "Nadiem Amiri (Germany) is shown the yellow card for a bad foul.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "yellow-card",
+       "player": "Nadiem Amiri",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "69'",
        "text": "Virgil van Dijk (Netherlands) is shown the yellow card.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "yellow-card",
+       "player": "Virgil van Dijk",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Germany. Yannik Engelhardt replaces Nadiem Amiri.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "substitution",
+       "player": "Yannick Engelhardt",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Germany. Serge Gnabry replaces Karim Adeyemi.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "substitution",
+       "player": "Serge Gnabry",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "82'",
        "text": "Delay in match (Netherlands).",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "82'",
        "text": "",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Netherlands. Guus Til replaces Tijjani Reijnders.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "substitution",
+       "player": "Guus Til",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Netherlands. Ruben van Bommel replaces Crysencio Summerville.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "substitution",
+       "player": "Ruben Van Bommel",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "83'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "83'",
        "text": "",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+2'",
        "text": "Goal! Netherlands 1, Germany 1. Cody Gakpo (Netherlands) right footed shot from the centre of the box to the bottom right corner. Assisted by Ruben van Bommel with a cross.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "goal",
+       "player": "Cody Gakpo",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "90'+4'",
        "text": "Delay in match because of an injury Yannik Engelhardt (Germany).",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+4'",
        "text": "",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+4'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+4'",
        "text": "",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Netherlands 1, Germany 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861041"
+     "espn_id": "401861041",
+     "venue": {
+      "name": "Johan Cruijff Arena",
+      "city": "Amsterdam",
+      "country": "Netherlands",
+      "attendance": "",
+      "referee_en": "Alejandro José Hernández Hernández"
+     }
     }
    }
   },
@@ -4344,7 +4468,7 @@
     "settled_at": "2026-09-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4811,7 +4935,7 @@
     "settled_at": "2026-09-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5777,154 +5901,236 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "14'",
        "text": "Goal! Norway 1, Denmark 0. Oscar Bobb (Norway) left footed shot from the right side of the box to the bottom left corner. Assisted by Martin Ødegaard.Goal confirmed following VAR Review.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "goal",
+       "player": "Oscar Bobb",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "14'",
        "text": "",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "16'",
        "text": "",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "18'",
        "text": "Goal! Norway 2, Denmark 0. Erling Haaland (Norway) left footed shot from the left side of the box to the bottom left corner. Assisted by Antonio Nusa with a through ball.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "goal",
+       "player": "Erling Haaland",
+       "scoring": true
       },
       {
        "type": "Goal - Free-kick",
        "minute": "25'",
        "text": "Goal! Norway 2, Denmark 1. Mikkel Damsgaard (Denmark) from a free kick with a right footed shot to the top right corner.",
-       "team": "Denmark"
+       "team": "Denmark",
+       "type_key": "goal---free-kick",
+       "player": "Mikkel Damsgaard",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "38'",
        "text": "Rasmus Kristensen (Denmark) is shown the yellow card for a bad foul.",
-       "team": "Denmark"
+       "team": "Denmark",
+       "type_key": "yellow-card",
+       "player": "Rasmus Kristensen",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "60'",
        "text": "Goal! Norway 2, Denmark 2. Rasmus Højlund (Denmark) header from very close range to the high centre of the goal following a corner.",
-       "team": "Denmark"
+       "team": "Denmark",
+       "type_key": "goal---header",
+       "player": "Rasmus Højlund",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Norway. David Møller Wolfe replaces Fredrik Aursnes.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "substitution",
+       "player": "David Møller Wolfe",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Norway. Andreas Schjelderup replaces Patrick Berg.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "substitution",
+       "player": "Andreas Schjelderup",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Norway. Thelo Aasgaard replaces Oscar Bobb.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "substitution",
+       "player": "Thelo Aasgaard",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "68'",
        "text": "David Møller Wolfe (Norway) is shown the yellow card for a bad foul.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "yellow-card",
+       "player": "David Møller Wolfe",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "70'",
        "text": "Patrick Dorgu (Denmark) is shown the yellow card for a bad foul.",
-       "team": "Denmark"
+       "team": "Denmark",
+       "type_key": "yellow-card",
+       "player": "Patrick Dorgu",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "74'",
        "text": "Goal! Norway 3, Denmark 2. Erling Haaland (Norway) left footed shot from the centre of the box to the top left corner. Assisted by Martin Ødegaard following a corner.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "goal",
+       "player": "Erling Haaland",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Denmark. Gustav Isaksen replaces Patrick Dorgu.",
-       "team": "Denmark"
+       "team": "Denmark",
+       "type_key": "substitution",
+       "player": "Gustav Isaksen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Denmark. Mads Bidstrup replaces Victor Froholdt.",
-       "team": "Denmark"
+       "team": "Denmark",
+       "type_key": "substitution",
+       "player": "Mads Bidstrup",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Denmark. Kasper Høgh replaces Rasmus Højlund.",
-       "team": "Denmark"
+       "team": "Denmark",
+       "type_key": "substitution",
+       "player": "Kasper Høgh",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Denmark. Albert Grønbæk replaces Mikkel Damsgaard.",
-       "team": "Denmark"
+       "team": "Denmark",
+       "type_key": "substitution",
+       "player": "Albert Grønbaek",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Denmark. Thomas Jørgensen replaces Morten Hjulmand.",
-       "team": "Denmark"
+       "team": "Denmark",
+       "type_key": "substitution",
+       "player": "Thomas Jørgensen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Norway. Kristian Thorstvedt replaces Antonio Nusa.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "substitution",
+       "player": "Kristian Thorstvedt",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+1'",
        "text": "Gustav Isaksen (Denmark) is shown the yellow card.",
-       "team": "Denmark"
+       "team": "Denmark",
+       "type_key": "yellow-card",
+       "player": "Gustav Isaksen",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "90'+3'",
        "text": "Second yellow card to David Møller Wolfe (Norway) for a bad foul.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "red-card",
+       "player": "David Møller Wolfe",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Norway 3, Denmark 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861046"
+     "espn_id": "401861046",
+     "venue": {
+      "name": "Ullevaal Stadion",
+      "city": "Oslo",
+      "country": "Norway",
+      "attendance": "",
+      "referee_en": "Tobias Stieler"
+     }
     }
    }
   }

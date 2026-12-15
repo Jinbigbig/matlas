@@ -292,6 +292,42 @@ a.card:hover { border-color: var(--accent2); text-decoration: none; }
 .fm-ms-more { display: inline-block; margin-top: 10px; color: var(--accent);
   font-size: 12px; text-decoration: none; }
 .fm-ms .wx-card, .fm-ms .ref-card { border: 0; padding: 0; margin: 0; }
+/* 右栏场馆卡 */
+.mvs-name { display: flex; align-items: center; gap: 8px; font-size: 15px;
+  font-weight: 700; color: var(--ink); }
+.mvs-name svg { width: 17px; height: 17px; color: #9f9f9f; flex: none; }
+.mvs-place { font-size: 12px; color: #9f9f9f; margin: 2px 0 10px 25px; }
+.mvs-row { display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: #666; padding: 7px 0; border-top: 1px solid var(--rule); }
+.mvs-row b { color: #222; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mvs-wx b { color: #2563eb; }
+/* 右栏裁判卡 */
+.mref-hd { font-size: 12px; color: #9f9f9f; font-weight: 600; margin-bottom: 10px; }
+.mref-row { display: flex; align-items: center; gap: 10px; }
+.mref-av { width: 38px; height: 38px; border-radius: 50%; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  background: #e8eefc; color: #2563eb; font-size: 16px; font-weight: 700; }
+.mref-nm { display: flex; flex-direction: column; gap: 1px; }
+.mref-nm b { font-size: 14px; color: var(--ink); }
+.mref-nm small { font-size: 11px; color: #9f9f9f; }
+/* 右栏联赛同轮比分卡 */
+.mlg-hd { display: flex; align-items: center; gap: 10px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
+.mlg-hd img { width: 30px; height: 30px; object-fit: contain; flex: none; }
+.mlg-hd span { display: flex; flex-direction: column; }
+.mlg-hd b { font-size: 14px; color: var(--ink); }
+.mlg-hd small { font-size: 11px; color: #9f9f9f; margin-top: 1px; }
+.mlg-match { position: relative; display: block; padding: 8px 44px 8px 0;
+  border-bottom: 1px solid #fafafa; text-decoration: none; }
+.mlg-match:last-of-type { border-bottom: none; }
+.mlg-line { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 2px 0; font-size: 12px; }
+.mlg-team { display: flex; align-items: center; gap: 6px; color: #333; min-width: 0; }
+.mlg-team img { width: 18px; height: 18px; object-fit: contain; flex: none; }
+.mlg-team span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mlg-score { font-weight: 700; color: #222; font-variant-numeric: tabular-nums; }
+.mlg-ft { position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  font-size: 10px; color: #bbb; }
 /* Match review */
 .fm-review { padding: 18px; }
 .fm-review-h { font-weight: 700; font-size: 14px; margin-bottom: 12px; }
@@ -2705,6 +2741,46 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 .md-ev-badge.md-ev-card { background: #fef2f2; color: #dc2626; }
 .md-ev-badge.md-ev-sub { background: #f5f3ff; color: #7c3aed; }
 .md-ev-text { color: #444; line-height: 1.45; }
+/* FotMob 实况页：顶部势头+重点数据并排，下方事件列表 */
+.md-live-top { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 720px) { .md-live-top { grid-template-columns: 1fr; } }
+.md-momentum .md-sub-hd small { font-weight: 400; color: #bbb; font-size: 11px; margin-left: 4px; }
+.mm-chart { display: flex; align-items: flex-end; gap: 2px; height: 90px;
+  padding: 6px 2px 0; border-bottom: 1px dashed #e3e3e3; }
+.mm-col { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 1px; }
+.mm-bar { width: 42%; min-height: 2px; border-radius: 2px 2px 0 0; }
+.mm-bar.h { background: #2563eb; }
+.mm-bar.a { background: #f59e0b; }
+.mm-axis { display: flex; justify-content: space-between; font-size: 10px; color: #aaa; margin-top: 4px; }
+.mm-legend { display: flex; gap: 16px; font-size: 11px; color: #888; margin-top: 6px; }
+.mm-legend .h { color: #2563eb; }
+.mm-legend .a { color: #f59e0b; }
+.kstat { margin-bottom: 8px; }
+.kstat-l { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center;
+  font-size: 13px; }
+.kstat-v { font-weight: 700; font-variant-numeric: tabular-nums; }
+.kstat-v.h { text-align: left; color: #222; }
+.kstat-v.a { text-align: right; color: #222; }
+.kstat-lab { text-align: center; color: #888; font-size: 12px; }
+.kstat-bar { display: flex; height: 6px; border-radius: 4px; overflow: hidden;
+  background: #f0f0f0; margin-top: 3px; }
+.kstat-bar i.h { background: #2563eb; }
+.kstat-bar i.a { background: #f59e0b; }
+.md-events-hd { font-size: 13px; color: #555; border-top: 1px solid var(--rule); padding-top: 12px; }
+.md-timeline2 { list-style: none; margin: 0; padding: 0; }
+.md-ev2 { display: grid; grid-template-columns: 1fr auto 46px; align-items: center; gap: 10px;
+  padding: 8px 2px; border-bottom: 1px solid #fafafa; font-size: 13px; }
+.md-ev2:last-child { border-bottom: none; }
+.md-ev2-name { color: #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.md-ev2-type { font-size: 11px; padding: 2px 7px; border-radius: 10px; white-space: nowrap;
+  background: #f2f2f2; color: #888; }
+.md-ev2-type.goal { background: #eff6ff; color: #2563eb; }
+.md-ev2-type.yellow { background: #fef3c7; color: #b45309; }
+.md-ev2-type.red { background: #fee2e2; color: #dc2626; }
+.md-ev2-type.sub { background: #f5f3ff; color: #7c3aed; }
+.md-ev2-min { flex: none; text-align: center; background: #f2f2f2; color: #6b7280;
+  font-size: 12px; font-weight: 700; padding: 3px 0; border-radius: 10px;
+  font-variant-numeric: tabular-nums; }
 .md-lineups { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .md-team-hd { display: flex; align-items: center; justify-content: space-between;
   font-weight: 700; font-size: 15px; color: #222; padding-bottom: 8px;

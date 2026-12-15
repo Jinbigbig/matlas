@@ -136,11 +136,11 @@
     ],
     "away": [
      2.0,
-     2.0,
      0.0,
      0.0,
      1.0,
      0.0,
+     1.0,
      1.0,
      1.0
     ],
@@ -155,14 +155,14 @@
      "12-13 主 vs 里昂 2:1"
     ],
     "away_info": [
-     "10-18 客 vs 阿拉维斯 2:1",
      "10-22 客 vs 凯尔特人 2:1",
      "10-25 客 vs 贝蒂斯 0:0",
      "10-31 客 vs 巴列卡诺 0:3",
      "11-05 客 vs 圣吉联合 1:2",
      "11-08 客 vs 莱万特 0:0",
      "11-26 客 vs 伯恩茅斯 1:2",
-     "12-10 客 vs 马赛 1:1"
+     "12-10 客 vs 马赛 1:1",
+     "12-14 客 vs 西班牙人 1:1"
     ]
    },
    "forecasts": [
@@ -385,7 +385,7 @@
     "settled_at": "2026-12-10"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2222,7 +2222,7 @@
     "settled_at": "2026-12-10"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4085,7 +4085,7 @@
     "settled_at": "2026-12-10"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6546,184 +6546,281 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "1'",
        "text": "Koki Machida (Hoffenheim) is shown the yellow card for a bad foul.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "yellow-card",
+       "player": "Koki Machida",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "22'",
        "text": "Goal! Anderlecht 0, Hoffenheim 1. Adam Hlozek (Hoffenheim) left footed shot from the centre of the box to the bottom left corner. Assisted by Fisnik Asllani.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "goal",
+       "player": "Adam Hlozek",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "29'",
        "text": "Goal! Anderlecht 0, Hoffenheim 2. Fisnik Asllani (Hoffenheim) left footed shot from the centre of the box to the centre of the goal. Assisted by Adam Hlozek.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "goal",
+       "player": "Fisnik Asllani",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "42'",
        "text": "Delay in match (Hoffenheim).",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "42'",
        "text": "",
-       "team": "Anderlecht"
+       "team": "Anderlecht",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "42'",
        "text": "Delay over. They are ready to continue.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "42'",
        "text": "",
-       "team": "Anderlecht"
+       "team": "Anderlecht",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "43'",
        "text": "Goal! Anderlecht 0, Hoffenheim 3. Fisnik Asllani (Hoffenheim) right footed shot from outside the box to the top right corner. Assisted by Alexander Prass.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "goal",
+       "player": "Fisnik Asllani",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Anderlecht 0, Hoffenheim 3.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Anderlecht. Enric Llansana replaces Danylo Sikan.",
-       "team": "Anderlecht"
+       "team": "Anderlecht",
+       "type_key": "substitution",
+       "player": "Enric Llansana",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Anderlecht 0, Hoffenheim 3.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "55'",
        "text": "Goal! Anderlecht 0, Hoffenheim 4. Fisnik Asllani (Hoffenheim) left footed shot from the centre of the box to the centre of the goal. Assisted by Alexander Prass following a fast break.Goal awarded following VAR Review.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "goal",
+       "player": "Fisnik Asllani",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "56'",
        "text": "",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "56'",
        "text": "",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Anderlecht. Jayden Onia-Seke replaces Ludwig Augustinsson.",
-       "team": "Anderlecht"
+       "team": "Anderlecht",
+       "type_key": "substitution",
+       "player": "Jayden Onia-Seke",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Hoffenheim. Tim Lemperle replaces Adam Hlozek.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "substitution",
+       "player": "Tim Lemperle",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Hoffenheim. Patrick Wimmer replaces Adam Daghim.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "substitution",
+       "player": "Patrick Wimmer",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Anderlecht. Oliver Antman replaces Lukás Ambros.",
-       "team": "Anderlecht"
+       "team": "Anderlecht",
+       "type_key": "substitution",
+       "player": "Oliver Antman",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Anderlecht. Adriano Bertaccini replaces Mihajlo Cvetkovic.",
-       "team": "Anderlecht"
+       "team": "Anderlecht",
+       "type_key": "substitution",
+       "player": "Adriano Bertaccini",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Hoffenheim. Robin Hranác replaces Koki Machida.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "substitution",
+       "player": "Robin Hranác",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Hoffenheim. Wouter Burger replaces Bambasé Conté.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "substitution",
+       "player": "Wouter Burger",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Hoffenheim. Max Moerstedt replaces Fisnik Asllani.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "substitution",
+       "player": "Max Moerstedt",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Anderlecht. Marco Kana replaces Thelo Aasgaard.",
-       "team": "Anderlecht"
+       "team": "Anderlecht",
+       "type_key": "substitution",
+       "player": "Marco Kana",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "83'",
        "text": "Delay in match because of an injury Enric Llansana (Anderlecht).",
-       "team": "Anderlecht"
+       "team": "Anderlecht",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "83'",
        "text": "",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "83'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Anderlecht"
+       "team": "Anderlecht",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "83'",
        "text": "",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+2'",
        "text": "Goal! Anderlecht 1, Hoffenheim 4. Ali Maamar (Anderlecht) right footed shot from the right side of the box to the high centre of the goal. Assisted by Marco Kana with a through ball.",
-       "team": "Anderlecht"
+       "team": "Anderlecht",
+       "type_key": "goal",
+       "player": "Ali Maamar",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Anderlecht 1, Hoffenheim 4.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915511"
+     "espn_id": "401915511",
+     "venue": {
+      "name": "Lotto Park",
+      "city": "Brussels",
+      "country": "Belgium",
+      "attendance": 14721,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -7102,7 +7199,7 @@
     "settled_at": "2026-12-10"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8949,7 +9046,7 @@
     "settled_at": "2026-12-10"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10144,7 +10241,7 @@
     "settled_at": "2026-12-10"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -12443,136 +12540,209 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "7'",
        "text": "Delay in match because of an injury Noah Sadiki (Sunderland).",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "7'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "9'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "9'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "9'",
        "text": "Substitution, Sunderland. Trai Hume replaces Noah Sadiki because of an injury.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Trai Hume",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "12'",
        "text": "Goal! AC Milan 1, Sunderland 0. Gonçalo Ramos (AC Milan) left footed shot from outside the box to the top left corner. Assisted by Ardon Jashari.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "goal",
+       "player": "Gonçalo Ramos",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "34'",
        "text": "Goal! AC Milan 2, Sunderland 0. Ardon Jashari (AC Milan) left footed shot from the left side of the six yard box to the top left corner.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "goal",
+       "player": "Ardon Jashari",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "38'",
        "text": "Goal! AC Milan 3, Sunderland 0. Francesco Camarda (AC Milan) right footed shot from the centre of the box to the centre of the goal. Assisted by Omari Hutchinson.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "goal",
+       "player": "Francesco Camarda",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, AC Milan 3, Sunderland 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, AC Milan. Sankhoun Diawara replaces Strahinja Pavlovic.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Sankhoun Diawara",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins AC Milan 3, Sunderland 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Sunderland. Tymur Tutierov replaces Wilson Isidor.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Tymur Tutierov",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Sunderland. Chris Rigg replaces Jules Ahoka.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Chris Rigg",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, AC Milan. Diego Moreira replaces Omari Hutchinson.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Diego Moreira",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, AC Milan. Christian Pulisic replaces Gonçalo Ramos.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Christian Pulisic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, AC Milan. Luka Modric replaces Yunus Musah.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Luka Modric",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Sunderland. Tom Proctor replaces Chemsdine Talbi.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Tom Proctor",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Sunderland. Nordi Mukiele replaces Nilson Angulo.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Nordi Mukiele",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, AC Milan. Christian Comotto replaces Ardon Jashari.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Christian Comotto",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "87'",
        "text": "Tom Proctor (Sunderland) is shown the yellow card for a bad foul.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "yellow-card",
+       "player": "Tom Proctor",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915493"
+     "espn_id": "401915493",
+     "venue": {
+      "name": "San Siro",
+      "city": "Milano",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -12923,7 +13093,7 @@
     "settled_at": "2026-12-10"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14795,7 +14965,7 @@
     "settled_at": "2026-12-10"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -17042,208 +17212,317 @@
        "type": "Start Delay",
        "minute": "ET1",
        "text": "",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "18'",
        "text": "Goal! Bayer 04 Leverkusen 1, Besiktas 0. Afonso Moreira (Bayer 04 Leverkusen) right footed shot from the left side of the box to the bottom left corner. Assisted by Patrik Schick.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "goal",
+       "player": "Afonso Moreira",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "25'",
        "text": "Delay in match because of an injury Leandro Trossard (Besiktas).",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "25'",
        "text": "",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "27'",
        "text": "Substitution, Besiktas. Ilhan Fakılı replaces Leandro Trossard because of an injury.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Ilhan Fakili",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "40'",
        "text": "Fabio Miretti (Besiktas) is shown the yellow card.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "yellow-card",
+       "player": "Fabio Miretti",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "40'",
        "text": "Aleix García (Bayer 04 Leverkusen) is shown the yellow card.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "yellow-card",
+       "player": "Aleix García",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Bayer 04 Leverkusen. Jarell Quansah replaces Guéla Doué.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Jarell Quansah",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Bayer 04 Leverkusen. Christian Kofane replaces Patrik Schick.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Christian Kofane",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "49'",
        "text": "Delay in match because of an injury Nathan Tella (Bayer 04 Leverkusen).",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "49'",
        "text": "",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "50'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "50'",
        "text": "",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "55'",
        "text": "Goal! Bayer 04 Leverkusen 2, Besiktas 0. Christian Kofane (Bayer 04 Leverkusen) left footed shot from the centre of the box to the bottom left corner. Assisted by Nathan Tella with a cross.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "goal",
+       "player": "Christian Kofane",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Besiktas. Junior Olaïtan replaces Fabio Miretti.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Junior Olaitan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Besiktas. Yasin Özcan replaces Taylan Bulut.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Yasin Ozcan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Besiktas. Václav Cerny replaces Ernest Poku.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Václav Cerný",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "71'",
        "text": "Loïc Badé (Bayer 04 Leverkusen) is shown the yellow card for a bad foul.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "yellow-card",
+       "player": "Loïc Badé",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Bayer 04 Leverkusen. Jonas Hofmann replaces Nathan Tella.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Jonas Hofmann",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Bayer 04 Leverkusen. Malik Tillman replaces Ibrahim Maza.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Malik Tillman",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "77'",
        "text": "Delay in match (Bayer 04 Leverkusen).",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "77'",
        "text": "",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "77'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "77'",
        "text": "",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Besiktas. Semih Kiliçsoy replaces Orkun Kökçü.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Semih Kiliçsoy",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, Bayer 04 Leverkusen. Montrell Culbreath replaces Afonso Moreira.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Montrell Culbreath",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "86'",
        "text": "Goal! Bayer 04 Leverkusen 3, Besiktas 0. Jarell Quansah (Bayer 04 Leverkusen) right footed shot from the centre of the box to the high centre of the goal following a corner.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "goal",
+       "player": "Jarell Quansah",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "90'+1'",
        "text": "Goal! Bayer 04 Leverkusen 4, Besiktas 0. Jarell Quansah (Bayer 04 Leverkusen) header from the centre of the box to the top right corner. Assisted by Aleix García with a cross following a set piece situation.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "goal---header",
+       "player": "Jarell Quansah",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915492"
+     "espn_id": "401915492",
+     "venue": {
+      "name": "BayArena",
+      "city": "Leverkusen",
+      "country": "Germany",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -17585,7 +17864,7 @@
     "settled_at": "2026-12-10"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -19356,7 +19635,7 @@
     "settled_at": "2026-12-10"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {

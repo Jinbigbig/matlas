@@ -329,7 +329,7 @@
     "settled_at": "2026-10-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -931,7 +931,7 @@
     "settled_at": "2026-10-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1304,7 +1304,7 @@
    "metrics_away": {
     "attack": 40,
     "defence": 32,
-    "control": 39,
+    "control": 43,
     "form": 38,
     "value": 19,
     "motivation": 16,
@@ -1607,7 +1607,7 @@
     "settled_at": "2026-10-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1689,12 +1689,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -1709,6 +1709,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -1719,26 +1730,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -1765,13 +1765,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -2838,274 +2838,416 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "1'",
        "text": "Delay in match because of an injury Wladimiro Falcone (Lecce).",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "1'",
        "text": "",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "1'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "1'",
        "text": "",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "25'",
        "text": "Goal! Frosinone 1, Lecce 0. Matteo Cichella (Frosinone) right footed shot from the centre of the box to the bottom right corner. Assisted by Farès Ghedjemis.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "goal",
+       "player": "Matteo Cichella",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "38'",
        "text": "Tiago Gabriel (Lecce) is shown the yellow card for a bad foul.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "yellow-card",
+       "player": "Tiago Gabriel",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "44'",
        "text": "",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'",
        "text": "",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "45'+1'",
        "text": "Goal! Frosinone 2, Lecce 0. Giacomo Calò (Frosinone) converts the penalty with a right footed shot to the bottom left corner.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "penalty---scored",
+       "player": "Giacomo Calo",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Frosinone 2, Lecce 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Lecce. Amar Fatah replaces Corrie Ndaba.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "substitution",
+       "player": "Amar Ahmed",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "48'",
        "text": "Delay in match because of an injury Ilario Monterisi (Frosinone).",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "48'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "49'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "49'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "51'",
        "text": "Oumar Ngom (Lecce) is shown the yellow card for a bad foul.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "yellow-card",
+       "player": "Oumar Ngom",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Lecce. Nikola Stulic replaces Paco Esteban.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "substitution",
+       "player": "Nikola Stulic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Lecce. Olaf Gorter replaces Youssef Maleh.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "substitution",
+       "player": "Olaf Gorter",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Lecce. Konan N’Dri replaces Omri Gandelman.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "substitution",
+       "player": "Konan N’Dri",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "59'",
        "text": "Goal! Frosinone 3, Lecce 0. Antonio Raimondo (Frosinone) left footed shot from the centre of the box to the bottom right corner. Assisted by Giorgi Kvernadze with a through ball.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "goal",
+       "player": "Antonio Raimondo",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "68'",
        "text": "Delay in match (Frosinone).",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "68'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "69'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "69'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Frosinone. Daniel Bîrligea replaces Antonio Raimondo.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Daniel Birligea",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Frosinone. Seydou Fini replaces Farès Ghedjemis.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Seydou Fini",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "72'",
        "text": "Goal! Frosinone 4, Lecce 0. Daniel Bîrligea (Frosinone) right footed shot from the centre of the box to the bottom right corner. Assisted by Romano Schmid following a fast break.Goal awarded following VAR Review.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "goal",
+       "player": "Daniel Birligea",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "72'",
        "text": "",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "75'",
        "text": "",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Frosinone. Anouar El Azzouzi replaces Giacomo Calò.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Anouar El Azzouzi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Frosinone. Luis Hasa replaces Romano Schmid.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Luis Hasa",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "79'",
        "text": "Jamil Siebert (Lecce) is shown the yellow card for handball.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "yellow-card",
+       "player": "Jamil Siebert",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Frosinone. Omar Fayed replaces Gabriele Calvani.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Omar Fayed",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "82'",
        "text": "Goal! Frosinone 4, Lecce 1. Joël Monteiro (Lecce) right footed shot from the left side of the box to the bottom right corner. Assisted by Olaf Gorter following a fast break.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "goal",
+       "player": "Joel Monteiro",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Lecce. Mohamed Kaba replaces Joël Monteiro.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "substitution",
+       "player": "Mohamed Kaba",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "87'",
        "text": "Delay in match because of an injury Aleksa Terzic (Frosinone).",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "87'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "87'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "87'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+1'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+1'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+4'",
        "text": "Goal! Frosinone 5, Lecce 1. Daniel Bîrligea (Frosinone) left footed shot from the centre of the box to the centre of the goal. Assisted by Giorgi Kvernadze following a corner.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "goal",
+       "player": "Daniel Birligea",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401874976"
+     "espn_id": "401874976",
+     "venue": {
+      "name": "Stadio Benito Stirpe",
+      "city": "Frosinone",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -3430,7 +3572,7 @@
     "settled_at": "2026-10-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4441,94 +4583,146 @@
        "type": "Yellow Card",
        "minute": "5'",
        "text": "Ibrahima Fofana (Hammarby IF) Yellow Card at 5'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "yellow-card",
+       "player": "Ibrahima Fofana",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "21'",
        "text": "Victor Lind (Hammarby IF) Penalty - Scored at 21'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "penalty---scored",
+       "player": "Victor Lind",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "46'",
        "text": "Tesfaldet Tekie (Hammarby IF) Yellow Card at 46'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "yellow-card",
+       "player": "Tesfaldet Tekie",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "51'",
        "text": "Paulos Abraham (Hammarby IF) Goal at 51'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "goal",
+       "player": "Paulos Abraham",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Neo Jönsson (IK Sirius) Substitution at 59'",
-       "team": "IK Sirius"
+       "team": "IK Sirius",
+       "type_key": "substitution",
+       "player": "Neo Jönsson",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "64'",
        "text": "Mohamed Soumah (IK Sirius) Yellow Card at 64'",
-       "team": "IK Sirius"
+       "team": "IK Sirius",
+       "type_key": "yellow-card",
+       "player": "Mohamed Soumah",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "64'",
        "text": "Neo Jönsson (IK Sirius) Yellow Card at 64'",
-       "team": "IK Sirius"
+       "team": "IK Sirius",
+       "type_key": "yellow-card",
+       "player": "Neo Jönsson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Oscar Johansson Schellhas (Hammarby IF) Substitution at 71'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "substitution",
+       "player": "Oscar Johansson Schellhas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Nahir Besara (Hammarby IF) Substitution at 80'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "substitution",
+       "player": "Nahir Besara",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Victor Eriksson (Hammarby IF) Substitution at 80'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "substitution",
+       "player": "Victor Eriksson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Åke Andersson (IK Sirius) Substitution at 80'",
-       "team": "IK Sirius"
+       "team": "IK Sirius",
+       "type_key": "substitution",
+       "player": "Åke Andersson",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "83'",
        "text": "Marcus Lindberg (IK Sirius) Yellow Card at 83'",
-       "team": "IK Sirius"
+       "team": "IK Sirius",
+       "type_key": "yellow-card",
+       "player": "Marcus Lindberg",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "83'",
        "text": "Ibrahima Fofana (Hammarby IF) Red Card at 83'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "red-card",
+       "player": "Ibrahima Fofana",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Waylon Renecke (Hammarby IF) Substitution at 84'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "substitution",
+       "player": "Waylon Renecke",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Simon Sandberg (IK Sirius) Substitution at 87'",
-       "team": "IK Sirius"
+       "team": "IK Sirius",
+       "type_key": "substitution",
+       "player": "Simon Sandberg",
+       "scoring": false
       }
      ],
-     "espn_id": "401842861"
+     "espn_id": "401842861",
+     "venue": {
+      "name": "Tele2 Arena",
+      "city": "Stockholm",
+      "country": "Sweden",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -4567,7 +4761,7 @@
    "metrics_home": {
     "attack": 32,
     "defence": 79,
-    "control": 53,
+    "control": 47,
     "form": 11,
     "value": 32,
     "motivation": 0,
@@ -4913,7 +5107,7 @@
     "settled_at": "2026-10-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.674,
     "lam_away": 1.404,
@@ -5134,10 +5328,10 @@
     "slug": "",
     "league": "意甲",
     "country": "",
-    "rank": 10,
-    "points": 19,
-    "played": 14,
-    "win": 5,
+    "rank": 9,
+    "points": 22,
+    "played": 15,
+    "win": 6,
     "draw": 4,
     "loss": 5,
     "form": "",
@@ -5153,7 +5347,7 @@
    "metrics_home": {
     "attack": 23,
     "defence": 14,
-    "control": 13,
+    "control": 12,
     "form": 20,
     "value": 43,
     "motivation": 24,
@@ -5187,7 +5381,7 @@
    "metrics_away": {
     "attack": 54,
     "defence": 24,
-    "control": 39,
+    "control": 38,
     "form": 20,
     "value": 62,
     "motivation": 57,
@@ -5499,7 +5693,7 @@
     "settled_at": "2026-10-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5581,12 +5775,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -5601,6 +5795,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -5611,26 +5816,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -5657,13 +5851,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -6681,190 +6875,290 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "3'",
        "text": "Delay in match because of an injury Thomas Kristensen (Atalanta).",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "3'",
        "text": "",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "3'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "3'",
        "text": "",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "4'",
        "text": "Substitution, Atalanta. Giorgio Scalvini replaces Thomas Kristensen because of an injury.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "substitution",
+       "player": "Giorgio Scalvini",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "9'",
        "text": "Delay in match (Fiorentina).",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "9'",
        "text": "",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "9'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "9'",
        "text": "",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "12'",
        "text": "Eljif Elmas (Atalanta) is shown the yellow card for a bad foul.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "yellow-card",
+       "player": "Eljif Elmas",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "16'",
        "text": "",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "16'",
        "text": "",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "30'",
        "text": "Viery (Fiorentina) is shown the yellow card for a bad foul.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "yellow-card",
+       "player": "Viery",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "41'",
        "text": "Goal! Fiorentina 0, Atalanta 1. Charles De Ketelaere (Atalanta) left footed shot from the centre of the box to the bottom right corner. Assisted by Nicola Zalewski.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "goal",
+       "player": "Charles De Ketelaere",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Fiorentina 0, Atalanta 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Fiorentina. Christ Inao Oulaï replaces Nicolò Fagioli.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Christ Inao Oulaï",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "51'",
        "text": "Mateo Pellegrino (Fiorentina) is shown the yellow card for handball.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "yellow-card",
+       "player": "Mateo Pellegrino",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "53'",
        "text": "Goal! Fiorentina 1, Atalanta 1. Alieu Njie (Fiorentina) header from the left side of the six yard box to the bottom left corner. Assisted by Álex Jiménez with a cross.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "goal---header",
+       "player": "Alieu Njie",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Atalanta. Mario Pasalic replaces Gianluca Gaetano.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "substitution",
+       "player": "Mario Pasalic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Atalanta. Jonathan Rowe replaces Eljif Elmas.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "substitution",
+       "player": "Jon Rowe",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "61'",
        "text": "Goal! Fiorentina 2, Atalanta 1. João Mário (Fiorentina) right footed shot from outside the box to the top left corner. Assisted by Alieu Njie.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "goal",
+       "player": "João Mário",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Fiorentina. Wilfried Gnonto replaces Alieu Njie.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Wilfried Gnonto",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "74'",
        "text": "Goal! Fiorentina 2, Atalanta 2. Nicola Zalewski (Atalanta) left footed shot from the centre of the box to the bottom right corner. Assisted by Charles De Ketelaere.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "goal",
+       "player": "Nicola Zalewski",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "75'",
        "text": "Wilfried Gnonto (Fiorentina) is shown the yellow card for a bad foul.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "yellow-card",
+       "player": "Wilfried Gnonto",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "83'",
        "text": "Relja Obric (Atalanta) is shown the yellow card for a bad foul.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "yellow-card",
+       "player": "Relja Obric",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, Atalanta. Kamaldeen Sulemana replaces Nicola Zalewski.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "substitution",
+       "player": "Kamaldeen Sulemana",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Fiorentina. Pote replaces Franco Mastantuono.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Pedro Gonçalves",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Fiorentina. Beto replaces Mateo Pellegrino.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Beto",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Fiorentina 2, Atalanta 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401874969"
+     "espn_id": "401874969",
+     "venue": {
+      "name": "Stadio Artemio Franchi",
+      "city": "Firenze",
+      "country": "Italy",
+      "attendance": 20351,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -7204,7 +7498,7 @@
     "settled_at": "2026-10-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.488,
     "lam_away": 1.587,

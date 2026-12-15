@@ -320,7 +320,7 @@
     "settled_at": "2026-11-26"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -910,7 +910,7 @@
     "settled_at": "2026-11-26"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2524,148 +2524,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "10'",
        "text": "Goal! Dinamo Zagreb 0, Bayer 04 Leverkusen 1. Malik Tillman (Bayer 04 Leverkusen) left footed shot from very close range to the bottom left corner following a corner.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "goal",
+       "player": "Malik Tillman",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "12'",
        "text": "Delay in match because of an injury Mislav Orsic (Dinamo Zagreb).",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "12'",
        "text": "",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "13'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "13'",
        "text": "",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "45'",
        "text": "Goal! Dinamo Zagreb 0, Bayer 04 Leverkusen 2. Jarell Quansah (Bayer 04 Leverkusen) left footed shot from the centre of the box to the bottom right corner. Assisted by Moussa Diaby.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "goal",
+       "player": "Jarell Quansah",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Dinamo Zagreb 0, Bayer 04 Leverkusen 2.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Dinamo Zagreb. Arbër Hoxha replaces Mateo Lisica.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "substitution",
+       "player": "Arbër Hoxha",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "48'",
        "text": "Lukas Kacavenda (Dinamo Zagreb) is shown the yellow card.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "yellow-card",
+       "player": "Lukas Kacavenda",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "56'",
        "text": "Luka Stojkovic (Dinamo Zagreb) is shown the yellow card for a bad foul.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "yellow-card",
+       "player": "Luka Stojkovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Bayer 04 Leverkusen. Nathan Tella replaces Ibrahim Maza.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Nathan Tella",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Bayer 04 Leverkusen. Christian Kofane replaces Patrik Schick.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Christian Kofane",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Dinamo Zagreb. Kirill Kravtsov replaces Lukas Kacavenda.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "substitution",
+       "player": "Kirill Kravtsov",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Dinamo Zagreb. Luka Ivanusec replaces Josip Misic.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "substitution",
+       "player": "Luka Ivanusec",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Dinamo Zagreb. Dani Rodríguez replaces Mislav Orsic.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "substitution",
+       "player": "Daniel Rodríguez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Bayer 04 Leverkusen. Edmond Tapsoba replaces Miguel Gutiérrez.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Edmond Tapsoba",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Bayer 04 Leverkusen. Jonas Hofmann replaces Moussa Diaby.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Jonas Hofmann",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Bayer 04 Leverkusen. Guéla Doué replaces Jarell Quansah.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Guela Doué",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "84'",
        "text": "Kirill Kravtsov (Dinamo Zagreb) is shown the yellow card for a bad foul.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "yellow-card",
+       "player": "Kirill Kravtsov",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "86'",
        "text": "Loïc Badé (Bayer 04 Leverkusen) is shown the yellow card for a bad foul.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "yellow-card",
+       "player": "Loïc Badé",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Dinamo Zagreb. Noa Mikic replaces Moris Valincic.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "substitution",
+       "player": "Noa Mikic",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915517"
+     "espn_id": "401915517",
+     "venue": {
+      "name": "Maksimir Stadium",
+      "city": "Zagreb",
+      "country": "Croatia",
+      "attendance": 13007,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -3021,7 +3100,7 @@
     "settled_at": "2026-11-26"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4088,12 +4167,12 @@
      3.0
     ],
     "away": [
-     4.0,
      2.0,
      1.0,
      3.0,
      0.0,
-     4.0
+     4.0,
+     3.0
     ],
     "home_info": [
      "01-22 主 vs 波尔图 1:1",
@@ -4104,12 +4183,12 @@
      "12-10 主 vs 伯恩茅斯 3:2"
     ],
     "away_info": [
-     "10-15 客 vs 凯尔特人 4:1",
      "10-26 客 vs 圣克拉拉 2:1",
      "11-02 客 vs 阿尔维卡 1:0",
      "11-05 客 vs 波兹南 3:1",
      "11-26 客 vs 比尔森 0:4",
-     "11-30 客 vs 法马利康 4:0"
+     "11-30 客 vs 法马利康 4:0",
+     "12-14 客 vs 布拉迪斯 3:2"
     ]
    },
    "forecasts": [
@@ -4286,7 +4365,7 @@
     "settled_at": "2026-11-26"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5909,148 +5988,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "30'",
        "text": "Goal! Viktoria Plzen 1, Benfica 0. Patrik Hrosovsky (Viktoria Plzen) right footed shot from the right side of the box to the bottom left corner. Assisted by Lukás Cerv.",
-       "team": "Viktoria Plzen"
+       "team": "Viktoria Plzen",
+       "type_key": "goal",
+       "player": "Patrik Hrosovský",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "43'",
        "text": "Goal! Viktoria Plzen 2, Benfica 0. Prince Adu (Viktoria Plzen) right footed shot from the centre of the box to the bottom right corner. Assisted by Christophe Kabongo.",
-       "team": "Viktoria Plzen"
+       "team": "Viktoria Plzen",
+       "type_key": "goal",
+       "player": "Prince Adu",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "44'",
        "text": "Goal! Viktoria Plzen 3, Benfica 0. Christophe Kabongo (Viktoria Plzen) right footed shot from the centre of the box to the top right corner.",
-       "team": "Viktoria Plzen"
+       "team": "Viktoria Plzen",
+       "type_key": "goal",
+       "player": "Christophe Kabongo",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Viktoria Plzen 3, Benfica 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Benfica. Heorhiy Sudakov replaces Enzo Barrenechea.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Georgiy Sudakov",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "46'",
        "text": "Goal! Viktoria Plzen 4, Benfica 0. Christophe Kabongo (Viktoria Plzen) right footed shot from the centre of the box to the centre of the goal. Assisted by Patrik Hrosovsky following a fast break.",
-       "team": "Viktoria Plzen"
+       "team": "Viktoria Plzen",
+       "type_key": "goal",
+       "player": "Christophe Kabongo",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Benfica. João Palhinha replaces Manu Silva.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "João Palhinha",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Benfica. Andreas Schjelderup replaces Rafa.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Andreas Schjelderup",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Benfica. Claudio Echeverri replaces Dodi Lukébakio.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Claudio Echeverri",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Viktoria Plzen. Denis Visinsky replaces Amar Memic.",
-       "team": "Viktoria Plzen"
+       "team": "Viktoria Plzen",
+       "type_key": "substitution",
+       "player": "Denis Visinský",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Viktoria Plzen. Stefan Pirgic replaces Lukás Cerv.",
-       "team": "Viktoria Plzen"
+       "team": "Viktoria Plzen",
+       "type_key": "substitution",
+       "player": "Stefan Pirgic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Viktoria Plzen. Tomás Ladra replaces Christophe Kabongo.",
-       "team": "Viktoria Plzen"
+       "team": "Viktoria Plzen",
+       "type_key": "substitution",
+       "player": "Tomás Ladra",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Viktoria Plzen. Matej Vydra replaces Prince Adu.",
-       "team": "Viktoria Plzen"
+       "team": "Viktoria Plzen",
+       "type_key": "substitution",
+       "player": "Matej Vydra",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "77'",
        "text": "Adam Gabriel (Viktoria Plzen) is shown the yellow card for a bad foul.",
-       "team": "Viktoria Plzen"
+       "team": "Viktoria Plzen",
+       "type_key": "yellow-card",
+       "player": "Adam Gabriel",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "Delay in match because of an injury Andreas Schjelderup (Benfica).",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "",
-       "team": "Viktoria Plzen"
+       "team": "Viktoria Plzen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "78'",
        "text": "Andreas Schjelderup (Benfica) is shown the yellow card.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "yellow-card",
+       "player": "Andreas Schjelderup",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "78'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "78'",
        "text": "",
-       "team": "Viktoria Plzen"
+       "team": "Viktoria Plzen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Viktoria Plzen. Alexandr Sojka replaces Patrik Hrosovsky.",
-       "team": "Viktoria Plzen"
+       "team": "Viktoria Plzen",
+       "type_key": "substitution",
+       "player": "Alexandr Sojka",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Benfica. Jhon Durán replaces Vangelis Pavlidis.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Jhon Durán",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "Second Half ends, Viktoria Plzen 4, Benfica 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915518"
+     "espn_id": "401915518",
+     "venue": {
+      "name": "Doosan Arena",
+      "city": "Plzen",
+      "country": "Czechia",
+      "attendance": 10207,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -6179,11 +6337,11 @@
     ],
     "home": [
      2.0,
-     2.0,
      0.0,
      0.0,
      1.0,
      0.0,
+     1.0,
      1.0,
      1.0
     ],
@@ -6198,14 +6356,14 @@
      2.0
     ],
     "home_info": [
-     "10-18 主 vs 阿拉维斯 2:1",
      "10-22 主 vs 凯尔特人 2:1",
      "10-25 主 vs 贝蒂斯 0:0",
      "10-31 主 vs 巴列卡诺 0:3",
      "11-05 主 vs 圣吉联合 1:2",
      "11-08 主 vs 莱万特 0:0",
      "11-26 主 vs 伯恩茅斯 1:2",
-     "12-10 主 vs 马赛 1:1"
+     "12-10 主 vs 马赛 1:1",
+     "12-14 主 vs 西班牙人 1:1"
     ],
     "away_info": [
      "10-31 客 vs 利兹联 2:0",
@@ -6438,7 +6596,7 @@
     "settled_at": "2026-11-26"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7682,7 +7840,7 @@
     "settled_at": "2026-11-26"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8898,7 +9056,7 @@
     "settled_at": "2026-11-26"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10225,7 +10383,7 @@
     "settled_at": "2026-11-26"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -11863,118 +12021,182 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "37'",
        "text": "Chris Rigg (Sunderland) is shown the yellow card for a bad foul.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "yellow-card",
+       "player": "Chris Rigg",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "39'",
        "text": "Substitution, Sunderland. Luke O'Nien replaces Omar Alderete because of an injury.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Luke O'Nien",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Sunderland 0, Jagiellonia Białystok 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Sunderland. Thomas Meunier replaces Trai Hume.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Thomas Meunier",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Sunderland. Jules Ahoka replaces Noah Sadiki.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Jules Ahoka",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Sunderland 0, Jagiellonia Białystok 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "47'",
        "text": "Goal! Sunderland 1, Jagiellonia Białystok 0. Tymur Tutierov (Sunderland) header from very close range to the centre of the goal. Assisted by Enzo Le Fée.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "goal---header",
+       "player": "Tymur Tutierov",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "52'",
        "text": "Goal! Sunderland 1, Jagiellonia Białystok 1. Kamil Józwiak (Jagiellonia Białystok) right footed shot from the right side of the six yard box to the centre of the goal.",
-       "team": "Jagiellonia Bialystok"
+       "team": "Jagiellonia Bialystok",
+       "type_key": "goal",
+       "player": "Kamil Jozwiak",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Sunderland. Chemsdine Talbi replaces Enzo Le Fée.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Chemsdine Talbi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Jagiellonia Białystok. Jesús Imaz replaces Anders Klynge.",
-       "team": "Jagiellonia Bialystok"
+       "team": "Jagiellonia Bialystok",
+       "type_key": "substitution",
+       "player": "Jesus Imaz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Jagiellonia Białystok. Norbert Wojtuszek replaces Rodrigo Conceição.",
-       "team": "Jagiellonia Bialystok"
+       "team": "Jagiellonia Bialystok",
+       "type_key": "substitution",
+       "player": "Norbert Wojtuszek",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "67'",
        "text": "Eryk Kozlowski (Jagiellonia Białystok) is shown the yellow card.",
-       "team": "Jagiellonia Bialystok"
+       "team": "Jagiellonia Bialystok",
+       "type_key": "yellow-card",
+       "player": "Eryk Kozlowski",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Jagiellonia Białystok. Jeremy Agbonifo replaces Kajetan Szmyt.",
-       "team": "Jagiellonia Bialystok"
+       "team": "Jagiellonia Bialystok",
+       "type_key": "substitution",
+       "player": "Jeremy Agbonifo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Sunderland. Wilson Isidor replaces Tymur Tutierov.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Wilson Isidor",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "81'",
        "text": "Jeremy Agbonifo (Jagiellonia Białystok) is shown the yellow card for a bad foul.",
-       "team": "Jagiellonia Bialystok"
+       "team": "Jagiellonia Bialystok",
+       "type_key": "yellow-card",
+       "player": "Jeremy Agbonifo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Jagiellonia Białystok. Sergio Lozano replaces Eryk Kozlowski.",
-       "team": "Jagiellonia Bialystok"
+       "team": "Jagiellonia Bialystok",
+       "type_key": "substitution",
+       "player": "Sergio Lozano",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Jagiellonia Białystok. Ousmane Sow replaces Kamil Józwiak.",
-       "team": "Jagiellonia Bialystok"
+       "team": "Jagiellonia Bialystok",
+       "type_key": "substitution",
+       "player": "Ousmane Sow",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "Second Half ends, Sunderland 1, Jagiellonia Białystok 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915513"
+     "espn_id": "401915513",
+     "venue": {
+      "name": "Stadium of Light",
+      "city": "Sunderland",
+      "country": "England",
+      "attendance": 37658,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -12344,7 +12566,7 @@
     "settled_at": "2026-11-26"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -13650,7 +13872,7 @@
     "settled_at": "2026-11-26"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14970,7 +15192,7 @@
     "settled_at": "2026-11-26"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -15922,14 +16144,14 @@
      "T-1"
     ],
     "home": [
-     1.0,
      0.0,
      1.0,
      0.0,
      0.0,
      0.0,
      4.0,
-     1.0
+     1.0,
+     2.0
     ],
     "away": [
      0.0,
@@ -15942,14 +16164,14 @@
      0.0
     ],
     "home_info": [
-     "10-09 主 vs 里斯本 1:3",
      "10-15 主 vs 哥本哈根 0:3",
      "10-19 主 vs 吉维森特 1:2",
      "10-20 主 vs 罗马 0:4",
      "11-03 主 vs LASK林茨 0:4",
      "11-24 主 vs 贝蒂斯 0:2",
      "11-26 主 vs 库奥皮奥 4:0",
-     "11-30 主 vs 卡萨皮亚 1:1"
+     "11-30 主 vs 卡萨皮亚 1:1",
+     "12-14 主 vs 本菲卡 2:3"
     ],
     "away_info": [
      "08-31 客 vs 国际图 0:1",
@@ -16182,7 +16404,7 @@
     "settled_at": "2026-11-26"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {

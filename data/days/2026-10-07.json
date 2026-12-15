@@ -302,7 +302,7 @@
     "settled_at": "2026-10-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -873,7 +873,7 @@
     "settled_at": "2026-10-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 0.901,
     "lam_away": 0.843,
@@ -1801,184 +1801,281 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "1'",
        "text": "Goal! Internacional 1, Corinthians 0. Vitinho (Internacional) left footed shot from the centre of the box to the top left corner. Assisted by Alan Patrick following a fast break.",
-       "team": "Internacional"
+       "team": "Internacional",
+       "type_key": "goal",
+       "player": "Vitinho",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "28'",
        "text": "Breno Bidon (Corinthians) is shown the yellow card for a bad foul.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "yellow-card",
+       "player": "Breno Bidon",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "41'",
        "text": "Kaio César (Corinthians) is shown the yellow card for a bad foul.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "yellow-card",
+       "player": "Kaio",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'+5'",
        "text": "Alexandro Bernabéi (Internacional) is shown the yellow card for a bad foul.",
-       "team": "Internacional"
+       "team": "Internacional",
+       "type_key": "yellow-card",
+       "player": "Alexander Bernabei",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+6'",
        "text": "First Half ends, Internacional 1, Corinthians 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Corinthians. André replaces Breno Bidon.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "substitution",
+       "player": "André",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Internacional. Paulinho Paula replaces Braian Aguirre.",
-       "team": "Internacional"
+       "team": "Internacional",
+       "type_key": "substitution",
+       "player": "Paulinho",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Internacional 1, Corinthians 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "47'",
        "text": "Rodrigo Villagra (Internacional) is shown the yellow card for a bad foul.",
-       "team": "Internacional"
+       "team": "Internacional",
+       "type_key": "yellow-card",
+       "player": "Rodrigo Villagra",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "58'",
        "text": "Gustavo Henrique (Corinthians) is shown the yellow card.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "yellow-card",
+       "player": "Gustavo Henrique",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "58'",
        "text": "Paulinho Paula (Internacional) is shown the yellow card.",
-       "team": "Internacional"
+       "team": "Internacional",
+       "type_key": "yellow-card",
+       "player": "Paulinho",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Internacional. Matheus Bahia replaces Alexandro Bernabéi.",
-       "team": "Internacional"
+       "team": "Internacional",
+       "type_key": "substitution",
+       "player": "Matheus Bahia",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Internacional. Bruno Henrique replaces Thiago Maia.",
-       "team": "Internacional"
+       "team": "Internacional",
+       "type_key": "substitution",
+       "player": "Bruno Henrique",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "71'",
        "text": "Delay in match because of an injury Juninho (Internacional).",
-       "team": "Internacional"
+       "team": "Internacional",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "71'",
        "text": "",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "72'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Internacional"
+       "team": "Internacional",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "72'",
        "text": "",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Internacional. Ronaldo replaces Juninho because of an injury.",
-       "team": "Internacional"
+       "team": "Internacional",
+       "type_key": "substitution",
+       "player": "Ronaldo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Internacional. Johan Carbonero replaces Alerrandro.",
-       "team": "Internacional"
+       "team": "Internacional",
+       "type_key": "substitution",
+       "player": "Johan Carbonero",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "77'",
        "text": "Goal! Internacional 2, Corinthians 0. Alan Patrick (Internacional) right footed shot from the centre of the box to the bottom right corner. Assisted by Bruno Henrique.",
-       "team": "Internacional"
+       "team": "Internacional",
+       "type_key": "goal",
+       "player": "Alan Patrick",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Corinthians. Vitinho replaces Gabriel Paulista.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "substitution",
+       "player": "Vitinho",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "80'",
        "text": "Goal! Internacional 2, Corinthians 1. André (Corinthians) header from the centre of the box to the bottom right corner. Assisted by Vitinho with a cross.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "goal---header",
+       "player": "André",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Corinthians. Gui Negão replaces Yuri Alberto.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "substitution",
+       "player": "Gui Negão",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "85'",
        "text": "Rodrigo Garro (Corinthians) is shown the yellow card for a bad foul.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "yellow-card",
+       "player": "Rodrigo Garro",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Corinthians. Pedro Raul replaces Memphis Depay.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "substitution",
+       "player": "Pedro Raúl",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Corinthians. Matheus Pereira replaces Rodrigo Garro.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "substitution",
+       "player": "Matheus Pereira",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+5'",
        "text": "Gabriel Mercado (Internacional) is shown the yellow card for a bad foul.",
-       "team": "Internacional"
+       "team": "Internacional",
+       "type_key": "yellow-card",
+       "player": "Gabriel Mercado",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+5'",
        "text": "Gui Negão (Corinthians) is shown the yellow card.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "yellow-card",
+       "player": "Gui Negão",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "Second Half ends, Internacional 2, Corinthians 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401841255"
+     "espn_id": "401841255",
+     "venue": {
+      "name": "Estadio Beira-Rio",
+      "city": "Porto Alegre",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -2269,7 +2366,7 @@
     "settled_at": "2026-10-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 0.938,
     "lam_away": 0.899,
@@ -2740,7 +2837,7 @@
     "settled_at": "2026-10-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.463,
     "lam_away": 1.003,
@@ -3173,7 +3270,7 @@
     "settled_at": "2026-10-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.292,
     "lam_away": 0.55,
@@ -3629,7 +3726,7 @@
     "settled_at": "2026-10-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 0.931,
     "lam_away": 1.042,
@@ -4549,232 +4646,353 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "28'",
        "text": "Goal! Botafogo 0, Vasco da Gama 1. Alan Lescano (Vasco da Gama) left footed shot from the centre of the box to the top left corner. Assisted by Bruno Duarte following a fast break.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "goal",
+       "player": "Alan Lescano",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "38'",
        "text": "Delay in match because of an injury Bruno Duarte (Vasco da Gama).",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "38'",
        "text": "",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "41'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "41'",
        "text": "",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "42'",
        "text": "Substitution, Vasco da Gama. David replaces Bruno Duarte because of an injury.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "substitution",
+       "player": "David",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Botafogo 0, Vasco da Gama 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "51'",
        "text": "Goal! Botafogo 0, Vasco da Gama 2. David (Vasco da Gama) left footed shot from outside the box to the bottom right corner. Assisted by Facundo Colidio with a through ball following a fast break.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "goal",
+       "player": "David",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Botafogo. Júnior Santos replaces Cristian Medina.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Júnior Santos",
+       "scoring": false
       },
       {
        "type": "Goal - Free-kick",
        "minute": "60'",
        "text": "Goal! Botafogo 1, Vasco da Gama 2. Alex Telles (Botafogo) from a free kick with a left footed shot to the top left corner.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "goal---free-kick",
+       "player": "Alex Telles",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Vasco da Gama. Tchê Tchê replaces Alan Lescano.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "substitution",
+       "player": "Tchê Tchê",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Vasco da Gama. Adson replaces Marino Hinestroza.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "substitution",
+       "player": "Adson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Botafogo. Kauan Toledo replaces Matheus Martins.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Kauan Toledo",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "70'",
        "text": "Delay in match because of an injury Vitinho (Botafogo).",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "70'",
        "text": "",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "71'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "71'",
        "text": "",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "74'",
        "text": "",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "76'",
        "text": "",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "Delay in match because of an injury Vitinho (Botafogo).",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "79'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "79'",
        "text": "",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Botafogo. Mateo Ponte replaces Vitinho because of an injury.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Mateo Ponte",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Botafogo. Kadir Barría replaces Hakim Ziyech.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "José Kadir",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Botafogo. Tiquinho Soares replaces Arthur Cabral.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Tiquinho Soares",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "84'",
        "text": "",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "86'",
        "text": "",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Vasco da Gama. José Rodríguez replaces Paulo Henrique.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "substitution",
+       "player": "José Luis Rodríguez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Vasco da Gama. Nuno Moreira replaces Facundo Colidio.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "substitution",
+       "player": "Nuno Moreira",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'",
        "text": "Delay in match because of an injury Arthur Chaves (Botafogo).",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'",
        "text": "",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+1'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+1'",
        "text": "",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+7'",
        "text": "Nahuel Ferraresi (Botafogo) is shown the yellow card for a bad foul.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "yellow-card",
+       "player": "Nahuel Ferraresi",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+10'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401841257"
+     "espn_id": "401841257",
+     "venue": {
+      "name": "Joao Havelange Stadium",
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

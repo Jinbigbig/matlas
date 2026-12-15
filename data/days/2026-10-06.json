@@ -268,7 +268,7 @@
     "settled_at": "2026-10-06"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -859,7 +859,7 @@
     "settled_at": "2026-10-06"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1479,7 +1479,7 @@
     "settled_at": "2026-10-06"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2400,232 +2400,353 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "11'",
        "text": "Delay in match because of an injury Áki Samuelsen (Faroe Islands).",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "11'",
        "text": "",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "12'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "12'",
        "text": "",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "22'",
        "text": "Goal! Kazakhstan 0, Faroe Islands 1. Petur Knudsen (Faroe Islands) header from very close range to the top left corner. Assisted by Jóannes Bjartalíd with a cross following a corner.",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "goal---header",
+       "player": "Petur Knudsen",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "38'",
        "text": "Maksim Samorodov (Kazakhstan) is shown the yellow card for a bad foul.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "yellow-card",
+       "player": "Maksim Samorodov",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "38'",
        "text": "Delay in match because of an injury Géza Turi (Faroe Islands).",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "38'",
        "text": "",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "39'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "39'",
        "text": "",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Kazakhstan. Yan Vorogovskiy replaces Stanislav Basmanov.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Yan Vorogovskiy",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Kazakhstan. Artur Shushenachev replaces Ramazan Karimov.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Artur Shushenachev",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Kazakhstan 0, Faroe Islands 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "49'",
        "text": "Delay in match because of an injury Jóannes Bjartalíd (Faroe Islands).",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "49'",
        "text": "",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "50'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "50'",
        "text": "",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "52'",
        "text": "Martin Agnarsson (Faroe Islands) is shown the yellow card for a bad foul.",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "yellow-card",
+       "player": "Martin Agnarsson",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "52'",
        "text": "Heini Vatnsdal (Faroe Islands) is shown the yellow card for a bad foul.",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "yellow-card",
+       "player": "Heini Vatnsdal",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "53'",
        "text": "Substitution, Faroe Islands. Samuel Chukwudi replaces Heini Vatnsdal.",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "substitution",
+       "player": "Samuel Johansen Chukwudi",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "63'",
        "text": "Goal! Kazakhstan 0, Faroe Islands 2. Géza Turi (Faroe Islands) right footed shot from outside the box to the top right corner.",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "goal",
+       "player": "Géza Dávid Turi",
+       "scoring": true
       },
       {
        "type": "Red Card",
        "minute": "65'",
        "text": "Second yellow card to Martin Agnarsson (Faroe Islands) for a bad foul.",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "red-card",
+       "player": "Martin Agnarsson",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "68'",
        "text": "Goal! Kazakhstan 1, Faroe Islands 2. Sergey Maliy (Kazakhstan) right footed shot from outside the box to the bottom left corner.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "goal",
+       "player": "Sergiy Malyi",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Faroe Islands. Viljormur Davidsen replaces Petur Knudsen.",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "substitution",
+       "player": "Viljormur Davidsen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Kazakhstan. Zhasulan Amir replaces Nauryzbek Zhagorov.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Zhasulan Amir",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Kazakhstan. Ismail Bekbolat replaces Georgy Zhukov.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Ismail Bekbolat",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "76'",
        "text": "Goal! Kazakhstan 2, Faroe Islands 2. Nuraly Alip (Kazakhstan) header from the centre of the box to the high centre of the goal. Assisted by Maksim Samorodov with a cross.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "goal---header",
+       "player": "Nuraly Alip",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Faroe Islands. Mattias Hellisdal replaces Hanus Sørensen.",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "substitution",
+       "player": "Mattias Hellisdal",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Faroe Islands. Poul Kallsberg replaces Áki Samuelsen.",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "substitution",
+       "player": "Poul Kallsberg",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "85'",
        "text": "Sergey Maliy (Kazakhstan) is shown the red card.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "red-card",
+       "player": "Sergiy Malyi",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "85'",
        "text": "",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "86'",
        "text": "",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Kazakhstan. Elkhan Astanov replaces Bauyrzhan Islamkhan.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Elkhan Astanov",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "89'",
        "text": "",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'",
        "text": "",
-       "team": "Faroe Islands"
+       "team": "Faroe Islands",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Kazakhstan 2, Faroe Islands 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861135"
+     "espn_id": "401861135",
+     "venue": {
+      "name": "Astana Arena",
+      "city": "Astana",
+      "country": "Kazakhstan",
+      "attendance": 10315,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -2931,7 +3052,7 @@
     "settled_at": "2026-10-06"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3431,7 +3552,7 @@
     "settled_at": "2026-10-06"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4361,166 +4482,254 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "2'",
        "text": "Delay in match (Bulgaria).",
-       "team": "Bulgaria"
+       "team": "Bulgaria",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "2'",
        "text": "",
-       "team": "Luxembourg"
+       "team": "Luxembourg",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "2'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Bulgaria"
+       "team": "Bulgaria",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "2'",
        "text": "",
-       "team": "Luxembourg"
+       "team": "Luxembourg",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "5'",
        "text": "",
-       "team": "Luxembourg"
+       "team": "Luxembourg",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "5'",
        "text": "Delay in match (Bulgaria).",
-       "team": "Bulgaria"
+       "team": "Bulgaria",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "6'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Bulgaria"
+       "team": "Bulgaria",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "6'",
        "text": "",
-       "team": "Luxembourg"
+       "team": "Luxembourg",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "19'",
        "text": "Goal! Luxembourg 0, Bulgaria 1. Kristiyan Balov (Bulgaria) right footed shot from the centre of the box to the bottom left corner. Assisted by Emil Tsenov.",
-       "team": "Bulgaria"
+       "team": "Bulgaria",
+       "type_key": "goal",
+       "player": "Kristiyan Balov",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "31'",
        "text": "Georgi Rusev (Bulgaria) is shown the yellow card for a bad foul.",
-       "team": "Bulgaria"
+       "team": "Bulgaria",
+       "type_key": "yellow-card",
+       "player": "Georgi Rusev",
+       "scoring": false
       },
       {
        "type": "Goal - Volley",
        "minute": "34'",
        "text": "Goal! Luxembourg 0, Bulgaria 2. Atanas Iliev (Bulgaria) left footed shot from the centre of the box to the high centre of the goal. Assisted by Georgi Rusev with a cross following a set piece situation.",
-       "team": "Bulgaria"
+       "team": "Bulgaria",
+       "type_key": "goal---volley",
+       "player": "Atanas Iliev",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "41'",
        "text": "Stefan Velkov (Bulgaria) is shown the yellow card for a bad foul.",
-       "team": "Bulgaria"
+       "team": "Bulgaria",
+       "type_key": "yellow-card",
+       "player": "Stefan Velkov",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Luxembourg 0, Bulgaria 2.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Luxembourg. Tiago Pereira Cardoso replaces Anthony Moris.",
-       "team": "Luxembourg"
+       "team": "Luxembourg",
+       "type_key": "substitution",
+       "player": "Tiago Pereira",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Luxembourg. Aiman Dardari replaces Jayson Videira.",
-       "team": "Luxembourg"
+       "team": "Luxembourg",
+       "type_key": "substitution",
+       "player": "Aiman Dardari",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Luxembourg. Mathias Olesen replaces Enzo dos Santos.",
-       "team": "Luxembourg"
+       "team": "Luxembourg",
+       "type_key": "substitution",
+       "player": "Mathias Olesen",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "50'",
        "text": "Substitution, Bulgaria. Petko Panayotov replaces Georgi Rusev.",
-       "team": "Bulgaria"
+       "team": "Bulgaria",
+       "type_key": "substitution",
+       "player": "Petko Panayotov",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "51'",
        "text": "Yoan Stoyanov (Bulgaria) is shown the yellow card for a bad foul.",
-       "team": "Bulgaria"
+       "team": "Bulgaria",
+       "type_key": "yellow-card",
+       "player": "Yoan Stoyanov",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Bulgaria. Stanislav Ivanov replaces Kristiyan Balov.",
-       "team": "Bulgaria"
+       "team": "Bulgaria",
+       "type_key": "substitution",
+       "player": "Stanislav Ivanov",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Bulgaria. Vladimir Nikolov replaces Atanas Iliev.",
-       "team": "Bulgaria"
+       "team": "Bulgaria",
+       "type_key": "substitution",
+       "player": "Vladimir Nikolaev Nikolov",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Luxembourg. Timothé Rupil replaces Tomás Cruz.",
-       "team": "Luxembourg"
+       "team": "Luxembourg",
+       "type_key": "substitution",
+       "player": "Timothe Rupil",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Luxembourg. Sébastien Thill replaces Eric Veiga.",
-       "team": "Luxembourg"
+       "team": "Luxembourg",
+       "type_key": "substitution",
+       "player": "Sebastien Thill",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "81'",
        "text": "Dirk Carlson (Luxembourg) is shown the yellow card for a bad foul.",
-       "team": "Luxembourg"
+       "team": "Luxembourg",
+       "type_key": "yellow-card",
+       "player": "Dirk Carlson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Bulgaria. Kristian Dimitrov replaces Martin Minchev.",
-       "team": "Bulgaria"
+       "team": "Bulgaria",
+       "type_key": "substitution",
+       "player": "Kristian Dimitrov",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Luxembourg 0, Bulgaria 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861141"
+     "espn_id": "401861141",
+     "venue": {
+      "name": "Stade de Luxembourg",
+      "city": "Luxembourg City",
+      "country": "Luxembourg",
+      "attendance": 8027,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -4841,7 +5050,7 @@
     "settled_at": "2026-10-06"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5388,7 +5597,7 @@
     "settled_at": "2026-10-06"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5963,7 +6172,7 @@
     "settled_at": "2026-10-06"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6538,7 +6747,7 @@
     "settled_at": "2026-10-06"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7023,7 +7232,7 @@
     "settled_at": "2026-10-06"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7939,148 +8148,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "8'",
        "text": "Goal! Moldova 0, Slovakia 1. David Strelec (Slovakia) left footed shot from very close range to the centre of the goal following a set piece situation.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "goal",
+       "player": "David Strelec",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "22'",
        "text": "Vadim Rata (Moldova) is shown the yellow card for a bad foul.",
-       "team": "Moldova"
+       "team": "Moldova",
+       "type_key": "yellow-card",
+       "player": "Vadim Rata",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "44'",
        "text": "Goal! Moldova 0, Slovakia 2. Tomás Suslov (Slovakia) left footed shot from outside the box to the bottom left corner. Assisted by Ivan Mesík.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "goal",
+       "player": "Tomás Suslov",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Moldova. Daniel Dumbravanu replaces Vadim Rata.",
-       "team": "Moldova"
+       "team": "Moldova",
+       "type_key": "substitution",
+       "player": "Daniel Dumbravanu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Moldova. Cristian Dros replaces Mihail Gherasimencov.",
-       "team": "Moldova"
+       "team": "Moldova",
+       "type_key": "substitution",
+       "player": "Cristian Dros",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "60'",
        "text": "Goal! Moldova 0, Slovakia 3. Dávid Hancko (Slovakia) left footed shot from outside the box to the high centre of the goal. Assisted by Lukás Haraslín following a set piece situation.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "goal",
+       "player": "Dávid Hancko",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Moldova. Victor Stîna replaces Nicky Clescenco.",
-       "team": "Moldova"
+       "team": "Moldova",
+       "type_key": "substitution",
+       "player": "Victor Stina",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Moldova. Mihail Stefan replaces Vladislav Baboglo.",
-       "team": "Moldova"
+       "team": "Moldova",
+       "type_key": "substitution",
+       "player": "Mihail Stefan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Slovakia. Tomás Rigo replaces Ondrej Duda.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "Tomás Rigo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Slovakia. Leo Sauer replaces Ivan Schranz.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "Leo Sauer",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "70'",
        "text": "Delay in match because of an injury Tomás Rigo (Slovakia).",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "70'",
        "text": "",
-       "team": "Moldova"
+       "team": "Moldova",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "71'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "71'",
        "text": "",
-       "team": "Moldova"
+       "team": "Moldova",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "75'",
        "text": "Goal! Moldova 0, Slovakia 4. Lukás Haraslín (Slovakia) left footed shot from the centre of the box to the top left corner. Assisted by Leo Sauer.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "goal",
+       "player": "Lukás Haraslín",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Moldova. Nichita Motpan replaces Ioan-Calin Revenco.",
-       "team": "Moldova"
+       "team": "Moldova",
+       "type_key": "substitution",
+       "player": "Nichita Motpan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Slovakia. Erik Prekop replaces David Strelec.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "Erik Prekop",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Slovakia. Lubomír Satka replaces Adam Obert.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "Lubomir Satka",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Slovakia. Peter Pokorny replaces Tomás Suslov because of an injury.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "Peter Pokorny",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'",
        "text": "Iurie Iovu (Moldova) is shown the yellow card for a bad foul.",
-       "team": "Moldova"
+       "team": "Moldova",
+       "type_key": "yellow-card",
+       "player": "Iurie Iovu",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Moldova 0, Slovakia 4.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861144"
+     "espn_id": "401861144",
+     "venue": {
+      "name": "Stadionul Zimbru",
+      "city": "Chisinau",
+      "country": "Moldova",
+      "attendance": 5942,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -8371,7 +8659,7 @@
     "settled_at": "2026-10-06"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -9020,7 +9308,7 @@
     "settled_at": "2026-10-06"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.506,
     "lam_away": 1.785,
@@ -9872,154 +10160,236 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "9'",
        "text": "Goal! Chicago Fire FC 1, Vancouver Whitecaps FC 0. Jonathan Bamba (Chicago Fire FC) right footed shot from outside the box to the bottom right corner. Assisted by Anton Salétros.",
-       "team": "Chicago Fire FC"
+       "team": "Chicago Fire FC",
+       "type_key": "goal",
+       "player": "Jonathan Bamba",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "19'",
        "text": "Philip Zinckernagel (Chicago Fire FC) is shown the yellow card for a bad foul.",
-       "team": "Chicago Fire FC"
+       "team": "Chicago Fire FC",
+       "type_key": "yellow-card",
+       "player": "Philip Zinckernagel",
+       "scoring": false
       },
       {
        "type": "Penalty - Missed",
        "minute": "27'",
        "text": "Penalty missed! Still Chicago Fire FC 1, Vancouver Whitecaps FC 0. Philip Zinckernagel (Chicago Fire FC) hits the left post with a right footed shot.",
-       "team": "Chicago Fire FC"
+       "team": "Chicago Fire FC",
+       "type_key": "penalty---missed",
+       "player": "Philip Zinckernagel",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "33'",
        "text": "Delay in match because of an injury Yohei Takaoka (Vancouver Whitecaps FC).",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "33'",
        "text": "",
-       "team": "Chicago Fire FC"
+       "team": "Chicago Fire FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "33'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "33'",
        "text": "",
-       "team": "Chicago Fire FC"
+       "team": "Chicago Fire FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+5'",
        "text": "First Half ends, Chicago Fire FC 1, Vancouver Whitecaps FC 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Vancouver Whitecaps FC. Thomas Müller replaces Aleksa Cvetkovic.",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "substitution",
+       "player": "Thomas Müller",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Chicago Fire FC. Mauricio Pineda replaces Anton Salétros.",
-       "team": "Chicago Fire FC"
+       "team": "Chicago Fire FC",
+       "type_key": "substitution",
+       "player": "Mauricio Pineda",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "50'",
        "text": "Goal! Chicago Fire FC 2, Vancouver Whitecaps FC 0. Philip Zinckernagel (Chicago Fire FC) right footed shot from the centre of the box to the bottom right corner. Assisted by Maren Haile-Selassie.",
-       "team": "Chicago Fire FC"
+       "team": "Chicago Fire FC",
+       "type_key": "goal",
+       "player": "Philip Zinckernagel",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "55'",
        "text": "Jonathan Dean (Chicago Fire FC) is shown the yellow card for a bad foul.",
-       "team": "Chicago Fire FC"
+       "team": "Chicago Fire FC",
+       "type_key": "yellow-card",
+       "player": "Jonathan Dean",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Vancouver Whitecaps FC. Bruno Caicedo replaces Emmanuel Sabbi.",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "substitution",
+       "player": "Bruno Caicedo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Vancouver Whitecaps FC. Yadaly Diaby replaces Cheikh Sabaly.",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "substitution",
+       "player": "Yadaly Diaby",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "61'",
        "text": "Tate Johnson (Vancouver Whitecaps FC) is shown the yellow card for a bad foul.",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "yellow-card",
+       "player": "Tate Johnson",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "73'",
        "text": "Goal! Chicago Fire FC 2, Vancouver Whitecaps FC 1. Mathías Laborda (Vancouver Whitecaps FC) header from the centre of the box to the bottom right corner. Assisted by Oliver Larraz with a cross following a corner.",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "goal---header",
+       "player": "Mathías Laborda",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Vancouver Whitecaps FC. Sam Adekugbe replaces Tate Johnson.",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "substitution",
+       "player": "Sam Adekugbe",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Chicago Fire FC. Puso Dithejane replaces Philip Zinckernagel.",
-       "team": "Chicago Fire FC"
+       "team": "Chicago Fire FC",
+       "type_key": "substitution",
+       "player": "Puso Dithejane",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Chicago Fire FC. Robert Lewandowski replaces Jonathan Bamba.",
-       "team": "Chicago Fire FC"
+       "team": "Chicago Fire FC",
+       "type_key": "substitution",
+       "player": "Robert Lewandowski",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "88'",
        "text": "Goal! Chicago Fire FC 3, Vancouver Whitecaps FC 1. Maren Haile-Selassie (Chicago Fire FC) right footed shot from the centre of the box to the centre of the goal. Assisted by Robert Lewandowski.",
-       "team": "Chicago Fire FC"
+       "team": "Chicago Fire FC",
+       "type_key": "goal",
+       "player": "Maren Haile-Selassie",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Vancouver Whitecaps FC. Rayan Elloumi replaces Oliver Larraz.",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "substitution",
+       "player": "Rayan Elloumi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+3'",
        "text": "Substitution, Chicago Fire FC. Dawid Poreba replaces Johan Gómez.",
-       "team": "Chicago Fire FC"
+       "team": "Chicago Fire FC",
+       "type_key": "substitution",
+       "player": "David Poreba",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "761660"
+     "espn_id": "761660",
+     "venue": {
+      "name": "Soldier Field",
+      "city": "Chicago, Illinois",
+      "country": "USA",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

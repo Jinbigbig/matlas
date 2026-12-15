@@ -29,10 +29,10 @@
     "slug": "",
     "league": "意甲",
     "country": "",
-    "rank": 10,
-    "points": 19,
-    "played": 14,
-    "win": 5,
+    "rank": 9,
+    "points": 22,
+    "played": 15,
+    "win": 6,
     "draw": 4,
     "loss": 5,
     "form": "",
@@ -48,7 +48,7 @@
    "metrics_home": {
     "attack": 23,
     "defence": 6,
-    "control": 9,
+    "control": 6,
     "form": 20,
     "value": 8,
     "motivation": 9,
@@ -82,7 +82,7 @@
    "metrics_away": {
     "attack": 65,
     "defence": 3,
-    "control": 27,
+    "control": 26,
     "form": 38,
     "value": 63,
     "motivation": 55,
@@ -394,7 +394,7 @@
     "settled_at": "2026-11-30"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -476,12 +476,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -496,6 +496,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -506,26 +517,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -552,13 +552,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -2368,280 +2368,425 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "5'",
        "text": "Goal! Lecce 0, Atalanta 1. Eljif Elmas (Atalanta) right footed shot from the right side of the six yard box to the bottom right corner. Assisted by Nicola Zalewski.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "goal",
+       "player": "Eljif Elmas",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "6'",
        "text": "Goal! Lecce 0, Atalanta 2. Nikola Krstovic (Atalanta) left footed shot from very close range to the top left corner. Assisted by Nicola Zalewski with a headed pass.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "goal",
+       "player": "Nikola Krstovic",
+       "scoring": true
       },
       {
        "type": "Goal - Volley",
        "minute": "8'",
        "text": "Goal! Lecce 1, Atalanta 2. Medon Berisha (Lecce) right footed shot from outside the box to the bottom right corner following a corner.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "goal---volley",
+       "player": "Medon Berisha",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "31'",
        "text": "Delay in match because of an injury Amar Fatah (Lecce).",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "31'",
        "text": "",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "32'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "32'",
        "text": "",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "32'",
        "text": "Substitution, Lecce. Konan N’Dri replaces Amar Fatah because of an injury.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "substitution",
+       "player": "Konan N’Dri",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "36'",
        "text": "Delay in match because of an injury Charles De Ketelaere (Atalanta).",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "36'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "36'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "36'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Atalanta. Sead Kolasinac replaces Raoul Bellanova.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "substitution",
+       "player": "Sead Kolasinac",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Atalanta. Jonathan Rowe replaces Charles De Ketelaere.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "substitution",
+       "player": "Jon Rowe",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "62'",
        "text": "Joël Monteiro (Lecce) is shown the yellow card for a bad foul.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "yellow-card",
+       "player": "Joel Monteiro",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Lecce. Omri Gandelman replaces Medon Berisha.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "substitution",
+       "player": "Omri Gandelman",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Lecce. Youssef Maleh replaces Oumar Ngom.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "substitution",
+       "player": "Youssef Maleh",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "70'",
        "text": "Delay in match because of an injury Nicola Zalewski (Atalanta).",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "70'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Lecce. Nikola Stulic replaces Joël Monteiro.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "substitution",
+       "player": "Nikola Stulic",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "71'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "71'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "71'",
        "text": "Danilo Veiga (Lecce) is shown the yellow card for a bad foul.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "yellow-card",
+       "player": "Danilo Veiga",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "73'",
        "text": "",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "77'",
        "text": "Kialonda Gaspar (Lecce) is shown the yellow card for a bad foul.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "yellow-card",
+       "player": "Kialonda Gaspar",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "77'",
        "text": "",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Missed",
        "minute": "78'",
        "text": "Penalty missed. Franck Kessie (Atalanta) right footed shot is just a bit too high.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "penalty---missed",
+       "player": "Franck Kessié",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Atalanta. Gianluca Gaetano replaces Nicola Zalewski.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "substitution",
+       "player": "Gianluca Gaetano",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "84'",
        "text": "Delay in match because of an injury Jamil Siebert (Lecce).",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "84'",
        "text": "",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "86'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "86'",
        "text": "",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "88'",
        "text": "Gianluca Gaetano (Atalanta) is shown the yellow card for a bad foul.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "yellow-card",
+       "player": "Gianluca Gaetano",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Atalanta. Éderson replaces Franck Kessie.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "substitution",
+       "player": "Éderson",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+4'",
        "text": "Delay in match because of an injury Nikola Krstovic (Atalanta).",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+4'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+5'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+5'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+8'",
        "text": "Delay in match because of an injury Thomas Kristensen (Atalanta).",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+8'",
        "text": "Delay in match because of an injury Omri Gandelman (Lecce).",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+10'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+10'",
        "text": "",
-       "team": "Lecce"
+       "team": "Lecce",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+12'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401875095"
+     "espn_id": "401875095",
+     "venue": {
+      "name": "Via Del Mare",
+      "city": "Lecce",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -3002,7 +3147,7 @@
     "settled_at": "2026-11-30"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4200,7 +4345,7 @@
    "metrics_home": {
     "attack": 14,
     "defence": 32,
-    "control": 21,
+    "control": 23,
     "form": 11,
     "value": 14,
     "motivation": 40,
@@ -4234,7 +4379,7 @@
    "metrics_away": {
     "attack": 90,
     "defence": 32,
-    "control": 80,
+    "control": 81,
     "form": 85,
     "value": 81,
     "motivation": 74,
@@ -4554,7 +4699,7 @@
     "settled_at": "2026-11-30"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4636,12 +4781,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -4656,6 +4801,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -4666,26 +4822,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -4712,13 +4857,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -6519,208 +6664,317 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "8'",
        "text": "Goal! Cagliari 0, AC Milan 1. Adrien Rabiot (AC Milan) left footed shot from outside the box to the centre of the goal.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "goal",
+       "player": "Adrien Rabiot",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "12'",
        "text": "Daniel Maldini (Cagliari) is shown the yellow card for a bad foul.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "yellow-card",
+       "player": "Daniel Maldini",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "19'",
        "text": "Delay in match (Cagliari).",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "19'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "19'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "19'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "35'",
        "text": "Delay in match because of an injury Raphael Kofler (Cagliari).",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "35'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "36'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "36'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "37'",
        "text": "Substitution, Cagliari. Alessandro Deiola replaces Raphael Kofler because of an injury.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "Alessandro Deiola",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Cagliari 0, AC Milan 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "58'",
        "text": "Diego Moreira (AC Milan) is shown the yellow card.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "yellow-card",
+       "player": "Diego Moreira",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Cagliari. Yael Trepy replaces Daniel Maldini.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "Yael Trepy",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Cagliari. Nicola Grandu replaces Alieu Fadera.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "Nicola Grandu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, AC Milan. Fikayo Tomori replaces Sankhoun Diawara.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Fikayo Tomori",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "64'",
        "text": "Delay in match because of an injury Mario Gila (AC Milan).",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "64'",
        "text": "",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "65'",
        "text": "Delay over. They are ready to continue.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "65'",
        "text": "",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, AC Milan. Alphadjo Cisse replaces Omari Hutchinson.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Alphadjo Cissè",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Cagliari. Jacopo Fazzini replaces Alessandro Romano.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "Jacopo Fazzini",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Cagliari. M'Bala Nzola replaces Zé Pedro.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "M'Bala Nzola",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "82'",
        "text": "Delay in match (Cagliari).",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "82'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "82'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "82'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+1'",
        "text": "Nicola Grandu (Cagliari) is shown the yellow card.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "yellow-card",
+       "player": "Nicola Grandu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, AC Milan. Pervis Estupiñán replaces Gonçalo Ramos.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Pervis Estupiñán",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, AC Milan. Filippo Terracciano replaces Mario Gila.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Filippo Terracciano",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, AC Milan. Christian Comotto replaces Christian Pulisic.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Christian Comotto",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Cagliari 0, AC Milan 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401875019"
+     "espn_id": "401875019",
+     "venue": {
+      "name": "Unipol Domus",
+      "city": "Cagliari",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -6738,11 +6992,11 @@
     "slug": "",
     "league": "西甲",
     "country": "",
-    "rank": 14,
-    "points": 17,
-    "played": 15,
+    "rank": 13,
+    "points": 18,
+    "played": 16,
     "win": 4,
-    "draw": 5,
+    "draw": 6,
     "loss": 6,
     "form": "",
     "logo": "assets/logo/teams/540.png"
@@ -6771,7 +7025,7 @@
    "metrics_home": {
     "attack": 13,
     "defence": 86,
-    "control": 51,
+    "control": 50,
     "form": 52,
     "value": 36,
     "motivation": 9,
@@ -6848,14 +7102,14 @@
      "T-1"
     ],
     "home": [
-     1.0,
      0.0,
      1.0,
      1.0,
      0.0,
      1.0,
      0.0,
-     2.0
+     2.0,
+     1.0
     ],
     "away": [
      0.0,
@@ -6868,14 +7122,14 @@
      0.0
     ],
     "home_info": [
-     "10-09 主 vs 马拉加 1:1",
      "10-17 主 vs 马竞 0:1",
      "10-24 主 vs 桑坦德 1:2",
      "10-30 主 vs 比利亚雷 1:0",
      "11-07 主 vs 拉科 0:0",
      "11-20 主 vs 毕尔巴鄂 1:0",
      "11-30 主 vs 赫塔费 0:0",
-     "12-04 主 vs 阿拉维斯 2:2"
+     "12-04 主 vs 阿拉维斯 2:2",
+     "12-14 主 vs 塞尔塔 1:1"
     ],
     "away_info": [
      "10-10 客 vs 巴萨 0:3",
@@ -7117,7 +7371,7 @@
     "settled_at": "2026-11-30"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7326,6 +7580,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -7334,17 +7599,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -7360,13 +7614,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -9190,124 +9444,191 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "11'",
        "text": "Alejandro Santiago (Espanyol) is shown the yellow card for a bad foul.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "yellow-card",
+       "player": "Alejandro Santiago",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "43'",
        "text": "Martín Satriano (Getafe) is shown the yellow card for a bad foul.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "yellow-card",
+       "player": "Martín Satriano",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Espanyol 0, Getafe 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "55'",
        "text": "Andrés García (Getafe) is shown the yellow card for a bad foul.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "yellow-card",
+       "player": "Andrés García",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Espanyol. Javi Hernández replaces Javi Puado.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "substitution",
+       "player": "Javi Hernandez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Espanyol. Tyrhys Dolan replaces Alejandro Santiago.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "substitution",
+       "player": "Tyrhys Dolan",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "68'",
        "text": "Delay in match because of an injury Mario Martín (Getafe).",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "68'",
        "text": "",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "70'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "70'",
        "text": "",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Getafe. Iván Azón replaces Enes Ünal.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "substitution",
+       "player": "Ivan Azón",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Getafe. Francho Serrano replaces Mario Martín because of an injury.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "substitution",
+       "player": "Francho Serrano",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Espanyol. Edu Expósito replaces Rafel Bauzà.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "substitution",
+       "player": "Edu Expósito",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Espanyol. Jofre Carreras replaces Bryan Zaragoza.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "substitution",
+       "player": "Jofre Carreras",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "77'",
        "text": "Orel Mangala (Getafe) is shown the yellow card for a bad foul.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "yellow-card",
+       "player": "Orel Mangala",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "83'",
        "text": "Leandro Cabrera (Espanyol) is shown the yellow card for a bad foul.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "yellow-card",
+       "player": "Leandro Cabrera",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Espanyol. Marcos Fernández replaces Roger Hinojo.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "substitution",
+       "player": "Marcos Fernández",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "Second Half ends, Espanyol 0, Getafe 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401882792"
+     "espn_id": "401882792",
+     "venue": {
+      "name": "RCDE Stadium",
+      "city": "Barcelona",
+      "country": "Spain",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -9352,7 +9673,7 @@
    "metrics_home": {
     "attack": 10,
     "defence": 7,
-    "control": 12,
+    "control": 11,
     "form": 23,
     "value": 29,
     "motivation": 11,
@@ -9386,7 +9707,7 @@
    "metrics_away": {
     "attack": 16,
     "defence": 0,
-    "control": 1,
+    "control": 0,
     "form": 11,
     "value": 60,
     "motivation": 58,
@@ -9439,14 +9760,14 @@
      1.0
     ],
     "away": [
-     1.0,
      0.0,
      1.0,
      0.0,
      0.0,
      0.0,
      4.0,
-     1.0
+     1.0,
+     2.0
     ],
     "home_info": [
      "08-08 主 vs 马里迪莫 0:1",
@@ -9459,14 +9780,14 @@
      "11-30 主 vs 布拉迪斯 1:1"
     ],
     "away_info": [
-     "10-09 客 vs 里斯本 1:3",
      "10-15 客 vs 哥本哈根 0:3",
      "10-19 客 vs 吉维森特 1:2",
      "10-20 客 vs 罗马 0:4",
      "11-03 客 vs LASK林茨 0:4",
      "11-24 客 vs 贝蒂斯 0:2",
      "11-26 客 vs 库奥皮奥 4:0",
-     "11-30 客 vs 卡萨皮亚 1:1"
+     "11-30 客 vs 卡萨皮亚 1:1",
+     "12-14 客 vs 本菲卡 2:3"
     ]
    },
    "forecasts": [
@@ -9689,7 +10010,7 @@
     "settled_at": "2026-11-30"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -9706,13 +10027,13 @@
      {
       "rank": 2,
       "name": "本菲卡",
-      "pts": 34,
-      "p": 13,
-      "w": 11,
+      "pts": 37,
+      "p": 14,
+      "w": 12,
       "d": 1,
       "l": 1,
-      "gf": 38,
-      "ga": 10
+      "gf": 41,
+      "ga": 12
      },
      {
       "rank": 3,
@@ -9785,12 +10106,12 @@
       "rank": 8,
       "name": "布拉加",
       "pts": 21,
-      "p": 13,
+      "p": 14,
       "w": 6,
       "d": 3,
-      "l": 4,
-      "gf": 17,
-      "ga": 14
+      "l": 5,
+      "gf": 19,
+      "ga": 17
      },
      {
       "rank": 9,
@@ -11692,214 +12013,326 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "28'",
        "text": "Khaly (Casa Pia) is shown the yellow card for a bad foul.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "yellow-card",
+       "player": "Kaly",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "35'",
        "text": "Delay in match because of an injury Pedro Rosas (Casa Pia).",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "35'",
        "text": "",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "38'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "38'",
        "text": "",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "41'",
        "text": "Goal! Casa Pia 1, Sporting Braga 0. Mohamed Salah (Casa Pia) left footed shot from the left side of the box to the bottom left corner.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "goal",
+       "player": "Mohamed Salah El Boukammiri",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Diogo Travassos (Sporting Braga) is shown the yellow card for a bad foul.",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "yellow-card",
+       "player": "Diogo Travassos",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'+2'",
        "text": "",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+5'",
        "text": "",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+7'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Casa Pia 1, Sporting Braga 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Saved",
        "minute": "52'",
        "text": "Penalty saved. Ricardo Horta (Sporting Braga) right footed shot saved in the centre of the goal by Patrick Sequeira (Casa Pia).",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "penalty---saved",
+       "player": "Ricardo Horta",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Sporting Braga. Demir Ege Tiknaz replaces João Moutinho.",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "substitution",
+       "player": "Demir Ege Tiknaz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Sporting Braga. Jovan Milosevic replaces Fran Navarro.",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "substitution",
+       "player": "Jovan Milosevic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Sporting Braga. Mario Dorgeles replaces Gabri Martínez.",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "substitution",
+       "player": "Mario Dorgeles",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "61'",
        "text": "Second yellow card to Khaly (Casa Pia) for a bad foul.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "red-card",
+       "player": "Kaly",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Casa Pia. João Goulart replaces Henrique Araújo.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "substitution",
+       "player": "Joao Goulart",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "69'",
        "text": "Second yellow card to Diogo Travassos (Sporting Braga) for a bad foul.",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "red-card",
+       "player": "Diogo Travassos",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "70'",
        "text": "Delay in match because of an injury Jérémy Livolant (Casa Pia).",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "70'",
        "text": "",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "71'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "71'",
        "text": "",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Sporting Braga. Flinto Costa replaces Jean-Baptiste Gorby.",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "substitution",
+       "player": "Flinto Augusto Patrão Da Costa",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Sporting Braga. Jonas Wind replaces Pau Víctor.",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "substitution",
+       "player": "Jonas Wind",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "76'",
        "text": "Delay in match because of an injury Seba Pérez (Casa Pia).",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "76'",
        "text": "",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Casa Pia. Lawrence Ofori replaces Seba Pérez because of an injury.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "substitution",
+       "player": "Lawrence Ofori",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "76'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "76'",
        "text": "",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Casa Pia. Evans Maurin replaces Jérémy Livolant.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "substitution",
+       "player": "Evans Maurin",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Casa Pia. Gabi Pereira replaces Mohamed Salah.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "substitution",
+       "player": "Gabi Pereira",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "90'+4'",
        "text": "Goal! Casa Pia 1, Sporting Braga 1. Gustaf Lagerbielke (Sporting Braga) header from the centre of the box to the bottom left corner. Assisted by Flinto Costa with a cross following a corner.",
-       "team": "Braga"
+       "team": "Braga",
+       "type_key": "goal---header",
+       "player": "Gustaf Lagerbielke",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "90'+6'",
        "text": "Selvi Clua (Casa Pia) is shown the yellow card.",
-       "team": "Casa Pia"
+       "team": "Casa Pia",
+       "type_key": "yellow-card",
+       "player": "Silvi Clua",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+9'",
        "text": "Second Half ends, Casa Pia 1, Sporting Braga 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401885391"
+     "espn_id": "401885391",
+     "venue": {
+      "name": "Estádio Municipal de Rio Maior",
+      "city": "Rio Maior",
+      "country": "Portugal",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -11918,9 +12351,9 @@
     "league": "葡超",
     "country": "",
     "rank": 2,
-    "points": 34,
-    "played": 13,
-    "win": 11,
+    "points": 37,
+    "played": 14,
+    "win": 12,
     "draw": 1,
     "loss": 1,
     "form": "",
@@ -12027,14 +12460,14 @@
      "T-1"
     ],
     "home": [
-     1.0,
      2.0,
      4.0,
      2.0,
      1.0,
      3.0,
      0.0,
-     4.0
+     4.0,
+     3.0
     ],
     "away": [
      1.0,
@@ -12047,14 +12480,14 @@
      0.0
     ],
     "home_info": [
-     "09-20 主 vs 波尔图 1:3",
      "10-11 主 vs 吉马良斯 2:0",
      "10-15 主 vs 凯尔特人 4:1",
      "10-26 主 vs 圣克拉拉 2:1",
      "11-02 主 vs 阿尔维卡 1:0",
      "11-05 主 vs 波兹南 3:1",
      "11-26 主 vs 比尔森 0:4",
-     "11-30 主 vs 法马利康 4:0"
+     "11-30 主 vs 法马利康 4:0",
+     "12-14 主 vs 布拉迪斯 3:2"
     ],
     "away_info": [
      "08-07 客 vs 埃斯托里 1:1",
@@ -12278,7 +12711,7 @@
     "settled_at": "2026-11-30"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -12295,13 +12728,13 @@
      {
       "rank": 2,
       "name": "本菲卡",
-      "pts": 34,
-      "p": 13,
-      "w": 11,
+      "pts": 37,
+      "p": 14,
+      "w": 12,
       "d": 1,
       "l": 1,
-      "gf": 38,
-      "ga": 10
+      "gf": 41,
+      "ga": 12
      },
      {
       "rank": 3,
@@ -12374,12 +12807,12 @@
       "rank": 8,
       "name": "布拉加",
       "pts": 21,
-      "p": 13,
+      "p": 14,
       "w": 6,
       "d": 3,
-      "l": 4,
-      "gf": 17,
-      "ga": 14
+      "l": 5,
+      "gf": 19,
+      "ga": 17
      },
      {
       "rank": 9,
@@ -14216,130 +14649,200 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "7'",
        "text": "Goal! Benfica 1, Famalicão 0. Claudio Echeverri (Benfica) right footed shot from very close range to the centre of the goal. Assisted by Andreas Schjelderup.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "goal",
+       "player": "Claudio Echeverri",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "39'",
        "text": "",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "39'",
        "text": "",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Benfica 1, Famalicão 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "55'",
        "text": "Pedro Santos (Famalicão) is shown the yellow card for a bad foul.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "yellow-card",
+       "player": "Pedro Santos",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Benfica. Fredrik Aursnes replaces Claudio Echeverri.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Fredrik Aursnes",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Famalicão. Gil Dias replaces Roméo Beney.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "substitution",
+       "player": "Gil Dias",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Famalicão. Óscar Aranda replaces Sorriso.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "substitution",
+       "player": "Óscar Aranda",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Famalicão. Paulo Moreira replaces Pedro Santos.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "substitution",
+       "player": "Paulo Moreira",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "71'",
        "text": "Goal! Benfica 2, Famalicão 0. Vangelis Pavlidis (Benfica) header from very close range to the bottom left corner. Assisted by Fredrik Aursnes with a cross following a corner.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "goal---header",
+       "player": "Vangelis Pavlidis",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "73'",
        "text": "Rodrigo Pinheiro (Famalicão) is shown the yellow card for a bad foul.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "yellow-card",
+       "player": "Rodrigo Pinheiro",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "75'",
        "text": "Goal! Benfica 3, Famalicão 0. Vangelis Pavlidis (Benfica) converts the penalty with a right footed shot to the centre of the goal.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "penalty---scored",
+       "player": "Vangelis Pavlidis",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Benfica. Jakub Kaminski replaces Andreas Schjelderup.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Jakub Kaminski",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Benfica. Rafa replaces Heorhiy Sudakov.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Rafa Silva",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Famalicão. Pato Salas replaces Georgios Koutsias.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "substitution",
+       "player": "Patricio Salas",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "78'",
        "text": "Goal! Benfica 4, Famalicão 0. Rafa (Benfica) right footed shot from the centre of the box to the bottom right corner. Assisted by Vangelis Pavlidis.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "goal",
+       "player": "Rafa Silva",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Benfica. Jhon Durán replaces Vangelis Pavlidis.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Jhon Durán",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Famalicão. Tamás Szűcs replaces Mathias de Amorim.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "substitution",
+       "player": "Tamás Szücs",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401885386"
+     "espn_id": "401885386",
+     "venue": {
+      "name": "Estádio da Luz",
+      "city": "Lisbon",
+      "country": "Portugal",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

@@ -335,7 +335,7 @@
     "settled_at": "2026-11-18"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.304,
     "lam_away": 1.819,
@@ -923,7 +923,7 @@
     "settled_at": "2026-11-18"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 2.707,
     "lam_away": 0.696,
@@ -1528,7 +1528,7 @@
     "settled_at": "2026-11-18"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.501,
     "lam_away": 0.846,
@@ -2511,214 +2511,326 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "28'",
        "text": "Goal! Corinthians 1, Botafogo 0. Kaio César (Corinthians) left footed shot from the centre of the box to the centre of the goal. Assisted by Vitinho with a cross.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "goal",
+       "player": "Kaio",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "34'",
        "text": "Goal! Corinthians 2, Botafogo 0. Memphis Depay (Corinthians) right footed shot from the centre of the box to the bottom left corner. Assisted by Kaio César.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "goal",
+       "player": "Memphis Depay",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "37'",
        "text": "Alex Telles (Botafogo) is shown the yellow card for a bad foul.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "yellow-card",
+       "player": "Alex Telles",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Corinthians 2, Botafogo 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Botafogo. Kaio Pantaleão replaces Arthur Chaves.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Kaio",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Botafogo. Paulinho replaces Alex Telles.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Paulo Victor",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Corinthians 2, Botafogo 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "49'",
        "text": "André Carrillo (Corinthians) is shown the yellow card for a bad foul.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "yellow-card",
+       "player": "André Carrillo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "55'",
        "text": "Substitution, Corinthians. Raniele replaces André Carrillo.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "substitution",
+       "player": "Raniele",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Botafogo. Hakim Ziyech replaces Edenílson.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Hakim Ziyech",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "59'",
        "text": "Delay in match (Corinthians).",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "59'",
        "text": "Delay in match (Botafogo).",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "59'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "59'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "60'",
        "text": "Goal! Corinthians 3, Botafogo 0. Kaio César (Corinthians) left footed shot from the centre of the box to the centre of the goal. Assisted by Memphis Depay.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "goal",
+       "player": "Kaio",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "64'",
        "text": "Huguinho (Botafogo) is shown the yellow card for a bad foul.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "yellow-card",
+       "player": "Victor Hugo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Botafogo. Kauan Toledo replaces Marçal.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Kauan Toledo",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "67'",
        "text": "Goal! Corinthians 4, Botafogo 0. Kaio César (Corinthians) right footed shot from the right side of the box to the bottom left corner. Assisted by Vitinho.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "goal",
+       "player": "Kaio",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "68'",
        "text": "Kaio César (Corinthians) is shown the yellow card for excessive celebration.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "yellow-card",
+       "player": "Kaio",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Corinthians. Jesse Lingard replaces Memphis Depay.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "substitution",
+       "player": "Jesse Lingard",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "74'",
        "text": "Delay in match (Corinthians).",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "74'",
        "text": "",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "74'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "74'",
        "text": "",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Corinthians. Alex Santana replaces Breno Bidon.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "substitution",
+       "player": "Alex Santana",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Corinthians. Pedro Raul replaces Matheus Bidu.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "substitution",
+       "player": "Pedro Raúl",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Corinthians. Dieguinho replaces Kaio César.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "substitution",
+       "player": "Dieguinho",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Botafogo. Júnior Santos replaces Matheus Martins.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Júnior Santos",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "83'",
        "text": "Raniele (Corinthians) is shown the yellow card for a bad foul.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "yellow-card",
+       "player": "Raniele",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "87'",
        "text": "Delay in match because of an injury Gustavo Henrique (Corinthians).",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "87'",
        "text": "",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "87'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "87'",
        "text": "",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+1'",
        "text": "Second Half ends, Corinthians 4, Botafogo 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401841316"
+     "espn_id": "401841316",
+     "venue": {
+      "name": "Neo Química Arena",
+      "city": "Sao Paulo",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -3085,7 +3197,7 @@
     "settled_at": "2026-11-18"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.559,
     "lam_away": 1.32,
@@ -4059,172 +4171,263 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "23'",
        "text": "Kanu (Bahia) is shown the yellow card for a bad foul.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "yellow-card",
+       "player": "Kanu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "28'",
        "text": "Substitution, Grêmio. Martin Braithwaite replaces Carlos Vinícius because of an injury.",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "substitution",
+       "player": "Martin Braithwaite",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "35'",
        "text": "João Pedro (Grêmio) is shown the yellow card for a bad foul.",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "yellow-card",
+       "player": "João Pedro",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "36'",
        "text": "Delay in match because of an injury Nicolás Acevedo (Bahia).",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "36'",
        "text": "",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "36'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "36'",
        "text": "",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Bahia. Éverton Ribeiro replaces Nicolás Acevedo.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "substitution",
+       "player": "Éverton Ribeiro",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Grêmio 0, Bahia 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Grêmio. Filip Krovinovic replaces Cristian Pavón.",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "substitution",
+       "player": "Filip Krovinovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Grêmio. José Enamorado replaces Fabián Balbuena.",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "substitution",
+       "player": "José Enamorado",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "64'",
        "text": "Alejo Veliz (Bahia) is shown the yellow card.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "yellow-card",
+       "player": "Alejo Veliz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Bahia. Ademir replaces Rodrigo Nestor.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "substitution",
+       "player": "Ademir",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Bahia. Michel Araújo replaces Jean Lucas.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "substitution",
+       "player": "Michel Araújo",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "67'",
        "text": "José Enamorado (Grêmio) is shown the yellow card for a bad foul.",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "yellow-card",
+       "player": "José Enamorado",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "74'",
        "text": "Delay in match (Bahia).",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "74'",
        "text": "",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "74'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "74'",
        "text": "",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Grêmio. Jovane Cabral replaces Francis Amuzu.",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "substitution",
+       "player": "Jovane Cabral",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Grêmio. Danilo Barbosa replaces Erick Noriega.",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "substitution",
+       "player": "Danilo Barbosa",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "81'",
        "text": "",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "82'",
        "text": "",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Bahia. Caio Alexandre replaces Erick Pulga.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "substitution",
+       "player": "Caio Alexandre",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Bahia. Román Gómez replaces Marcos Victor.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "substitution",
+       "player": "Román Gómez",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401841312"
+     "espn_id": "401841312",
+     "venue": {
+      "name": "Arena do Grêmio",
+      "city": "Porto Alegre",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

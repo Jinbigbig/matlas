@@ -317,7 +317,7 @@
     "settled_at": "2026-10-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -890,7 +890,7 @@
     "settled_at": "2026-10-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1452,7 +1452,7 @@
     "settled_at": "2026-10-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 0.977,
     "lam_away": 1.852,
@@ -1936,7 +1936,7 @@
     "settled_at": "2026-10-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.654,
     "lam_away": 1.178,
@@ -2379,7 +2379,7 @@
     "settled_at": "2026-10-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 2.467,
     "lam_away": 1.575,
@@ -2851,7 +2851,7 @@
     "settled_at": "2026-10-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.903,
     "lam_away": 1.094,
@@ -3783,148 +3783,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "7'",
        "text": "Goal! Palmeiras 1, Bahia 0. José Manuel López (Palmeiras) header from very close range to the high centre of the goal. Assisted by Alexander Barboza with a headed pass following a corner.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "goal---header",
+       "player": "José Manuel López",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "16'",
        "text": "Delay in match because of an injury David Duarte (Bahia).",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "16'",
        "text": "",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "16'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "16'",
        "text": "",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "46'",
        "text": "Delay in match because of an injury Gustavo Gómez (Palmeiras).",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "46'",
        "text": "",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "48'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "48'",
        "text": "",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "61'",
        "text": "Nicolás Acevedo (Bahia) is shown the yellow card for a bad foul.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "yellow-card",
+       "player": "Nicolás Acevedo",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "64'",
        "text": "Khellven (Palmeiras) is shown the yellow card for a bad foul.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "yellow-card",
+       "player": "Khellven",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Bahia. Ademir replaces Erick Pulga.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "substitution",
+       "player": "Ademir",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Bahia. Caio Alexandre replaces Nicolás Acevedo.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "substitution",
+       "player": "Caio Alexandre",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Bahia. Erick replaces Rodrigo Nestor.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "substitution",
+       "player": "Erick",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Palmeiras. Ramón Sosa replaces Vitor Roque.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "substitution",
+       "player": "Ramón Sosa",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Palmeiras. Jhon Arias replaces José Manuel López.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "substitution",
+       "player": "Jhon Arias",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Bahia. Mateo Sanabria replaces Cristian Olivera.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "substitution",
+       "player": "Mateo Sanabria",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Bahia. Willian José replaces Alejo Veliz.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "substitution",
+       "player": "Willian José",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "87'",
        "text": "Jean Lucas (Bahia) is shown the yellow card for a bad foul.",
-       "team": "Bahia"
+       "team": "Bahia",
+       "type_key": "yellow-card",
+       "player": "Jean Lucas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Palmeiras. Felipe Anderson replaces Andreas Pereira.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "substitution",
+       "player": "Felipe Anderson",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401841254"
+     "espn_id": "401841254",
+     "venue": {
+      "name": "Allianz Parque",
+      "city": "Sao Paulo",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

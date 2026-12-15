@@ -241,7 +241,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -824,7 +824,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1418,7 +1418,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1821,9 +1821,9 @@
      1.0
     ],
     "away": [
-     0.0,
      1.0,
      0.0,
+     1.0,
      1.0,
      1.0
     ],
@@ -1835,11 +1835,11 @@
      "11-05 主 vs 奈梅亨 1:3"
     ],
     "away_info": [
-     "10-31 客 vs 巴列卡诺 0:3",
      "11-05 客 vs 圣吉联合 1:2",
      "11-08 客 vs 莱万特 0:0",
      "11-26 客 vs 伯恩茅斯 1:2",
-     "12-10 客 vs 马赛 1:1"
+     "12-10 客 vs 马赛 1:1",
+     "12-14 客 vs 西班牙人 1:1"
     ]
    },
    "forecasts": [
@@ -1967,7 +1967,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2845,7 +2845,7 @@
    "metrics_away": {
     "attack": 44,
     "defence": 78,
-    "control": 74,
+    "control": 73,
     "form": 83,
     "value": 35,
     "motivation": 34,
@@ -3063,7 +3063,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3272,6 +3272,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -3280,17 +3291,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -3306,13 +3306,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -3872,7 +3872,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4081,6 +4081,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -4089,17 +4100,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -4115,13 +4115,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -5045,178 +5045,272 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "24'",
        "text": "Goal! Atletico Madrid 1, Osasuna 0. Jonathan David (Atletico Madrid) right footed shot from very close range to the bottom right corner.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "goal",
+       "player": "Jonathan David",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Atletico Madrid 1, Osasuna 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Atletico Madrid 1, Osasuna 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "50'",
        "text": "Ademola Lookman (Atletico Madrid) is shown the yellow card for a bad foul.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "yellow-card",
+       "player": "Ademola Lookman",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "54'",
        "text": "Goal! Atletico Madrid 2, Osasuna 0. Lee Kang-In (Atletico Madrid) right footed shot from the right side of the box to the bottom left corner. Assisted by Jonathan David.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "goal",
+       "player": "Lee Kang-In",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Osasuna. Kike Barja replaces Jonathan Dubasin.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "substitution",
+       "player": "Enrique Barja",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Osasuna. Rubén García replaces Raúl Moro.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "substitution",
+       "player": "Rubén García",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Osasuna. Ante Budimir replaces Raúl García.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "substitution",
+       "player": "Ante Budimir",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "63'",
        "text": "Goal! Atletico Madrid 3, Osasuna 0. Robin Le Normand (Atletico Madrid) right footed shot from the left side of the box to the top right corner following a corner.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "goal",
+       "player": "Robin Le Normand",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Atletico Madrid. Marc Pubill replaces Cristian Romero.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Marc Pubill",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Atletico Madrid. Giuliano Simeone replaces Jonathan David.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Giuliano Simeone",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Atletico Madrid. Arnau Ortiz replaces Ademola Lookman.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Arnau Ortiz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Osasuna. Jon Moncayola replaces Iñigo Arguibide.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "substitution",
+       "player": "Jon Moncayola",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "74'",
        "text": "Delay in match because of an injury Asier Osambela (Osasuna).",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "74'",
        "text": "",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "74'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "74'",
        "text": "",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Osasuna. Romain Del Castillo replaces Asier Osambela because of an injury.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "substitution",
+       "player": "Romain Del Castillo",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "75'",
        "text": "Delay in match because of an injury Abel Bretones (Osasuna).",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "75'",
        "text": "",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "76'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "76'",
        "text": "",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "82'",
        "text": "Goal! Atletico Madrid 4, Osasuna 0. Álex Baena (Atletico Madrid) right footed shot from the centre of the box to the bottom right corner. Assisted by Johnny Cardoso with a through ball.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "goal",
+       "player": "Álex Baena",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Atletico Madrid. Morten Hjulmand replaces Johnny Cardoso.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Morten Hjulmand",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Atletico Madrid. Dávid Hancko replaces Alejandro Grimaldo.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Dávid Hancko",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "86'",
        "text": "Rubén García (Osasuna) is shown the yellow card for a bad foul.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "yellow-card",
+       "player": "Rubén García",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+3'",
        "text": "Abel Bretones (Osasuna) is shown the yellow card for a bad foul.",
-       "team": "Osasuna"
+       "team": "Osasuna",
+       "type_key": "yellow-card",
+       "player": "Abel Bretones",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401882875"
+     "espn_id": "401882875",
+     "venue": {
+      "name": "Riyadh Air Metropolitano",
+      "city": "Madrid",
+      "country": "Spain",
+      "attendance": 60869,
+      "referee_en": "Francisco José Hernández Maeso"
+     }
     }
    }
   },
@@ -5354,14 +5448,14 @@
      1.0
     ],
     "away": [
-     1.0,
      2.0,
      4.0,
      2.0,
      1.0,
      3.0,
      0.0,
-     4.0
+     4.0,
+     3.0
     ],
     "home_info": [
      "11-05 主 vs 费伦茨 0:2",
@@ -5374,14 +5468,14 @@
      "12-13 主 vs 那不勒斯 1:1"
     ],
     "away_info": [
-     "09-20 客 vs 波尔图 1:3",
      "10-11 客 vs 吉马良斯 2:0",
      "10-15 客 vs 凯尔特人 4:1",
      "10-26 客 vs 圣克拉拉 2:1",
      "11-02 客 vs 阿尔维卡 1:0",
      "11-05 客 vs 波兹南 3:1",
      "11-26 客 vs 比尔森 0:4",
-     "11-30 客 vs 法马利康 4:0"
+     "11-30 客 vs 法马利康 4:0",
+     "12-14 客 vs 布拉迪斯 3:2"
     ]
    },
    "forecasts": [
@@ -5537,7 +5631,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7102,184 +7196,281 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "11'",
        "text": "Strahinja Pavlovic (AC Milan) is shown the yellow card for a bad foul.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "yellow-card",
+       "player": "Strahinja Pavlovic",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "16'",
        "text": "Goal! AC Milan 0, Benfica 1. Dodi Lukébakio (Benfica) left footed shot from outside the box to the bottom left corner. Assisted by Jakub Kaminski.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "goal",
+       "player": "Dodi Lukébakio",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "26'",
        "text": "Souffian El Karouani (Benfica) is shown the yellow card for a bad foul.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "yellow-card",
+       "player": "Souffian El Karouani",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "37'",
        "text": "Jhon Durán (Benfica) is shown the yellow card for a bad foul.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "yellow-card",
+       "player": "Jhon Durán",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "38'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "39'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, AC Milan 0, Benfica 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, AC Milan. Christian Pulisic replaces Omari Hutchinson.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Christian Pulisic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, AC Milan. Mario Gila replaces Filippo Terracciano.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Mario Gila",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins AC Milan 0, Benfica 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "53'",
        "text": "Goal! AC Milan 0, Benfica 2. Jakub Kaminski (Benfica) right footed shot from the centre of the box to the high centre of the goal. Assisted by Souffian El Karouani with a cross.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "goal",
+       "player": "Jakub Kaminski",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, AC Milan. Diego Moreira replaces Alphadjo Cisse.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Diego Moreira",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, AC Milan. Alexis Saelemaekers replaces Davide Bartesaghi.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Alexis Saelemaekers",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "63'",
        "text": "Delay in match because of an injury Anatoliy Trubin (Benfica).",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "63'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "64'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "64'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Benfica. Leandro Barreiro replaces Fredrik Aursnes.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Leandro Barreiro",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Benfica. Gianluca Prestianni replaces Heorhiy Sudakov.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Gianluca Prestianni",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, AC Milan. Adrien Rabiot replaces Ardon Jashari.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Adrien Rabiot",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "76'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "76'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "77'",
        "text": "Daniel Banjaqui (Benfica) is shown the yellow card for a bad foul.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "yellow-card",
+       "player": "Daniel Banjaqui",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Benfica. Andreas Schjelderup replaces Jakub Kaminski.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Andreas Schjelderup",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Benfica. Vangelis Pavlidis replaces Jhon Durán.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Vangelis Pavlidis",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "84'",
        "text": "Leandro Barreiro (Benfica) is shown the yellow card for a bad foul.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "yellow-card",
+       "player": "Leandro Barreiro",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Benfica. Samuel Dahl replaces Souffian El Karouani.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Samuel Dahl",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+2'",
        "text": "Vangelis Pavlidis (Benfica) is shown the yellow card for a bad foul.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "yellow-card",
+       "player": "Vangelis Pavlidis",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915586"
+     "espn_id": "401915586",
+     "venue": {
+      "name": "San Siro",
+      "city": "Milano",
+      "country": "Italy",
+      "attendance": 68393,
+      "referee_en": "Jarred Gillett"
+     }
     }
    }
   },
@@ -7552,7 +7743,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8670,7 +8861,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -9779,7 +9970,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10877,7 +11068,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -11990,7 +12181,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.296,
     "lam_away": 1.729,
@@ -12241,7 +12432,7 @@
    "metrics_home": {
     "attack": 96,
     "defence": 86,
-    "control": 98,
+    "control": 97,
     "form": 98,
     "value": 88,
     "motivation": 97,
@@ -12511,7 +12702,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -12720,6 +12911,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -12728,17 +12930,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -12754,13 +12945,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -13726,238 +13917,362 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "2'",
        "text": "Delay in match (Barcelona).",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "2'",
        "text": "",
-       "team": "Racing Santander"
+       "team": "Racing Santander",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "2'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "2'",
        "text": "",
-       "team": "Racing Santander"
+       "team": "Racing Santander",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "8'",
        "text": "Goal! Barcelona 1, Racing de Santander 0. João Cancelo (Barcelona) right footed shot from outside the box to the top right corner. Assisted by Lamine Yamal.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "goal",
+       "player": "João Cancelo",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "22'",
        "text": "",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "23'",
        "text": "Pedro Felipe (Racing de Santander) is shown the yellow card for a bad foul.",
-       "team": "Racing Santander"
+       "team": "Racing Santander",
+       "type_key": "yellow-card",
+       "player": "Pedro Felipe ",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "25'",
        "text": "Goal! Barcelona 2, Racing de Santander 0. Raphinha (Barcelona) converts the penalty with a left footed shot to the bottom right corner.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "penalty---scored",
+       "player": "Raphinha",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "30'",
        "text": "Goal! Barcelona 2, Racing de Santander 1. Maguette Gueye (Racing de Santander) right footed shot from the centre of the box to the centre of the goal. Assisted by Asier Villalibre.",
-       "team": "Racing Santander"
+       "team": "Racing Santander",
+       "type_key": "goal",
+       "player": "Maguette Gueye",
+       "scoring": true
       },
       {
        "type": "Own Goal",
        "minute": "36'",
        "text": "Own Goal by Asier Villalibre, Racing de Santander. Barcelona 3, Racing de Santander 1.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "own-goal",
+       "player": "Asier Villalibre",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "42'",
        "text": "Goal! Barcelona 4, Racing de Santander 1. Raphinha (Barcelona) left footed shot from the centre of the box to the bottom right corner. Assisted by Dani Olmo.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "goal",
+       "player": "Raphinha",
+       "scoring": true
       },
       {
        "type": "Penalty - Saved",
        "minute": "45'",
        "text": "Penalty saved. Lamine Yamal (Barcelona) left footed shot saved in the bottom right corner by Julen Agirrezabala (Racing de Santander).",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "penalty---saved",
+       "player": "Lamine Yamal",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'+5'",
        "text": "Lamine Yamal (Barcelona) is shown the yellow card for a bad foul.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "yellow-card",
+       "player": "Lamine Yamal",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+6'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Barcelona. Wojciech Szczesny replaces Joan García because of an injury.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Wojciech Szczesny",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "57'",
        "text": "Delay in match because of an injury Pedro Felipe (Racing de Santander).",
-       "team": "Racing Santander"
+       "team": "Racing Santander",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "57'",
        "text": "",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "58'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Racing Santander"
+       "team": "Racing Santander",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "58'",
        "text": "",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Racing de Santander. Iñigo Vicente replaces Asier Villalibre.",
-       "team": "Racing Santander"
+       "team": "Racing Santander",
+       "type_key": "substitution",
+       "player": "Iñigo Vicente",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Racing de Santander. Iker Luque replaces Pedro Felipe because of an injury.",
-       "team": "Racing Santander"
+       "team": "Racing Santander",
+       "type_key": "substitution",
+       "player": "Iker Luque",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Racing de Santander. Yassir Zabiri replaces Juan Carlos Arana.",
-       "team": "Racing Santander"
+       "team": "Racing Santander",
+       "type_key": "substitution",
+       "player": "Yassir Zabiri",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "60'",
        "text": "Karim Adeyemi (Barcelona) is shown the yellow card for a bad foul.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "yellow-card",
+       "player": "Karim Adeyemi",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "60'",
        "text": "Yassir Zabiri (Racing de Santander) is shown the yellow card for a bad foul.",
-       "team": "Racing Santander"
+       "team": "Racing Santander",
+       "type_key": "yellow-card",
+       "player": "Yassir Zabiri",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Barcelona. Marc Bernal replaces Rodri.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Marc Bernal",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Barcelona. Gavi replaces Pedri.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Gavi",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "65'",
        "text": "Goal! Barcelona 4, Racing de Santander 2. Yassir Zabiri (Racing de Santander) left footed shot from very close range to the bottom right corner.",
-       "team": "Racing Santander"
+       "team": "Racing Santander",
+       "type_key": "goal",
+       "player": "Yassir Zabiri",
+       "scoring": true
       },
       {
        "type": "Penalty - Scored",
        "minute": "67'",
        "text": "Goal! Barcelona 5, Racing de Santander 2. Raphinha (Barcelona) converts the penalty with a left footed shot to the bottom right corner.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "penalty---scored",
+       "player": "Raphinha",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Barcelona. Gabriel Jesus replaces Raphinha.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Gabriel Jesus",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "69'",
        "text": "João Cancelo (Barcelona) is shown the yellow card for a bad foul.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "yellow-card",
+       "player": "João Cancelo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Barcelona. Alejandro Balde replaces João Cancelo.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Alejandro Balde",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Racing de Santander. Giorgi Guliashvili replaces Íñigo Sainz-Maza.",
-       "team": "Racing Santander"
+       "team": "Racing Santander",
+       "type_key": "substitution",
+       "player": "Giorgi Guliashvili",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "79'",
        "text": "Goal! Barcelona 6, Racing de Santander 2. Gabriel Jesus (Barcelona) right footed shot from the centre of the box to the top right corner. Assisted by Lamine Yamal.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "goal",
+       "player": "Gabriel Jesus",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Racing de Santander. Jorge Salinas replaces Facu González.",
-       "team": "Racing Santander"
+       "team": "Racing Santander",
+       "type_key": "substitution",
+       "player": "Jorge Salinas",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "89'",
        "text": "Goal! Barcelona 7, Racing de Santander 2. Lamine Yamal (Barcelona) left footed shot from the centre of the box to the centre of the goal. Assisted by Karim Adeyemi following a fast break.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "goal",
+       "player": "Lamine Yamal",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Barcelona 7, Racing de Santander 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401882871"
+     "espn_id": "401882871",
+     "venue": {
+      "name": "Spotify Camp Nou",
+      "city": "Barcelona",
+      "country": "Spain",
+      "attendance": 50568,
+      "referee_en": "José Luis Munuera Montero"
+     }
     }
    }
   },
@@ -14008,7 +14323,7 @@
    "metrics_home": {
     "attack": 75,
     "defence": 7,
-    "control": 43,
+    "control": 36,
     "form": 27,
     "value": 30,
     "motivation": 77,
@@ -14270,7 +14585,7 @@
    ],
    "injuries": [],
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14479,6 +14794,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -14487,17 +14813,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -14513,13 +14828,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -15010,7 +15325,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -16216,202 +16531,308 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "2'",
        "text": "Delay in match because of an injury Murilo (Palmeiras).",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "2'",
        "text": "",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "3'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "3'",
        "text": "",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "10'",
        "text": "Goal! LDU Quito 0, Palmeiras 1. Marlon Freitas (Palmeiras) right footed shot from very close range to the centre of the goal following a corner.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "goal",
+       "player": "Marlon Freitas",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "15'",
        "text": "Goal! LDU Quito 1, Palmeiras 1. Luis Segovia (LDU Quito) header from the centre of the box to the top right corner. Assisted by Lucas Rodríguez with a cross following a corner.",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "goal---header",
+       "player": "Luis Segovia",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "24'",
        "text": "Delay in match for a drinks break.",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "24'",
        "text": "Delay in match for a drinks break.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "26'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "26'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "56'",
        "text": "Substitution, LDU Quito. Fernando Cornejo replaces Sebastián González.",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "substitution",
+       "player": "Fernando Cornejo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "56'",
        "text": "Substitution, LDU Quito. Alexander Alvarado replaces Janner Corozo.",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "substitution",
+       "player": "Alexander Alvarado",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "61'",
        "text": "José Manuel López (Palmeiras) is shown the yellow card for a bad foul.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "yellow-card",
+       "player": "José Manuel López",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Palmeiras. Vitor Roque replaces José Manuel López.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "substitution",
+       "player": "Vitor Roque",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "68'",
        "text": "Juanse (LDU Quito) is shown the yellow card for a bad foul.",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "yellow-card",
+       "player": "Juan Sebastián Rodríguez",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "73'",
        "text": "Goal! LDU Quito 1, Palmeiras 2. Vitor Roque (Palmeiras) converts the penalty with a right footed shot to the bottom right corner.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "penalty---scored",
+       "player": "Vitor Roque",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "73'",
        "text": "Delay in match for a drinks break.",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "73'",
        "text": "Delay in match for a drinks break.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "75'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "75'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, LDU Quito. José Carabalí replaces Marcelo Weigandt.",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "substitution",
+       "player": "José Carabali",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, LDU Quito. Deyverson replaces Richard Mina.",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "substitution",
+       "player": "Deyverson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Palmeiras. Felipe Anderson replaces Jhon Arias.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "substitution",
+       "player": "Felipe Anderson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Palmeiras. Mauricio replaces Andreas Pereira.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "substitution",
+       "player": "Maurício",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'",
        "text": "Goal! LDU Quito 2, Palmeiras 2. Michael Estrada (LDU Quito) right footed shot from the left side of the six yard box to the bottom left corner.",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "goal",
+       "player": "Michael Estrada",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "90'+3'",
        "text": "Goal! LDU Quito 3, Palmeiras 2. Michael Estrada (LDU Quito) header from the centre of the box to the bottom left corner. Assisted by Alexander Alvarado with a cross.",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "goal---header",
+       "player": "Michael Estrada",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "90'+5'",
        "text": "Michael Estrada (LDU Quito) is shown the yellow card for excessive celebration.",
-       "team": "Liga de Quito"
+       "team": "Liga de Quito",
+       "type_key": "yellow-card",
+       "player": "Michael Estrada",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Shootout",
        "minute": "90'",
        "text": "Penalty Shootout begins LDU Quito 3, Palmeiras 2.",
-       "team": ""
+       "team": "",
+       "type_key": "start-shootout",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Match",
        "minute": "99'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-match",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912525"
+     "espn_id": "401912525",
+     "venue": {
+      "name": "Rodrigo Paz Delgado",
+      "city": "Quito",
+      "country": "Ecuador",
+      "attendance": "",
+      "referee_en": "Wilmer Roldán"
+     }
     }
    }
   },
@@ -16693,7 +17114,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.078,
     "lam_away": 0.765,
@@ -17609,148 +18030,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "30'",
        "text": "Goal! Botafogo 1, Grêmio 0. Danilo Santos (Botafogo) right footed shot from the centre of the box to the top left corner. Assisted by Álvaro Montoro following a fast break.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "goal",
+       "player": "Danilo Santos",
+       "scoring": true
       },
       {
        "type": "Goal - Free-kick",
        "minute": "36'",
        "text": "Goal! Botafogo 1, Grêmio 1. Jovane Cabral (Grêmio) from a free kick with a right footed shot to the top left corner.",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "goal---free-kick",
+       "player": "Jovane Cabral",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, Botafogo 1, Grêmio 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Botafogo. Danilo replaces Edenílson.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Danilo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Botafogo. Gabriel Justino replaces Lucas Monzón.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Gabriel Justino",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "52'",
        "text": "Goal! Botafogo 2, Grêmio 1. Álvaro Montoro (Botafogo) right footed shot from the left side of the six yard box to the high centre of the goal. Assisted by Vitinho with a cross.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "goal",
+       "player": "Álvaro Montoro",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Grêmio. José Enamorado replaces Jovane Cabral.",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "substitution",
+       "player": "José Enamorado",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Grêmio. Martin Braithwaite replaces Filip Krovinovic.",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "substitution",
+       "player": "Martin Braithwaite",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Botafogo. Marçal replaces Júnior Santos.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Fernando Marçal",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "78'",
        "text": "Mathías Villasanti (Grêmio) is shown the yellow card.",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "yellow-card",
+       "player": "Mathías Villasanti",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Grêmio. Matheus Nascimento replaces Erick Noriega.",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "substitution",
+       "player": "Matheus Nascimento",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Grêmio. Tetê replaces Cristian Pavón.",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "substitution",
+       "player": "Mateus Tetê",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "79'",
        "text": "Goal! Botafogo 3, Grêmio 1. Danilo Santos (Botafogo) left footed shot from the centre of the box to the bottom right corner. Assisted by Álvaro Montoro.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "goal",
+       "player": "Danilo Santos",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Botafogo. Allan replaces Álvaro Montoro.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Allan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Botafogo. Tiquinho Soares replaces Arthur Cabral.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Tiquinho Soares",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "88'",
        "text": "Goal! Botafogo 3, Grêmio 2. Gustavo Martins (Grêmio) header from the centre of the box to the centre of the goal. Assisted by Tetê.",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "goal---header",
+       "player": "Gustavo Martins",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "90'+3'",
        "text": "",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+3'",
        "text": "",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+4'",
        "text": "Danilo Santos (Botafogo) is shown the yellow card.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "yellow-card",
+       "player": "Danilo Santos",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+7'",
        "text": "",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+8'",
        "text": "",
-       "team": "Grêmio"
+       "team": "Grêmio",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+10'",
        "text": "Second Half ends, Botafogo 3, Grêmio 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401841176"
+     "espn_id": "401841176",
+     "venue": {
+      "name": "Joao Havelange Stadium",
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": "Edina Alves Batista"
+     }
     }
    }
   },
@@ -18057,7 +18557,7 @@
     "settled_at": "2026-09-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -19239,298 +19739,452 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "1'",
        "text": "Delay in match (Corinthians).",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "1'",
        "text": "Delay in match (Estudiantes de La Plata).",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "1'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "1'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "4'",
        "text": "Breno Bidon (Corinthians) is shown the yellow card for a bad foul.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "yellow-card",
+       "player": "Breno Bidon",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "23'",
        "text": "Delay in match for a drinks break.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "23'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "41'",
        "text": "Tomás Palacios (Estudiantes de La Plata) is shown the yellow card for a bad foul.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "yellow-card",
+       "player": "Tomas Palacios",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Leandro González Pírez (Estudiantes de La Plata) is shown the yellow card for a bad foul.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "yellow-card",
+       "player": "Leandro González Pírez",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Corinthians 0, Estudiantes de La Plata 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "46'",
        "text": "Delay in match because of an injury Gabriel Paulista (Corinthians).",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "46'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "46'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "46'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "61'",
        "text": "Delay in match because of an injury Eros Mancuso (Estudiantes de La Plata).",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "61'",
        "text": "",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "62'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "62'",
        "text": "",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Estudiantes de La Plata. Fabricio Pérez replaces Joaquín Correa because of an injury.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "substitution",
+       "player": "Fabricio Pérez",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "68'",
        "text": "Delay in match for a drinks break.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "68'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "68'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "68'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Corinthians. André replaces André Carrillo.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "substitution",
+       "player": "André",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Estudiantes de La Plata. Gabriel Neves replaces Baltasar Rodríguez.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "substitution",
+       "player": "Gabriel Neves",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Estudiantes de La Plata. Edwuin Cetré replaces Joaquín Tobio Burgos.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "substitution",
+       "player": "Edwin Cetre",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "76'",
        "text": "Delay in match because of an injury Tomás Palacios (Estudiantes de La Plata).",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "76'",
        "text": "",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "76'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "76'",
        "text": "",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Volley",
        "minute": "87'",
        "text": "Goal! Corinthians 0, Estudiantes de La Plata 1. Alexis Castro (Estudiantes de La Plata) left footed shot from the centre of the box to the top right corner. Assisted by Tomás Palacios.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "goal---volley",
+       "player": "Alexis Castro",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Corinthians. Gui Negão replaces Allan.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "substitution",
+       "player": "Gui Negão",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Corinthians. Pedro Raul replaces Gabriel Paulista.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "substitution",
+       "player": "Pedro Raúl",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Corinthians. Jesse Lingard replaces Breno Bidon.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "substitution",
+       "player": "Jesse Lingard",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Estudiantes de La Plata. Eric Meza replaces Eros Mancuso.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "substitution",
+       "player": "Eric Meza",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Estudiantes de La Plata. Ramiro Funes Mori replaces Fabricio Pérez.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "substitution",
+       "player": "Ramiro Funes Mori",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+6'",
        "text": "Delay in match (Corinthians).",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+6'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+7'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+7'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+7'",
        "text": "Rodrigo Garro (Corinthians) is shown the yellow card.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "yellow-card",
+       "player": "Rodrigo Garro",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+7'",
        "text": "Delay in match (Corinthians). VAR checking.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+8'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Missed",
        "minute": "90'+11'",
        "text": "Penalty missed. Memphis Depay (Corinthians) right footed shot is just a bit too high.",
-       "team": "Corinthians"
+       "team": "Corinthians",
+       "type_key": "penalty---missed",
+       "player": "Memphis Depay",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+13'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912540"
+     "espn_id": "401912540",
+     "venue": {
+      "name": "Neo Química Arena",
+      "city": "Sao Paulo",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": "Jesús Valenzuela"
+     }
     }
    }
   }

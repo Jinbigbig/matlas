@@ -297,7 +297,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -810,7 +810,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1401,7 +1401,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 0.848,
     "lam_away": 1.713,
@@ -1820,7 +1820,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 0.647,
     "lam_away": 2.299,
@@ -2268,7 +2268,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.801,
     "lam_away": 2.192,
@@ -2517,7 +2517,7 @@
    "metrics_away": {
     "attack": 67,
     "defence": 22,
-    "control": 37,
+    "control": 41,
     "form": 22,
     "value": 19,
     "motivation": 7,
@@ -2706,7 +2706,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.088,
     "lam_away": 2.061,
@@ -3152,7 +3152,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3586,7 +3586,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4122,7 +4122,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5108,148 +5108,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "24'",
        "text": "",
-       "team": "Czechia"
+       "team": "Czechia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "",
-       "team": "Czechia"
+       "team": "Czechia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "25'",
        "text": "Pavel Sulc (Czechia) is shown the red card.",
-       "team": "Czechia"
+       "team": "Czechia",
+       "type_key": "red-card",
+       "player": "Pavel Sulc",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "35'",
        "text": "Myles Lewis-Skelly (England) is shown the yellow card for a bad foul.",
-       "team": "England"
+       "team": "England",
+       "type_key": "yellow-card",
+       "player": "Myles Lewis-Skelly",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "35'",
        "text": "Delay in match because of an injury Lukás Cerv (Czechia).",
-       "team": "Czechia"
+       "team": "Czechia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "35'",
        "text": "",
-       "team": "England"
+       "team": "England",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "36'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Czechia"
+       "team": "Czechia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "36'",
        "text": "",
-       "team": "England"
+       "team": "England",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Czechia. Ondrej Lingr replaces Adam Karabec because of an injury.",
-       "team": "Czechia"
+       "team": "Czechia",
+       "type_key": "substitution",
+       "player": "Ondrej Lingr",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, England. Eberechi Eze replaces Myles Lewis-Skelly.",
-       "team": "England"
+       "team": "England",
+       "type_key": "substitution",
+       "player": "Eberechi Eze",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "47'",
        "text": "Goal! Czechia 0, England 1. Anthony Gordon (England) header from the centre of the box to the bottom right corner. Assisted by Trent Alexander-Arnold with a cross.",
-       "team": "England"
+       "team": "England",
+       "type_key": "goal---header",
+       "player": "Anthony Gordon",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "56'",
        "text": "Substitution, Czechia. Alex Král replaces Michal Sadílek.",
-       "team": "Czechia"
+       "team": "Czechia",
+       "type_key": "substitution",
+       "player": "Alex Král",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Czechia. Lukás Ambros replaces Matej Radosta.",
-       "team": "Czechia"
+       "team": "Czechia",
+       "type_key": "substitution",
+       "player": "Lukás Ambros",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "69'",
        "text": "Goal! Czechia 0, England 2. Harry Kane (England) left footed shot from the left side of the box to the bottom right corner.",
-       "team": "England"
+       "team": "England",
+       "type_key": "goal",
+       "player": "Harry Kane",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, England. Alex Scott replaces Elliot Anderson.",
-       "team": "England"
+       "team": "England",
+       "type_key": "substitution",
+       "player": "Alex Scott",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, England. Jude Bellingham replaces Harry Kane.",
-       "team": "England"
+       "team": "England",
+       "type_key": "substitution",
+       "player": "Jude Bellingham",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, England. Rio Ngumoha replaces Bukayo Saka.",
-       "team": "England"
+       "team": "England",
+       "type_key": "substitution",
+       "player": "Rio Ngumoha",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Czechia. Daniel Vasulín replaces Adam Hlozek.",
-       "team": "Czechia"
+       "team": "Czechia",
+       "type_key": "substitution",
+       "player": "Daniel Vasulín",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Czechia. Roman Macek replaces Lukás Cerv.",
-       "team": "Czechia"
+       "team": "Czechia",
+       "type_key": "substitution",
+       "player": "Roman Macek",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, England. Morgan Gibbs-White replaces Anthony Gordon.",
-       "team": "England"
+       "team": "England",
+       "type_key": "substitution",
+       "player": "Morgan Gibbs-White",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861092"
+     "espn_id": "401861092",
+     "venue": {
+      "name": "Fortuna Arena",
+      "city": "Prague",
+      "country": "Czechia",
+      "attendance": 18930,
+      "referee_en": "Halil Meler"
+     }
     }
    }
   },
@@ -5543,7 +5622,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6492,166 +6571,254 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "7'",
        "text": "Delay in match (North Macedonia).",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "7'",
        "text": "",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "7'",
        "text": "Delay over. They are ready to continue.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "7'",
        "text": "",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'",
        "text": "First Half ends, Slovenia 0, North Macedonia 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "51'",
        "text": "Andrej Stojchevski (North Macedonia) is shown the yellow card for a bad foul.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "yellow-card",
+       "player": "Andrej Stojchevski",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "55'",
        "text": "Goal! Slovenia 1, North Macedonia 0. Sandi Lovric (Slovenia) right footed shot from the right side of the box to the high centre of the goal. Assisted by Tjas Begic.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "goal",
+       "player": "Sandi Lovric",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "57'",
        "text": "Jani Atanasov (North Macedonia) is shown the yellow card for a bad foul.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "yellow-card",
+       "player": "Jani Atanasov",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, North Macedonia. Hristijan Maleski replaces Dimitar Mitrovski.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "substitution",
+       "player": "Hristijan Maleski",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, North Macedonia. Enis Bardhi replaces Agon Elezi.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "substitution",
+       "player": "Enis Bardhi",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "65'",
        "text": "Delay in match because of an injury Anes Meliqi (North Macedonia).",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "65'",
        "text": "",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "65'",
        "text": "Delay over. They are ready to continue.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "65'",
        "text": "",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Slovenia. Aljosa Matko replaces Tjas Begic.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "substitution",
+       "player": "Aljosa Matko",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Slovenia. Zan Celar replaces Zan Vipotnik.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "substitution",
+       "player": "Zan Celar",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Slovenia. Mark Zabukovnik replaces Sandi Lovric.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "substitution",
+       "player": "Mark Zabukovnik",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, North Macedonia. Visar Musliu replaces Anes Meliqi because of an injury.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "substitution",
+       "player": "Visar Musliu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, North Macedonia. Luka Stankovski replaces Jani Atanasov.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "substitution",
+       "player": "Luka Stankovski",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "78'",
        "text": "Aljosa Matko (Slovenia) is shown the yellow card for a bad foul.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "yellow-card",
+       "player": "Aljosa Matko",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, North Macedonia. Bojan Miovski replaces Din Alomerovic.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "substitution",
+       "player": "Bojan Miovski",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "82'",
        "text": "Goal! Slovenia 2, North Macedonia 0. Aljosa Matko (Slovenia) right footed shot from the centre of the box to the bottom right corner. Assisted by Danijel Sturm with a through ball following a fast break.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "goal",
+       "player": "Aljosa Matko",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Slovenia. Timi Max Elsnik replaces Adam Gnezda Cerin.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "substitution",
+       "player": "Timi Elsnik",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Slovenia. David Zec replaces Vanja Drkusic.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "substitution",
+       "player": "David Zec",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Slovenia 2, North Macedonia 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861087"
+     "espn_id": "401861087",
+     "venue": {
+      "name": "Stadion Stozice",
+      "city": "Ljubljana",
+      "country": "Slovenia",
+      "attendance": 10246,
+      "referee_en": "Andrea Colombo"
+     }
     }
    }
   },
@@ -6925,7 +7092,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7842,178 +8009,272 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "6'",
        "text": "Ramazan Karimov (Kazakhstan) is shown the yellow card for a bad foul.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "yellow-card",
+       "player": "Ramazan Karimov",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "26'",
        "text": "Goal! Slovakia 1, Kazakhstan 0. Leo Sauer (Slovakia) right footed shot from very close range to the bottom left corner.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "goal",
+       "player": "Leo Sauer",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "28'",
        "text": "David Strelec (Slovakia) is shown the yellow card for a bad foul.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "yellow-card",
+       "player": "David Strelec",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "35'",
        "text": "Goal! Slovakia 1, Kazakhstan 1. Ramazan Karimov (Kazakhstan) right footed shot from outside the box to the top right corner. Assisted by Zhasulan Amir.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "goal",
+       "player": "Ramazan Karimov",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "43'",
        "text": "Islambek Kuat (Kazakhstan) is shown the yellow card for a bad foul.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "yellow-card",
+       "player": "Islambek Kuat",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'",
        "text": "Delay in match because of an injury Islambek Kuat (Kazakhstan).",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'",
        "text": "",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'",
        "text": "",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Slovakia 1, Kazakhstan 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Kazakhstan. Aleksandr Mrynskiy replaces Ismail Bekbolat.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Aleksandr Mrynskiy",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Slovakia 1, Kazakhstan 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "60'",
        "text": "Delay in match because of an injury Temirlan Erlanov (Kazakhstan).",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "60'",
        "text": "",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Kazakhstan. Galymzhan Kenzhebek replaces Stanislav Basmanov.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Galymzhan Kenzhebek",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Kazakhstan. Ramazan Orazov replaces Zhasulan Amir.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Ramazan Orazov",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "61'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "61'",
        "text": "",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Slovakia. Tomás Bobcek replaces Leo Sauer.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "Tomas Bobcek",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "69'",
        "text": "Martin Valjent (Slovakia) is shown the yellow card.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "yellow-card",
+       "player": "Martin Valjent",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Kazakhstan. Damir Kasabulat replaces Islambek Kuat because of an injury.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Damir Kasabulat",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Slovakia. Róbert Bozeník replaces David Strelec.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "Róbert Bozeník",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Slovakia. Ivan Schranz replaces Lukás Haraslín.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "Ivan Schranz",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "82'",
        "text": "Goal! Slovakia 2, Kazakhstan 1. Dávid Hancko (Slovakia) header from a difficult angle on the left to the bottom left corner. Assisted by Ondrej Duda with a cross following a corner.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "goal---header",
+       "player": "Dávid Hancko",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Kazakhstan. Elkhan Astanov replaces Arsen Ashirbek.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Elkhan Astanov",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Slovakia. Dávid Duris replaces Martin Valjent.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "Dávid Duris",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Slovakia. Tomás Rigo replaces Tomás Suslov.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "Tomás Rigo",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Slovakia 2, Kazakhstan 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861085"
+     "espn_id": "401861085",
+     "venue": {
+      "name": "Košická futbalová aréna (KFA)",
+      "city": "Kosice",
+      "country": "Slovakia",
+      "attendance": 9109,
+      "referee_en": "Patrik Kolaric"
+     }
     }
    }
   },
@@ -8297,7 +8558,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8771,7 +9032,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -9757,148 +10018,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "2'",
        "text": "Goal! Spain 1, Croatia 0. Lamine Yamal (Spain) left footed shot from the centre of the box to the bottom left corner. Assisted by Álex Baena.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "goal",
+       "player": "Lamine Yamal",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "18'",
        "text": "Marin Pongracic (Croatia) is shown the yellow card for a bad foul.",
-       "team": "Croatia"
+       "team": "Croatia",
+       "type_key": "yellow-card",
+       "player": "Marin Pongracic",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "28'",
        "text": "Goal! Spain 1, Croatia 1. Dion Beljo (Croatia) header from the centre of the box to the top left corner. Assisted by Ivan Perisic with a cross.",
-       "team": "Croatia"
+       "team": "Croatia",
+       "type_key": "goal---header",
+       "player": "Dion Drena Beljo",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "31'",
        "text": "Goal! Spain 2, Croatia 1. Marc Pubill (Spain) header from very close range to the high centre of the goal. Assisted by Lamine Yamal with a cross following a corner.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "goal---header",
+       "player": "Marc Pubill",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "37'",
        "text": "Petar Sucic (Croatia) is shown the yellow card for a bad foul.",
-       "team": "Croatia"
+       "team": "Croatia",
+       "type_key": "yellow-card",
+       "player": "Petar Sucic",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Croatia. Luka Vuskovic replaces Marin Pongracic.",
-       "team": "Croatia"
+       "team": "Croatia",
+       "type_key": "substitution",
+       "player": "Luka Vuskovic",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Spain 2, Croatia 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "49'",
        "text": "Álex Baena (Spain) is shown the yellow card.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "yellow-card",
+       "player": "Álex Baena",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "54'",
        "text": "Marco Pasalic (Croatia) is shown the yellow card for a bad foul.",
-       "team": "Croatia"
+       "team": "Croatia",
+       "type_key": "yellow-card",
+       "player": "Marco Pasalic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Spain. Mikel Merino replaces Fermín López.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "substitution",
+       "player": "Mikel Merino",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Spain. Pedri replaces Fabián Ruiz.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "substitution",
+       "player": "Pedri",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "58'",
        "text": "Josip Misic (Croatia) is shown the yellow card for a bad foul.",
-       "team": "Croatia"
+       "team": "Croatia",
+       "type_key": "yellow-card",
+       "player": "Josip Misic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Croatia. Ante Budimir replaces Dion Beljo.",
-       "team": "Croatia"
+       "team": "Croatia",
+       "type_key": "substitution",
+       "player": "Ante Budimir",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Croatia. Mario Pasalic replaces Mateo Kovacic.",
-       "team": "Croatia"
+       "team": "Croatia",
+       "type_key": "substitution",
+       "player": "Mario Pasalic",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "63'",
        "text": "Goal! Spain 3, Croatia 1. Lamine Yamal (Spain) left footed shot from a difficult angle on the right to the bottom right corner. Assisted by Pedri.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "goal",
+       "player": "Lamine Yamal",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Spain. Nico Williams replaces Álex Baena.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "substitution",
+       "player": "Nico Williams",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Spain. Víctor Muñoz replaces Lamine Yamal.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "substitution",
+       "player": "Víctor Muñoz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Croatia. Franjo Ivanovic replaces Ivan Perisic.",
-       "team": "Croatia"
+       "team": "Croatia",
+       "type_key": "substitution",
+       "player": "Franjo Ivanovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Spain. Rodri replaces Martín Zubimendi.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "substitution",
+       "player": "Rodri",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Croatia. Luka Modric replaces Petar Sucic.",
-       "team": "Croatia"
+       "team": "Croatia",
+       "type_key": "substitution",
+       "player": "Luka Modric",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "89'",
        "text": "Goal! Spain 4, Croatia 1. Nico Williams (Spain) left footed shot from the left side of the box to the centre of the goal. Assisted by Mikel Merino.",
-       "team": "Spain"
+       "team": "Spain",
+       "type_key": "goal",
+       "player": "Nico Williams",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861084"
+     "espn_id": "401861084",
+     "venue": {
+      "name": "Ramón Sánchez Pizjuán Stadium",
+      "city": "Sevilla",
+      "country": "Spain",
+      "attendance": 40294,
+      "referee_en": "Serdar Gözübüyük"
+     }
     }
    }
   },
@@ -10177,7 +10517,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10632,7 +10972,7 @@
     "settled_at": "2026-09-29"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {

@@ -358,7 +358,7 @@
     "settled_at": "2026-10-22"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1559,7 +1559,7 @@
     "settled_at": "2026-10-22"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3104,118 +3104,182 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "2'",
        "text": "Goal! Lech Poznań 0, Sunderland 1. Tymur Tutierov (Sunderland) header from the centre of the box to the bottom right corner. Assisted by Nilson Angulo with a cross.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "goal---header",
+       "player": "Tymur Tutierov",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "41'",
        "text": "Kevin Danso (Sunderland) is shown the yellow card for a bad foul.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "yellow-card",
+       "player": "Kevin Danso",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Lech Poznań 0, Sunderland 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Lech Poznań 0, Sunderland 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "46'",
        "text": "",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "46'",
        "text": "",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Lech Poznań. Luis Palma replaces Daniel Håkans.",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "substitution",
+       "player": "Luis Palma",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Lech Poznań. Leo Bengtsson replaces Pablo Rodríguez.",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "substitution",
+       "player": "Leo Bengtsson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Sunderland. Chris Rigg replaces Nilson Angulo.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Chris Rigg",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Sunderland. Enzo Le Fée replaces Habib Diarra.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Enzo Le Fée",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Sunderland. Noah Sadiki replaces Granit Xhaka.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Noah Sadiki",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Sunderland. Trai Hume replaces Nordi Mukiele.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Trai Hume",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "70'",
        "text": "Goal! Lech Poznań 1, Sunderland 1. Leo Bengtsson (Lech Poznań) right footed shot from the centre of the box to the bottom left corner following a corner.",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "goal",
+       "player": "Leo Bengtsson",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Lech Poznań. Gustav Berggren replaces Patrik Wålemark.",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "substitution",
+       "player": "Gustaf Beggren",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Lech Poznań. Yannick Agnero replaces Radoslaw Murawski.",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "substitution",
+       "player": "Yannick Agnero",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Sunderland. Reinildo Mandava replaces Tymur Tutierov.",
-       "team": "Sunderland"
+       "team": "Sunderland",
+       "type_key": "substitution",
+       "player": "Reinildo Mandava",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Lech Poznań. Filip Jagiello replaces Mikael Ishak.",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "substitution",
+       "player": "Filip Jagiello",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Lech Poznań 1, Sunderland 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915546"
+     "espn_id": "401915546",
+     "venue": {
+      "name": "Municipal Stadium-Poznan",
+      "city": "Poznan",
+      "country": "Poland",
+      "attendance": 34606,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -3515,7 +3579,7 @@
     "settled_at": "2026-10-22"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5020,178 +5084,272 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "23'",
        "text": "Dion Beljo (Dinamo Zagreb) is shown the yellow card for a bad foul.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "yellow-card",
+       "player": "Dion Drena Beljo",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "24'",
        "text": "Delay in match because of an injury Ahmetcan Kaplan (NEC).",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "24'",
        "text": "",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "Delay over. They are ready to continue.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "25'",
        "text": "Goal! Dinamo Zagreb 0, NEC 1. Clement Bischoff (NEC) right footed shot from the centre of the box to the bottom left corner. Assisted by Noé Lebreton.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "goal",
+       "player": "Clement Bischoff",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "33'",
        "text": "Goal! Dinamo Zagreb 1, NEC 1. Dion Beljo (Dinamo Zagreb) header from the right side of the six yard box to the centre of the goal. Assisted by Matteo Pérez Vinlöf with a cross.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "goal---header",
+       "player": "Dion Drena Beljo",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "36'",
        "text": "",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "37'",
        "text": "",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "37'",
        "text": "Goal! Dinamo Zagreb 2, NEC 1. Dion Beljo (Dinamo Zagreb) right footed shot from very close range to the bottom right corner following a fast break.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "goal",
+       "player": "Dion Drena Beljo",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "44'",
        "text": "Noé Lebreton (NEC) is shown the yellow card for a bad foul.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "yellow-card",
+       "player": "Noé Lebreton",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "45'",
        "text": "Goal! Dinamo Zagreb 2, NEC 2. Bryan Linssen (NEC) header from the centre of the box to the high centre of the goal. Assisted by Clement Bischoff.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "goal---header",
+       "player": "Bryan Linssen",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Dinamo Zagreb 2, NEC 2.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Dinamo Zagreb 2, NEC 2.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "54'",
        "text": "Goal! Dinamo Zagreb 2, NEC 3. Bryan Linssen (NEC) right footed shot from outside the box to the centre of the goal. Assisted by Darko Nejasmic following a fast break.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "goal",
+       "player": "Bryan Linssen",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Dinamo Zagreb. Dani Rodríguez replaces Iker Almena.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "substitution",
+       "player": "Daniel Rodríguez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Dinamo Zagreb. Mislav Orsic replaces Arbër Hoxha.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "substitution",
+       "player": "Mislav Orsic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Dinamo Zagreb. Moris Valincic replaces Niko Galesic.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "substitution",
+       "player": "Moris Valincic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, NEC. Jamiro Monteiro replaces Dennis Geiger.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "substitution",
+       "player": "Jamiro Monteiro",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Dinamo Zagreb. Bruno Goda replaces Matteo Pérez Vinlöf.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "substitution",
+       "player": "Bruno Goda",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Dinamo Zagreb. Lukas Kacavenda replaces Luka Ivanusec.",
-       "team": "Dinamo Zagreb"
+       "team": "Dinamo Zagreb",
+       "type_key": "substitution",
+       "player": "Lukas Kacavenda",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "80'",
        "text": "Goal! Dinamo Zagreb 2, NEC 4. Tjaronn Chery (NEC) left footed shot from the centre of the box to the top left corner.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "goal",
+       "player": "Tjaronn Chery",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, NEC. Kevin Kers replaces Deveron Fonville.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "substitution",
+       "player": "Kevin Kers",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, NEC. Gabriel Brás replaces Perr Schuurs.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "substitution",
+       "player": "Gabi Brás",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, NEC. Willum Willumsson replaces Tjaronn Chery.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "substitution",
+       "player": "Willum Thór Willumsson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, NEC. Kaj Sierhuis replaces Bryan Linssen.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "substitution",
+       "player": "Kaj Sierhuis",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+2'",
        "text": "Clement Bischoff (NEC) is shown the yellow card for a bad foul.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "yellow-card",
+       "player": "Clement Bischoff",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "Second Half ends, Dinamo Zagreb 2, NEC 4.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915556"
+     "espn_id": "401915556",
+     "venue": {
+      "name": "Maksimir Stadium",
+      "city": "Zagreb",
+      "country": "Croatia",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -5319,14 +5477,14 @@
      "T-1"
     ],
     "home": [
-     0.0,
      2.0,
      2.0,
      2.0,
      4.0,
      0.0,
      2.0,
-     4.0
+     4.0,
+     1.0
     ],
     "away": [
      0.0,
@@ -5339,14 +5497,14 @@
      2.0
     ],
     "home_info": [
-     "10-28 主 vs 热那亚 0:2",
      "11-01 主 vs 那不勒斯 2:0",
      "11-05 主 vs 阿尔克马 2:1",
      "11-08 主 vs 佛罗伦萨 2:2",
      "11-22 主 vs 威尼斯 4:0",
      "11-29 主 vs 科莫 0:3",
      "12-03 主 vs 萨索洛 2:1",
-     "12-06 主 vs 乌迪内斯 4:0"
+     "12-06 主 vs 乌迪内斯 4:0",
+     "12-14 主 vs 蒙扎 1:2"
     ],
     "away_info": [
      "09-16 客 vs 格风暴 0:0",
@@ -5561,7 +5719,7 @@
     "settled_at": "2026-10-22"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6732,7 +6890,7 @@
     "settled_at": "2026-10-22"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8245,160 +8403,245 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "15'",
        "text": "Delay in match because of an injury Jonas Hofmann (Bayer 04 Leverkusen).",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "15'",
        "text": "",
-       "team": "OFI Crete"
+       "team": "OFI Crete",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "15'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "15'",
        "text": "",
-       "team": "OFI Crete"
+       "team": "OFI Crete",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "20'",
        "text": "",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "20'",
        "text": "",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "25'",
        "text": "Aleix García (Bayer 04 Leverkusen) is shown the yellow card for a bad foul.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "yellow-card",
+       "player": "Aleix García",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "35'",
        "text": "Goal! OFI 0, Bayer 04 Leverkusen 1. Jonas Hofmann (Bayer 04 Leverkusen) right footed shot from the right side of the six yard box to the bottom right corner.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "goal",
+       "player": "Jonas Hofmann",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "37'",
        "text": "Goal! OFI 0, Bayer 04 Leverkusen 2. Jonas Hofmann (Bayer 04 Leverkusen) right footed shot from outside the box to the bottom left corner. Assisted by Malik Tillman.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "goal",
+       "player": "Jonas Hofmann",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, OFI 0, Bayer 04 Leverkusen 2.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, OFI. Taxiarchis Fountas replaces Kenan Kodro.",
-       "team": "OFI Crete"
+       "team": "OFI Crete",
+       "type_key": "substitution",
+       "player": "Taxiarchis Fountas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Bayer 04 Leverkusen. Miguel Gutiérrez replaces Facundo Medina.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Miguel Gutiérrez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Bayer 04 Leverkusen. Ibrahim Maza replaces Jonas Hofmann.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Ibrahim Maza",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Bayer 04 Leverkusen. Nathan Tella replaces Patrik Schick.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Nathan Tella",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, OFI. Giannis Theodosoulakis replaces Aitor Cantalapiedra.",
-       "team": "OFI Crete"
+       "team": "OFI Crete",
+       "type_key": "substitution",
+       "player": "Giannis Theodosoulakis",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, OFI. Giannis Apostolakis replaces Andreas Bouchalakis.",
-       "team": "OFI Crete"
+       "team": "OFI Crete",
+       "type_key": "substitution",
+       "player": "Giannis Apostolakis",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Bayer 04 Leverkusen. Edmond Tapsoba replaces Lucas Vázquez.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Edmond Tapsoba",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Bayer 04 Leverkusen. Moussa Diaby replaces Malik Tillman.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "substitution",
+       "player": "Moussa Diaby",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "79'",
        "text": "Jarell Quansah (Bayer 04 Leverkusen) is shown the yellow card for a bad foul.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "yellow-card",
+       "player": "Jarell Quansah",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, OFI. Borja González replaces Konstantinos Kostoulas.",
-       "team": "OFI Crete"
+       "team": "OFI Crete",
+       "type_key": "substitution",
+       "player": "Borja González",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, OFI. Thanasis Sitmalidis replaces Thiago Nuss.",
-       "team": "OFI Crete"
+       "team": "OFI Crete",
+       "type_key": "substitution",
+       "player": "Thanasis Sitmalidis",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "86'",
        "text": "Equi Fernández (Bayer 04 Leverkusen) is shown the yellow card for a bad foul.",
-       "team": "Bayer Leverkusen"
+       "team": "Bayer Leverkusen",
+       "type_key": "yellow-card",
+       "player": "Ezequiel Fernández",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "87'",
        "text": "Borja González (OFI) is shown the yellow card for a bad foul.",
-       "team": "OFI Crete"
+       "team": "OFI Crete",
+       "type_key": "yellow-card",
+       "player": "Borja González",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915559"
+     "espn_id": "401915559",
+     "venue": {
+      "name": "Pankritio Stadium",
+      "city": "Crete",
+      "country": "Greece",
+      "attendance": 16750,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -8786,7 +9029,7 @@
     "settled_at": "2026-10-22"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -9771,11 +10014,11 @@
      1.0
     ],
     "away": [
-     2.0,
      0.0,
      0.0,
      1.0,
      0.0,
+     1.0,
      1.0,
      1.0
     ],
@@ -9789,13 +10032,13 @@
      "10-22 主 vs 塞尔塔 1:2"
     ],
     "away_info": [
-     "10-22 客 vs 凯尔特人 2:1",
      "10-25 客 vs 贝蒂斯 0:0",
      "10-31 客 vs 巴列卡诺 0:3",
      "11-05 客 vs 圣吉联合 1:2",
      "11-08 客 vs 莱万特 0:0",
      "11-26 客 vs 伯恩茅斯 1:2",
-     "12-10 客 vs 马赛 1:1"
+     "12-10 客 vs 马赛 1:1",
+     "12-14 客 vs 西班牙人 1:1"
     ]
    },
    "forecasts": [
@@ -9982,7 +10225,7 @@
     "settled_at": "2026-10-22"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -11170,7 +11413,7 @@
     "settled_at": "2026-10-22"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -12383,7 +12626,7 @@
     "settled_at": "2026-10-22"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -13602,7 +13845,7 @@
     "settled_at": "2026-10-22"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -15179,184 +15422,281 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "25'",
        "text": "Goal! Lillestrøm 0, Real Sociedad 1. Sergio Gómez (Real Sociedad) left footed shot from the left side of the box to the bottom right corner. Assisted by Mikel Oyarzabal.",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "goal",
+       "player": "Sergio Gómez",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "27'",
        "text": "Goal! Lillestrøm 0, Real Sociedad 2. Sergio Gómez (Real Sociedad) right footed shot from the centre of the box to the bottom right corner. Assisted by Mikel Oyarzabal.",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "goal",
+       "player": "Sergio Gómez",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "30'",
        "text": "Mamadou Sarr (Real Sociedad) is shown the yellow card for a bad foul.",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "yellow-card",
+       "player": "Mamadou Sarr",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "33'",
        "text": "Goal! Lillestrøm 0, Real Sociedad 3. Luka Sucic (Real Sociedad) left footed shot from the centre of the box to the high centre of the goal. Assisted by Mikel Oyarzabal.",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "goal",
+       "player": "Luka Sucic",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Lillestrøm 0, Real Sociedad 3.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Lillestrøm. Eric Kitolano replaces Daniel Bassi.",
-       "team": "Lillestrom"
+       "team": "Lillestrom",
+       "type_key": "substitution",
+       "player": "Eric Kitolano",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Real Sociedad. Jon Pacheco replaces Mamadou Sarr.",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "substitution",
+       "player": "Jon Pacheco",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Lillestrøm 0, Real Sociedad 3.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "48'",
        "text": "",
-       "team": "Lillestrom"
+       "team": "Lillestrom",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "49'",
        "text": "",
-       "team": "Lillestrom"
+       "team": "Lillestrom",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Saved",
        "minute": "50'",
        "text": "Penalty saved. Thomas Lehne Olsen (Lillestrøm) right footed shot saved in the centre of the goal by Unai Marrero (Real Sociedad).",
-       "team": "Lillestrom"
+       "team": "Lillestrom",
+       "type_key": "penalty---saved",
+       "player": "Thomas Lehne Olsen",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "52'",
        "text": "Ruben Gabrielsen (Lillestrøm) is shown the yellow card for a bad foul.",
-       "team": "Lillestrom"
+       "team": "Lillestrom",
+       "type_key": "yellow-card",
+       "player": "Ruben Gabrielsen",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "56'",
        "text": "Jon Gorrotxategi (Real Sociedad) is shown the yellow card for a bad foul.",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "yellow-card",
+       "player": "Jon Gorrotxategi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Real Sociedad. Pablo Marín replaces Takefusa Kubo.",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "substitution",
+       "player": "Pablo Marín",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Real Sociedad. Orri Óskarsson replaces Mikel Oyarzabal.",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "substitution",
+       "player": "Orri Óskarsson",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "64'",
        "text": "Goal! Lillestrøm 0, Real Sociedad 4. Orri Óskarsson (Real Sociedad) right footed shot from the centre of the box to the high centre of the goal. Assisted by Gonçalo Guedes following a fast break.",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "goal",
+       "player": "Orri Óskarsson",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Real Sociedad. Beñat Turrientes replaces Jon Gorrotxategi.",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "substitution",
+       "player": "Beñat Turrientes",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Lillestrøm. Lars Ranger replaces Sturla Ottesen.",
-       "team": "Lillestrom"
+       "team": "Lillestrom",
+       "type_key": "substitution",
+       "player": "Lars Ranger",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Lillestrøm. Fredrik Gulbrandsen replaces Vá.",
-       "team": "Lillestrom"
+       "team": "Lillestrom",
+       "type_key": "substitution",
+       "player": "Fredrik Gulbrandsen",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "72'",
        "text": "Goal! Lillestrøm 0, Real Sociedad 5. Luka Sucic (Real Sociedad) left footed shot from the centre of the box to the bottom right corner.",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "goal",
+       "player": "Luka Sucic",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Real Sociedad. Arsen Zakharyan replaces Luka Sucic.",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "substitution",
+       "player": "Arsen Zakharyan",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "77'",
        "text": "Delay in match because of an injury Pontus Dahlberg (Lillestrøm).",
-       "team": "Lillestrom"
+       "team": "Lillestrom",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "77'",
        "text": "",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "79'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Lillestrom"
+       "team": "Lillestrom",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "79'",
        "text": "",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "80'",
        "text": "Goal! Lillestrøm 0, Real Sociedad 6. Arsen Zakharyan (Real Sociedad) left footed shot from outside the box to the top left corner. Assisted by Beñat Turrientes.",
-       "team": "Real Sociedad"
+       "team": "Real Sociedad",
+       "type_key": "goal",
+       "player": "Arsen Zakharyan",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Lillestrøm. Gustav Nordh replaces Thomas Lehne Olsen.",
-       "team": "Lillestrom"
+       "team": "Lillestrom",
+       "type_key": "substitution",
+       "player": "Gustav Nordh",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Lillestrøm. Henrik Melland replaces Gustav Nyheim.",
-       "team": "Lillestrom"
+       "team": "Lillestrom",
+       "type_key": "substitution",
+       "player": "Henrik Melland",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915540"
+     "espn_id": "401915540",
+     "venue": {
+      "name": "Arasen Stadion",
+      "city": "Lillestrøm",
+      "country": "Norway",
+      "attendance": 9657,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -15744,7 +16084,7 @@
     "settled_at": "2026-10-22"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -16889,7 +17229,7 @@
     "settled_at": "2026-10-22"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -18045,7 +18385,7 @@
     "settled_at": "2026-10-22"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -19197,202 +19537,308 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "25'",
        "text": "Delay in match for a drinks break.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "25'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "26'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "26'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "35'",
        "text": "Baltasar Rodríguez (Estudiantes de La Plata) is shown the yellow card.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "yellow-card",
+       "player": "Baltasar Rodríguez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "38'",
        "text": "Substitution, Estudiantes de La Plata. Tiago Palacios replaces Joaquín Correa because of an injury.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "substitution",
+       "player": "Tiago Palacios",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "49'",
        "text": "Leandro González Pírez (Estudiantes de La Plata) is shown the yellow card for a bad foul.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "yellow-card",
+       "player": "Leandro González Pírez",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "50'",
        "text": "Second yellow card to Baltasar Rodríguez (Estudiantes de La Plata) for a bad foul.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "red-card",
+       "player": "Baltasar Rodríguez",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "54'",
        "text": "Santiago Núñez (Estudiantes de La Plata) is shown the yellow card for a bad foul.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "yellow-card",
+       "player": "Santiago Núñez",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "64'",
        "text": "Ezequiel Piovi (Estudiantes de La Plata) is shown the yellow card.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "yellow-card",
+       "player": "Ezequiel Piovi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Flamengo. Giorgian de Arrascaeta replaces Jorge Carrascal.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "substitution",
+       "player": "Giorgian de Arrascaeta",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "Delay in match for a drinks break.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "71'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "71'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Estudiantes de La Plata. Tomás Palacios replaces Marcos Rojo.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "substitution",
+       "player": "Tomas Palacios",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Estudiantes de La Plata. Edwuin Cetré replaces Joaquín Tobio Burgos.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "substitution",
+       "player": "Edwin Cetre",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Estudiantes de La Plata. Adolfo Gaich replaces Guido Carrillo.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "substitution",
+       "player": "Adolfo Gaich",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Flamengo. Bruno Henrique replaces Erick Pulgar.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "substitution",
+       "player": "Bruno Henrique",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Flamengo. Gonzalo Plata replaces Samuel Lino.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "substitution",
+       "player": "Gonzalo Plata",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Flamengo. Ayrton Lucas replaces Alex Sandro.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "substitution",
+       "player": "Ayrton Lucas",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "83'",
        "text": "Delay in match because of an injury Fernando Muslera (Estudiantes de La Plata).",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "83'",
        "text": "",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "84'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "84'",
        "text": "",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Flamengo. Joaquín Freitas replaces Pedro.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "substitution",
+       "player": "Joaquin Freitas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Estudiantes de La Plata. José Sosa replaces Alexis Castro.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "substitution",
+       "player": "José Sosa",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Flamengo 0, Estudiantes de La Plata 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Shootout",
        "minute": "90'",
        "text": "Penalty Shootout begins Flamengo 0, Estudiantes de La Plata 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-shootout",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Match",
        "minute": "99'",
        "text": "Penalty Shootout ends, Flamengo 0(2), Estudiantes de La Plata 0(3).",
-       "team": ""
+       "team": "",
+       "type_key": "end-match",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912521"
+     "espn_id": "401912521",
+     "venue": {
+      "name": "Estadio do Maracana",
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

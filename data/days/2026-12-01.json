@@ -351,7 +351,7 @@
     "settled_at": "2026-12-01"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1698,280 +1698,425 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "4'",
        "text": "Kim Ho-Jin (Pohang Steelers) is shown the yellow card for a bad foul.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "yellow-card",
+       "player": "Kim Ho-Jin",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "18'",
        "text": "Goal! Pohang Steelers 1, Shanghai Port 0. An Jae-Jun (Pohang Steelers) header from very close range to the bottom left corner. Assisted by Jeon Min-Gwang with a headed pass following a set piece situation.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "goal---header",
+       "player": "An Jae-Jun",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "22'",
        "text": "Lee Chang-Woo (Pohang Steelers) is shown the yellow card for a bad foul.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "yellow-card",
+       "player": "Lee Chang-Woo",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "23'",
        "text": "Goal! Pohang Steelers 2, Shanghai Port 0. An Jae-Jun (Pohang Steelers) right footed shot from the centre of the box to the high centre of the goal. Assisted by Hwang Seo-Ung.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "goal",
+       "player": "An Jae-Jun",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "27'",
        "text": "Delay in match because of an injury Yan Junling (Shanghai Port).",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "27'",
        "text": "",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "28'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "28'",
        "text": "",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "30'",
        "text": "",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "30'",
        "text": "",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "41'",
        "text": "Li Shuai (Shanghai Port) is shown the yellow card for a bad foul.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "yellow-card",
+       "player": "Li Shuai",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "42'",
        "text": "Óscar Melendo (Shanghai Port) is shown the yellow card for a bad foul.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "yellow-card",
+       "player": "Óscar Melendo",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "43'",
        "text": "Delay in match because of an injury Juninho (Pohang Steelers).",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "43'",
        "text": "",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "44'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "44'",
        "text": "",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Ki Sung-Yueng (Pohang Steelers) is shown the yellow card for a bad foul.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "yellow-card",
+       "player": "Ki Sung-Yueng",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Pohang Steelers 2, Shanghai Port 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Shanghai Port. Liu Zhurun replaces Wu Lei.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "substitution",
+       "player": "Liu Zhurun",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Shanghai Port. Zhang Yuan replaces Óscar Melendo.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "substitution",
+       "player": "Yuan Zhang",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "48'",
        "text": "Wei Zhen (Shanghai Port) is shown the yellow card for a bad foul.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "yellow-card",
+       "player": "Wei Zhen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Pohang Steelers. Kim Dong-Jin replaces Hwang Seo-Ung.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "substitution",
+       "player": "Kim Dong-Jin",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "58'",
        "text": "",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "59'",
        "text": "",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Pohang Steelers. Cho Sang-Hyeok replaces An Jae-Jun.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "substitution",
+       "player": "Cho Sang-Hyeok",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Shanghai Port. Jaume Grau replaces Prince Ampem.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "substitution",
+       "player": "Jaume Grau",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Shanghai Port. Li Xinxiang replaces Mateus Vital.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "substitution",
+       "player": "Li Xinxiang",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "70'",
        "text": "",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "75'",
        "text": "Delay in match because of an injury Umidjan Yusup (Shanghai Port).",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "75'",
        "text": "",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "76'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "76'",
        "text": "",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Shanghai Port. Miguel Campos replaces Umidjan Yusup because of an injury.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "substitution",
+       "player": "Miguel Campos",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Pohang Steelers. Shin Kwang-Hoon replaces Lee Chang-Woo.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "substitution",
+       "player": "Shin Kwang-Hoon",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Pohang Steelers. Kim Seung-Ho replaces Kento Nishiya.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "substitution",
+       "player": "Kim Seung-Ho",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "82'",
        "text": "",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "85'",
        "text": "",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "87'",
        "text": "Delay in match because of an injury Li Shuai (Shanghai Port).",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "87'",
        "text": "",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "88'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "88'",
        "text": "",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+1'",
        "text": "Goal! Pohang Steelers 2, Shanghai Port 1. Jaume Grau (Shanghai Port) left footed shot from the centre of the box to the bottom left corner. Assisted by Liu Zhurun.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "goal",
+       "player": "Jaume Grau",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Pohang Steelers 2, Shanghai Port 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912583"
+     "espn_id": "401912583",
+     "venue": {
+      "name": "Steelyard Stadium",
+      "city": "Pohang",
+      "country": "South Korea",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -2308,7 +2453,7 @@
     "settled_at": "2026-12-01"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3442,214 +3587,326 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "3'",
        "text": "Goal! Johor Darul Ta'zim 1, Daejeon Hana Citizen 0. Óscar Arribas (Johor Darul Ta'zim) right footed shot from the centre of the box to the bottom left corner. Assisted by Eddy Israfilov.",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "goal",
+       "player": "Oscar Arribas",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "13'",
        "text": "Delay in match because of an injury Cho Seong-Gwon (Daejeon Hana Citizen).",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "13'",
        "text": "",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "15'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "15'",
        "text": "",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "21'",
        "text": "Delay in match because of an injury Lee Chang-Geun (Daejeon Hana Citizen).",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "21'",
        "text": "",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "33'",
        "text": "Kevin Medina (Johor Darul Ta'zim) is shown the yellow card for a bad foul.",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "yellow-card",
+       "player": "Kevin Medina",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "34'",
        "text": "Delay in match because of an injury Jairo (Johor Darul Ta'zim).",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "34'",
        "text": "",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "34'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "34'",
        "text": "",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "34'",
        "text": "Substitution, Johor Darul Ta'zim. Stoichkov replaces Jairo because of an injury.",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "substitution",
+       "player": "Stoichkov",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "35'",
        "text": "Goal! Johor Darul Ta'zim 1, Daejeon Hana Citizen 1. João Victor (Daejeon Hana Citizen) right footed shot from the left side of the six yard box to the top left corner. Assisted by Seo Jin-Su following a set piece situation.",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "goal",
+       "player": "João Victor",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "37'",
        "text": "Park Kyu-Hyun (Daejeon Hana Citizen) is shown the yellow card for a bad foul.",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "yellow-card",
+       "player": "Kyu-hyun Park",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+5'",
        "text": "First Half ends, Johor Darul Ta'zim 1, Daejeon Hana Citizen 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Daejeon Hana Citizen. Kim Bong-Soo replaces Masatoshi Ishida.",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "substitution",
+       "player": "Kim Bong-Soo",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Johor Darul Ta'zim 1, Daejeon Hana Citizen 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "62'",
        "text": "Lee Soon-Min (Daejeon Hana Citizen) is shown the yellow card for a bad foul.",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "yellow-card",
+       "player": "Lee Soon-Min",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Johor Darul Ta'zim. Afiq Fazail replaces Eddy Israfilov.",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "substitution",
+       "player": "Afiq Fazail",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Daejeon Hana Citizen. Kim Jun-Beom replaces Victor Bobsin.",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "substitution",
+       "player": "Kim Jun-beom",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Daejeon Hana Citizen. Gustav Ludwigson replaces João Victor.",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "substitution",
+       "player": "Gustav Ludwigson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Daejeon Hana Citizen. Kang Yoon-Seong replaces Park Kyu-Hyun.",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "substitution",
+       "player": "Kang Yoon-Sung",
+       "scoring": false
       },
       {
        "type": "Goal - Volley",
        "minute": "72'",
        "text": "Goal! Johor Darul Ta'zim 2, Daejeon Hana Citizen 1. Stoichkov (Johor Darul Ta'zim) right footed shot from the centre of the box to the bottom left corner. Assisted by Arif Aiman with a cross.",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "goal---volley",
+       "player": "Stoichkov",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "76'",
        "text": "Delay in match because of an injury João Figueiredo (Johor Darul Ta'zim).",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "76'",
        "text": "",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "78'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "78'",
        "text": "",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "80'",
        "text": "Goal! Johor Darul Ta'zim 3, Daejeon Hana Citizen 1. Marcos Guilherme (Johor Darul Ta'zim) right footed shot from the left side of the box to the centre of the goal. Assisted by Óscar Arribas following a fast break.",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "goal",
+       "player": "Marcao",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Daejeon Hana Citizen. Kim Min-Duk replaces Ha Chang-Rae.",
-       "team": "Daejeon Hana Citizen FC"
+       "team": "Daejeon Hana Citizen FC",
+       "type_key": "substitution",
+       "player": "Kim Min-Deok",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Johor Darul Ta'zim. Natxo Insa replaces João Figueiredo.",
-       "team": "Johor Darul Ta'zim"
+       "team": "Johor Darul Ta'zim",
+       "type_key": "substitution",
+       "player": "Natxo Insa",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Johor Darul Ta'zim 3, Daejeon Hana Citizen 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912582"
+     "espn_id": "401912582",
+     "venue": {
+      "name": "Sultan Ibrahim Stadium",
+      "city": "Iskandar Puteri, Johor",
+      "country": "Malaysia",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -3986,7 +4243,7 @@
     "settled_at": "2026-12-01"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5073,142 +5330,218 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "19'",
        "text": "Goal! Beijing FC 0, Ratchaburi 1. Phongsakorn Sangkasopha (Ratchaburi) left footed shot from very close range to the centre of the goal. Assisted by Ekanit Panya.",
-       "team": "Ratchaburi FC"
+       "team": "Ratchaburi FC",
+       "type_key": "goal",
+       "player": "Phongsakorn Sangkasopha",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "23'",
        "text": "Substitution, Ratchaburi. Njiva Rakotoharimalala replaces Sidcley.",
-       "team": "Ratchaburi FC"
+       "team": "Ratchaburi FC",
+       "type_key": "substitution",
+       "player": "Njiva Rakotoharimalala",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Beijing FC 0, Ratchaburi 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Beijing FC. Lin Liangming replaces Jeremy Dudziak.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "substitution",
+       "player": "Lin Liangming",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Beijing FC. Li Lei replaces Yue Tze Nam.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "substitution",
+       "player": "Li Lei",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Beijing FC. Cao Yongjing replaces Béni Nkololo.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "substitution",
+       "player": "Cao Yongjing",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Beijing FC. Abduhamit Abdugheni replaces Deng Jiefu.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "substitution",
+       "player": "Abduhamit Abdugheni",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "52'",
        "text": "Guilherme Ramos (Beijing FC) is shown the yellow card for a bad foul.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "yellow-card",
+       "player": "Guilherme Ramos",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Ratchaburi. Sorawit Panthong replaces Scott Allardice.",
-       "team": "Ratchaburi FC"
+       "team": "Ratchaburi FC",
+       "type_key": "substitution",
+       "player": "Sorawit Panthong",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Beijing FC. Jiang Zicheng replaces Wang Gang.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "substitution",
+       "player": "Zicheng Jiang",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "79'",
        "text": "Tarek Aggoun (Ratchaburi) is shown the yellow card.",
-       "team": "Ratchaburi FC"
+       "team": "Ratchaburi FC",
+       "type_key": "yellow-card",
+       "player": "Tarek Aggoun",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "80'",
        "text": "Delay in match because of an injury Kampon Phatomakkakul (Ratchaburi).",
-       "team": "Ratchaburi FC"
+       "team": "Ratchaburi FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "80'",
        "text": "",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "80'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Ratchaburi FC"
+       "team": "Ratchaburi FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "80'",
        "text": "",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "83'",
        "text": "Delay in match (Beijing FC).",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "83'",
        "text": "",
-       "team": "Ratchaburi FC"
+       "team": "Ratchaburi FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "83'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "83'",
        "text": "",
-       "team": "Ratchaburi FC"
+       "team": "Ratchaburi FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Ratchaburi. Chotipat Poomkaew replaces Tana.",
-       "team": "Ratchaburi FC"
+       "team": "Ratchaburi FC",
+       "type_key": "substitution",
+       "player": "Chotipat Poomkeaw",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912593"
+     "espn_id": "401912593",
+     "venue": {
+      "name": "Workers' Stadium",
+      "city": "Beijing",
+      "country": "China PR",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -5533,7 +5866,7 @@
     "settled_at": "2026-12-01"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.056,
     "lam_away": 1.85,
@@ -6193,7 +6526,7 @@
     "settled_at": "2026-12-01"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.215,
     "lam_away": 1.78,
@@ -7192,130 +7525,200 @@
        "type": "Goal",
        "minute": "3'",
        "text": "Nathan Tjoe-A-On (Willem II) Goal at 3'",
-       "team": "Willem II"
+       "team": "Willem II",
+       "type_key": "goal",
+       "player": "Nathan Tjoe-A-On",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Karst De Leeuw (Willem II) Substitution at 45'",
-       "team": "Willem II"
+       "team": "Willem II",
+       "type_key": "substitution",
+       "player": "Karst De Leeuw",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Ilano Silva Timas (Excelsior) Substitution at 45'",
-       "team": "Excelsior"
+       "team": "Excelsior",
+       "type_key": "substitution",
+       "player": "Ilano Silva Timas",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "62'",
        "text": "Lennard Hartjes (Excelsior) Goal at 62'",
-       "team": "Excelsior"
+       "team": "Excelsior",
+       "type_key": "goal",
+       "player": "Lennard Hartjes",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Jaden Slory (Willem II) Substitution at 63'",
-       "team": "Willem II"
+       "team": "Willem II",
+       "type_key": "substitution",
+       "player": "Jaden Slory",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Valentin Sulzbacher (Excelsior) Substitution at 67'",
-       "team": "Excelsior"
+       "team": "Excelsior",
+       "type_key": "substitution",
+       "player": "Valentin Sulzbacher",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Daniel Van Vianen (Excelsior) Substitution at 67'",
-       "team": "Excelsior"
+       "team": "Excelsior",
+       "type_key": "substitution",
+       "player": "Daniel Van Vianen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Mario Dominguez (Excelsior) Substitution at 67'",
-       "team": "Excelsior"
+       "team": "Excelsior",
+       "type_key": "substitution",
+       "player": "Mario Dominguez",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "72'",
        "text": "Maxim Dekker (Willem II) Yellow Card at 72'",
-       "team": "Willem II"
+       "team": "Willem II",
+       "type_key": "yellow-card",
+       "player": "Maxim Dekker",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "75'",
        "text": "Casper Widell (Excelsior) Yellow Card at 75'",
-       "team": "Excelsior"
+       "team": "Excelsior",
+       "type_key": "yellow-card",
+       "player": "Casper Widell",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Armin Culum (Willem II) Substitution at 85'",
-       "team": "Willem II"
+       "team": "Willem II",
+       "type_key": "substitution",
+       "player": "Armin Culum",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Anass Zarrouk (Willem II) Substitution at 85'",
-       "team": "Willem II"
+       "team": "Willem II",
+       "type_key": "substitution",
+       "player": "Anass Zarrouk",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Aymen Sliti (Excelsior) Substitution at 90'",
-       "team": "Excelsior"
+       "team": "Excelsior",
+       "type_key": "substitution",
+       "player": "Aymen Sliti",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Guilliano Cairo (Excelsior) Substitution at 90'",
-       "team": "Excelsior"
+       "team": "Excelsior",
+       "type_key": "substitution",
+       "player": "Guilliano Cairo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "105'",
        "text": "Thomas Verheydt (Willem II) Substitution at 105'",
-       "team": "Willem II"
+       "team": "Willem II",
+       "type_key": "substitution",
+       "player": "Thomas Verheydt",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "105'",
        "text": "Alessandro Ciranni (Willem II) Substitution at 105'",
-       "team": "Willem II"
+       "team": "Willem II",
+       "type_key": "substitution",
+       "player": "Alessandro Ciranni",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "107'",
        "text": "Kasey Bos (Excelsior) Substitution at 107'",
-       "team": "Excelsior"
+       "team": "Excelsior",
+       "type_key": "substitution",
+       "player": "Kasey Bos",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "116'",
        "text": "Alessandro Ciranni (Willem II) Yellow Card at 116'",
-       "team": "Willem II"
+       "team": "Willem II",
+       "type_key": "yellow-card",
+       "player": "Alessandro Ciranni",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "116'",
        "text": "Amine Et-Taibi (Willem II) Substitution at 116'",
-       "team": "Willem II"
+       "team": "Willem II",
+       "type_key": "substitution",
+       "player": "Amine Et-Taibi",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "118'",
        "text": "Anass Zarrouk (Willem II) Yellow Card at 118'",
-       "team": "Willem II"
+       "team": "Willem II",
+       "type_key": "yellow-card",
+       "player": "Anass Zarrouk",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "120'",
        "text": "Karst De Leeuw (Willem II) Yellow Card at 120'",
-       "team": "Willem II"
+       "team": "Willem II",
+       "type_key": "yellow-card",
+       "player": "Karst De Leeuw",
+       "scoring": false
       }
      ],
-     "espn_id": "401932628"
+     "espn_id": "401932628",
+     "venue": {
+      "name": "Koning Willem II Stadion",
+      "city": "Tilburg",
+      "country": "Netherlands",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -7366,7 +7769,7 @@
    "metrics_home": {
     "attack": 39,
     "defence": 13,
-    "control": 18,
+    "control": 24,
     "form": 37,
     "value": 8,
     "motivation": 22,
@@ -7400,7 +7803,7 @@
    "metrics_away": {
     "attack": 48,
     "defence": 6,
-    "control": 14,
+    "control": 16,
     "form": 4,
     "value": 6,
     "motivation": 16,
@@ -7703,7 +8106,7 @@
     "settled_at": "2026-12-01"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7772,6 +8175,17 @@
      },
      {
       "rank": 6,
+      "name": "赫尔城",
+      "pts": 24,
+      "p": 15,
+      "w": 6,
+      "d": 6,
+      "l": 3,
+      "gf": 21,
+      "ga": 14
+     },
+     {
+      "rank": 7,
       "name": "利兹联",
       "pts": 24,
       "p": 15,
@@ -7782,7 +8196,7 @@
       "ga": 12
      },
      {
-      "rank": 7,
+      "rank": 8,
       "name": "切尔西",
       "pts": 23,
       "p": 15,
@@ -7802,7 +8216,7 @@
       "l": 2
      },
      {
-      "rank": 8,
+      "rank": 9,
       "name": "维拉",
       "pts": 22,
       "p": 15,
@@ -7811,28 +8225,6 @@
       "l": 3,
       "gf": 27,
       "ga": 23
-     },
-     {
-      "rank": 9,
-      "name": "纽卡斯尔",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 20
-     },
-     {
-      "rank": 10,
-      "name": "伯恩茅斯",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 21
      },
      {
       "rank": 10,
@@ -7844,6 +8236,28 @@
       "l": 3
      },
      {
+      "rank": 10,
+      "name": "纽卡斯尔",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 20
+     },
+     {
+      "rank": 11,
+      "name": "伯恩茅斯",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 21
+     },
+     {
       "rank": 11,
       "name": "托特纳姆热刺",
       "pts": 12,
@@ -7851,17 +8265,6 @@
       "w": 3,
       "d": 3,
       "l": 4
-     },
-     {
-      "rank": 11,
-      "name": "赫尔城",
-      "pts": 21,
-      "p": 14,
-      "w": 5,
-      "d": 6,
-      "l": 3,
-      "gf": 19,
-      "ga": 14
      },
      {
       "rank": 12,
@@ -7876,12 +8279,12 @@
       "rank": 12,
       "name": "热刺",
       "pts": 20,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 5,
-      "l": 4,
+      "l": 5,
       "gf": 16,
-      "ga": 13
+      "ga": 15
      },
      {
       "rank": 13,
@@ -8654,7 +9057,7 @@
     "settled_at": "2026-12-01"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 2.425,
     "lam_away": 0.759,

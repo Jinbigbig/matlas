@@ -347,7 +347,7 @@
     "settled_at": "2026-11-05"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -974,7 +974,7 @@
     "settled_at": "2026-11-05"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2224,7 +2224,7 @@
     "settled_at": "2026-11-05"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3763,238 +3763,362 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "6'",
        "text": "Tobias Guddal (Sparta Prague) is shown the yellow card for a bad foul.",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "yellow-card",
+       "player": "Tobias Guddal",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "20'",
        "text": "Ryan Christie (Bournemouth) is shown the yellow card for a bad foul.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "yellow-card",
+       "player": "Ryan Christie",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "28'",
        "text": "",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "30'",
        "text": "",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Missed",
        "minute": "30'",
        "text": "Penalty missed! Still Sparta Prague 0, Bournemouth 0. Lewis Cook (Bournemouth) hits the left post with a right footed shot.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "penalty---missed",
+       "player": "Lewis Cook",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "30'",
        "text": "Ki-Jana Hoever (Sparta Prague) is shown the yellow card.",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "yellow-card",
+       "player": "Ki-Jana Hoever",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "35'",
        "text": "Goal! Sparta Prague 1, Bournemouth 0. Ebrima Singhateh (Sparta Prague) left footed shot from the centre of the box to the centre of the goal. Assisted by Jakub Surovcík following a fast break.",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "goal",
+       "player": "Ebrima Singhateh",
+       "scoring": true
       },
       {
        "type": "Red Card",
        "minute": "37'",
        "text": "Second yellow card to Tobias Guddal (Sparta Prague) for a bad foul.",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "red-card",
+       "player": "Tobias Guddal",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Sparta Prague 1, Bournemouth 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Sparta Prague. Jaroslav Zeleny replaces Jonatan Braut Brunes.",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "substitution",
+       "player": "Jaroslav Zelený",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Bournemouth. Tyler Adams replaces Adam Smith.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "substitution",
+       "player": "Tyler Adams",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "55'",
        "text": "Amine Adli (Bournemouth) is shown the yellow card for a bad foul.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "yellow-card",
+       "player": "Amine Adli",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "56'",
        "text": "Delay in match because of an injury Sivert Mannsverk (Sparta Prague).",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "56'",
        "text": "",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "56'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "56'",
        "text": "",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "57'",
        "text": "Goal! Sparta Prague 1, Bournemouth 1. Tyler Adams (Bournemouth) right footed shot from outside the box to the bottom left corner.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "goal",
+       "player": "Tyler Adams",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Bournemouth. Adrien Truffert replaces Julio Soler.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "substitution",
+       "player": "Adrien Truffert",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Bournemouth. Marcus Tavernier replaces Ben Gannon-Doak.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "substitution",
+       "player": "Marcus Tavernier",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Bournemouth. Evanilson replaces Amine Adli.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "substitution",
+       "player": "Evanilson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Sparta Prague. Matej Jurásek replaces Andy Irving.",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "substitution",
+       "player": "Matej Jurásek",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Bournemouth. Rayan replaces David Brooks.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "substitution",
+       "player": "Rayan",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "73'",
        "text": "Delay in match because of an injury Ebrima Singhateh (Sparta Prague).",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "73'",
        "text": "",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "74'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "74'",
        "text": "",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "Delay in match (Bournemouth).",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "78'",
        "text": "Delay over. They are ready to continue.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "78'",
        "text": "",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Sparta Prague. Santiago Eneme replaces Ebrima Singhateh.",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "substitution",
+       "player": "Santiago Eneme",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Sparta Prague. Hugo Sochurek replaces Josimar Alcócer.",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "substitution",
+       "player": "Hugo Sochurek",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "81'",
        "text": "Goal! Sparta Prague 1, Bournemouth 2. Evanilson (Bournemouth) right footed shot from the left side of the box to the bottom right corner. Assisted by Ryan Christie.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "goal",
+       "player": "Evanilson",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "84'",
        "text": "Matej Jurásek (Sparta Prague) is shown the yellow card for a bad foul.",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "yellow-card",
+       "player": "Matej Jurásek",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Sparta Prague. Matyás Vojta replaces Roman Macek.",
-       "team": "Sparta Prague"
+       "team": "Sparta Prague",
+       "type_key": "substitution",
+       "player": "Matyás Vojta",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'",
        "text": "Goal! Sparta Prague 1, Bournemouth 3. Rayan (Bournemouth) left footed shot from outside the box to the bottom right corner. Assisted by Evanilson.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "goal",
+       "player": "Rayan",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915528"
+     "espn_id": "401915528",
+     "venue": {
+      "name": "Generali Arena",
+      "city": "Prague",
+      "country": "Czechia",
+      "attendance": 17377,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -4313,7 +4437,7 @@
     "settled_at": "2026-11-05"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5574,7 +5698,7 @@
     "settled_at": "2026-11-05"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6823,7 +6947,7 @@
     "settled_at": "2026-11-05"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8052,7 +8176,7 @@
     "settled_at": "2026-11-05"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -9167,7 +9291,7 @@
     "settled_at": "2026-11-05"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10736,9 +10860,9 @@
     ],
     "home": [
      0.0,
-     0.0,
      1.0,
      0.0,
+     1.0,
      1.0,
      1.0
     ],
@@ -10751,12 +10875,12 @@
      2.0
     ],
     "home_info": [
-     "10-25 主 vs 贝蒂斯 0:0",
      "10-31 主 vs 巴列卡诺 0:3",
      "11-05 主 vs 圣吉联合 1:2",
      "11-08 主 vs 莱万特 0:0",
      "11-26 主 vs 伯恩茅斯 1:2",
-     "12-10 主 vs 马赛 1:1"
+     "12-10 主 vs 马赛 1:1",
+     "12-14 主 vs 西班牙人 1:1"
     ],
     "away_info": [
      "01-21 客 vs 拜仁 0:2",
@@ -10951,7 +11075,7 @@
     "settled_at": "2026-11-05"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -11909,13 +12033,13 @@
      "T-1"
     ],
     "home": [
-     2.0,
      4.0,
      2.0,
      1.0,
      3.0,
      0.0,
-     4.0
+     4.0,
+     3.0
     ],
     "away": [
      4.0,
@@ -11927,13 +12051,13 @@
      1.0
     ],
     "home_info": [
-     "10-11 主 vs 吉马良斯 2:0",
      "10-15 主 vs 凯尔特人 4:1",
      "10-26 主 vs 圣克拉拉 2:1",
      "11-02 主 vs 阿尔维卡 1:0",
      "11-05 主 vs 波兹南 3:1",
      "11-26 主 vs 比尔森 0:4",
-     "11-30 主 vs 法马利康 4:0"
+     "11-30 主 vs 法马利康 4:0",
+     "12-14 主 vs 布拉迪斯 3:2"
     ],
     "away_info": [
      "07-21 客 vs 奥胡斯 4:1",
@@ -12147,7 +12271,7 @@
     "settled_at": "2026-11-05"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -13166,14 +13290,14 @@
      1.0
     ],
     "away": [
-     0.0,
      2.0,
      2.0,
      2.0,
      4.0,
      0.0,
      2.0,
-     4.0
+     4.0,
+     1.0
     ],
     "home_info": [
      "10-25 主 vs 特温特 0:2",
@@ -13186,14 +13310,14 @@
      "12-10 主 vs 格风暴 1:0"
     ],
     "away_info": [
-     "10-28 客 vs 热那亚 0:2",
      "11-01 客 vs 那不勒斯 2:0",
      "11-05 客 vs 阿尔克马 2:1",
      "11-08 客 vs 佛罗伦萨 2:2",
      "11-22 客 vs 威尼斯 4:0",
      "11-29 客 vs 科莫 0:3",
      "12-03 客 vs 萨索洛 2:1",
-     "12-06 客 vs 乌迪内斯 4:0"
+     "12-06 客 vs 乌迪内斯 4:0",
+     "12-14 客 vs 蒙扎 1:2"
     ]
    },
    "forecasts": [
@@ -13416,7 +13540,7 @@
     "settled_at": "2026-11-05"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14713,7 +14837,7 @@
     "settled_at": "2026-11-05"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -15986,7 +16110,7 @@
     "settled_at": "2026-11-05"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 2.218,
     "lam_away": 0.361,
@@ -17662,166 +17786,254 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "4'",
        "text": "Goal! Palmeiras 1, Remo 0. Jhon Arias (Palmeiras) right footed shot from the centre of the box to the centre of the goal. Assisted by Vitor Roque with a through ball.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "goal",
+       "player": "Jhon Arias",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "14'",
        "text": "Goal! Palmeiras 2, Remo 0. Jhon Arias (Palmeiras) left footed shot from very close range to the bottom left corner. Assisted by Khellven.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "goal",
+       "player": "Jhon Arias",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "21'",
        "text": "Goal! Palmeiras 3, Remo 0. Mauricio (Palmeiras) left footed shot from the centre of the box to the top left corner. Assisted by Marlon Freitas following a fast break.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "goal",
+       "player": "Maurício",
+       "scoring": true
       },
       {
        "type": "Own Goal",
        "minute": "36'",
        "text": "Own Goal by Marcelinho, Remo. Palmeiras 4, Remo 0.Goal awarded following VAR Review.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "own-goal",
+       "player": "Marcelinho",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "38'",
        "text": "",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "38'",
        "text": "",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "45'+2'",
        "text": "Goal! Palmeiras 4, Remo 1. Zé Welison (Remo) right footed shot from outside the box to the bottom right corner.",
-       "team": "Remo"
+       "team": "Remo",
+       "type_key": "goal",
+       "player": "José Welison",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, Palmeiras 4, Remo 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Palmeiras. Lucas Evangelista replaces Marlon Freitas.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "substitution",
+       "player": "Lucas Evangelista",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Palmeiras. Alexander Barboza replaces Gustavo Gómez.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "substitution",
+       "player": "Alexander Barboza",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Palmeiras. José Manuel López replaces Jhon Arias.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "substitution",
+       "player": "José Manuel López",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Remo. Mayk replaces Marlon.",
-       "team": "Remo"
+       "team": "Remo",
+       "type_key": "substitution",
+       "player": "Mayk",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Remo. Edson Fernando replaces Leonel Picco.",
-       "team": "Remo"
+       "team": "Remo",
+       "type_key": "substitution",
+       "player": "Edson Fernando",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Remo. Zé Ivaldo replaces Duplexe Tchamba.",
-       "team": "Remo"
+       "team": "Remo",
+       "type_key": "substitution",
+       "player": "Zé Ivaldo",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "53'",
        "text": "Marllon (Remo) is shown the yellow card for a bad foul.",
-       "team": "Remo"
+       "team": "Remo",
+       "type_key": "yellow-card",
+       "player": "Marllon",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "55'",
        "text": "Goal! Palmeiras 5, Remo 1. José Manuel López (Palmeiras) left footed shot from outside the box to the bottom right corner. Assisted by Khellven.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "goal",
+       "player": "José Manuel López",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "60'",
        "text": "Zé Ivaldo (Remo) is shown the yellow card for a bad foul.",
-       "team": "Remo"
+       "team": "Remo",
+       "type_key": "yellow-card",
+       "player": "Zé Ivaldo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Palmeiras. Felipe Anderson replaces Mauricio.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "substitution",
+       "player": "Felipe Anderson",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "66'",
        "text": "Marcelinho (Remo) is shown the yellow card for a bad foul.",
-       "team": "Remo"
+       "team": "Remo",
+       "type_key": "yellow-card",
+       "player": "Marcelinho",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Remo. Yago Pikachu replaces Marcelinho.",
-       "team": "Remo"
+       "team": "Remo",
+       "type_key": "substitution",
+       "player": "Yago Pikachu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Palmeiras. Emiliano Martínez replaces Murilo.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "substitution",
+       "player": "Emiliano Martínez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Remo. Eduardo Melo replaces Jája Silva.",
-       "team": "Remo"
+       "team": "Remo",
+       "type_key": "substitution",
+       "player": "Eduardo",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "80'",
        "text": "Goal! Palmeiras 6, Remo 1. Felipe Anderson (Palmeiras) right footed shot from the centre of the box to the bottom left corner. Assisted by José Manuel López.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "goal",
+       "player": "Felipe Anderson",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "85'",
        "text": "Edson Fernando (Remo) is shown the yellow card for a bad foul.",
-       "team": "Remo"
+       "team": "Remo",
+       "type_key": "yellow-card",
+       "player": "Edson Fernando",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+1'",
        "text": "Second Half ends, Palmeiras 6, Remo 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401841300"
+     "espn_id": "401841300",
+     "venue": {
+      "name": "Allianz Parque",
+      "city": "Sao Paulo",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

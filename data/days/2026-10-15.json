@@ -363,7 +363,7 @@
     "settled_at": "2026-10-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1912,232 +1912,353 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "8'",
        "text": "Goal! Lyon 1, Crystal Palace 0. Corentin Tolisso (Lyon) right footed shot from the right side of the six yard box to the bottom right corner following a corner.",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "goal",
+       "player": "Corentin Tolisso",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "25'",
        "text": "Delay in match because of an injury Corentin Tolisso (Lyon).",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "25'",
        "text": "",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "26'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "26'",
        "text": "",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "31'",
        "text": "Delay in match because of an injury Khalis Merah (Lyon).",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "31'",
        "text": "Delay in match because of an injury Walter Benítez (Crystal Palace).",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "33'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "33'",
        "text": "",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "36'",
        "text": "Ismaïla Sarr (Crystal Palace) is shown the yellow card.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "yellow-card",
+       "player": "Ismaïla Sarr",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "45'+2'",
        "text": "Goal! Lyon 2, Crystal Palace 0. Ernest Nuamah (Lyon) left footed shot from the centre of the box to the bottom left corner. Assisted by Keito Nakamura.",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "goal",
+       "player": "Ernest Nuamah",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Lyon 2, Crystal Palace 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "50'",
        "text": "Goal! Lyon 2, Crystal Palace 1. Yéremy Pino (Crystal Palace) left footed shot from the centre of the box to the top left corner. Assisted by Adam Wharton with a through ball following a corner.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "goal",
+       "player": "Yéremy Pino",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "56'",
        "text": "Yéremy Pino (Crystal Palace) is shown the yellow card for a bad foul.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "yellow-card",
+       "player": "Yéremy Pino",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "58'",
        "text": "Keito Nakamura (Lyon) is shown the yellow card for a bad foul.",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "yellow-card",
+       "player": "Keito Nakamura",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Crystal Palace. Eddie Nketiah replaces Jørgen Strand Larsen.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "substitution",
+       "player": "Eddie Nketiah",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Crystal Palace. Daichi Kamada replaces Ismaïla Sarr.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "substitution",
+       "player": "Daichi Kamada",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "63'",
        "text": "Delay in match because of an injury Tyler Morton (Lyon).",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "63'",
        "text": "",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "64'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "64'",
        "text": "",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Lyon. Pavel Sulc replaces Khalis Merah.",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "substitution",
+       "player": "Pavel Sulc",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Lyon. Kaïl Boudache replaces Ernest Nuamah.",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "substitution",
+       "player": "Kail Boudache",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Crystal Palace. Darío Osorio replaces Yéremy Pino.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "substitution",
+       "player": "Darío Osorio",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Crystal Palace. Anan Khalaili replaces Óscar Mingueza.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "substitution",
+       "player": "Anan Khalaili",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "76'",
        "text": "Goal! Lyon 3, Crystal Palace 1. Pavel Sulc (Lyon) right footed shot from very close range to the bottom right corner. Assisted by Keito Nakamura following a fast break.",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "goal",
+       "player": "Pavel Sulc",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Lyon. Tanner Tessmann replaces Noah Nartey.",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "substitution",
+       "player": "Tanner Tessmann",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "81'",
        "text": "Goal! Lyon 3, Crystal Palace 2. Daichi Kamada (Crystal Palace) right footed shot from the centre of the box to the centre of the goal.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "goal",
+       "player": "Daichi Kamada",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "82'",
        "text": "Chris Richards (Crystal Palace) is shown the yellow card for a bad foul.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "yellow-card",
+       "player": "Chris Richards",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "85'",
        "text": "Delay in match because of an injury Zachary Athekame (Lyon).",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "85'",
        "text": "",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "86'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "86'",
        "text": "",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Crystal Palace. Dwight McNeil replaces Quinten Timber.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "substitution",
+       "player": "Dwight McNeil",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Lyon. Mads Bidstrup replaces Corentin Tolisso because of an injury.",
-       "team": "Lyon"
+       "team": "Lyon",
+       "type_key": "substitution",
+       "player": "Mads Bidstrup",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915566"
+     "espn_id": "401915566",
+     "venue": {
+      "name": "Groupama Stadium",
+      "city": "Lyon",
+      "country": "France",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -2447,7 +2568,7 @@
     "settled_at": "2026-10-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3573,7 +3694,7 @@
     "settled_at": "2026-10-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4688,7 +4809,7 @@
     "settled_at": "2026-10-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5798,7 +5919,7 @@
     "settled_at": "2026-10-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6906,7 +7027,7 @@
     "settled_at": "2026-10-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7686,7 +7807,7 @@
    "metrics_away": {
     "attack": 60,
     "defence": 13,
-    "control": 53,
+    "control": 47,
     "form": 20,
     "value": 87,
     "motivation": 0,
@@ -7927,7 +8048,7 @@
    ],
    "injuries": [],
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.541,
     "lam_away": 1.821,
@@ -8190,43 +8311,43 @@
     ],
     "home": [
      2.0,
-     2.0,
      0.0,
      0.0,
      1.0,
      0.0,
+     1.0,
      1.0,
      1.0
     ],
     "away": [
-     0.0,
      2.0,
      2.0,
      2.0,
      4.0,
      0.0,
      2.0,
-     4.0
+     4.0,
+     1.0
     ],
     "home_info": [
-     "10-18 主 vs 阿拉维斯 2:1",
      "10-22 主 vs 凯尔特人 2:1",
      "10-25 主 vs 贝蒂斯 0:0",
      "10-31 主 vs 巴列卡诺 0:3",
      "11-05 主 vs 圣吉联合 1:2",
      "11-08 主 vs 莱万特 0:0",
      "11-26 主 vs 伯恩茅斯 1:2",
-     "12-10 主 vs 马赛 1:1"
+     "12-10 主 vs 马赛 1:1",
+     "12-14 主 vs 西班牙人 1:1"
     ],
     "away_info": [
-     "10-28 客 vs 热那亚 0:2",
      "11-01 客 vs 那不勒斯 2:0",
      "11-05 客 vs 阿尔克马 2:1",
      "11-08 客 vs 佛罗伦萨 2:2",
      "11-22 客 vs 威尼斯 4:0",
      "11-29 客 vs 科莫 0:3",
      "12-03 客 vs 萨索洛 2:1",
-     "12-06 客 vs 乌迪内斯 4:0"
+     "12-06 客 vs 乌迪内斯 4:0",
+     "12-14 客 vs 蒙扎 1:2"
     ]
    },
    "forecasts": [
@@ -8427,7 +8548,7 @@
     "settled_at": "2026-10-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -9580,7 +9701,7 @@
     "settled_at": "2026-10-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -11121,178 +11242,272 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "23'",
        "text": "Fisnik Asllani (Hoffenheim) is shown the yellow card for a bad foul.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "yellow-card",
+       "player": "Fisnik Asllani",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "29'",
        "text": "Delay in match because of an injury Orkun Kökçü (Besiktas).",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "29'",
        "text": "",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "30'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "30'",
        "text": "",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Hoffenheim 0, Besiktas 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Besiktas. Fabio Miretti replaces Orkun Kökçü because of an injury.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Fabio Miretti",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Hoffenheim. Tim Lemperle replaces Adam Hlozek.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "substitution",
+       "player": "Tim Lemperle",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Hoffenheim. Alexander Prass replaces Adam Daghim.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "substitution",
+       "player": "Alexander Prass",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "60'",
        "text": "Goal! Hoffenheim 0, Besiktas 1. Amir Murillo (Besiktas) right footed shot from very close range to the bottom left corner. Assisted by Oh Hyeon-Gyu following a corner.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "goal",
+       "player": "Amir Murillo",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "67'",
        "text": "Ozan Kabak (Hoffenheim) is shown the yellow card.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "yellow-card",
+       "player": "Ozan Kabak",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "68'",
        "text": "Goal! Hoffenheim 1, Besiktas 1. Fisnik Asllani (Hoffenheim) right footed shot from the centre of the box to the bottom left corner. Assisted by Tim Lemperle.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "goal",
+       "player": "Fisnik Asllani",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Hoffenheim. Nathan De Cat replaces Wouter Burger.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "substitution",
+       "player": "Nathan De Cat",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Hoffenheim. Bambasé Conté replaces Andrej Kramaric.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "substitution",
+       "player": "Bambasé Conté",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "72'",
        "text": "Goal! Hoffenheim 1, Besiktas 2. Oh Hyeon-Gyu (Besiktas) right footed shot from the left side of the box to the bottom left corner. Assisted by Junior Olaïtan with a through ball following a fast break.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "goal",
+       "player": "Oh Hyeon-Gyu",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Besiktas. Salih Özcan replaces Junior Olaïtan.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Salih Özcan",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "79'",
        "text": "Goal! Hoffenheim 1, Besiktas 3. Oh Hyeon-Gyu (Besiktas) right footed shot from the centre of the box to the bottom left corner. Assisted by Ilhan Fakili with a cross following a fast break.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "goal",
+       "player": "Oh Hyeon-Gyu",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "80'",
        "text": "Oh Hyeon-Gyu (Besiktas) is shown the yellow card for excessive celebration.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "yellow-card",
+       "player": "Oh Hyeon-Gyu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Besiktas. Semih Kiliçsoy replaces Oh Hyeon-Gyu because of an injury.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Semih Kiliçsoy",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Hoffenheim. Robin Hranác replaces Ozan Kabak.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "substitution",
+       "player": "Robin Hranác",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "87'",
        "text": "Goal! Hoffenheim 2, Besiktas 3. Koki Machida (Hoffenheim) header from the centre of the box to the bottom right corner. Assisted by Vladimír Coufal with a cross following a corner.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "goal---header",
+       "player": "Koki Machida",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "90'",
        "text": "Tim Lemperle (Hoffenheim) is shown the yellow card for a bad foul.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "yellow-card",
+       "player": "Tim Lemperle",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Besiktas. Ridvan Yilmaz replaces Kassoum Ouattara.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Ridvan Yilmaz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Besiktas. Ümit Akdag replaces Wilfred Ndidi.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Umit Akdag",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+2'",
        "text": "Koki Machida (Hoffenheim) is shown the yellow card for a bad foul.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "yellow-card",
+       "player": "Koki Machida",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+4'",
        "text": "Vladimír Coufal (Hoffenheim) is shown the yellow card.",
-       "team": "TSG Hoffenheim"
+       "team": "TSG Hoffenheim",
+       "type_key": "yellow-card",
+       "player": "Vladimír Coufal",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915563"
+     "espn_id": "401915563",
+     "venue": {
+      "name": "PreZero Arena",
+      "city": "Sinsheim",
+      "country": "Germany",
+      "attendance": 26632,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -11607,7 +11822,7 @@
     "settled_at": "2026-10-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -13144,214 +13359,326 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "32'",
        "text": "Delay in match because of an injury Stefan Ortega (Olympiakos).",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "32'",
        "text": "",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "33'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "33'",
        "text": "",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "36'",
        "text": "Keyliane Abdallah (Marseille) is shown the yellow card for a bad foul.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "yellow-card",
+       "player": "Keyliane Abdallah",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "42'",
        "text": "Goal! Marseille 0, Olympiakos 1. Santiago Hezze (Olympiakos) header from the centre of the box to the high centre of the goal. Assisted by Chiquinho with a cross following a corner.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "goal---header",
+       "player": "Santiago Hezze",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "43'",
        "text": "Panagiotis Retsos (Olympiakos) is shown the yellow card.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "yellow-card",
+       "player": "Panagiotis Retsos",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "44'",
        "text": "Delay in match because of an injury Himad Abdelli (Marseille).",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "44'",
        "text": "",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "44'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "44'",
        "text": "",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Marseille 0, Olympiakos 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "60'",
        "text": "Bruno Onyemaechi (Olympiakos) is shown the yellow card for a bad foul.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "yellow-card",
+       "player": "Bruno Onyemaechi",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "61'",
        "text": "Delay in match because of an injury Jota Silva (Olympiakos).",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "61'",
        "text": "",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Marseille. Amine Harit replaces Tochukwu Nnadi.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "substitution",
+       "player": "Amine Harit",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Marseille. Amine Gouiri replaces Neal Maupay.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "substitution",
+       "player": "Amine Gouiri",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Marseille. Ulisses Garcia replaces Emerson.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "substitution",
+       "player": "Ulisses Garcia",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "62'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "62'",
        "text": "",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Olympiakos. Remo Freuler replaces Gustavo Puerta.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "substitution",
+       "player": "Remo Freuler",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Olympiakos. Armando González replaces Roman Yaremchuk.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "substitution",
+       "player": "Armando González",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Olympiakos. Konstantinos Fortounis replaces Jota Silva.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "substitution",
+       "player": "Kostas Fortounis",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Olympiakos. Nayair Tiknizyan replaces Bruno Onyemaechi.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "substitution",
+       "player": "Nayair Tiknizyan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Marseille. Faris Moumbagna replaces Angel Gomes.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "substitution",
+       "player": "Faris Moumbagna",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "77'",
        "text": "Bamo Meïté (Marseille) is shown the yellow card for a bad foul.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "yellow-card",
+       "player": "Bamo Meïté",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "Delay in match because of an injury Keyliane Abdallah (Marseille).",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "79'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "79'",
        "text": "",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Marseille. Geoffrey Kondogbia replaces Keyliane Abdallah because of an injury.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "substitution",
+       "player": "Geoffrey Kondogbia",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Olympiakos. Gustavo Sá replaces Chiquinho.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "substitution",
+       "player": "Gustavo Sá",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Marseille 0, Olympiakos 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915550"
+     "espn_id": "401915550",
+     "venue": {
+      "name": "Stade Vélodrome",
+      "city": "Marseille",
+      "country": "France",
+      "attendance": 57051,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -13681,7 +14008,7 @@
     "settled_at": "2026-10-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -15202,190 +15529,290 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "14'",
        "text": "Evanilson (Bournemouth) is shown the yellow card for a bad foul.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "yellow-card",
+       "player": "Evanilson",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "15'",
        "text": "Delay in match because of an injury Jon Gorenc Stankovic (Sturm Graz).",
-       "team": "SK Sturm Graz"
+       "team": "SK Sturm Graz",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "15'",
        "text": "",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "16'",
        "text": "Delay over. They are ready to continue.",
-       "team": "SK Sturm Graz"
+       "team": "SK Sturm Graz",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "16'",
        "text": "",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "41'",
        "text": "Belmin Beganovic (Sturm Graz) is shown the yellow card.",
-       "team": "SK Sturm Graz"
+       "team": "SK Sturm Graz",
+       "type_key": "yellow-card",
+       "player": "Belmin Beganovic",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "43'",
        "text": "Goal! Bournemouth 1, Sturm Graz 0. Evanilson (Bournemouth) header from the centre of the box to the top left corner. Assisted by Adam Smith with a cross.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "goal---header",
+       "player": "Evanilson",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Bournemouth 1, Sturm Graz 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "58'",
        "text": "Bafodé Diakité (Bournemouth) is shown the yellow card for a bad foul.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "yellow-card",
+       "player": "Bafodé Diakité",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Sturm Graz. Oumar Diakité replaces Belmin Beganovic.",
-       "team": "SK Sturm Graz"
+       "team": "SK Sturm Graz",
+       "type_key": "substitution",
+       "player": "Oumar Diakité",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Bournemouth. James Hill replaces Adam Smith.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "substitution",
+       "player": "James Hill",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "66'",
        "text": "Julio Soler (Bournemouth) is shown the yellow card.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "yellow-card",
+       "player": "Julio Soler",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Bournemouth. Ryan Christie replaces Tyler Adams.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "substitution",
+       "player": "Ryan Christie",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Bournemouth. Justin Kluivert replaces Marcus Tavernier.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "substitution",
+       "player": "Justin Kluivert",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Bournemouth. Rayan replaces Evanilson.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "substitution",
+       "player": "Rayan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Sturm Graz. Julian Halwachs replaces Jacob Hödl.",
-       "team": "SK Sturm Graz"
+       "team": "SK Sturm Graz",
+       "type_key": "substitution",
+       "player": "Julian Halwachs",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Sturm Graz. Albert Vallci replaces Petar Petrović.",
-       "team": "SK Sturm Graz"
+       "team": "SK Sturm Graz",
+       "type_key": "substitution",
+       "player": "Albert Vallci",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Sturm Graz. Axel Kayombo replaces Simon Seidl.",
-       "team": "SK Sturm Graz"
+       "team": "SK Sturm Graz",
+       "type_key": "substitution",
+       "player": "Axel Kayombo",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "76'",
        "text": "Goal! Bournemouth 2, Sturm Graz 0. Rayan (Bournemouth) right footed shot from the centre of the box to the centre of the goal following a corner.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "goal",
+       "player": "Rayan",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "82'",
        "text": "Delay in match because of an injury Julio Soler (Bournemouth).",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "82'",
        "text": "",
-       "team": "SK Sturm Graz"
+       "team": "SK Sturm Graz",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Sturm Graz. Paul-Friedrich Koller replaces Luís Balbo.",
-       "team": "SK Sturm Graz"
+       "team": "SK Sturm Graz",
+       "type_key": "substitution",
+       "player": "Paul-Friedrich Koller",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "83'",
        "text": "Delay over. They are ready to continue.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "83'",
        "text": "",
-       "team": "SK Sturm Graz"
+       "team": "SK Sturm Graz",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, Bournemouth. Amine Adli replaces Ben Gannon-Doak.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "substitution",
+       "player": "Amine Adli",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "85'",
        "text": "Julian Halwachs (Sturm Graz) is shown the yellow card for a bad foul.",
-       "team": "SK Sturm Graz"
+       "team": "SK Sturm Graz",
+       "type_key": "yellow-card",
+       "player": "Julian Halwachs",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "87'",
        "text": "Albert Vallci (Sturm Graz) is shown the yellow card for a bad foul.",
-       "team": "SK Sturm Graz"
+       "team": "SK Sturm Graz",
+       "type_key": "yellow-card",
+       "player": "Albert Vallci",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "90'+2'",
        "text": "Goal! Bournemouth 3, Sturm Graz 0. Álvaro Rodríguez (Bournemouth) converts the penalty with a left footed shot to the centre of the goal.",
-       "team": "AFC Bournemouth"
+       "team": "AFC Bournemouth",
+       "type_key": "penalty---scored",
+       "player": "Álvaro Rodríguez",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Bournemouth 3, Sturm Graz 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915571"
+     "espn_id": "401915571",
+     "venue": {
+      "name": "Vitality Stadium",
+      "city": "Bournemouth",
+      "country": "England",
+      "attendance": 12070,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -15512,13 +15939,13 @@
      "T-1"
     ],
     "home": [
-     2.0,
      4.0,
      2.0,
      1.0,
      3.0,
      0.0,
-     4.0
+     4.0,
+     3.0
     ],
     "away": [
      2.0,
@@ -15530,13 +15957,13 @@
      1.0
     ],
     "home_info": [
-     "10-11 主 vs 吉马良斯 2:0",
      "10-15 主 vs 凯尔特人 4:1",
      "10-26 主 vs 圣克拉拉 2:1",
      "11-02 主 vs 阿尔维卡 1:0",
      "11-05 主 vs 波兹南 3:1",
      "11-26 主 vs 比尔森 0:4",
-     "11-30 主 vs 法马利康 4:0"
+     "11-30 主 vs 法马利康 4:0",
+     "12-14 主 vs 布拉迪斯 3:2"
     ],
     "away_info": [
      "01-22 客 vs 博洛尼亚 2:2",
@@ -15700,7 +16127,7 @@
     "settled_at": "2026-10-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -17253,136 +17680,209 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "5'",
        "text": "Goal! Benfica 1, Celtic 0. Jhon Durán (Benfica) converts the penalty with a left footed shot to the centre of the goal.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "penalty---scored",
+       "player": "Jhon Durán",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "23'",
        "text": "Goal! Benfica 2, Celtic 0. Alexander Bah (Benfica) right footed shot from the centre of the box to the top left corner. Assisted by Gianluca Prestianni with a through ball.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "goal",
+       "player": "Alexander Bah",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "36'",
        "text": "Goal! Benfica 3, Celtic 0. Jhon Durán (Benfica) left footed shot from a difficult angle on the left to the bottom left corner. Assisted by Gianluca Prestianni with a through ball following a fast break.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "goal",
+       "player": "Jhon Durán",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "44'",
        "text": "Samuel Dahl (Benfica) is shown the yellow card for a bad foul.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "yellow-card",
+       "player": "Samuel Dahl",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Benfica 3, Celtic 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Celtic. Haissem Hassan replaces Kasper Høgh.",
-       "team": "Celtic"
+       "team": "Celtic",
+       "type_key": "substitution",
+       "player": "Haissem Hassan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Celtic. Callum Osmand replaces Sebastian Tounekti.",
-       "team": "Celtic"
+       "team": "Celtic",
+       "type_key": "substitution",
+       "player": "Callum Osmand",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Celtic. Benjamin Nygren replaces Oliver Sørensen.",
-       "team": "Celtic"
+       "team": "Celtic",
+       "type_key": "substitution",
+       "player": "Benjamin Nygren",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Celtic. Alex Oxlade-Chamberlain replaces Mika Baur.",
-       "team": "Celtic"
+       "team": "Celtic",
+       "type_key": "substitution",
+       "player": "Alex Oxlade-Chamberlain",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "63'",
        "text": "Goal! Benfica 3, Celtic 1. Camilo Durán (Celtic) header from very close range to the bottom right corner. Assisted by Haissem Hassan with a cross.",
-       "team": "Celtic"
+       "team": "Celtic",
+       "type_key": "goal---header",
+       "player": "Camilo Durán",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Benfica. Claudio Echeverri replaces Heorhiy Sudakov.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Claudio Echeverri",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Benfica. Souffian El Karouani replaces Samuel Dahl.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Souffian El Karouani",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Benfica. Vangelis Pavlidis replaces Jhon Durán.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Vangelis Pavlidis",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Benfica. Andreas Schjelderup replaces Dodi Lukébakio.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Andreas Schjelderup",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "69'",
        "text": "Alexander Bah (Benfica) is shown the yellow card for a bad foul.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "yellow-card",
+       "player": "Alexander Bah",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Celtic. Jordan Lotomba replaces Colby Donovan.",
-       "team": "Celtic"
+       "team": "Celtic",
+       "type_key": "substitution",
+       "player": "Jordan Lotomba",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Benfica. Alessandro Circati replaces Alexander Bah.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "substitution",
+       "player": "Alessandro Circati",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "85'",
        "text": "João Palhinha (Benfica) is shown the yellow card for a bad foul.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "yellow-card",
+       "player": "João Palhinha",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "89'",
        "text": "Goal! Benfica 4, Celtic 1. Vangelis Pavlidis (Benfica) right footed shot from outside the box to the bottom left corner. Assisted by Tomás Araújo with a through ball.",
-       "team": "Benfica"
+       "team": "Benfica",
+       "type_key": "goal",
+       "player": "Vangelis Pavlidis",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915562"
+     "espn_id": "401915562",
+     "venue": {
+      "name": "Estádio da Luz",
+      "city": "Lisbon",
+      "country": "Portugal",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -17504,9 +18004,9 @@
      3.0
     ],
     "away": [
-     0.0,
      4.0,
-     1.0
+     1.0,
+     2.0
     ],
     "home_info": [
      "01-20 主 vs 那不勒斯 1:1",
@@ -17514,9 +18014,9 @@
      "10-15 主 vs 布拉迪斯 3:0"
     ],
     "away_info": [
-     "11-24 客 vs 贝蒂斯 0:2",
      "11-26 客 vs 库奥皮奥 4:0",
-     "11-30 客 vs 卡萨皮亚 1:1"
+     "11-30 客 vs 卡萨皮亚 1:1",
+     "12-14 客 vs 本菲卡 2:3"
     ]
    },
    "forecasts": [
@@ -17662,7 +18162,7 @@
     "settled_at": "2026-10-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -18718,7 +19218,7 @@
     "settled_at": "2026-10-15"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -19846,190 +20346,290 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "22'",
        "text": "Delay in match (Flamengo).",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "22'",
        "text": "Delay in match (Estudiantes de La Plata).",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "22'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "22'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "25'",
        "text": "Delay in match for a drinks break.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "25'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "35'",
        "text": "Alexis Castro (Estudiantes de La Plata) is shown the yellow card for a bad foul.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "yellow-card",
+       "player": "Alexis Castro",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "43'",
        "text": "Ezequiel Piovi (Estudiantes de La Plata) is shown the yellow card for a bad foul.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "yellow-card",
+       "player": "Ezequiel Piovi",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Estudiantes de La Plata 0, Flamengo 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "63'",
        "text": "Lucas Paquetá (Flamengo) is shown the yellow card for a bad foul.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "yellow-card",
+       "player": "Lucas Paquetá",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "65'",
        "text": "Delay in match because of an injury Ezequiel Piovi (Estudiantes de La Plata).",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "65'",
        "text": "",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "65'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "65'",
        "text": "",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Estudiantes de La Plata. Joaquín Correa replaces Tiago Palacios.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "substitution",
+       "player": "Joaquín Correa",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "Delay in match for a drinks break.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "69'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "69'",
        "text": "",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "71'",
        "text": "Jorge Carrascal (Flamengo) is shown the yellow card for a bad foul.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "yellow-card",
+       "player": "Jorge Carrascal",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Estudiantes de La Plata. Edwuin Cetré replaces Joaquín Tobio Burgos.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "substitution",
+       "player": "Edwin Cetre",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Estudiantes de La Plata. Miguel Monsalve replaces Baltasar Rodríguez.",
-       "team": "Estudiantes de La Plata"
+       "team": "Estudiantes de La Plata",
+       "type_key": "substitution",
+       "player": "Miguel Monsalve",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Flamengo. Gonzalo Plata replaces Samuel Lino.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "substitution",
+       "player": "Gonzalo Plata",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Flamengo. Pedro replaces Bruno Henrique.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "substitution",
+       "player": "Pedro",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Flamengo. Joaquín Freitas replaces Lucas Paquetá.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "substitution",
+       "player": "Joaquin Freitas",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "86'",
        "text": "Guillermo Varela (Flamengo) is shown the yellow card.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "yellow-card",
+       "player": "Guillermo Varela",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912523"
+     "espn_id": "401912523",
+     "venue": {
+      "name": "Estadio Jorge Luis Hirschi",
+      "city": "La Plata",
+      "country": "Argentina",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

@@ -321,7 +321,7 @@
     "settled_at": "2026-11-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2048,172 +2048,263 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "23'",
        "text": "Goal! Newcastle Jets 0, Shanghai Port 1. Leonardo (Shanghai Port) header from the centre of the box to the high centre of the goal. Assisted by Prince Ampem with a cross.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "goal---header",
+       "player": "Leonardo",
+       "scoring": true
       },
       {
        "type": "Own Goal",
        "minute": "26'",
        "text": "Own Goal by Thomas Aquilina, Newcastle Jets. Newcastle Jets 0, Shanghai Port 2.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "own-goal",
+       "player": "Thomas Aquilina",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "34'",
        "text": "Delay in match because of an injury Joe Lolley (Newcastle Jets).",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "34'",
        "text": "",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "36'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "36'",
        "text": "",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Newcastle Jets 0, Shanghai Port 2.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Newcastle Jets 0, Shanghai Port 2.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "51'",
        "text": "Goal! Newcastle Jets 0, Shanghai Port 3. Prince Ampem (Shanghai Port) left footed shot from the left side of the box to the bottom right corner. Assisted by Leonardo with a through ball following a fast break.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "goal",
+       "player": "Prince Obeng Ampem",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "55'",
        "text": "Substitution, Newcastle Jets. Alex Badolato replaces Zane Schreiber.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "substitution",
+       "player": "Alexander Badolato",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "58'",
        "text": "Goal! Newcastle Jets 1, Shanghai Port 3. Patrick Wood (Newcastle Jets) left footed shot from the left side of the box to the centre of the goal. Assisted by Alex Badolato with a cross following a corner.Goal confirmed following VAR Review.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "goal",
+       "player": "Patrick Wood",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "58'",
        "text": "",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "60'",
        "text": "",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "62'",
        "text": "Jaume Grau (Shanghai Port) is shown the yellow card for a bad foul.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "yellow-card",
+       "player": "Jaume Grau",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "64'",
        "text": "Patrick Wood (Newcastle Jets) is shown the yellow card for a bad foul.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "yellow-card",
+       "player": "Patrick Wood",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Newcastle Jets. Zach Clough replaces Joe Lolley.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "substitution",
+       "player": "Zach Clough",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Newcastle Jets. Nikos Vergos replaces Julian Recchia.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "substitution",
+       "player": "Nikolaos Vergos",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "75'",
        "text": "Li Shuai (Shanghai Port) is shown the yellow card for a bad foul.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "yellow-card",
+       "player": "Li Shuai",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Shanghai Port. Li Xinxiang replaces Prince Ampem.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "substitution",
+       "player": "Li Xinxiang",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Shanghai Port. Liu Zhurun replaces Jaume Grau.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "substitution",
+       "player": "Liu Zhurun",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "80'",
        "text": "Goal! Newcastle Jets 2, Shanghai Port 3. Xavier Bertoncello (Newcastle Jets) right footed shot from the left side of the box to the bottom right corner. Assisted by Zach Clough.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "goal",
+       "player": "Xavier Bertoncello",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Shanghai Port. Yue Xin replaces Li Shuai.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "substitution",
+       "player": "Xin Yue",
+       "scoring": false
       },
       {
        "type": "Goal - Volley",
        "minute": "86'",
        "text": "Goal! Newcastle Jets 2, Shanghai Port 4. Li Xinxiang (Shanghai Port) right footed shot from the centre of the box to the centre of the goal. Assisted by Yang Xi with a through ball.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "goal---volley",
+       "player": "Li Xinxiang",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Shanghai Port. Miguel Campos replaces Jiang Guangtai.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "substitution",
+       "player": "Miguel Campos",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Shanghai Port. Jean Claude replaces Óscar Melendo.",
-       "team": "Shanghai Port FC"
+       "team": "Shanghai Port FC",
+       "type_key": "substitution",
+       "player": "Kodjo Jean Claude Aziangbe",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Newcastle Jets. Will Dobson replaces Xavier Bertoncello.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "substitution",
+       "player": "Will Dobson",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912606"
+     "espn_id": "401912606",
+     "venue": {
+      "name": "McDonald Jones Stadium",
+      "city": "Newcastle, New South Wales",
+      "country": "Australia",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -2592,7 +2683,7 @@
     "settled_at": "2026-11-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3312,7 +3403,7 @@
     "settled_at": "2026-11-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4367,322 +4458,488 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "5'",
        "text": "Goal! Port 0, Beijing FC 1. Chadrac Akolo (Beijing FC) right footed shot from the centre of the box to the centre of the goal.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "goal",
+       "player": "Chadrac Akolo",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "16'",
        "text": "Goal! Port 1, Beijing FC 1. Jude Soonsup-Bell (Port) left footed shot from the centre of the box to the centre of the goal. Assisted by Bordin Phala following a fast break.Goal confirmed following VAR Review.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "goal",
+       "player": "Jude Soonsup-Bell",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "17'",
        "text": "",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "18'",
        "text": "",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "19'",
        "text": "Goal! Port 2, Beijing FC 1. Jude Soonsup-Bell (Port) header from very close range to the bottom left corner. Assisted by Chaiyaphon Otton with a cross following a corner.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "goal---header",
+       "player": "Jude Soonsup-Bell",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "23'",
        "text": "Goal! Port 2, Beijing FC 2. Dawhan (Beijing FC) header from the right side of the six yard box to the top right corner. Assisted by Zhang Xizhe with a cross following a set piece situation.Goal confirmed following VAR Review.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "goal---header",
+       "player": "Dawhan",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "23'",
        "text": "",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "29'",
        "text": "Goal! Port 3, Beijing FC 2. Bordin Phala (Port) right footed shot from the centre of the box to the bottom left corner.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "goal",
+       "player": "Bordin Phala",
+       "scoring": true
       },
       {
        "type": "Own Goal",
        "minute": "37'",
        "text": "Own Goal by Noboru Shimura, Port. Port 3, Beijing FC 3.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "own-goal",
+       "player": "Shimura Noboru",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "41'",
        "text": "Goal! Port 3, Beijing FC 4. Dawhan (Beijing FC) right footed shot from the centre of the box to the bottom right corner.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "goal",
+       "player": "Dawhan",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Bai Yang (Beijing FC) is shown the yellow card for a bad foul.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "yellow-card",
+       "player": "Bai Yang",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Port. Peeradol Chamrasamee replaces Noboru Shimura.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "substitution",
+       "player": "Peeradol Chamrasamee",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Beijing FC. Deng Jiefu replaces Bai Yang.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "substitution",
+       "player": "Deng Jiefu",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Port 3, Beijing FC 4.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "51'",
        "text": "Delay in match because of an injury Chaiyaphon Otton (Port).",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "51'",
        "text": "",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "51'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "51'",
        "text": "",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "54'",
        "text": "",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "57'",
        "text": "",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "58'",
        "text": "Guilherme Ramos (Beijing FC) is shown the red card.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "red-card",
+       "player": "Guilherme Ramos",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "61'",
        "text": "Delay in match (Beijing FC).",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "61'",
        "text": "",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "61'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "61'",
        "text": "",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Beijing FC. Sai Erjini'ao replaces Jeremy Dudziak.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "substitution",
+       "player": "Serginho",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Beijing FC. Yue Tze Nam replaces Zhang Xizhe.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "substitution",
+       "player": "Tze-Nam Yue",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Beijing FC. Zhang Yuning replaces Chadrac Akolo.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "substitution",
+       "player": "Zhang Yuning",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Port. Suphanan Bureerat replaces Peerawat Akkratum.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "substitution",
+       "player": "Suphanan Bureerat",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Port. Jakkaphan Kaewprom replaces Sittha Boonlha.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "substitution",
+       "player": "Jakkraphan Kaewprom",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "Delay in match because of an injury Seksan Ratree (Port).",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "70'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "70'",
        "text": "",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Port. Lucas Tocantins replaces Seksan Ratree because of an injury.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "substitution",
+       "player": "Lucas Tocantins",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Port. Teerasak Poeiphimai replaces Worachit Kanitsribumphen.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "substitution",
+       "player": "Teerasak Poeiphimai",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Beijing FC. Cao Yongjing replaces Béni Nkololo.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "substitution",
+       "player": "Cao Yongjing",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "78'",
        "text": "Goal! Port 4, Beijing FC 4. Bordin Phala (Port) right footed shot from outside the box to the top left corner following a corner.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "goal",
+       "player": "Bordin Phala",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "81'",
        "text": "Goal! Port 5, Beijing FC 4. Bordin Phala (Port) right footed shot from the left side of the box to the top right corner.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "goal",
+       "player": "Bordin Phala",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "86'",
        "text": "",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "86'",
        "text": "",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'",
        "text": "Delay in match (Beijing FC).",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'",
        "text": "",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Beijing Guoan"
+       "team": "Beijing Guoan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'",
        "text": "",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+1'",
        "text": "Goal! Port 6, Beijing FC 4. Teerasak Poeiphimai (Port) right footed shot from the centre of the box to the bottom right corner. Assisted by Bordin Phala.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "goal",
+       "player": "Teerasak Poeiphimai",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "90'+5'",
        "text": "Goal! Port 7, Beijing FC 4. Teerasak Poeiphimai (Port) right footed shot from the centre of the box to the bottom left corner. Assisted by Jakkaphan Kaewprom.Goal confirmed following VAR Review.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "goal",
+       "player": "Teerasak Poeiphimai",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "90'+5'",
        "text": "",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+6'",
        "text": "",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+8'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912616"
+     "espn_id": "401912616",
+     "venue": {
+      "name": "BG Stadium",
+      "city": "Pathum Thani",
+      "country": "Thailand",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -5052,7 +5309,7 @@
     "settled_at": "2026-11-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7136,220 +7393,335 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "2'",
        "text": "Atakan Karazor (Stuttgart) is shown the yellow card for a bad foul.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "yellow-card",
+       "player": "Atakan Karazor",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "2'",
        "text": "Delay in match because of an injury Mario Lemina (Galatasaray).",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "2'",
        "text": "",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "3'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "3'",
        "text": "",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "12'",
        "text": "Goal! Galatasaray 1, Stuttgart 0. Aleksey Batrakov (Galatasaray) right footed shot from the centre of the box to the top right corner.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "goal",
+       "player": "Alexey Batrakov",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "15'",
        "text": "Goal! Galatasaray 2, Stuttgart 0. Aleksey Batrakov (Galatasaray) right footed shot from the right side of the box to the centre of the goal. Assisted by Davinson Sánchez.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "goal",
+       "player": "Alexey Batrakov",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "16'",
        "text": "Delay in match because of an injury Atakan Karazor (Stuttgart).",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "16'",
        "text": "",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "18'",
        "text": "Delay over. They are ready to continue.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "18'",
        "text": "",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "18'",
        "text": "Substitution, Stuttgart. Yanik Spalt replaces Atakan Karazor because of an injury.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Yanik Spalt",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "38'",
        "text": "Delay in match because of an injury Aleksey Batrakov (Galatasaray).",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "38'",
        "text": "",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "38'",
        "text": "Deniz Undav (Stuttgart) is shown the yellow card.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "yellow-card",
+       "player": "Deniz Undav",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "39'",
        "text": "Baris Alper Yilmaz (Galatasaray) is shown the yellow card.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "yellow-card",
+       "player": "Baris Alper Yilmaz",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "41'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "41'",
        "text": "",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'+3'",
        "text": "Yanik Spalt (Stuttgart) is shown the yellow card for a bad foul.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "yellow-card",
+       "player": "Yanik Spalt",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, Galatasaray 2, Stuttgart 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "61'",
        "text": "Grischa Prömel (Stuttgart) is shown the yellow card for a bad foul.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "yellow-card",
+       "player": "Grischa Prömel",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "62'",
        "text": "Roland Sallai (Galatasaray) is shown the yellow card for a bad foul.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "yellow-card",
+       "player": "Roland Sallai",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Galatasaray. Rafael Leão replaces Baris Alper Yilmaz.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Rafael Leão",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Galatasaray. Wilfried Singo replaces Roland Sallai.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Wilfried Singo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Stuttgart. Dzenan Pejcinovic replaces Ermedin Demirovic.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Dzenan Pejcinovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Stuttgart. Nikolas Nartey replaces Grischa Prömel.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Nikolas Nartey",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Stuttgart. Lorenz Assignon replaces Jamie Leweling.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Lorenz Assignon",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Galatasaray. Leroy Sané replaces Aleksey Batrakov.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Leroy Sané",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Galatasaray. Eren Elmali replaces Ismail Jakobs.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Eren Elmali",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "79'",
        "text": "Ramon Hendriks (Stuttgart) is shown the yellow card for a bad foul.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "yellow-card",
+       "player": "Ramon Hendriks",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Stuttgart. Tiago Tomás replaces Chris Führich.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Tiago Tomás",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Galatasaray. Gabriel Sara replaces Mario Lemina.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Gabriel Sara",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "85'",
        "text": "Lucas Torreira (Galatasaray) is shown the yellow card.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "yellow-card",
+       "player": "Lucas Torreira",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Galatasaray 2, Stuttgart 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915311"
+     "espn_id": "401915311",
+     "venue": {
+      "name": "RAMS Park",
+      "city": "Istanbul",
+      "country": "Türkiye",
+      "attendance": 45162,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -7737,7 +8109,7 @@
     "settled_at": "2026-11-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10003,118 +10375,182 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Atletico Madrid 0, Bayern Munich 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Atletico Madrid 0, Bayern Munich 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "54'",
        "text": "Goal! Atletico Madrid 0, Bayern Munich 1. Lennart Karl (Bayern Munich) left footed shot from the centre of the box to the centre of the goal.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "goal",
+       "player": "Lennart Karl",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "56'",
        "text": "Joshua Kimmich (Bayern Munich) is shown the yellow card.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "yellow-card",
+       "player": "Joshua Kimmich",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Atletico Madrid. Lee Kang-In replaces Álex Baena.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Lee Kang-In",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Atletico Madrid. Koke replaces Robin Le Normand.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Koke",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Atletico Madrid. Ademola Lookman replaces Alexander Sørloth.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Ademola Lookman",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Bayern Munich. Nathaniel Brown replaces Lennart Karl.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "substitution",
+       "player": "Nathaniel Brown",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "74'",
        "text": "Goal! Atletico Madrid 0, Bayern Munich 2. Konrad Laimer (Bayern Munich) right footed shot from a difficult angle on the right to the high centre of the goal. Assisted by Harry Kane.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "goal",
+       "player": "Konrad Laimer",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Atletico Madrid. Rodrigo Mendoza replaces Pablo Barrios.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Rodrigo Mendoza",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Atletico Madrid. Jonathan David replaces Julián Alvarez.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Jonathan David",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Bayern Munich. Kim Min-Jae replaces Alphonso Davies.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "substitution",
+       "player": "Kim Min-Jae",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "79'",
        "text": "Giuliano Simeone (Atletico Madrid) is shown the yellow card for a bad foul.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "yellow-card",
+       "player": "Giuliano Simeone",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "81'",
        "text": "",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "82'",
        "text": "",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Bayern Munich. Sacha Boey replaces Konrad Laimer.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "substitution",
+       "player": "Sacha Boey",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+1'",
        "text": "Josip Stanisic (Bayern Munich) is shown the yellow card.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "yellow-card",
+       "player": "Josip Stanisic",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Atletico Madrid 0, Bayern Munich 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915386"
+     "espn_id": "401915386",
+     "venue": {
+      "name": "Riyadh Air Metropolitano",
+      "city": "Madrid",
+      "country": "Spain",
+      "attendance": 69821,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -10252,14 +10688,14 @@
      2.0
     ],
     "away": [
-     1.0,
      0.0,
      1.0,
      0.0,
      0.0,
      0.0,
      4.0,
-     1.0
+     1.0,
+     2.0
     ],
     "home_info": [
      "08-19 主 vs 凯尔特人 0:3",
@@ -10272,14 +10708,14 @@
      "12-09 主 vs 费内巴切 2:2"
     ],
     "away_info": [
-     "10-09 客 vs 里斯本 1:3",
      "10-15 客 vs 哥本哈根 0:3",
      "10-19 客 vs 吉维森特 1:2",
      "10-20 客 vs 罗马 0:4",
      "11-03 客 vs LASK林茨 0:4",
      "11-24 客 vs 贝蒂斯 0:2",
      "11-26 客 vs 库奥皮奥 4:0",
-     "11-30 客 vs 卡萨皮亚 1:1"
+     "11-30 客 vs 卡萨皮亚 1:1",
+     "12-14 客 vs 本菲卡 2:3"
     ]
    },
    "forecasts": [
@@ -10484,7 +10920,7 @@
     "settled_at": "2026-11-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -12571,232 +13007,353 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "19'",
        "text": "Goal! LASK 1, Slovan Bratislava 0. Kasper Jørgensen (LASK) header from very close range to the top left corner. Assisted by Moses Usor with a cross following a corner.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "goal---header",
+       "player": "Kasper Jørgensen",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "25'",
        "text": "Cristian Martínez (Slovan Bratislava) is shown the yellow card for a bad foul.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "yellow-card",
+       "player": "Cristian Martínez",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "28'",
        "text": "Delay in match because of an injury Samuel Kozlovsky (Slovan Bratislava).",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "28'",
        "text": "",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "29'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "29'",
        "text": "",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "31'",
        "text": "Delay in match because of an injury Suleiman Camara (Slovan Bratislava).",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "31'",
        "text": "",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "33'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "33'",
        "text": "",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "36'",
        "text": "Kevin Wimmer (Slovan Bratislava) is shown the yellow card for a bad foul.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "yellow-card",
+       "player": "Kevin Wimmer",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "36'",
        "text": "Substitution, Slovan Bratislava. Nino Marcelli replaces Suleiman Camara because of an injury.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "substitution",
+       "player": "Nino Marcelli",
+       "scoring": false
       },
       {
        "type": "Goal - Free-kick",
        "minute": "37'",
        "text": "Goal! LASK 2, Slovan Bratislava 0. Kasper Jørgensen (LASK) from a free kick with a right footed shot to the bottom right corner.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "goal---free-kick",
+       "player": "Kasper Jørgensen",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "44'",
        "text": "Goal! LASK 3, Slovan Bratislava 0. Robert Ljubicic (LASK) left footed shot from very close range to the bottom left corner following a corner.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "goal",
+       "player": "Robert Ljubicic",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, LASK 3, Slovan Bratislava 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Slovan Bratislava. Sandro Cruz replaces Kevin Wimmer.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "substitution",
+       "player": "Sandro Cruz",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins LASK 3, Slovan Bratislava 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "48'",
        "text": "Goal! LASK 4, Slovan Bratislava 0. Samuel Adeniran (LASK) left footed shot from the left side of the box to the high centre of the goal. Assisted by Sascha Horvath following a fast break.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "goal",
+       "player": "Samuel Adeniran",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "53'",
        "text": "Delay in match because of an injury Svetozar Markovic (Slovan Bratislava).",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "53'",
        "text": "",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "54'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "54'",
        "text": "",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, LASK. Daniel Elfadli replaces Xavier Mbuyamba.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "substitution",
+       "player": "Daniel Elfadli",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, LASK. Krystof Danek replaces Robert Ljubicic.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "substitution",
+       "player": "Krystof Danek",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, LASK. Sasa Kalajdzic replaces Samuel Adeniran.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "substitution",
+       "player": "Sasa Kalajdzic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Slovan Bratislava. Leo Hofstädter replaces Alexej Maros.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "substitution",
+       "player": "Leo Hofstädter",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "67'",
        "text": "",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "67'",
        "text": "",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "73'",
        "text": "Delay in match because of an injury Moses Usor (LASK).",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "73'",
        "text": "",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, LASK. Christoph Lang replaces Moses Usor because of an injury.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "substitution",
+       "player": "Christoph Lang",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "75'",
        "text": "Delay over. They are ready to continue.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "75'",
        "text": "",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Slovan Bratislava. Tigran Barseghyan replaces Andraz Sporar.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "substitution",
+       "player": "Tigran Barseghyan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Slovan Bratislava. Peter Pokorny replaces Cristian Martínez.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "substitution",
+       "player": "Peter Pokorny",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, LASK. Alessandro Schöpf replaces Sascha Horvath.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "substitution",
+       "player": "Alessandro Schöpf",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, LASK 4, Slovan Bratislava 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915385"
+     "espn_id": "401915385",
+     "venue": {
+      "name": "Raiffeisen Arena (Linz)",
+      "city": "Linz",
+      "country": "Austria",
+      "attendance": 17246,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -13184,7 +13741,7 @@
     "settled_at": "2026-11-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -15538,160 +16095,245 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "3'",
        "text": "Hakan Çalhanoglu (Inter Milan) is shown the yellow card for a bad foul.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "yellow-card",
+       "player": "Hakan Çalhanoglu",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "8'",
        "text": "Goal! Feyenoord 0, Inter Milan 1. Yann Bisseck (Inter Milan) left footed shot from the right side of the box to the bottom left corner. Assisted by Djed Spence.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "goal",
+       "player": "Yann Bisseck",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "34'",
        "text": "Goal! Feyenoord 0, Inter Milan 2. Francesco Pio Esposito (Inter Milan) header from very close range to the top left corner following a fast break.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "goal---header",
+       "player": "Pio Esposito",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "39'",
        "text": "Manuel Akanji (Inter Milan) is shown the yellow card.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "yellow-card",
+       "player": "Manuel Akanji",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "39'",
        "text": "Gjivai Zechiël (Feyenoord) is shown the yellow card.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "yellow-card",
+       "player": "Gjivai Zechiël",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Feyenoord. Tobias van den Elshout replaces Charles Vanhoutte.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "substitution",
+       "player": "Tobias van den Elshout",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Feyenoord 0, Inter Milan 2.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "54'",
        "text": "Goal! Feyenoord 0, Inter Milan 3. Piotr Zielinski (Inter Milan) left footed shot from outside the box to the bottom left corner. Assisted by Nicolò Barella.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "goal",
+       "player": "Piotr Zielinski",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Inter Milan. Ange-Yoan Bonny replaces Marcus Thuram.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "substitution",
+       "player": "Ange-Yoan Bonny",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Inter Milan. Henrikh Mkhitaryan replaces Hakan Çalhanoglu.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "substitution",
+       "player": "Henrikh Mkhitaryan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Feyenoord. Sem Steijn replaces Nacho Ferri.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "substitution",
+       "player": "Sem Steijn",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Feyenoord. Tsuyoshi Watanabe replaces Javi López.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "substitution",
+       "player": "Tsuyoshi Watanabe",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Feyenoord. Jerayno Schaken replaces Givairo Read.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "substitution",
+       "player": "Jerayno Schaken",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "66'",
        "text": "",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "67'",
        "text": "",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "70'",
        "text": "Delay in match (Feyenoord).",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "70'",
        "text": "",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "72'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "72'",
        "text": "",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Inter Milan. Petar Sucic replaces Nicolò Barella.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "substitution",
+       "player": "Petar Sucic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Inter Milan. Aleksandar Stankovic replaces Piotr Zielinski.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "substitution",
+       "player": "Aleksandar Stankovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Feyenoord. Mats Deijl replaces Thijs Kraaijeveld.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "substitution",
+       "player": "Mats Deijl",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Inter Milan. Benjamin Pavard replaces Manuel Akanji.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "substitution",
+       "player": "Benjamin Pavard",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Feyenoord 0, Inter Milan 3.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915307"
+     "espn_id": "401915307",
+     "venue": {
+      "name": "De Kuip",
+      "city": "Rotterdam",
+      "country": "Netherlands",
+      "attendance": 43649,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -16079,7 +16721,7 @@
     "settled_at": "2026-11-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -17935,7 +18577,7 @@
     "settled_at": "2026-11-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -20034,166 +20676,254 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "7'",
        "text": "Goal! Barcelona 1, Aston Villa 0. Lamine Yamal (Barcelona) left footed shot from the centre of the box to the bottom left corner.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "goal",
+       "player": "Lamine Yamal",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "11'",
        "text": "Ian Maatsen (Aston Villa) is shown the yellow card for a bad foul.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "yellow-card",
+       "player": "Ian Maatsen",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "31'",
        "text": "Emiliano Buendía (Aston Villa) is shown the yellow card for a bad foul.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "yellow-card",
+       "player": "Emiliano Buendía",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Nicolas Jackson (Aston Villa) is shown the yellow card for a bad foul.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "yellow-card",
+       "player": "Nicolas Jackson",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Raphinha (Barcelona) is shown the yellow card.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "yellow-card",
+       "player": "Raphinha",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Barcelona 1, Aston Villa 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Barcelona. Marc Bernal replaces Rodri.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Marc Bernal",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Barcelona 1, Aston Villa 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "52'",
        "text": "Goal! Barcelona 2, Aston Villa 0. Raphinha (Barcelona) left footed shot from the centre of the box to the bottom right corner. Assisted by Fermín López.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "goal",
+       "player": "Raphinha",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Aston Villa. Ibrahim Mbaye replaces Emiliano Buendía.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "substitution",
+       "player": "Ibrahim Mbaye",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Aston Villa. Leon Goretzka replaces Johan Manzambi.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "substitution",
+       "player": "Leon Goretzka",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Aston Villa. Ross Barkley replaces João Gomes.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "substitution",
+       "player": "Ross Barkley",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "64'",
        "text": "Goal! Barcelona 3, Aston Villa 0. Raphinha (Barcelona) left footed shot from very close range to the bottom left corner. Assisted by João Cancelo.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "goal",
+       "player": "Raphinha",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Barcelona. Frenkie de Jong replaces Pedri.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Frenkie de Jong",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Barcelona. Gavi replaces Fermín López.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Gavi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Barcelona. Gabriel Jesus replaces Raphinha.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Gabriel Jesus",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Aston Villa. Tammy Abraham replaces Nicolas Jackson.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "substitution",
+       "player": "Tammy Abraham",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Aston Villa. Alysson replaces John McGinn.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "substitution",
+       "player": "Alysson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Barcelona. Alejandro Balde replaces Brian Fariñas.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Alejandro Balde",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "87'",
        "text": "",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "88'",
        "text": "",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+3'",
        "text": "Delay in match (Barcelona).",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+3'",
        "text": "",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+3'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+3'",
        "text": "",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915387"
+     "espn_id": "401915387",
+     "venue": {
+      "name": "Spotify Camp Nou",
+      "city": "Barcelona",
+      "country": "Spain",
+      "attendance": 52662,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -20581,7 +21311,7 @@
     "settled_at": "2026-11-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -22657,154 +23387,236 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "9'",
        "text": "Goal! Villarreal 0, Paris Saint Germain 1. João Neves (Paris Saint Germain) right footed shot from very close range to the top right corner following a corner.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "goal",
+       "player": "João Neves",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "12'",
        "text": "Goal! Villarreal 0, Paris Saint Germain 2. Désiré Doué (Paris Saint Germain) right footed shot from the centre of the box to the bottom left corner. Assisted by Maghnes Akliouche.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "goal",
+       "player": "Désiré Doué",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "13'",
        "text": "Goal! Villarreal 0, Paris Saint Germain 3. Senny Mayulu (Paris Saint Germain) left footed shot from the centre of the box to the top left corner.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "goal",
+       "player": "Senny Mayulu",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "17'",
        "text": "Goal! Villarreal 0, Paris Saint Germain 4. Fabián Ruiz (Paris Saint Germain) left footed shot from the centre of the box to the bottom left corner. Assisted by Maghnes Akliouche.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "goal",
+       "player": "Fabián Ruiz",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Santi Comesaña (Villarreal) is shown the yellow card for a bad foul.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "yellow-card",
+       "player": "Santi Comesaña",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Villarreal 0, Paris Saint Germain 4.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Villarreal. Sergi Cardona replaces Nicolas Pepe.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "substitution",
+       "player": "Sergi Cardona",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "50'",
        "text": "Santiago Mouriño (Villarreal) is shown the yellow card for a bad foul.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "yellow-card",
+       "player": "Santiago Mouriño",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "50'",
        "text": "Goal! Villarreal 0, Paris Saint Germain 5. Fabián Ruiz (Paris Saint Germain) left footed shot from the centre of the box to the bottom right corner. Assisted by Vitinha following a set piece situation.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "goal",
+       "player": "Fabián Ruiz",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Paris Saint Germain. Mika Godts replaces Senny Mayulu.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "Mika Godts",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Paris Saint Germain. Ferran Torres replaces Maghnes Akliouche.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "Ferran Torres",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Villarreal. Tani Oluwaseyi replaces Carlos Romero.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "substitution",
+       "player": "Tani Oluwaseyi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Villarreal. Georges Mikautadze replaces Ayoze Pérez.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "substitution",
+       "player": "Georges Mikautadze",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Villarreal. Alberto Moleiro replaces Santi Comesaña.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "substitution",
+       "player": "Alberto Moleiro",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "66'",
        "text": "Sergi Cardona (Villarreal) is shown the yellow card for a bad foul.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "yellow-card",
+       "player": "Sergi Cardona",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Paris Saint Germain. David Boly replaces Achraf Hakimi.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "David Boly",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Paris Saint Germain. Quentin Ndjantou replaces Désiré Doué.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "Quentin Ndjantou",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Paris Saint Germain. Beraldo replaces Vitinha.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "Lucas Beraldo",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "74'",
        "text": "Quentin Ndjantou (Paris Saint Germain) is shown the yellow card.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "yellow-card",
+       "player": "Quentin Ndjantou",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "78'",
        "text": "Alberto Moleiro (Villarreal) is shown the yellow card for a bad foul.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "yellow-card",
+       "player": "Alberto Moleiro",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "78'",
        "text": "Goal! Villarreal 0, Paris Saint Germain 6. David Boly (Paris Saint Germain) right footed shot from the right side of the box to the centre of the goal. Assisted by João Neves.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "goal",
+       "player": "David Boly",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Villarreal. Pau Navarro replaces Alex Freeman.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "substitution",
+       "player": "Pau Navarro",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915309"
+     "espn_id": "401915309",
+     "venue": {
+      "name": "Estadio de la Cerámica",
+      "city": "Villarreal",
+      "country": "Spain",
+      "attendance": 20036,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -23192,7 +24004,7 @@
     "settled_at": "2026-11-03"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -25225,94 +26037,146 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Bodø/Glimt 0, Lille 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Bodø/Glimt 0, Lille 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "63'",
        "text": "Delay in match because of an injury Fredrik Bjørkan (Bodø/Glimt).",
-       "team": "Bodo/Glimt"
+       "team": "Bodo/Glimt",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "63'",
        "text": "",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "64'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Bodo/Glimt"
+       "team": "Bodo/Glimt",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "64'",
        "text": "",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Bodø/Glimt. Ola Brynhildsen replaces Andreas Helmersen.",
-       "team": "Bodo/Glimt"
+       "team": "Bodo/Glimt",
+       "type_key": "substitution",
+       "player": "Ola Brynhildsen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Lille. Olivier Giroud replaces Maurits Kjærgaard.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "substitution",
+       "player": "Olivier Giroud",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Bodø/Glimt. Ulrik Saltnes replaces Sondre Auklend.",
-       "team": "Bodo/Glimt"
+       "team": "Bodo/Glimt",
+       "type_key": "substitution",
+       "player": "Ulrik Saltnes",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Lille. Osame Sahraoui replaces Soriba Diaoune.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "substitution",
+       "player": "Osame Sahraoui",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "83'",
        "text": "Nathan Ngoy (Lille) is shown the yellow card for a bad foul.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "yellow-card",
+       "player": "Nathan Ngoy",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Lille. Gaëtan Perrin replaces Dilane Bakwa.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "substitution",
+       "player": "Gaetan Perrin",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Bodø/Glimt. Jostein Gundersen replaces Haitam Aleesami because of an injury.",
-       "team": "Bodo/Glimt"
+       "team": "Bodo/Glimt",
+       "type_key": "substitution",
+       "player": "Jostein Gundersen",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "Second Half ends, Bodø/Glimt 0, Lille 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915384"
+     "espn_id": "401915384",
+     "venue": {
+      "name": "Aspmyra Stadion",
+      "city": "Bodø/Glimt",
+      "country": "Norway",
+      "attendance": 7737,
+      "referee_en": ""
+     }
     }
    }
   }

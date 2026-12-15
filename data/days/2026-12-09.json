@@ -275,7 +275,7 @@
     "settled_at": "2026-12-09"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.605,
     "lam_away": 1.021,
@@ -902,7 +902,7 @@
     "settled_at": "2026-12-09"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2771,7 +2771,7 @@
     "settled_at": "2026-12-09"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3693,7 +3693,7 @@
     "settled_at": "2026-12-09"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5693,7 +5693,7 @@
     "settled_at": "2026-12-09"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7886,130 +7886,200 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "26'",
        "text": "Goal! LASK 0, Fenerbahce 1. Mattéo Guendouzi (Fenerbahce) right footed shot from outside the box to the bottom right corner.",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "goal",
+       "player": "Matteo Guendouzi",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "32'",
        "text": "Melayro Bogarde (LASK) is shown the yellow card for a bad foul.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "yellow-card",
+       "player": "Melayro Bogarde",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "37'",
        "text": "Alemão (LASK) is shown the yellow card for a bad foul.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "yellow-card",
+       "player": "Alemão",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Yvan Dibango (LASK) is shown the yellow card for a bad foul.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "yellow-card",
+       "player": "Yvan Dibango",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, LASK 0, Fenerbahce 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, LASK. George Bello replaces Yvan Dibango.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "substitution",
+       "player": "George Bello",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, LASK. Sasa Kalajdzic replaces Moses Usor.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "substitution",
+       "player": "Sasa Kalajdzic",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins LASK 0, Fenerbahce 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "58'",
        "text": "Goal! LASK 1, Fenerbahce 1. Samuel Adeniran (LASK) right footed shot from the centre of the box to the bottom right corner. Assisted by Robert Ljubicic.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "goal",
+       "player": "Samuel Adeniran",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Fenerbahce. Oğuz Aydın replaces Vedat Muriqi.",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "substitution",
+       "player": "Oguz Aydin",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Fenerbahce. Romelu Lukaku replaces Dorgeles Nene.",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "substitution",
+       "player": "Romelu Lukaku",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, LASK. Krystof Danek replaces Robert Ljubicic.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "substitution",
+       "player": "Krystof Danek",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Fenerbahce. Kojo Peprah Oppong replaces Mert Müldür.",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "substitution",
+       "player": "Kojo Peprah Oppong",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "76'",
        "text": "Goal! LASK 1, Fenerbahce 2. Mason Greenwood (Fenerbahce) right footed shot from very close range to the high centre of the goal. Assisted by Archie Brown with a cross.",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "goal",
+       "player": "Mason Greenwood",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "79'",
        "text": "Mattéo Guendouzi (Fenerbahce) is shown the yellow card for a bad foul.",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "yellow-card",
+       "player": "Matteo Guendouzi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, LASK. Christoph Lang replaces Samuel Adeniran.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "substitution",
+       "player": "Christoph Lang",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "83'",
        "text": "Goal! LASK 2, Fenerbahce 2. Christoph Lang (LASK) right footed shot from very close range to the centre of the goal.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "goal",
+       "player": "Christoph Lang",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Fenerbahce. Irfan Can Kahveci replaces Mason Greenwood.",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "substitution",
+       "player": "Irfan Can Kahveci",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'",
        "text": "Archie Brown (Fenerbahce) is shown the yellow card for a bad foul.",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "yellow-card",
+       "player": "Archie Brown",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915281"
+     "espn_id": "401915281",
+     "venue": {
+      "name": "Raiffeisen Arena (Linz)",
+      "city": "Linz",
+      "country": "Austria",
+      "attendance": 19080,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -8397,7 +8467,7 @@
     "settled_at": "2026-12-09"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10532,142 +10602,218 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "20'",
        "text": "Goal! Lens 1, Bodø/Glimt 0. Florian Thauvin (Lens) left footed shot from the right side of the box to the bottom left corner. Assisted by Florian Sotoca.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "goal",
+       "player": "Florian Thauvin",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "34'",
        "text": "Goal! Lens 2, Bodø/Glimt 0. Franjo Ivanovic (Lens) header from the centre of the box to the bottom right corner. Assisted by Florian Thauvin with a cross.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "goal---header",
+       "player": "Franjo Ivanovic",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "39'",
        "text": "Odin Bjørtuft (Bodø/Glimt) is shown the yellow card for a bad foul.",
-       "team": "Bodo/Glimt"
+       "team": "Bodo/Glimt",
+       "type_key": "yellow-card",
+       "player": "Odin Bjørtuft",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Lens 2, Bodø/Glimt 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "61'",
        "text": "Goal! Lens 3, Bodø/Glimt 0. Andrija Bulatovic (Lens) left footed shot from the centre of the box to the bottom left corner. Assisted by Florian Thauvin with a through ball.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "goal",
+       "player": "Andrija Bulatovic",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Bodø/Glimt. Joshua Kitolano replaces Sondre Auklend.",
-       "team": "Bodo/Glimt"
+       "team": "Bodo/Glimt",
+       "type_key": "substitution",
+       "player": "Joshua Kitolano",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Bodø/Glimt. Andreas Helmersen replaces Ola Brynhildsen.",
-       "team": "Bodo/Glimt"
+       "team": "Bodo/Glimt",
+       "type_key": "substitution",
+       "player": "Andreas Helmersen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Bodø/Glimt. Isak Määttä replaces Jens Petter Hauge.",
-       "team": "Bodo/Glimt"
+       "team": "Bodo/Glimt",
+       "type_key": "substitution",
+       "player": "Isak Dybvik Määttä",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Lens. Amadou Haidara replaces Andrija Bulatovic.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "substitution",
+       "player": "Amadou Haidara",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Lens. Abdallah Sima replaces Franjo Ivanovic.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "substitution",
+       "player": "Abdallah Sima",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Lens. Kyllian Antonio replaces Jean-Clair Todibo.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "substitution",
+       "player": "Kyllian Antonio",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "68'",
        "text": "Goal! Lens 4, Bodø/Glimt 0. Florian Thauvin (Lens) right footed shot from the centre of the box to the centre of the goal. Assisted by Matthieu Udol.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "goal",
+       "player": "Florian Thauvin",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Lens. Ruben Aguilar replaces Saud Abdulhamid.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "substitution",
+       "player": "Ruben Aguilar",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Bodø/Glimt. Joel Mvuka replaces Fredrik Bjørkan.",
-       "team": "Bodo/Glimt"
+       "team": "Bodo/Glimt",
+       "type_key": "substitution",
+       "player": "Joel Mvuka",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Bodø/Glimt. Ulrik Saltnes replaces Sondre Fet.",
-       "team": "Bodo/Glimt"
+       "team": "Bodo/Glimt",
+       "type_key": "substitution",
+       "player": "Ulrik Saltnes",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "80'",
        "text": "Delay in match (Lens).",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "80'",
        "text": "",
-       "team": "Bodo/Glimt"
+       "team": "Bodo/Glimt",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "81'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "81'",
        "text": "",
-       "team": "Bodo/Glimt"
+       "team": "Bodo/Glimt",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Lens. Jonathan Gradit replaces Florian Thauvin.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "substitution",
+       "player": "Jonathan Gradit",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "Second Half ends, Lens 4, Bodø/Glimt 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915370"
+     "espn_id": "401915370",
+     "venue": {
+      "name": "Stade Bollaert-Delelis",
+      "city": "Lens",
+      "country": "France",
+      "attendance": 37878,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -11055,7 +11201,7 @@
     "settled_at": "2026-12-09"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -13187,166 +13333,254 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "3'",
        "text": "Goal! Stuttgart 0, Lille 1. Ayase Ueda (Lille) left footed shot from the left side of the box to the bottom right corner. Assisted by Soriba Diaoune.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "goal",
+       "player": "Ayase Ueda",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "14'",
        "text": "Delay in match because of an injury Romain Perraud (Lille).",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "14'",
        "text": "",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "15'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "15'",
        "text": "",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "41'",
        "text": "Josha Vagnoman (Stuttgart) is shown the yellow card for a bad foul.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "yellow-card",
+       "player": "Josha Vagnoman",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "44'",
        "text": "Nikolas Nartey (Stuttgart) is shown the yellow card for a bad foul.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "yellow-card",
+       "player": "Nikolas Nartey",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Stuttgart. Dzenan Pejcinovic replaces Ermedin Demirovic.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Dzenan Pejcinovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Stuttgart. Jamie Leweling replaces Josha Vagnoman.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Jamie Leweling",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Stuttgart. Finn Jeltsch replaces Ameen Al-Dakhil.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Finn Jeltsch",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "66'",
        "text": "Delay in match because of an injury Luca Jaquez (Stuttgart).",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "66'",
        "text": "",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "67'",
        "text": "Delay over. They are ready to continue.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "67'",
        "text": "",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Stuttgart. Tiago Tomás replaces Deniz Undav.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Tiago Tomás",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Stuttgart. Leo Sauer replaces Chris Führich.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Leo Sauer",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "72'",
        "text": "Nathan Ngoy (Lille) is shown the yellow card.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "yellow-card",
+       "player": "Nathan Ngoy",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "73'",
        "text": "Alexsandro (Lille) is shown the yellow card.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "yellow-card",
+       "player": "Alexsandro",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "75'",
        "text": "Romain Perraud (Lille) is shown the yellow card.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "yellow-card",
+       "player": "Romain Perraud",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Lille. Maurits Kjærgaard replaces Hákon Haraldsson.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "substitution",
+       "player": "Maurits Kjaergaard",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Lille. Calvin Verdonk replaces Romain Perraud.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "substitution",
+       "player": "Calvin Verdonk",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Lille. Gaëtan Perrin replaces Ayase Ueda.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "substitution",
+       "player": "Gaetan Perrin",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Lille. Olivier Giroud replaces Soriba Diaoune.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "substitution",
+       "player": "Olivier Giroud",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915365"
+     "espn_id": "401915365",
+     "venue": {
+      "name": "MHPArena",
+      "city": "Stuttgart",
+      "country": "Germany",
+      "attendance": 58500,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -13734,7 +13968,7 @@
     "settled_at": "2026-12-09"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -16097,148 +16331,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "16'",
        "text": "Jérémy Jacquet (Liverpool) is shown the yellow card for a bad foul.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "yellow-card",
+       "player": "Jérémy Jacquet",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "39'",
        "text": "Pablo Rosario (FC Porto) is shown the yellow card for a bad foul.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "yellow-card",
+       "player": "Pablo Rosario",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Liverpool 0, FC Porto 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "60'",
        "text": "Goal! Liverpool 1, FC Porto 0. Florian Wirtz (Liverpool) right footed shot from a difficult angle on the left to the bottom right corner. Assisted by Bradley Barcola following a fast break.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "goal",
+       "player": "Florian Wirtz",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, FC Porto. Oskar Pietuszewski replaces William Gomes.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "substitution",
+       "player": "Oskar Pietuszewski",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "64'",
        "text": "Rio Ngumoha (Liverpool) is shown the yellow card for a bad foul.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "yellow-card",
+       "player": "Rio Ngumoha",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Liverpool. Alexander Isak replaces Lewis Koumas.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "substitution",
+       "player": "Alexander Isak",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Liverpool. Víctor Muñoz replaces Rio Ngumoha.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "substitution",
+       "player": "Víctor Muñoz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Liverpool. Cody Gakpo replaces Bradley Barcola.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "substitution",
+       "player": "Cody Gakpo",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "73'",
        "text": "Jakub Kiwior (FC Porto) is shown the yellow card.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "yellow-card",
+       "player": "Jakub Kiwior",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, FC Porto. André Silva replaces Samu Aghehowa.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "substitution",
+       "player": "André Silva",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, FC Porto. Seko Fofana replaces Gabri Veiga.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "substitution",
+       "player": "Seko Fofana",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, FC Porto. Martim Fernandes replaces Zaidu Sanusi.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "substitution",
+       "player": "Martim Fernandes",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "78'",
        "text": "Alberto Costa (FC Porto) is shown the yellow card for a bad foul.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "yellow-card",
+       "player": "Alberto Costa",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "80'",
        "text": "Goal! Liverpool 1, FC Porto 1. Pepê (FC Porto) left footed shot from the centre of the box to the bottom right corner.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "goal",
+       "player": "Pepê",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, Liverpool. Dominik Szoboszlai replaces Alexis Mac Allister.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "substitution",
+       "player": "Dominik Szoboszlai",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Liverpool. Milos Kerkez replaces Kostas Tsimikas.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "substitution",
+       "player": "Milos Kerkez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, FC Porto. Borja Sainz replaces Pepê.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "substitution",
+       "player": "Borja Sainz",
+       "scoring": false
       },
       {
        "type": "Goal - Volley",
        "minute": "89'",
        "text": "Goal! Liverpool 1, FC Porto 2. Borja Sainz (FC Porto) right footed shot from the right side of the six yard box to the centre of the goal following a fast break.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "goal---volley",
+       "player": "Borja Sainz",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "90'",
        "text": "Borja Sainz (FC Porto) is shown the yellow card for excessive celebration.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "yellow-card",
+       "player": "Borja Sainz",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'",
        "text": "Alisson Becker (Liverpool) is shown the yellow card.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "yellow-card",
+       "player": "Alisson Becker",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Liverpool 1, FC Porto 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915369"
+     "espn_id": "401915369",
+     "venue": {
+      "name": "Anfield",
+      "city": "Liverpool",
+      "country": "England",
+      "attendance": 59997,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -16635,7 +16948,7 @@
     "settled_at": "2026-12-09"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -18623,7 +18936,7 @@
     "settled_at": "2026-12-09"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {

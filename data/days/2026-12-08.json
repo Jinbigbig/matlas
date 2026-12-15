@@ -376,7 +376,7 @@
     "settled_at": "2026-12-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2496,232 +2496,353 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "10'",
        "text": "Goal! Villarreal 1, Sabah 0. Ayoze Pérez (Villarreal) right footed shot from the centre of the box to the bottom right corner. Assisted by Nicolas Pepe.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "goal",
+       "player": "Ayoze Pérez",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "11'",
        "text": "Sergi Cardona (Villarreal) is shown the yellow card for a bad foul.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "yellow-card",
+       "player": "Sergi Cardona",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "11'",
        "text": "Delay in match because of an injury Akim Zedadka (Sabah).",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "11'",
        "text": "",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "12'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "12'",
        "text": "",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "12'",
        "text": "Goal! Villarreal 2, Sabah 0. Ayoze Pérez (Villarreal) left footed shot from very close range to the high centre of the goal. Assisted by Gerard Moreno with a cross.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "goal",
+       "player": "Ayoze Pérez",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "14'",
        "text": "Delay in match because of an injury Tajon Buchanan (Villarreal).",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "14'",
        "text": "",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "15'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "15'",
        "text": "",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "17'",
        "text": "Substitution, Villarreal. Tani Oluwaseyi replaces Tajon Buchanan because of an injury.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "substitution",
+       "player": "Tani Oluwaseyi",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "22'",
        "text": "Delay in match (Villarreal).",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "22'",
        "text": "Delay in match (Sabah).",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "22'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "22'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "27'",
        "text": "Goal! Villarreal 2, Sabah 1. Veljko Simic (Sabah) left footed shot from the left side of the box to the high centre of the goal. Assisted by Ivan Lepinjica.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "goal",
+       "player": "Veljko Simic",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Villarreal. Carlos Romero replaces Sergi Cardona.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "substitution",
+       "player": "Carlos Romero",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "60'",
        "text": "Carlos Romero (Villarreal) is shown the yellow card for a bad foul.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "yellow-card",
+       "player": "Carlos Romero",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Sabah. Kaheem Parris replaces Xander Severina.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "substitution",
+       "player": "Kaheem Parris",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Sabah. Du Queiroz replaces Veljko Simic.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "substitution",
+       "player": "Du Queiroz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Villarreal. Carlos Maciá replaces Gerard Moreno.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "substitution",
+       "player": "Carlos Macià",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Villarreal. Georges Mikautadze replaces Ayoze Pérez.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "substitution",
+       "player": "Georges Mikautadze",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "65'",
        "text": "Goal! Villarreal 2, Sabah 2. Steve Solvet (Sabah) right footed shot from the centre of the box to the bottom right corner following a corner.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "goal",
+       "player": "Steve Solvet",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "69'",
        "text": "Tani Oluwaseyi (Villarreal) is shown the yellow card for a bad foul.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "yellow-card",
+       "player": "Tani Oluwaseyi",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "71'",
        "text": "Goal! Villarreal 3, Sabah 2. Pape Gueye (Villarreal) left footed shot from outside the box to the bottom right corner. Assisted by Georges Mikautadze.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "goal",
+       "player": "Pape Gueye",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Sabah. Xayal Aliyev replaces Christian Nwachukwu.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "substitution",
+       "player": "Khayal Aliyev",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "87'",
        "text": "Second yellow card to Carlos Romero (Villarreal) for a bad foul.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "red-card",
+       "player": "Carlos Romero",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Sabah. Orphé Mbina replaces Umarali Rakhmonaliev.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "substitution",
+       "player": "Orphé Mbina",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Villarreal. Santiago Mouriño replaces Nicolas Pepe.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "substitution",
+       "player": "Santiago Mouriño",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+3'",
        "text": "",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+4'",
        "text": "",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "90'+5'",
        "text": "Júnior Almeida (Sabah) is shown the red card.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "red-card",
+       "player": "Júnior Almeida",
+       "scoring": false
       },
       {
        "type": "Goal - Free-kick",
        "minute": "90'+5'",
        "text": "Goal! Villarreal 4, Sabah 2. Georges Mikautadze (Villarreal) from a free kick with a right footed shot to the top right corner.",
-       "team": "Villarreal"
+       "team": "Villarreal",
+       "type_key": "goal---free-kick",
+       "player": "Georges Mikautadze",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+7'",
        "text": "Second Half ends, Villarreal 4, Sabah 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915372"
+     "espn_id": "401915372",
+     "venue": {
+      "name": "Estadio de la Cerámica",
+      "city": "Villarreal",
+      "country": "Spain",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -3109,7 +3230,7 @@
     "settled_at": "2026-12-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5296,148 +5417,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "13'",
        "text": "Goal! Viking 1, Feyenoord 0. Kristoffer Askildsen (Viking) left footed shot from outside the box to the bottom left corner.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "goal",
+       "player": "Kristoffer Askildsen",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "19'",
        "text": "Goal! Viking 2, Feyenoord 0. Peter Christiansen (Viking) left footed shot from the left side of the box to the bottom right corner. Assisted by Henrik Bjørdal with a through ball following a fast break.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "goal",
+       "player": "Peter Christiansen",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "25'",
        "text": "Goal! Viking 2, Feyenoord 1. Givairo Read (Feyenoord) right footed shot from a difficult angle on the right to the bottom left corner. Assisted by Jerayno Schaken.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "goal",
+       "player": "Givairo Read",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "26'",
        "text": "Substitution, Feyenoord. Tsuyoshi Watanabe replaces Thijs Kraaijeveld.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "substitution",
+       "player": "Tsuyoshi Watanabe",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Viking 2, Feyenoord 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "61'",
        "text": "Charles Vanhoutte (Feyenoord) is shown the yellow card for a bad foul.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "yellow-card",
+       "player": "Charles Vanhoutte",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Feyenoord. Gonçalo Borges replaces Reiss Nelson.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "substitution",
+       "player": "Gonçalo Borges",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Viking. Simen Kvia-Egeskog replaces Henrik Bjørdal.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "substitution",
+       "player": "Simen Kvia-Egeskog",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "75'",
        "text": "Gianni Stensness (Viking) is shown the yellow card for a bad foul.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "yellow-card",
+       "player": "Gianni Stensness",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Viking. Vetle Auklend replaces Kristoffer Haugen.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "substitution",
+       "player": "Vetle Auklend",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "77'",
        "text": "Goal! Viking 3, Feyenoord 1. Gianni Stensness (Viking) header from the left side of the six yard box to the bottom right corner. Assisted by Zlatko Tripic with a through ball following a set piece situation.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "goal---header",
+       "player": "Gianni Stensness",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Feyenoord. Gjivai Zechiël replaces Charles Vanhoutte.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "substitution",
+       "player": "Gjivai Zechiël",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Feyenoord. Gaoussou Diarra replaces Jerayno Schaken.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "substitution",
+       "player": "Gaoussou Diarra",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Feyenoord. Shaqueel van Persie replaces Nacho Ferri.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "substitution",
+       "player": "Shaqueel Van Persie",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "80'",
        "text": "Oussama Targhalline (Feyenoord) is shown the yellow card for a bad foul.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "yellow-card",
+       "player": "Oussama Targhaline",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "87'",
        "text": "Goal! Viking 3, Feyenoord 2. Luciano Valente (Feyenoord) right footed shot from very close range to the bottom right corner following a corner.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "goal",
+       "player": "Luciano Valente",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "89'",
        "text": "Luciano Valente (Feyenoord) is shown the yellow card.",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "yellow-card",
+       "player": "Luciano Valente",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+3'",
        "text": "Substitution, Viking. Herman Haugen replaces Peter Christiansen.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "substitution",
+       "player": "Herman Haugen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+3'",
        "text": "Substitution, Viking. Viljar Vevatne replaces Zlatko Tripic.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "substitution",
+       "player": "Viljar Vevatne",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+6'",
        "text": "",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+6'",
        "text": "",
-       "team": "Feyenoord Rotterdam"
+       "team": "Feyenoord Rotterdam",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+7'",
        "text": "Second Half ends, Viking 3, Feyenoord 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915290"
+     "espn_id": "401915290",
+     "venue": {
+      "name": "Viking Stadion",
+      "city": "Stavanger",
+      "country": "Norway",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -5801,7 +6001,7 @@
     "settled_at": "2026-12-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6720,7 +6920,7 @@
     "settled_at": "2026-12-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8571,7 +8771,7 @@
     "settled_at": "2026-12-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10697,148 +10897,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "5'",
        "text": "Goal! Bayern Munich 1, Slavia Prague 0. Hiroki Ito (Bayern Munich) left footed shot from the left side of the box to the centre of the goal. Assisted by Aleksandar Pavlovic with a through ball.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "goal",
+       "player": "Hiroki Ito",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "19'",
        "text": "Goal! Bayern Munich 1, Slavia Prague 1. David Jurásek (Slavia Prague) left footed shot from the left side of the box to the bottom right corner. Assisted by Wiktor Nowak.",
-       "team": "Slavia Prague"
+       "team": "Slavia Prague",
+       "type_key": "goal",
+       "player": "David Jurásek",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "40'",
        "text": "Goal! Bayern Munich 1, Slavia Prague 2. Oskar Kubiak (Slavia Prague) header from the centre of the box to the high centre of the goal. Assisted by David Jurásek with a cross.",
-       "team": "Slavia Prague"
+       "team": "Slavia Prague",
+       "type_key": "goal---header",
+       "player": "Oskar Kubiak",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "42'",
        "text": "",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "42'",
        "text": "",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "45'+1'",
        "text": "Goal! Bayern Munich 1, Slavia Prague 3. David Jurásek (Slavia Prague) left footed shot from the left side of the box to the bottom right corner. Assisted by Michal Sadílek.",
-       "team": "Slavia Prague"
+       "team": "Slavia Prague",
+       "type_key": "goal",
+       "player": "David Jurásek",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Bayern Munich. Nathaniel Brown replaces Hiroki Ito.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "substitution",
+       "player": "Nathaniel Brown",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Bayern Munich. Noah Codjo-Evora replaces Tom Bischof.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "substitution",
+       "player": "Noah Codjo-Evora",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Bayern Munich 1, Slavia Prague 3.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "49'",
        "text": "Goal! Bayern Munich 2, Slavia Prague 3. Lennart Karl (Bayern Munich) left footed shot from the centre of the box to the bottom left corner. Assisted by Aleksandar Pavlovic.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "goal",
+       "player": "Lennart Karl",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "64'",
        "text": "Goal! Bayern Munich 2, Slavia Prague 4. Oskar Kubiak (Slavia Prague) left footed shot from the centre of the box to the bottom right corner. Assisted by David Jurásek with a cross following a fast break.",
-       "team": "Slavia Prague"
+       "team": "Slavia Prague",
+       "type_key": "goal",
+       "player": "Oskar Kubiak",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Slavia Prague. Pavel Kacor replaces Oskar Kubiak.",
-       "team": "Slavia Prague"
+       "team": "Slavia Prague",
+       "type_key": "substitution",
+       "player": "Pavel Kacor",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Slavia Prague. Mikulás Konecny replaces Tomás Vlcek.",
-       "team": "Slavia Prague"
+       "team": "Slavia Prague",
+       "type_key": "substitution",
+       "player": "Mikulás Konecny",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Bayern Munich. Alphonso Davies replaces Josip Stanisic.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "substitution",
+       "player": "Alphonso Davies",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "76'",
        "text": "Goal! Bayern Munich 3, Slavia Prague 4. Michael Olise (Bayern Munich) left footed shot from outside the box to the top left corner. Assisted by Joshua Kimmich following a corner.Goal confirmed following VAR Review.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "goal",
+       "player": "Michael Olise",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "76'",
        "text": "",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "78'",
        "text": "",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "78'",
        "text": "Goal! Bayern Munich 3, Slavia Prague 5. Mubarak Suleiman (Slavia Prague) left footed shot from the centre of the box to the bottom left corner. Assisted by Emmanuel Ayaosi.",
-       "team": "Slavia Prague"
+       "team": "Slavia Prague",
+       "type_key": "goal",
+       "player": "Mubarak Suleiman",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Slavia Prague. Samuel Isife replaces David Jurásek.",
-       "team": "Slavia Prague"
+       "team": "Slavia Prague",
+       "type_key": "substitution",
+       "player": "Samuel Isife",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Slavia Prague. Ivan Schranz replaces Mubarak Suleiman.",
-       "team": "Slavia Prague"
+       "team": "Slavia Prague",
+       "type_key": "substitution",
+       "player": "Ivan Schranz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Slavia Prague. Mojmír Chytil replaces Emmanuel Ayaosi.",
-       "team": "Slavia Prague"
+       "team": "Slavia Prague",
+       "type_key": "substitution",
+       "player": "Mojmír Chytil",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915284"
+     "espn_id": "401915284",
+     "venue": {
+      "name": "Allianz Arena",
+      "city": "München",
+      "country": "Germany",
+      "attendance": 75000,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -11226,7 +11505,7 @@
     "settled_at": "2026-12-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -13128,7 +13407,7 @@
     "settled_at": "2026-12-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14941,7 +15220,7 @@
     "settled_at": "2026-12-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -16874,7 +17153,7 @@
     "settled_at": "2026-12-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -19142,256 +19421,389 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "10'",
        "text": "",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "15'",
        "text": "",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "22'",
        "text": "Harold Moukoudi (AEK Athens) is shown the yellow card for a bad foul.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "yellow-card",
+       "player": "Harold Moukoudi",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "22'",
        "text": "Delay in match because of an injury Barış Alper Yilmaz (Galatasaray).",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "22'",
        "text": "",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "23'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "23'",
        "text": "",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "24'",
        "text": "Davinson Sánchez (Galatasaray) is shown the yellow card for a bad foul.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "yellow-card",
+       "player": "Davinson Sánchez",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "25'",
        "text": "Goal! AEK Athens 1, Galatasaray 0. Luka Jovic (AEK Athens) converts the penalty with a right footed shot to the centre of the goal.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "penalty---scored",
+       "player": "Luka Jovic",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "35'",
        "text": "Roland Sallai (Galatasaray) is shown the yellow card for a bad foul.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "yellow-card",
+       "player": "Roland Sallai",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "41'",
        "text": "Goal! AEK Athens 1, Galatasaray 1. Lucas Torreira (Galatasaray) header from the left side of the six yard box to the bottom left corner. Assisted by Aleksey Batrakov with a cross following a corner.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "goal---header",
+       "player": "Lucas Torreira",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "45'+2'",
        "text": "Delay in match because of an injury Lovro Majer (AEK Athens).",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'+2'",
        "text": "Delay in match (Galatasaray).",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+3'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+3'",
        "text": "Delay over. They are ready to continue.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+6'",
        "text": "First Half ends, AEK Athens 1, Galatasaray 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, AEK Athens. Zine replaces Lovro Majer.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "substitution",
+       "player": "Zini",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins AEK Athens 1, Galatasaray 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "49'",
        "text": "Goal! AEK Athens 1, Galatasaray 2. Barış Alper Yilmaz (Galatasaray) right footed shot from the right side of the box to the bottom right corner. Assisted by Davinson Sánchez.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "goal",
+       "player": "Baris Alper Yilmaz",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "56'",
        "text": "Delay in match (Galatasaray).",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "56'",
        "text": "",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "57'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "57'",
        "text": "",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "61'",
        "text": "Filipe Relvas (AEK Athens) is shown the yellow card for a bad foul.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "yellow-card",
+       "player": "Filipe Relvas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, AEK Athens. Petros Mantalos replaces Dereck Kutesa.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "substitution",
+       "player": "Petros Mantalos",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, AEK Athens. João Mário replaces Milán Vitális.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "substitution",
+       "player": "João Mário",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "66'",
        "text": "Goal! AEK Athens 2, Galatasaray 2. Zine (AEK Athens) header from the centre of the box to the bottom left corner. Assisted by Lazaros Rota with a cross.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "goal---header",
+       "player": "Zini",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Galatasaray. Lesley Ugochukwu replaces Mario Lemina.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Lesley Ugochukwu",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "69'",
        "text": "Goal! AEK Athens 2, Galatasaray 3. Barış Alper Yilmaz (Galatasaray) right footed shot from the right side of the box to the bottom left corner. Assisted by Aleksey Batrakov.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "goal",
+       "player": "Baris Alper Yilmaz",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Galatasaray. Eren Elmalı replaces Aleksey Batrakov.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Eren Elmali",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Galatasaray. Gabriel Sara replaces Roland Sallai.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Gabriel Sara",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Galatasaray. Leroy Sané replaces Yunus Akgün.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Leroy Sané",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, AEK Athens. Domagoj Vida replaces Razvan Marin.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "substitution",
+       "player": "Domagoj Vida",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Galatasaray. Deniz Gül replaces Barış Alper Yilmaz.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Deniz Gül",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+1'",
        "text": "Eren Elmalı (Galatasaray) is shown the yellow card.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "yellow-card",
+       "player": "Eren Elmali",
+       "scoring": false
       },
       {
        "type": "Goal - Volley",
        "minute": "90'+2'",
        "text": "Goal! AEK Athens 3, Galatasaray 3. Zine (AEK Athens) right footed shot from the right side of the six yard box to the bottom right corner.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "goal---volley",
+       "player": "Zini",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "90'+3'",
        "text": "Lazaros Rota (AEK Athens) is shown the yellow card.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "yellow-card",
+       "player": "Lazaros Rota",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+5'",
        "text": "Mario Lemina (Galatasaray) is shown the yellow card.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "yellow-card",
+       "player": "Mario Lemina",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "90'+8'",
        "text": "Second yellow card to Lazaros Rota (AEK Athens).",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "red-card",
+       "player": "Lazaros Rota",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "90'+8'",
        "text": "Barış Alper Yilmaz (Galatasaray) is shown the red card for violent conduct.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "red-card",
+       "player": "Baris Alper Yilmaz",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+11'",
        "text": "Second Half ends, AEK Athens 3, Galatasaray 3.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915289"
+     "espn_id": "401915289",
+     "venue": {
+      "name": "OPAP Arena",
+      "city": "Athens",
+      "country": "Greece",
+      "attendance": 30500,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -19779,7 +20191,7 @@
     "settled_at": "2026-12-08"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {

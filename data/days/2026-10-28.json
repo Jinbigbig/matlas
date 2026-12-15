@@ -340,7 +340,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1435,184 +1435,281 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "12'",
        "text": "Delay in match (Gamba Osaka).",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "12'",
        "text": "",
-       "team": "Buriram United"
+       "team": "Buriram United",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "12'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "12'",
        "text": "",
-       "team": "Buriram United"
+       "team": "Buriram United",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "39'",
        "text": "Goal! Gamba Osaka 0, Buriram United 1. Eduardo Mancha (Buriram United) left footed shot from very close range to the bottom right corner. Assisted by Nathan following a set piece situation.Goal confirmed following VAR Review.",
-       "team": "Buriram United"
+       "team": "Buriram United",
+       "type_key": "goal",
+       "player": "Eduardo dos Santos",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "39'",
        "text": "",
-       "team": "Buriram United"
+       "team": "Buriram United",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "41'",
        "text": "",
-       "team": "Buriram United"
+       "team": "Buriram United",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'+2'",
        "text": "Delay in match because of an injury Nathan (Buriram United).",
-       "team": "Buriram United"
+       "team": "Buriram United",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'+2'",
        "text": "",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+3'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Buriram United"
+       "team": "Buriram United",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+3'",
        "text": "",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'+4'",
        "text": "Substitution, Buriram United. Paulinho replaces Nathan because of an injury.",
-       "team": "Buriram United"
+       "team": "Buriram United",
+       "type_key": "substitution",
+       "player": "Paulinho",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, Gamba Osaka 0, Buriram United 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "49'",
        "text": "",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "52'",
        "text": "",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Gamba Osaka. Takashi Usami replaces Ryotaro Meshino.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "substitution",
+       "player": "Takashi Usami",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Gamba Osaka. Issam Jebali replaces Yusei Toshida.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "substitution",
+       "player": "Issam Jebali",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Gamba Osaka. Rin Mito replaces Juanpe.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "substitution",
+       "player": "Rin Mito",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "64'",
        "text": "Delay in match (Gamba Osaka).",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "64'",
        "text": "",
-       "team": "Buriram United"
+       "team": "Buriram United",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "64'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "64'",
        "text": "",
-       "team": "Buriram United"
+       "team": "Buriram United",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Free-kick",
        "minute": "66'",
        "text": "Goal! Gamba Osaka 1, Buriram United 1. Takashi Usami (Gamba Osaka) from a free kick with a right footed shot to the top right corner.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "goal---free-kick",
+       "player": "Takashi Usami",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Buriram United. Phitiwat Sookjitthammakul replaces Goran Causic.",
-       "team": "Buriram United"
+       "team": "Buriram United",
+       "type_key": "substitution",
+       "player": "Phitiwat Sukjitthammakul",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Gamba Osaka. Ryoya Yamashita replaces Eli Adams.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "substitution",
+       "player": "Ryoya Yamashita",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Buriram United. Theerathon Bunmathan replaces Toni Moya.",
-       "team": "Buriram United"
+       "team": "Buriram United",
+       "type_key": "substitution",
+       "player": "Theerathon Bunmathan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Buriram United. Sebas Moyano replaces Darlan.",
-       "team": "Buriram United"
+       "team": "Buriram United",
+       "type_key": "substitution",
+       "player": "Sebas Moyano",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912632"
+     "espn_id": "401912632",
+     "venue": {
+      "name": "Suita City Football Stadium",
+      "city": "Osaka",
+      "country": "Japan",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -1940,7 +2037,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2691,7 +2788,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.165,
     "lam_away": 1.956,
@@ -2993,7 +3090,7 @@
    "metrics_away": {
     "attack": 31,
     "defence": 54,
-    "control": 31,
+    "control": 38,
     "form": 0,
     "value": 69,
     "motivation": 15,
@@ -3305,7 +3402,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 0.707,
     "lam_away": 1.553,
@@ -3542,7 +3639,7 @@
    "metrics_home": {
     "attack": 7,
     "defence": 11,
-    "control": 4,
+    "control": 5,
     "form": 11,
     "value": 11,
     "motivation": 2,
@@ -3879,7 +3976,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3961,12 +4058,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -3981,6 +4078,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -3991,26 +4099,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -4037,13 +4134,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -5149,166 +5246,254 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "28'",
        "text": "Alessandro Bastoni (Inter Milan) is shown the yellow card for a bad foul.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "yellow-card",
+       "player": "Alessandro Bastoni",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "29'",
        "text": "",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "31'",
        "text": "",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Venezia 0, Inter Milan 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Inter Milan. Hakan Çalhanoglu replaces Aleksandar Stankovic.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "substitution",
+       "player": "Hakan Çalhanoglu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Inter Milan. Nicolò Barella replaces Petar Sucic.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "substitution",
+       "player": "Nicolò Barella",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Inter Milan. Manuel Akanji replaces Yann Bisseck.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "substitution",
+       "player": "Manuel Akanji",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Venezia 0, Inter Milan 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "56'",
        "text": "Nicolò Barella (Inter Milan) is shown the yellow card for a bad foul.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "yellow-card",
+       "player": "Nicolò Barella",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Venezia. Gianluca Busio replaces Kike Pérez.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "substitution",
+       "player": "Gianluca Busio",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Inter Milan. Francesco Pio Esposito replaces Ange-Yoan Bonny.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "substitution",
+       "player": "Pio Esposito",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "67'",
        "text": "Delay in match because of an injury Thórir Helgason (Venezia).",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "67'",
        "text": "",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Venezia. Toma Basic replaces Thórir Helgason because of an injury.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "substitution",
+       "player": "Toma Basic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Venezia. John Yeboah replaces Lion Lauberbach.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "substitution",
+       "player": "John Yeboah",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "68'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "68'",
        "text": "",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "75'",
        "text": "Delay in match because of an injury Pasquale Mazzocchi (Venezia).",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "75'",
        "text": "",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "76'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "76'",
        "text": "",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Venezia. Ridgeciano Haps replaces Pasquale Mazzocchi because of an injury.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "substitution",
+       "player": "Ridgeciano Haps",
+       "scoring": false
       },
       {
        "type": "Own Goal",
        "minute": "79'",
        "text": "Own Goal by Matías Moreno, Venezia. Venezia 0, Inter Milan 1.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "own-goal",
+       "player": "Matías Moreno",
+       "scoring": true
       },
       {
        "type": "Own Goal",
        "minute": "82'",
        "text": "Own Goal by Redouane Halhal, Venezia. Venezia 0, Inter Milan 2.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "own-goal",
+       "player": "Redouane Halhal",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Inter Milan. Djed Spence replaces Marcus Thuram.",
-       "team": "Internazionale"
+       "team": "Internazionale",
+       "type_key": "substitution",
+       "player": "Djed Spence",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Venezia 0, Inter Milan 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401874773"
+     "espn_id": "401874773",
+     "venue": {
+      "name": "Stadio Pier Luigi Penzo",
+      "city": "Venezia",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -5705,7 +5890,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5787,12 +5972,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -5807,6 +5992,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -5817,26 +6013,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -5863,13 +6048,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -6934,184 +7119,281 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "8'",
        "text": "Goal! AC Milan 0, Bologna 1. Samuel Mbangula (Bologna) right footed shot from the centre of the box to the centre of the goal. Assisted by Nadir Zortea.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "goal",
+       "player": "Samuel Mbangula",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "14'",
        "text": "Goal! AC Milan 1, Bologna 1. Alphadjo Cisse (AC Milan) right footed shot from the centre of the box to the centre of the goal.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "goal",
+       "player": "Alphadjo Cissè",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "27'",
        "text": "Goal! AC Milan 2, Bologna 1. Alphadjo Cisse (AC Milan) left footed shot from very close range to the bottom left corner. Assisted by Fikayo Tomori.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "goal",
+       "player": "Alphadjo Cissè",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "34'",
        "text": "Delay in match because of an injury Jens Odgaard (Bologna).",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "34'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "35'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "35'",
        "text": "",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "41'",
        "text": "Delay in match because of an injury Fikayo Tomori (AC Milan).",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "41'",
        "text": "",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "42'",
        "text": "Delay over. They are ready to continue.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "42'",
        "text": "",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, AC Milan 2, Bologna 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, AC Milan. Luka Modric replaces Fikayo Tomori.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Luka Modric",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, AC Milan. Sankhoun Diawara replaces Pervis Estupiñán.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Sankhoun Diawara",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, AC Milan. Christian Pulisic replaces Omari Hutchinson.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Christian Pulisic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Bologna. Martin Vitík replaces Matteo Darmian.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "substitution",
+       "player": "Martin Vitík",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Bologna. Juan Miranda replaces Rahim Alhassane.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "substitution",
+       "player": "Juan Miranda",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Bologna. Nicolò Cambiaghi replaces Federico Bernardeschi.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "substitution",
+       "player": "Nicolò Cambiaghi",
+       "scoring": false
       },
       {
        "type": "Own Goal",
        "minute": "60'",
        "text": "Own Goal by Davide Bartesaghi, AC Milan. AC Milan 2, Bologna 2.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "own-goal",
+       "player": "Davide Bartesaghi",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "62'",
        "text": "Goal! AC Milan 2, Bologna 3. Samuel Mbangula (Bologna) right footed shot from the centre of the box to the centre of the goal. Assisted by Juan Miranda.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "goal",
+       "player": "Samuel Mbangula",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, AC Milan. Francesco Camarda replaces Davide Bartesaghi.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Francesco Camarda",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Bologna. Torbjørn Heggem replaces Arthur Theate.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "substitution",
+       "player": "Torbjørn Heggem",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "76'",
        "text": "Tommaso Pobega (Bologna) is shown the yellow card for a bad foul.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "yellow-card",
+       "player": "Tommaso Pobega",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Bologna. Eivind Helland replaces Nicolò Casale.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "substitution",
+       "player": "Eivind Helland",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "84'",
        "text": "Torbjørn Heggem (Bologna) is shown the yellow card for a bad foul.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "yellow-card",
+       "player": "Torbjørn Heggem",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "86'",
        "text": "Goal! AC Milan 2, Bologna 4. Samuel Mbangula (Bologna) right footed shot from the centre of the box to the centre of the goal. Assisted by Jens Odgaard.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "goal",
+       "player": "Samuel Mbangula",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, AC Milan. Christian Comotto replaces Gonçalo Ramos.",
-       "team": "AC Milan"
+       "team": "AC Milan",
+       "type_key": "substitution",
+       "player": "Christian Comotto",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, AC Milan 2, Bologna 4.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401874993"
+     "espn_id": "401874993",
+     "venue": {
+      "name": "San Siro",
+      "city": "Milano",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -7196,7 +7478,7 @@
    "metrics_away": {
     "attack": 27,
     "defence": 14,
-    "control": 17,
+    "control": 15,
     "form": 0,
     "value": 43,
     "motivation": 36,
@@ -7508,7 +7790,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7590,12 +7872,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -7610,6 +7892,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -7620,26 +7913,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -7666,13 +7948,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -8729,160 +9011,245 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "17'",
        "text": "Delay in match (Udinese).",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "17'",
        "text": "Delay in match (Parma).",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "17'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "17'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "32'",
        "text": "",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "33'",
        "text": "",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'+1'",
        "text": "Jesper Karlström (Udinese) is shown the yellow card.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "yellow-card",
+       "player": "Jesper Karlström",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Parma 0, Udinese 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Parma. Matija Frigan replaces David Romero.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "substitution",
+       "player": "Matija Frigan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Parma. Emanuele Valeri replaces Franco Carboni.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "substitution",
+       "player": "Emanuele Valeri",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Udinese. Mërgim Vojvoda replaces Nicolò Bertola because of an injury.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "substitution",
+       "player": "Mërgim Vojvoda",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "67'",
        "text": "",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "69'",
        "text": "",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Saved",
        "minute": "69'",
        "text": "Penalty saved. Adrián Bernabé (Parma) left footed shot saved in the bottom right corner by Maduka Okoye (Udinese).",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "penalty---saved",
+       "player": "Adrián Bernabé",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Udinese. Enzo Ebosse replaces Hassane Kamara.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "substitution",
+       "player": "Enzo Ebosse",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Udinese. Jakub Piotrowski replaces Jesper Karlström.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "substitution",
+       "player": "Jakub Piotrowski",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Parma. Giovanni Fabbian replaces Adrián Bernabé.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "substitution",
+       "player": "Giovanni Fabbian",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Parma. Simone Lontani replaces El Bilal Touré.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "substitution",
+       "player": "Simone Lontani",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "81'",
        "text": "Nicolò Zaniolo (Udinese) is shown the yellow card.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "yellow-card",
+       "player": "Nicolò Zaniolo",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "81'",
        "text": "Simone Lontani (Parma) is shown the yellow card for a bad foul.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "yellow-card",
+       "player": "Simone Lontani",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Udinese. Lennon Miller replaces Giorgi Chakvetadze.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "substitution",
+       "player": "Lennon Miller",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, Udinese. Unai Gómez replaces Nicolò Zaniolo.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "substitution",
+       "player": "Unai Gómez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Parma. Pontus Almqvist replaces Sascha Britschgi.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "substitution",
+       "player": "Pontus Almqvist",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Parma 0, Udinese 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401874965"
+     "espn_id": "401874965",
+     "venue": {
+      "name": "Ennio Tardini",
+      "city": "Parma",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -9204,7 +9571,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.644,
     "lam_away": 1.222,
@@ -9764,7 +10131,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10804,70 +11171,110 @@
        "type": "Substitution",
        "minute": "19'",
        "text": "Leo Väisänen (BK Häcken) Substitution at 19'",
-       "team": "BK Häcken"
+       "team": "BK Häcken",
+       "type_key": "substitution",
+       "player": "Leo Väisänen",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "29'",
        "text": "Simon Strand (IF Brommapojkarna) Yellow Card at 29'",
-       "team": "IF Brommapojkarna"
+       "team": "IF Brommapojkarna",
+       "type_key": "yellow-card",
+       "player": "Simon Strand",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "29'",
        "text": "Gustav Lindgren (BK Häcken) Yellow Card at 29'",
-       "team": "BK Häcken"
+       "team": "BK Häcken",
+       "type_key": "yellow-card",
+       "player": "Gustav Lindgren",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "35'",
        "text": "Andreas Troelsen (IF Brommapojkarna) Yellow Card at 35'",
-       "team": "IF Brommapojkarna"
+       "team": "IF Brommapojkarna",
+       "type_key": "yellow-card",
+       "player": "Andreas Troelsen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Kaare Barslund (IF Brommapojkarna) Substitution at 72'",
-       "team": "IF Brommapojkarna"
+       "team": "IF Brommapojkarna",
+       "type_key": "substitution",
+       "player": "Kaare Barslund",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Pavle Vagic (IF Brommapojkarna) Substitution at 72'",
-       "team": "IF Brommapojkarna"
+       "team": "IF Brommapojkarna",
+       "type_key": "substitution",
+       "player": "Pavle Vagic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Wilson Lindberg Uhrström (BK Häcken) Substitution at 76'",
-       "team": "BK Häcken"
+       "team": "BK Häcken",
+       "type_key": "substitution",
+       "player": "Wilson Lindberg Uhrström",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Olle Samuelsson (BK Häcken) Substitution at 77'",
-       "team": "BK Häcken"
+       "team": "BK Häcken",
+       "type_key": "substitution",
+       "player": "Olle Samuelsson",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "79'",
        "text": "Brice Wembangomo (BK Häcken) Yellow Card at 79'",
-       "team": "BK Häcken"
+       "team": "BK Häcken",
+       "type_key": "yellow-card",
+       "player": "Brice Wembangomo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Mads Agger (BK Häcken) Substitution at 81'",
-       "team": "BK Häcken"
+       "team": "BK Häcken",
+       "type_key": "substitution",
+       "player": "Mads Agger",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Carl Aurell (IF Brommapojkarna) Substitution at 90'",
-       "team": "IF Brommapojkarna"
+       "team": "IF Brommapojkarna",
+       "type_key": "substitution",
+       "player": "Carl Aurell",
+       "scoring": false
       }
      ],
-     "espn_id": "401842864"
+     "espn_id": "401842864",
+     "venue": {
+      "name": "Grimsta IP",
+      "city": "Stockholm",
+      "country": "Sweden",
+      "attendance": 839,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -10906,7 +11313,7 @@
    "metrics_home": {
     "attack": 5,
     "defence": 47,
-    "control": 21,
+    "control": 26,
     "form": 11,
     "value": 47,
     "motivation": 84,
@@ -11260,7 +11667,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 0.997,
     "lam_away": 1.429,
@@ -11842,7 +12249,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.51,
     "lam_away": 1.373,
@@ -12186,7 +12593,7 @@
    "metrics_away": {
     "attack": 58,
     "defence": 0,
-    "control": 26,
+    "control": 21,
     "form": 11,
     "value": 16,
     "motivation": 0,
@@ -12506,7 +12913,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.522,
     "lam_away": 0.96,
@@ -12704,9 +13111,9 @@
     "league": "意甲",
     "country": "",
     "rank": 14,
-    "points": 13,
-    "played": 14,
-    "win": 4,
+    "points": 16,
+    "played": 15,
+    "win": 5,
     "draw": 1,
     "loss": 9,
     "form": "",
@@ -12717,7 +13124,7 @@
     "slug": "",
     "league": "意甲",
     "country": "",
-    "rank": 9,
+    "rank": 10,
     "points": 20,
     "played": 15,
     "win": 5,
@@ -12813,13 +13220,13 @@
      "T-1"
     ],
     "home": [
-     1.0,
      4.0,
      2.0,
      1.0,
      1.0,
      0.0,
      3.0,
+     2.0,
      2.0
     ],
     "away": [
@@ -12833,14 +13240,14 @@
      1.0
     ],
     "home_info": [
-     "10-11 主 vs 拉齐奥 1:3",
      "10-19 主 vs 卡利亚里 4:0",
      "10-23 主 vs 都灵 2:3",
      "10-28 主 vs 那不勒斯 1:4",
      "10-31 主 vs 博洛尼亚 1:2",
      "11-08 主 vs 亚特兰大 0:1",
      "11-23 主 vs 佛罗伦萨 3:0",
-     "12-05 主 vs 科莫 2:0"
+     "12-05 主 vs 科莫 2:0",
+     "12-14 主 vs 尤文图斯 2:1"
     ],
     "away_info": [
      "10-28 客 vs 蒙扎 4:1",
@@ -13073,7 +13480,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -13155,12 +13562,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -13175,6 +13582,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -13185,26 +13603,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -13231,13 +13638,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -14300,160 +14707,245 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "8'",
        "text": "Saba Goglichidze (Monza) is shown the yellow card for a bad foul.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "yellow-card",
+       "player": "Saba Goglichidze",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "10'",
        "text": "Goal! Monza 0, Napoli 1. Rasmus Højlund (Napoli) left footed shot from the centre of the box to the bottom left corner. Assisted by Giovanni Di Lorenzo with a through ball.",
-       "team": "Napoli"
+       "team": "Napoli",
+       "type_key": "goal",
+       "player": "Rasmus Højlund",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "15'",
        "text": "Delay in match because of an injury Stanislav Lobotka (Napoli).",
-       "team": "Napoli"
+       "team": "Napoli",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "15'",
        "text": "",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "17'",
        "text": "Substitution, Napoli. Billy Gilmour replaces Stanislav Lobotka because of an injury.",
-       "team": "Napoli"
+       "team": "Napoli",
+       "type_key": "substitution",
+       "player": "Billy Gilmour",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "17'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Napoli"
+       "team": "Napoli",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "17'",
        "text": "",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "43'",
        "text": "Goal! Monza 1, Napoli 1. Gustavo Varela (Monza) header from very close range to the bottom right corner. Assisted by Jay Robinson with a cross.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "goal---header",
+       "player": "Gustavo Varela",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Monza. Andrea Carboni replaces Saba Goglichidze.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "substitution",
+       "player": "Andrea Carboni",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Napoli. Luca Marianucci replaces Amir Rrahmani.",
-       "team": "Napoli"
+       "team": "Napoli",
+       "type_key": "substitution",
+       "player": "Luca Marianucci",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "48'",
        "text": "Goal! Monza 1, Napoli 2. Matteo Politano (Napoli) left footed shot from the right side of the box to the bottom left corner.",
-       "team": "Napoli"
+       "team": "Napoli",
+       "type_key": "goal",
+       "player": "Matteo Politano",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "52'",
        "text": "Manga Foe Ondoa (Monza) is shown the yellow card for a bad foul.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "yellow-card",
+       "player": "Manga Foe Ondoa",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Monza. Andrea Colpani replaces Cyril Ngonge.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "substitution",
+       "player": "Andrea Colpani",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Monza. Ebenezer Akinsanmiro replaces Manga Foe Ondoa.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "substitution",
+       "player": "Ebenezer Akinsanmiro",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "62'",
        "text": "Goal! Monza 1, Napoli 3. Rafa Marín (Napoli) header from very close range to the bottom left corner. Assisted by Matteo Politano with a cross following a corner.",
-       "team": "Napoli"
+       "team": "Napoli",
+       "type_key": "goal---header",
+       "player": "Rafa Marín",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Napoli. Kevin De Bruyne replaces Frank Anguissa.",
-       "team": "Napoli"
+       "team": "Napoli",
+       "type_key": "substitution",
+       "player": "Kevin De Bruyne",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Napoli. Antonio Vergara replaces Matteo Politano.",
-       "team": "Napoli"
+       "team": "Napoli",
+       "type_key": "substitution",
+       "player": "Antonio Vergara",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "67'",
        "text": "Goal! Monza 1, Napoli 4. Kevin De Bruyne (Napoli) right footed shot from the left side of the box to the centre of the goal. Assisted by Noa Lang with a through ball.",
-       "team": "Napoli"
+       "team": "Napoli",
+       "type_key": "goal",
+       "player": "Kevin De Bruyne",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Monza. Exequiel Zeballos replaces Jay Robinson.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "substitution",
+       "player": "Exequiel Zeballos",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Monza. Valentin Antov replaces Lorenzo Lucchesi.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "substitution",
+       "player": "Valentin Antov",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Napoli. Lorenzo Lucca replaces Rasmus Højlund.",
-       "team": "Napoli"
+       "team": "Napoli",
+       "type_key": "substitution",
+       "player": "Lorenzo Lucca",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "88'",
        "text": "Leonardo Colombo (Monza) is shown the yellow card for a bad foul.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "yellow-card",
+       "player": "Leonardo Colombo",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "Second Half ends, Monza 1, Napoli 4.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401874799"
+     "espn_id": "401874799",
+     "venue": {
+      "name": "U-Power Stadium",
+      "city": "Monza",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -14473,10 +14965,10 @@
     "country": "",
     "rank": 11,
     "points": 17,
-    "played": 14,
+    "played": 15,
     "win": 5,
     "draw": 2,
-    "loss": 7,
+    "loss": 8,
     "form": "",
     "logo": "assets/logo/teams/495.png"
    },
@@ -14487,10 +14979,10 @@
     "country": "",
     "rank": 7,
     "points": 24,
-    "played": 14,
+    "played": 15,
     "win": 7,
     "draw": 3,
-    "loss": 4,
+    "loss": 5,
     "form": "",
     "logo": "assets/logo/teams/496.png"
    },
@@ -14591,14 +15083,14 @@
      2.0
     ],
     "away": [
-     0.0,
      2.0,
      2.0,
      2.0,
      4.0,
      0.0,
      2.0,
-     4.0
+     4.0,
+     1.0
     ],
     "home_info": [
      "10-25 主 vs 威尼斯 1:0",
@@ -14611,14 +15103,14 @@
      "12-06 主 vs 都灵 2:2"
     ],
     "away_info": [
-     "10-28 客 vs 热那亚 0:2",
      "11-01 客 vs 那不勒斯 2:0",
      "11-05 客 vs 阿尔克马 2:1",
      "11-08 客 vs 佛罗伦萨 2:2",
      "11-22 客 vs 威尼斯 4:0",
      "11-29 客 vs 科莫 0:3",
      "12-03 客 vs 萨索洛 2:1",
-     "12-06 客 vs 乌迪内斯 4:0"
+     "12-06 客 vs 乌迪内斯 4:0",
+     "12-14 客 vs 蒙扎 1:2"
     ]
    },
    "forecasts": [
@@ -14841,7 +15333,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14923,12 +15415,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -14943,6 +15435,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -14953,26 +15456,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -14999,13 +15491,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -16078,106 +16570,164 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "12'",
        "text": "Goal! Genoa 1, Juventus 0. Kingsley Ehizibue (Genoa) right footed shot from the right side of the box to the top right corner. Assisted by Tommaso Baldanzi with a cross.",
-       "team": "Genoa"
+       "team": "Genoa",
+       "type_key": "goal",
+       "player": "Kingsley Ehizibue",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "28'",
        "text": "Goal! Genoa 2, Juventus 0. Tommaso Baldanzi (Genoa) right footed shot from the centre of the box to the bottom left corner.",
-       "team": "Genoa"
+       "team": "Genoa",
+       "type_key": "goal",
+       "player": "Tommaso Baldanzi",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "41'",
        "text": "Substitution, Genoa. Mario Mitaj replaces Mikael Ellertsson because of an injury.",
-       "team": "Genoa"
+       "team": "Genoa",
+       "type_key": "substitution",
+       "player": "Mario Mitaj",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Juventus. Edon Zhegrova replaces Kerim Alajbegovic.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "substitution",
+       "player": "Edon Zhegrova",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Juventus. Nick Woltemade replaces Federico Gatti.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "substitution",
+       "player": "Nick Woltemade",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Genoa 2, Juventus 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Juventus. Jérémie Boga replaces Pape Matar Sarr.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "substitution",
+       "player": "Jérémie Boga",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Juventus. Juan Cabal replaces Andrea Cambiaso.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "substitution",
+       "player": "Juan Cabal",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Genoa. Junior Messias replaces Tommaso Baldanzi.",
-       "team": "Genoa"
+       "team": "Genoa",
+       "type_key": "substitution",
+       "player": "Junior Messias",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Genoa. Ethan Meichtry replaces Kingsley Ehizibue because of an injury.",
-       "team": "Genoa"
+       "team": "Genoa",
+       "type_key": "substitution",
+       "player": "Ethan Meichtry",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "70'",
        "text": "Edon Zhegrova (Juventus) is shown the yellow card for a bad foul.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "yellow-card",
+       "player": "Edon Zhegrova",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Juventus. Teun Koopmeiners replaces Douglas Luiz.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "substitution",
+       "player": "Teun Koopmeiners",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Genoa. Lorenzo Colombo replaces Milutin Osmajic.",
-       "team": "Genoa"
+       "team": "Genoa",
+       "type_key": "substitution",
+       "player": "Lorenzo Colombo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Genoa. Samuel Wiafe replaces Alex Amorim.",
-       "team": "Genoa"
+       "team": "Genoa",
+       "type_key": "substitution",
+       "player": "Samuel Wiafe",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Genoa 2, Juventus 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401874988"
+     "espn_id": "401874988",
+     "venue": {
+      "name": "Stadio Luigi Ferraris",
+      "city": "Genova",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -16562,7 +17112,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.712,
     "lam_away": 1.393,
@@ -17190,7 +17740,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.482,
     "lam_away": 0.868,
@@ -17748,7 +18298,7 @@
     "settled_at": "2026-10-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 2.63,
     "lam_away": 1.57,

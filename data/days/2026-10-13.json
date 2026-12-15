@@ -290,7 +290,7 @@
     "settled_at": "2026-10-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -969,7 +969,7 @@
     "settled_at": "2026-10-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1603,7 +1603,7 @@
     "settled_at": "2026-10-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2277,7 +2277,7 @@
     "settled_at": "2026-10-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3776,136 +3776,209 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "22'",
        "text": "Goal! Lens 0, Sporting Lisbon 1. Luis Suárez (Sporting Lisbon) right footed shot from the centre of the box to the bottom left corner. Assisted by Nestory Irankunda with a cross.",
-       "team": "Sporting CP"
+       "team": "Sporting CP",
+       "type_key": "goal",
+       "player": "Luis Suárez",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "29'",
        "text": "Delay in match because of an injury Luis Suárez (Sporting Lisbon).",
-       "team": "Sporting CP"
+       "team": "Sporting CP",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "29'",
        "text": "",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "30'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Sporting CP"
+       "team": "Sporting CP",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "30'",
        "text": "",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Lens 0, Sporting Lisbon 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Lens 0, Sporting Lisbon 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Lens. Ruben Aguilar replaces Samson Baidoo.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "substitution",
+       "player": "Ruben Aguilar",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Lens. Odsonne Édouard replaces Franjo Ivanovic.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "substitution",
+       "player": "Odsonne Édouard",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Sporting Lisbon. Luís Guilherme replaces Geny Catamo.",
-       "team": "Sporting CP"
+       "team": "Sporting CP",
+       "type_key": "substitution",
+       "player": "Luis Guilherme",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Lens. Michal Skóras replaces Saud Abdulhamid.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "substitution",
+       "player": "Michal Skoras",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Lens. Mezian Mesloub replaces Junior Kadile.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "substitution",
+       "player": "Mezian Soares",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "71'",
        "text": "Michaël Cuisance (Lens) is shown the yellow card for a bad foul.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "yellow-card",
+       "player": "Michaël Cuisance",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Sporting Lisbon. Silas Andersen replaces João Simões.",
-       "team": "Sporting CP"
+       "team": "Sporting CP",
+       "type_key": "substitution",
+       "player": "Silas Andersen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Sporting Lisbon. Jesse Derry replaces Nestory Irankunda.",
-       "team": "Sporting CP"
+       "team": "Sporting CP",
+       "type_key": "substitution",
+       "player": "Jesse Derry",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "74'",
        "text": "Goal! Lens 0, Sporting Lisbon 2. Issa Doumbia (Sporting Lisbon) right footed shot from outside the box to the centre of the goal. Assisted by Silas Andersen with a through ball following a fast break.",
-       "team": "Sporting CP"
+       "team": "Sporting CP",
+       "type_key": "goal",
+       "player": "Issa Doumbia",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Lens. Yacine Titraoui replaces Amadou Haidara.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "substitution",
+       "player": "Yassine Titraoui",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "81'",
        "text": "Florian Thauvin (Lens) is shown the yellow card.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "yellow-card",
+       "player": "Florian Thauvin",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Sporting Lisbon. Fotis Ioannidis replaces Luis Suárez.",
-       "team": "Sporting CP"
+       "team": "Sporting CP",
+       "type_key": "substitution",
+       "player": "Fotis Ioannidis",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Sporting Lisbon. Pedro Lima replaces Issa Doumbia.",
-       "team": "Sporting CP"
+       "team": "Sporting CP",
+       "type_key": "substitution",
+       "player": "Pedro Lima",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Lens 0, Sporting Lisbon 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915418"
+     "espn_id": "401915418",
+     "venue": {
+      "name": "Stade Bollaert-Delelis",
+      "city": "Lens",
+      "country": "France",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -4235,7 +4308,7 @@
     "settled_at": "2026-10-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5314,7 +5387,7 @@
     "settled_at": "2026-10-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6813,148 +6886,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "22'",
        "text": "",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "24'",
        "text": "",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "29'",
        "text": "Mikel Merino (Arsenal) is shown the yellow card for a bad foul.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "yellow-card",
+       "player": "Mikel Merino",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Arsenal 0, Lille 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "60'",
        "text": "",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "60'",
        "text": "",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "64'",
        "text": "Goal! Arsenal 1, Lille 0. Jurriën Timber (Arsenal) right footed shot from a difficult angle on the right to the bottom right corner. Assisted by Noni Madueke.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "goal",
+       "player": "Jurriën Timber",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Arsenal. Kai Havertz replaces Viktor Gyökeres.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "substitution",
+       "player": "Kai Havertz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Arsenal. Martin Ødegaard replaces Mikel Merino.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "substitution",
+       "player": "Martin Ødegaard",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Arsenal. Bukayo Saka replaces Noni Madueke.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "substitution",
+       "player": "Bukayo Saka",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "67'",
        "text": "Goal! Arsenal 2, Lille 0. Eberechi Eze (Arsenal) left footed shot from the centre of the box to the bottom right corner. Assisted by Bukayo Saka.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "goal",
+       "player": "Eberechi Eze",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "71'",
        "text": "Goal! Arsenal 3, Lille 0. Bukayo Saka (Arsenal) left footed shot from the centre of the box to the bottom left corner. Assisted by Kai Havertz.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "goal",
+       "player": "Bukayo Saka",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Lille. Maurits Kjærgaard replaces Ngal'ayel Mukau.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "substitution",
+       "player": "Maurits Kjaergaard",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Lille. Osame Sahraoui replaces Nabil Bentaleb.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "substitution",
+       "player": "Osame Sahraoui",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Lille. Calvin Verdonk replaces Romain Perraud.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "substitution",
+       "player": "Calvin Verdonk",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Lille. Olivier Giroud replaces Ayase Ueda because of an injury.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "substitution",
+       "player": "Olivier Giroud",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Arsenal. Ben White replaces Jurriën Timber.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "substitution",
+       "player": "Ben White",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "81'",
        "text": "Maxima Goffi (Lille) is shown the yellow card for a bad foul.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "yellow-card",
+       "player": "Maxima Goffi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Lille. Soriba Diaoune replaces Dilane Bakwa.",
-       "team": "Lille"
+       "team": "Lille",
+       "type_key": "substitution",
+       "player": "Soriba Diaoune",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Arsenal. Max Dowman replaces Eberechi Eze.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "substitution",
+       "player": "Max Dowman",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+2'",
        "text": "Kai Havertz (Arsenal) is shown the yellow card for a bad foul.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "yellow-card",
+       "player": "Kai Havertz",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Arsenal 3, Lille 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915417"
+     "espn_id": "401915417",
+     "venue": {
+      "name": "Emirates Stadium",
+      "city": "London",
+      "country": "England",
+      "attendance": 57024,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -7320,7 +7472,7 @@
     "settled_at": "2026-10-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8427,7 +8579,7 @@
     "settled_at": "2026-10-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -9930,184 +10082,281 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "2'",
        "text": "Goal! Viking 1, Bayern Munich 0. Gianni Stensness (Viking) header from the centre of the box to the bottom right corner. Assisted by Zlatko Tripic with a cross following a corner.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "goal---header",
+       "player": "Gianni Stensness",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "38'",
        "text": "Goal! Viking 2, Bayern Munich 0. Peter Christiansen (Viking) left footed shot from the centre of the box to the bottom right corner. Assisted by Erik Botheim following a fast break.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "goal",
+       "player": "Peter Christiansen",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Viking 2, Bayern Munich 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Bayern Munich. Alphonso Davies replaces Nathaniel Brown.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "substitution",
+       "player": "Alphonso Davies",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Bayern Munich. Dayot Upamecano replaces Jonathan Tah.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "substitution",
+       "player": "Dayot Upamecano",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Bayern Munich. Ismael Saibari replaces Lennart Karl.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "substitution",
+       "player": "Ismael Saibari",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "48'",
        "text": "",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "49'",
        "text": "",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "52'",
        "text": "Konrad Laimer (Bayern Munich) is shown the yellow card.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "yellow-card",
+       "player": "Konrad Laimer",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "52'",
        "text": "",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "53'",
        "text": "",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "53'",
        "text": "Kristoffer Haugen (Viking) is shown the yellow card for a bad foul.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "yellow-card",
+       "player": "Kristoffer Haugen",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "54'",
        "text": "Goal! Viking 2, Bayern Munich 1. Harry Kane (Bayern Munich) converts the penalty with a right footed shot to the bottom right corner.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "penalty---scored",
+       "player": "Harry Kane",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Viking. Jesper Daland replaces Kristoffer Haugen.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "substitution",
+       "player": "Jesper Daland",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "60'",
        "text": "Goal! Viking 2, Bayern Munich 2. Harry Kane (Bayern Munich) header from the left side of the six yard box to the bottom left corner. Assisted by Joshua Kimmich with a cross following a corner.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "goal---header",
+       "player": "Harry Kane",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "67'",
        "text": "Jesper Daland (Viking) is shown the yellow card.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "yellow-card",
+       "player": "Jesper Daland",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "68'",
        "text": "Ismael Saibari (Bayern Munich) is shown the yellow card for a bad foul.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "yellow-card",
+       "player": "Ismael Saibari",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "71'",
        "text": "Goal! Viking 2, Bayern Munich 3. Luis Díaz (Bayern Munich) right footed shot from very close range to the high centre of the goal. Assisted by Konrad Laimer.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "goal",
+       "player": "Luis Díaz",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Viking. Herman Haugen replaces Henrik Bjørdal.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "substitution",
+       "player": "Herman Haugen",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "73'",
        "text": "Michael Olise (Bayern Munich) is shown the yellow card for a bad foul.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "yellow-card",
+       "player": "Michael Olise",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "73'",
        "text": "Second yellow card to Michael Olise (Bayern Munich).",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "red-card",
+       "player": "Michael Olise",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Bayern Munich. Josip Stanisic replaces Luis Díaz.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "substitution",
+       "player": "Josip Stanisic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Bayern Munich. Hiroki Ito replaces Ismael Saibari.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "substitution",
+       "player": "Hiroki Ito",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Viking. Simen Kvia-Egeskog replaces Joe Bell.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "substitution",
+       "player": "Simen Kvia-Egeskog",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Viking. Viljar Vevatne replaces Henrik Heggheim.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "substitution",
+       "player": "Viljar Vevatne",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Viking. Tobias Moi replaces Erik Botheim.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "substitution",
+       "player": "Tobias Moi",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'",
        "text": "Goal! Viking 3, Bayern Munich 3. Herman Haugen (Viking) with an attempt from the right side of the six yard box to the bottom right corner. Assisted by Zlatko Tripic with a cross.",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "goal",
+       "player": "Herman Haugen",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+7'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915411"
+     "espn_id": "401915411",
+     "venue": {
+      "name": "Viking Stadion",
+      "city": "Stavanger",
+      "country": "Norway",
+      "attendance": 15466,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -10464,7 +10713,7 @@
     "settled_at": "2026-10-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -11553,7 +11802,7 @@
     "settled_at": "2026-10-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -13028,190 +13277,290 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "15'",
        "text": "Delay in match (Barcelona).",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "15'",
        "text": "",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "16'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "16'",
        "text": "",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "28'",
        "text": "Goal! Galatasaray 1, Barcelona 0. Aleksey Batrakov (Galatasaray) right footed shot from the centre of the box to the bottom left corner. Assisted by Rafael Leão following a fast break.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "goal",
+       "player": "Alexey Batrakov",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "36'",
        "text": "",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "36'",
        "text": "",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "43'",
        "text": "Goal! Galatasaray 1, Barcelona 1. João Cancelo (Barcelona) right footed shot from the left side of the box to the bottom right corner. Assisted by Dani Olmo.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "goal",
+       "player": "João Cancelo",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Galatasaray 1, Barcelona 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "50'",
        "text": "Goal! Galatasaray 1, Barcelona 2. Fermín López (Barcelona) header from the centre of the box to the bottom right corner. Assisted by Lamine Yamal following a corner.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "goal---header",
+       "player": "Fermín López",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "53'",
        "text": "Goal! Galatasaray 1, Barcelona 3. Anthony Gordon (Barcelona) right footed shot from the right side of the six yard box to the bottom right corner. Assisted by Lamine Yamal.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "goal",
+       "player": "Anthony Gordon",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Galatasaray. Lesley Ugochukwu replaces Mario Lemina.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Lesley Ugochukwu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Galatasaray. Gabriel Sara replaces Aleksey Batrakov.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Gabriel Sara",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Galatasaray. Leroy Sané replaces Yunus Akgün.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Leroy Sané",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Barcelona. Gabriel Jesus replaces Dani Olmo.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Gabriel Jesus",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Barcelona. Karim Adeyemi replaces Anthony Gordon.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Karim Adeyemi",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "64'",
        "text": "Rafael Leão (Galatasaray) is shown the yellow card for a bad foul.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "yellow-card",
+       "player": "Rafael Leão",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "65'",
        "text": "Goal! Galatasaray 1, Barcelona 4. Karim Adeyemi (Barcelona) left footed shot from the left side of the box to the centre of the goal.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "goal",
+       "player": "Karim Adeyemi",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Galatasaray. Roland Sallai replaces Baris Alper Yilmaz.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Roland Sallai",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Barcelona. Jules Koundé replaces Eric García.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Jules Koundé",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Barcelona. Marc Bernal replaces Pedri.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Marc Bernal",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "79'",
        "text": "Delay in match because of an injury Lucas Torreira (Galatasaray).",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "79'",
        "text": "",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "80'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "80'",
        "text": "",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Galatasaray. Renato Nhaga replaces Lucas Torreira because of an injury.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "substitution",
+       "player": "Renato Nhaga",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Barcelona. Gavi replaces Fermín López.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Gavi",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "86'",
        "text": "Roland Sallai (Galatasaray) is shown the yellow card for a bad foul.",
-       "team": "Galatasaray"
+       "team": "Galatasaray",
+       "type_key": "yellow-card",
+       "player": "Roland Sallai",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915435"
+     "espn_id": "401915435",
+     "venue": {
+      "name": "RAMS Park",
+      "city": "Istanbul",
+      "country": "Türkiye",
+      "attendance": 49623,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -13577,7 +13926,7 @@
     "settled_at": "2026-10-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14639,7 +14988,7 @@
     "settled_at": "2026-10-13"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -15781,124 +16130,191 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Stoke City 0, Middlesbrough 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "48'",
        "text": "Goal! Stoke City 0, Middlesbrough 1. Callum Brittain (Middlesbrough) right footed shot from the centre of the box to the top left corner. Assisted by Amario Cozier-Duberry.",
-       "team": "Middlesbrough"
+       "team": "Middlesbrough",
+       "type_key": "goal",
+       "player": "Callum Brittain",
+       "scoring": true
       },
       {
        "type": "Own Goal",
        "minute": "50'",
        "text": "Own Goal by Neto Borges, Middlesbrough. Stoke City 1, Middlesbrough 1.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "own-goal",
+       "player": "Neto Borges",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "51'",
        "text": "Sebastian Berhalter (Middlesbrough) is shown the yellow card for a bad foul.",
-       "team": "Middlesbrough"
+       "team": "Middlesbrough",
+       "type_key": "yellow-card",
+       "player": "Sebastian Berhalter",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Middlesbrough. Riley McGree replaces Sebastian Berhalter.",
-       "team": "Middlesbrough"
+       "team": "Middlesbrough",
+       "type_key": "substitution",
+       "player": "Riley McGree",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Middlesbrough. Tommy Conway replaces Jeremy Sarmiento.",
-       "team": "Middlesbrough"
+       "team": "Middlesbrough",
+       "type_key": "substitution",
+       "player": "Tommy Conway",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Stoke City. George Hirst replaces Lamine Cissé.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "substitution",
+       "player": "George Hirst",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Stoke City. Justin Devenny replaces Bae Jun-Ho.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "substitution",
+       "player": "Justin Devenny",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "68'",
        "text": "Luke Graham (Stoke City) is shown the yellow card for a bad foul.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "yellow-card",
+       "player": "Luke Graham",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "73'",
        "text": "Goal! Stoke City 1, Middlesbrough 2. Will Lankshear (Middlesbrough) right footed shot from very close range to the bottom left corner following a corner.",
-       "team": "Middlesbrough"
+       "team": "Middlesbrough",
+       "type_key": "goal",
+       "player": "Will Lankshear",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Middlesbrough. Kyle Joseph replaces Will Lankshear.",
-       "team": "Middlesbrough"
+       "team": "Middlesbrough",
+       "type_key": "substitution",
+       "player": "Kyle Joseph",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Middlesbrough. Max Arfsten replaces Amario Cozier-Duberry.",
-       "team": "Middlesbrough"
+       "team": "Middlesbrough",
+       "type_key": "substitution",
+       "player": "Max Arfsten",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Stoke City. Bosun Lawal replaces Junior Tchamadeu.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "substitution",
+       "player": "Bosun Lawal",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Stoke City. Róbert Bozeník replaces Djibril Soumaré.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "substitution",
+       "player": "Róbert Bozeník",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Stoke City. Luca Bombino replaces Eric Bocat.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "substitution",
+       "player": "Luca Bombino",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "85'",
        "text": "Goal! Stoke City 2, Middlesbrough 2. Róbert Bozeník (Stoke City) right footed shot from the centre of the box to the bottom right corner. Assisted by George Hirst.",
-       "team": "Stoke City"
+       "team": "Stoke City",
+       "type_key": "goal",
+       "player": "Róbert Bozeník",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "90'+1'",
        "text": "Goal! Stoke City 2, Middlesbrough 3. Neto Borges (Middlesbrough) left footed shot from the centre of the box to the bottom right corner following a corner.",
-       "team": "Middlesbrough"
+       "team": "Middlesbrough",
+       "type_key": "goal",
+       "player": "Neto Borges",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401880227"
+     "espn_id": "401880227",
+     "venue": {
+      "name": "bet365 Stadium",
+      "city": "Stoke-on-Trent",
+      "country": "England",
+      "attendance": 22538,
+      "referee_en": ""
+     }
     }
    }
   }

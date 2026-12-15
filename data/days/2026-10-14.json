@@ -299,7 +299,7 @@
     "settled_at": "2026-10-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -874,7 +874,7 @@
     "settled_at": "2026-10-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2000,124 +2000,191 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "7'",
        "text": "Delay in match (Vissel Kobe).",
-       "team": "Vissel Kobe"
+       "team": "Vissel Kobe",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "7'",
        "text": "",
-       "team": "Jeonbuk Hyundai Motors"
+       "team": "Jeonbuk Hyundai Motors",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "7'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Vissel Kobe"
+       "team": "Vissel Kobe",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "7'",
        "text": "",
-       "team": "Jeonbuk Hyundai Motors"
+       "team": "Jeonbuk Hyundai Motors",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "11'",
        "text": "Goal! Vissel Kobe 1, Jeonbuk Motors 0. Yuya Osako (Vissel Kobe) right footed shot from the centre of the box to the centre of the goal. Assisted by Katsuya Nagato with a cross following a corner.",
-       "team": "Vissel Kobe"
+       "team": "Vissel Kobe",
+       "type_key": "goal",
+       "player": "Yuya Osako",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Jeonbuk Motors. Lee Seung-Woo replaces Kim Seung-Sub.",
-       "team": "Jeonbuk Hyundai Motors"
+       "team": "Jeonbuk Hyundai Motors",
+       "type_key": "substitution",
+       "player": "Lee Seung-Woo",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Vissel Kobe 1, Jeonbuk Motors 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "68'",
        "text": "Goal! Vissel Kobe 2, Jeonbuk Motors 0. Yuya Kuwasaki (Vissel Kobe) right footed shot from the centre of the box to the centre of the goal. Assisted by Yoshinori Muto with a cross.",
-       "team": "Vissel Kobe"
+       "team": "Vissel Kobe",
+       "type_key": "goal",
+       "player": "Yuya Kuwasaki",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Vissel Kobe. Jean Patric replaces Katsuya Nagato.",
-       "team": "Vissel Kobe"
+       "team": "Vissel Kobe",
+       "type_key": "substitution",
+       "player": "Jean Patric",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Vissel Kobe. Mitsuki Hidaka replaces Yuya Kuwasaki.",
-       "team": "Vissel Kobe"
+       "team": "Vissel Kobe",
+       "type_key": "substitution",
+       "player": "Mitsuki Hidaka",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Jeonbuk Motors. Lee Yeong-Jae replaces Kim Jin-Gyu.",
-       "team": "Jeonbuk Hyundai Motors"
+       "team": "Jeonbuk Hyundai Motors",
+       "type_key": "substitution",
+       "player": "Lee Yeong-Jae",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Jeonbuk Motors. João Gamboa replaces Maeng Seong-Ung.",
-       "team": "Jeonbuk Hyundai Motors"
+       "team": "Jeonbuk Hyundai Motors",
+       "type_key": "substitution",
+       "player": "Joao Gamboa",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Jeonbuk Motors. Tiago Orobó replaces Italo.",
-       "team": "Jeonbuk Hyundai Motors"
+       "team": "Jeonbuk Hyundai Motors",
+       "type_key": "substitution",
+       "player": "Tiago Pereira Da Silva",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "86'",
        "text": "Delay in match because of an injury Caetano (Vissel Kobe).",
-       "team": "Vissel Kobe"
+       "team": "Vissel Kobe",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "86'",
        "text": "Delay in match because of an injury Bruno Mota (Jeonbuk Motors).",
-       "team": "Jeonbuk Hyundai Motors"
+       "team": "Jeonbuk Hyundai Motors",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "87'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Jeonbuk Hyundai Motors"
+       "team": "Jeonbuk Hyundai Motors",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "87'",
        "text": "",
-       "team": "Vissel Kobe"
+       "team": "Vissel Kobe",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "Second Half ends, Vissel Kobe 2, Jeonbuk Motors 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912645"
+     "espn_id": "401912645",
+     "venue": {
+      "name": "Kobe Wing Stadium",
+      "city": "Kobe",
+      "country": "Japan",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -2403,7 +2470,7 @@
     "settled_at": "2026-10-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3467,202 +3534,308 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "3'",
        "text": "Goal! Kashiwa Reysol 1, Port 0. Tojiro Kubo (Kashiwa Reysol) right footed shot from very close range to the high centre of the goal. Assisted by Kenshin Yuba.Goal awarded following VAR Review.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "goal",
+       "player": "Tojiro Kubo",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "3'",
        "text": "",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "6'",
        "text": "",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "10'",
        "text": "Goal! Kashiwa Reysol 2, Port 0. Yuki Kakita (Kashiwa Reysol) right footed shot from very close range to the top right corner.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "goal",
+       "player": "Yuki Kakita",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "13'",
        "text": "",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "15'",
        "text": "",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "15'",
        "text": "Goal! Kashiwa Reysol 3, Port 0. Riki Harakawa (Kashiwa Reysol) converts the penalty with a right footed shot to the bottom left corner.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "penalty---scored",
+       "player": "Riki Harakawa",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "19'",
        "text": "Delay in match because of an injury Chaiyaphon Otton (Port).",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "19'",
        "text": "",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "20'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "20'",
        "text": "",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "26'",
        "text": "Goal! Kashiwa Reysol 4, Port 0. Koya Yuruki (Kashiwa Reysol) left footed shot from the centre of the box to the top left corner.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "goal",
+       "player": "Koya Yuruki",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "28'",
        "text": "Goal! Kashiwa Reysol 5, Port 0. Hinata Yamauchi (Kashiwa Reysol) right footed shot from the centre of the box to the high centre of the goal. Assisted by Nobuteru Nakagawa following a corner.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "goal",
+       "player": "Hinata Yamauchi",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Kashiwa Reysol. Yudai Konishi replaces Nobuteru Nakagawa.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "substitution",
+       "player": "Yudai Konishi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Port. Jakkaphan Kaewprom replaces Rui Costa.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "substitution",
+       "player": "Jakkraphan Kaewprom",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Port. Peerawat Akkratum replaces Suphanan Bureerat.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "substitution",
+       "player": "Peerawat Akkratum",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Kashiwa Reysol. Tomoya Inukai replaces Taiyo Koga.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "substitution",
+       "player": "Tomoya Inukai",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Port. Jude Soonsup-Bell replaces Issam Al Sabhi.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "substitution",
+       "player": "Jude Soonsup-Bell",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Kashiwa Reysol. Kaiji Chonan replaces Tojiro Kubo.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "substitution",
+       "player": "Kaiji Chonan",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Kashiwa Reysol 5, Port 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Kashiwa Reysol. Yusei Yamanouchi replaces Wataru Harada.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "substitution",
+       "player": "Yusei Yamanouchi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Port. Seksan Ratree replaces Peeradol Chamrasamee.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "substitution",
+       "player": "Seksan Ratree",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "64'",
        "text": "Goal! Kashiwa Reysol 5, Port 1. Manuel Bihr (Port) header from very close range to the bottom left corner. Assisted by Chaiyaphon Otton with a cross following a corner.Goal confirmed following VAR Review.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "goal---header",
+       "player": "Manuel Bihr",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "64'",
        "text": "",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "65'",
        "text": "",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Port. Ruan Ribeiro replaces Teerasak Poeiphimai.",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "substitution",
+       "player": "Ruan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Kashiwa Reysol. Yusuke Segawa replaces Hinata Yamauchi.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "substitution",
+       "player": "Yusuke Segawa",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "77'",
        "text": "",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "77'",
        "text": "",
-       "team": "Port FC"
+       "team": "Port FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "85'",
        "text": "Yusei Yamanouchi (Kashiwa Reysol) is shown the yellow card for a bad foul.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "yellow-card",
+       "player": "Yusei Yamanouchi",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912623"
+     "espn_id": "401912623",
+     "venue": {
+      "name": "Sankyo Frontier Kashiwa Stadium",
+      "city": "Kashiwa",
+      "country": "Japan",
+      "attendance": 7993,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -3969,7 +4142,7 @@
     "settled_at": "2026-10-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.512,
     "lam_away": 0.894,
@@ -4421,7 +4594,7 @@
     "settled_at": "2026-10-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5510,7 +5683,7 @@
     "settled_at": "2026-10-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6941,148 +7114,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "22'",
        "text": "Goal! LASK 0, Liverpool 1. Ronald Araujo (Liverpool) header from the centre of the box to the centre of the goal. Assisted by Kostas Tsimikas with a cross following a corner.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "goal---header",
+       "player": "Ronald Araujo",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "24'",
        "text": "Goal! LASK 0, Liverpool 2. Bradley Barcola (Liverpool) right footed shot from the centre of the box to the bottom left corner. Assisted by Lewis Koumas.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "goal",
+       "player": "Bradley Barcola",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "37'",
        "text": "Goal! LASK 0, Liverpool 3. Bradley Barcola (Liverpool) left footed shot from the centre of the box to the bottom right corner. Assisted by Florian Wirtz.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "goal",
+       "player": "Bradley Barcola",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, LASK. Florian Flecker replaces Kasper Jørgensen.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "substitution",
+       "player": "Florian Flecker",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins LASK 0, Liverpool 3.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "51'",
        "text": "Goal! LASK 0, Liverpool 4. Jeremie Frimpong (Liverpool) header from the centre of the box to the bottom right corner. Assisted by Kostas Tsimikas with a cross.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "goal---header",
+       "player": "Jeremie Frimpong",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Liverpool. Virgil van Dijk replaces Jérémy Jacquet.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "substitution",
+       "player": "Virgil van Dijk",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Liverpool. Joe Gomez replaces Ronald Araujo.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "substitution",
+       "player": "Joe Gomez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, LASK. Robert Ljubicic replaces Melayro Bogarde.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "substitution",
+       "player": "Robert Ljubicic",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "63'",
        "text": "Goal! LASK 1, Liverpool 4. Robert Ljubicic (LASK) left footed shot from the centre of the box to the bottom left corner. Assisted by Yvan Dibango.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "goal",
+       "player": "Robert Ljubicic",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "66'",
        "text": "Goal! LASK 1, Liverpool 5. Bradley Barcola (Liverpool) right footed shot from very close range to the centre of the goal. Assisted by Jeremie Frimpong.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "goal",
+       "player": "Bradley Barcola",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, LASK. Sasa Kalajdzic replaces Samuel Adeniran.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "substitution",
+       "player": "Sasa Kalajdzic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, LASK. Daniel Elfadli replaces Alessandro Schöpf.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "substitution",
+       "player": "Daniel Elfadli",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "72'",
        "text": "Goal! LASK 1, Liverpool 6. Lewis Koumas (Liverpool) right footed shot from the centre of the box to the centre of the goal. Assisted by Jeremie Frimpong with a cross.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "goal",
+       "player": "Lewis Koumas",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Liverpool. Víctor Muñoz replaces Bradley Barcola.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "substitution",
+       "player": "Víctor Muñoz",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "74'",
        "text": "Goal! LASK 2, Liverpool 6. Florian Flecker (LASK) header from very close range to the centre of the goal. Assisted by Yvan Dibango.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "goal---header",
+       "player": "Florian Flecker",
+       "scoring": true
       },
       {
        "type": "Goal - Volley",
        "minute": "77'",
        "text": "Goal! LASK 3, Liverpool 6. Florian Flecker (LASK) right footed shot from the centre of the box to the bottom left corner. Assisted by Yvan Dibango with a cross.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "goal---volley",
+       "player": "Florian Flecker",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "80'",
        "text": "Daniel Elfadli (LASK) is shown the yellow card for a bad foul.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "yellow-card",
+       "player": "Daniel Elfadli",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, LASK. Nael Kane replaces Christoph Lang.",
-       "team": "LASK Linz"
+       "team": "LASK Linz",
+       "type_key": "substitution",
+       "player": "Nael Kane",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Liverpool. Alexis Mac Allister replaces Trey Nyoni.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "substitution",
+       "player": "Alexis Mac Allister",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Liverpool. Luke Chambers replaces Rio Ngumoha because of an injury.",
-       "team": "Liverpool"
+       "team": "Liverpool",
+       "type_key": "substitution",
+       "player": "Luke Chambers",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915415"
+     "espn_id": "401915415",
+     "venue": {
+      "name": "Raiffeisen Arena (Linz)",
+      "city": "Linz",
+      "country": "Austria",
+      "attendance": 18910,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -7393,7 +7645,7 @@
     "settled_at": "2026-10-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8163,7 +8415,7 @@
     "settled_at": "2026-10-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -9261,7 +9513,7 @@
     "settled_at": "2026-10-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10377,7 +10629,7 @@
     "settled_at": "2026-10-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -11484,7 +11736,7 @@
     "settled_at": "2026-10-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -12983,148 +13235,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "13'",
        "text": "Goal! Manchester City 0, Paris Saint Germain 1. Désiré Doué (Paris Saint Germain) right footed shot from outside the box to the bottom left corner. Assisted by Fabián Ruiz.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "goal",
+       "player": "Désiré Doué",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "15'",
        "text": "Goal! Manchester City 0, Paris Saint Germain 2. Ousmane Dembélé (Paris Saint Germain) header from the right side of the six yard box to the bottom left corner. Assisted by Désiré Doué.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "goal---header",
+       "player": "Ousmane Dembélé",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "32'",
        "text": "Goal! Manchester City 0, Paris Saint Germain 3. Vitinha (Paris Saint Germain) right footed shot from the centre of the box to the bottom right corner. Assisted by Warren Zaïre-Emery.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "goal",
+       "player": "Vitinha",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Manchester City. Iliman Ndiaye replaces Jérémy Doku.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "substitution",
+       "player": "Iliman Ndiaye",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Manchester City. Matheus Nunes replaces Rúben Dias.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "substitution",
+       "player": "Matheus Nunes",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Manchester City. Ayyoub Bouaddi replaces Rayan Cherki.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "substitution",
+       "player": "Ayyoub Bouaddi",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "53'",
        "text": "Goal! Manchester City 1, Paris Saint Germain 3. Erling Haaland (Manchester City) header from the centre of the box to the top right corner. Assisted by Iliman Ndiaye with a cross.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "goal---header",
+       "player": "Erling Haaland",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "61'",
        "text": "Antoine Semenyo (Manchester City) is shown the yellow card for a bad foul.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "yellow-card",
+       "player": "Antoine Semenyo",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "62'",
        "text": "Goal! Manchester City 1, Paris Saint Germain 4. Maghnes Akliouche (Paris Saint Germain) left footed shot from outside the box to the bottom left corner. Assisted by Ousmane Dembélé.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "goal",
+       "player": "Maghnes Akliouche",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Paris Saint Germain. Khvicha Kvaratskhelia replaces Désiré Doué.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "Khvicha Kvaratskhelia",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "69'",
        "text": "Warren Zaïre-Emery (Paris Saint Germain) is shown the yellow card for a bad foul.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "yellow-card",
+       "player": "Warren Zaïre-Emery",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "75'",
        "text": "Goal! Manchester City 2, Paris Saint Germain 4. Erling Haaland (Manchester City) right footed shot from the centre of the box to the bottom left corner. Assisted by Ayyoub Bouaddi.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "goal",
+       "player": "Erling Haaland",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Paris Saint Germain. Ferran Torres replaces Ousmane Dembélé.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "Ferran Torres",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Paris Saint Germain. João Neves replaces Maghnes Akliouche.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "João Neves",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, Paris Saint Germain. Beraldo replaces Warren Zaïre-Emery.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "Lucas Beraldo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, Paris Saint Germain. Lucas Hernández replaces Fabián Ruiz.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "Lucas Hernández",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "88'",
        "text": "",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "89'",
        "text": "",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Saved",
        "minute": "90'",
        "text": "Penalty saved. Ferran Torres (Paris Saint Germain) right footed shot saved in the bottom right corner by Gianluigi Donnarumma (Manchester City).",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "penalty---saved",
+       "player": "Ferran Torres",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Manchester City. Nico O'Reilly replaces Enzo Fernández.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "substitution",
+       "player": "Nico O'Reilly",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Manchester City 2, Paris Saint Germain 4.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915407"
+     "espn_id": "401915407",
+     "venue": {
+      "name": "Etihad Stadium",
+      "city": "Manchester",
+      "country": "England",
+      "attendance": 60021,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -13463,7 +13794,7 @@
     "settled_at": "2026-10-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14848,160 +15179,245 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Volley",
        "minute": "12'",
        "text": "Goal! Aston Villa 1, Fenerbahce 0. Johan Manzambi (Aston Villa) left footed shot from the centre of the box to the bottom right corner following a corner.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "goal---volley",
+       "player": "Johan Manzambi",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "31'",
        "text": "Goal! Aston Villa 2, Fenerbahce 0. Nicolas Jackson (Aston Villa) right footed shot from outside the box to the bottom left corner. Assisted by Boubacar Kamara.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "goal",
+       "player": "Nicolas Jackson",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "39'",
        "text": "Goal! Aston Villa 3, Fenerbahce 0. Nicolas Jackson (Aston Villa) right footed shot from the right side of the box to the bottom left corner. Assisted by Ross Barkley.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "goal",
+       "player": "Nicolas Jackson",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "42'",
        "text": "Mattéo Guendouzi (Fenerbahce) is shown the yellow card for a bad foul.",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "yellow-card",
+       "player": "Matteo Guendouzi",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Aston Villa 3, Fenerbahce 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "63'",
        "text": "",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "63'",
        "text": "",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "68'",
        "text": "Goal! Aston Villa 4, Fenerbahce 0. Ross Barkley (Aston Villa) converts the penalty with a right footed shot to the bottom left corner.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "penalty---scored",
+       "player": "Ross Barkley",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Fenerbahce. Bartug Elmaz replaces Ismail Yüksek.",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "substitution",
+       "player": "Bartug Elmaz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Fenerbahce. Romelu Lukaku replaces Vedat Muriqi.",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "substitution",
+       "player": "Romelu Lukaku",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Fenerbahce. Dorgeles Nene replaces Mason Greenwood.",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "substitution",
+       "player": "Nene Dorgeles",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "72'",
        "text": "Goal! Aston Villa 5, Fenerbahce 0. Ross Barkley (Aston Villa) left footed shot from outside the box to the bottom right corner. Assisted by Ibrahim Mbaye.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "goal",
+       "player": "Ross Barkley",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Aston Villa. Alysson replaces Boubacar Kamara.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "substitution",
+       "player": "Alysson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Aston Villa. João Gomes replaces Johan Manzambi.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "substitution",
+       "player": "João Gomes",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "77'",
        "text": "Delay in match because of an injury Ibrahim Mbaye (Aston Villa).",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "77'",
        "text": "",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "78'",
        "text": "Oguz Aydin (Fenerbahce) is shown the yellow card for a bad foul.",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "yellow-card",
+       "player": "Oguz Aydin",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "78'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "78'",
        "text": "",
-       "team": "Fenerbahce"
+       "team": "Fenerbahce",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Aston Villa. Tammy Abraham replaces Nicolas Jackson.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "substitution",
+       "player": "Tammy Abraham",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Aston Villa. Alejandro Garnacho replaces Ibrahim Mbaye because of an injury.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "substitution",
+       "player": "Alejandro Garnacho",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Aston Villa. Leon Goretzka replaces Ross Barkley because of an injury.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "substitution",
+       "player": "Leon Goretzka",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'",
        "text": "Goal! Aston Villa 6, Fenerbahce 0. Tammy Abraham (Aston Villa) right footed shot from very close range to the top left corner. Assisted by Alysson.",
-       "team": "Aston Villa"
+       "team": "Aston Villa",
+       "type_key": "goal",
+       "player": "Tammy Abraham",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915409"
+     "espn_id": "401915409",
+     "venue": {
+      "name": "Villa Park",
+      "city": "Birmingham",
+      "country": "England",
+      "attendance": 34705,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -15052,7 +15468,7 @@
    "metrics_home": {
     "attack": 60,
     "defence": 40,
-    "control": 64,
+    "control": 60,
     "form": 76,
     "value": 56,
     "motivation": 32,
@@ -15349,7 +15765,7 @@
     "settled_at": "2026-10-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -16571,214 +16987,326 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "11'",
        "text": "Delay in match (Fluminense).",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "11'",
        "text": "",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "11'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "11'",
        "text": "",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "22'",
        "text": "Delay in match for a drinks break.",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "22'",
        "text": "",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "45'",
        "text": "Goal! Fluminense 0, Palmeiras 1. José Manuel López (Palmeiras) right footed shot from the centre of the box to the bottom right corner. Assisted by Joaquín Piquerez with a cross.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "goal",
+       "player": "José Manuel López",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "45'+4'",
        "text": "Delay in match (Fluminense).",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'+4'",
        "text": "",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+5'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+5'",
        "text": "",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+5'",
        "text": "First Half ends, Fluminense 0, Palmeiras 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Fluminense. Hércules replaces Martinelli.",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "substitution",
+       "player": "Hércules",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "49'",
        "text": "Alexander Barboza (Palmeiras) is shown the yellow card for a bad foul.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "yellow-card",
+       "player": "Alexander Barboza",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Fluminense. Kevin Serna replaces Agustín Canobbio.",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "substitution",
+       "player": "Kevin Serna",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "Delay in match for a drinks break.",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "70'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "70'",
        "text": "",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Palmeiras. Mauricio replaces Andreas Pereira.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "substitution",
+       "player": "Maurício",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Palmeiras. Ramón Sosa replaces José Manuel López.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "substitution",
+       "player": "Ramón Sosa",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Palmeiras. Felipe Anderson replaces Jhon Arias.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "substitution",
+       "player": "Felipe Anderson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Fluminense. Lucho Acosta replaces Ganso.",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "substitution",
+       "player": "Luciano Acosta",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Fluminense. Rodrigo Castillo replaces Hulk.",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "substitution",
+       "player": "Rodrigo Castillo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, Fluminense. Wesley Natã replaces Jefferson Savarino.",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "substitution",
+       "player": "Wesley Natã",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "85'",
        "text": "Goal! Fluminense 0, Palmeiras 2. Marlon Freitas (Palmeiras) right footed shot from the centre of the box to the bottom left corner. Assisted by Felipe Anderson with a headed pass.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "goal",
+       "player": "Marlon Freitas",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "90'+3'",
        "text": "Goal! Fluminense 1, Palmeiras 2. Wesley Natã (Fluminense) header from the centre of the box to the centre of the goal. Assisted by Guga with a cross.",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "goal---header",
+       "player": "Wesley Natã",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "90'+6'",
        "text": "Agustín Giay (Palmeiras) is shown the yellow card.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "yellow-card",
+       "player": "Agustín Giay",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+6'",
        "text": "Mauricio (Palmeiras) is shown the yellow card.",
-       "team": "Palmeiras"
+       "team": "Palmeiras",
+       "type_key": "yellow-card",
+       "player": "Maurício",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+6'",
        "text": "Nonato (Fluminense) is shown the yellow card.",
-       "team": "Fluminense"
+       "team": "Fluminense",
+       "type_key": "yellow-card",
+       "player": "Nonato",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+7'",
        "text": "Second Half ends, Fluminense 1, Palmeiras 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912522"
+     "espn_id": "401912522",
+     "venue": {
+      "name": "Estadio do Maracana",
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -17050,7 +17578,7 @@
     "settled_at": "2026-10-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 2.235,
     "lam_away": 1.965,
@@ -17898,184 +18426,281 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "30'",
        "text": "Delay in match because of an injury Conrad Wallem (St. Louis City SC).",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "30'",
        "text": "",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "34'",
        "text": "Delay over. They are ready to continue.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "34'",
        "text": "",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "40'",
        "text": "Substitution, St. Louis City SC. Rafael Santos replaces Conrad Wallem because of an injury.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "substitution",
+       "player": "Rafael Santos",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'+1'",
        "text": "Fallou Fall (St. Louis City SC) is shown the yellow card for a bad foul.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "yellow-card",
+       "player": "Fallou Fall",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'+2'",
        "text": "Édier Ocampo (Vancouver Whitecaps FC) is shown the yellow card for a bad foul.",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "yellow-card",
+       "player": "Édier Ocampo",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+8'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "51'",
        "text": "Delay in match because of an injury Chris Durkin (St. Louis City SC).",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "51'",
        "text": "",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "53'",
        "text": "Delay over. They are ready to continue.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "53'",
        "text": "",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Vancouver Whitecaps FC. Bruno Caicedo replaces Emmanuel Sabbi.",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "substitution",
+       "player": "Bruno Caicedo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, St. Louis City SC. Simon Becher replaces Rafael Navarro.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "substitution",
+       "player": "Simon Becher",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Vancouver Whitecaps FC. Rayan Elloumi replaces Brian White.",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "substitution",
+       "player": "Rayan Elloumi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Vancouver Whitecaps FC. Aleksa Cvetkovic replaces Oliver Larraz.",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "substitution",
+       "player": "Aleksa Cvetković",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "81'",
        "text": "Ralph Priso (Vancouver Whitecaps FC) is shown the yellow card for a bad foul.",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "yellow-card",
+       "player": "Ralph Priso-Mbongue",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "85'",
        "text": "Alexandru Matan (St. Louis City SC) is shown the yellow card for a bad foul.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "yellow-card",
+       "player": "Alexandru Matan",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "87'",
        "text": "Delay in match because of an injury Chris Durkin (St. Louis City SC).",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "87'",
        "text": "",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "88'",
        "text": "Delay over. They are ready to continue.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "88'",
        "text": "",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, St. Louis City SC. Lukas MacNaughton replaces Chris Durkin because of an injury.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "substitution",
+       "player": "Lukas MacNaughton",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+3'",
        "text": "Delay in match because of an injury Yohei Takaoka (Vancouver Whitecaps FC).",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+3'",
        "text": "",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+5'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Vancouver Whitecaps"
+       "team": "Vancouver Whitecaps",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+5'",
        "text": "",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+8'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "761868"
+     "espn_id": "761868",
+     "venue": {
+      "name": "Energizer Park",
+      "city": "St. Louis, Missouri",
+      "country": "USA",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

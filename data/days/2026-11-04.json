@@ -370,7 +370,7 @@
     "settled_at": "2026-11-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2236,136 +2236,209 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "34'",
        "text": "Goal! Pohang Steelers 0, Gamba Osaka 1. Ryotaro Meshino (Gamba Osaka) header from the centre of the box to the bottom left corner. Assisted by Soya Fujiwara.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "goal---header",
+       "player": "Ryotaro Meshino",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Pohang Steelers. Cho Sang-Hyeok replaces Jung Han-Min.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "substitution",
+       "player": "Cho Sang-Hyeok",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Pohang Steelers. Wanderson replaces An Jae-Jun.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "substitution",
+       "player": "Wanderson Carvalho Oliveira",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "51'",
        "text": "Soya Fujiwara (Gamba Osaka) is shown the yellow card for a bad foul.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "yellow-card",
+       "player": "Soya Fujiwara",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "55'",
        "text": "Goal! Pohang Steelers 1, Gamba Osaka 1. Wanderson (Pohang Steelers) header from the centre of the box to the high centre of the goal. Assisted by Kim Dong-Jin with a cross.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "goal---header",
+       "player": "Wanderson Carvalho Oliveira",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "57'",
        "text": "Park Chan-Yong (Pohang Steelers) is shown the yellow card for a bad foul.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "yellow-card",
+       "player": "Park Chan-Yong",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Gamba Osaka. Koshiro Sumi replaces Tsuyoshi Ogashiwa.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "substitution",
+       "player": "Kohshiro Sumi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Gamba Osaka. Takeru Kishimoto replaces Soya Fujiwara.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "substitution",
+       "player": "Takeru Kishimoto",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Pohang Steelers. Ki Sung-Yueng replaces Kento Nishiya.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "substitution",
+       "player": "Ki Sung-Yueng",
+       "scoring": false
       },
       {
        "type": "Goal - Free-kick",
        "minute": "69'",
        "text": "Goal! Pohang Steelers 1, Gamba Osaka 2. Eli Adams (Gamba Osaka) from a free kick with a left footed shot to the top left corner.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "goal---free-kick",
+       "player": "Eli Adams",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Gamba Osaka. Ryoya Yamashita replaces Eli Adams because of an injury.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "substitution",
+       "player": "Ryoya Yamashita",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Gamba Osaka. Issam Jebali replaces Shu Kurata.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "substitution",
+       "player": "Issam Jebali",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Pohang Steelers. Jorge Teixeira replaces Jakob Tranziska.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "substitution",
+       "player": "Jorge Teixeira",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "77'",
        "text": "Goal! Pohang Steelers 2, Gamba Osaka 2. Jorge Teixeira (Pohang Steelers) left footed shot from the centre of the box to the centre of the goal. Assisted by Kim Dong-Jin.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "goal",
+       "player": "Jorge Teixeira",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "79'",
        "text": "Goal! Pohang Steelers 2, Gamba Osaka 3. Koshiro Sumi (Gamba Osaka) right footed shot from the centre of the box to the bottom left corner. Assisted by Ryoya Yamashita.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "goal",
+       "player": "Kohshiro Sumi",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Gamba Osaka. Shuto Abe replaces Juanpe.",
-       "team": "Gamba Osaka"
+       "team": "Gamba Osaka",
+       "type_key": "substitution",
+       "player": "Shuto Abe",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Pohang Steelers. Kim Gwang-won replaces Jin Si-Woo.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "substitution",
+       "player": "Gwang-Won Kim",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "89'",
        "text": "Goal! Pohang Steelers 3, Gamba Osaka 3. Kim Gwang-won (Pohang Steelers) right footed shot from the centre of the box to the centre of the goal. Assisted by Cho Sang-Hyeok with a headed pass.",
-       "team": "Pohang Steelers"
+       "team": "Pohang Steelers",
+       "type_key": "goal",
+       "player": "Gwang-Won Kim",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912614"
+     "espn_id": "401912614",
+     "venue": {
+      "name": "Steelyard Stadium",
+      "city": "Pohang",
+      "country": "South Korea",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -2717,7 +2790,7 @@
     "settled_at": "2026-11-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3912,7 +3985,7 @@
     "settled_at": "2026-11-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5521,112 +5594,173 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Olympiakos. Marcus Pedersen replaces Manolis Saliakas.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "substitution",
+       "player": "Marcus Holmgren Pedersen",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Olympiakos. Roman Yaremchuk replaces Armando González.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "substitution",
+       "player": "Roman Yaremchuk",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Olympiakos. Gelson Martins replaces Leon Bailey.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "substitution",
+       "player": "Gelson Martins",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Rennes. Valentin Rongier replaces Sebastian Szymanski.",
-       "team": "Stade Rennais"
+       "team": "Stade Rennais",
+       "type_key": "substitution",
+       "player": "Valentin Rongier",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "60'",
        "text": "Delay in match because of an injury Stefan Ortega (Olympiakos).",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "60'",
        "text": "",
-       "team": "Stade Rennais"
+       "team": "Stade Rennais",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "61'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "61'",
        "text": "",
-       "team": "Stade Rennais"
+       "team": "Stade Rennais",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Olympiakos. Chiquinho replaces Gustavo Sá.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "substitution",
+       "player": "Chiquinho",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Rennes. Ludovic Blas replaces Mousa Al Tamari.",
-       "team": "Stade Rennais"
+       "team": "Stade Rennais",
+       "type_key": "substitution",
+       "player": "Ludovic Blas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Rennes. Eliezer Mayenda replaces Boulaye Dia.",
-       "team": "Stade Rennais"
+       "team": "Stade Rennais",
+       "type_key": "substitution",
+       "player": "Eliezer Mayenda",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Rennes. Djaoui Cissé replaces Adrien Thomasson.",
-       "team": "Stade Rennais"
+       "team": "Stade Rennais",
+       "type_key": "substitution",
+       "player": "Djaoui Cissé",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Olympiakos. Nayair Tiknizyan replaces Bruno Onyemaechi.",
-       "team": "Olympiacos"
+       "team": "Olympiacos",
+       "type_key": "substitution",
+       "player": "Nayair Tiknizyan",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "88'",
        "text": "Valentin Rongier (Rennes) is shown the yellow card for a bad foul.",
-       "team": "Stade Rennais"
+       "team": "Stade Rennais",
+       "type_key": "yellow-card",
+       "player": "Valentin Rongier",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Rennes 0, Olympiakos 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915551"
+     "espn_id": "401915551",
+     "venue": {
+      "name": "Roazhon Park",
+      "city": "Rennes",
+      "country": "France",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -5996,7 +6130,7 @@
     "settled_at": "2026-11-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7768,7 +7902,7 @@
     "settled_at": "2026-11-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -9718,7 +9852,7 @@
     "settled_at": "2026-11-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -11505,7 +11639,7 @@
     "settled_at": "2026-11-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -13354,7 +13488,7 @@
     "settled_at": "2026-11-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -15444,214 +15578,326 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "30'",
        "text": "Delay in match because of an injury Serhou Guirassy (Borussia Dortmund).",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "30'",
        "text": "",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "32'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "32'",
        "text": "",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "34'",
        "text": "Substitution, Borussia Dortmund. Konstantinos Karetsas replaces Serhou Guirassy because of an injury.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "substitution",
+       "player": "Konstantinos Karetsas",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "38'",
        "text": "Julian Ryerson (Borussia Dortmund) is shown the yellow card for a bad foul.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "yellow-card",
+       "player": "Julian Ryerson",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "38'",
        "text": "Delay in match because of an injury Dani Ceballos (Real Betis).",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "38'",
        "text": "",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "40'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "40'",
        "text": "",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "44'",
        "text": "Natan (Real Betis) is shown the yellow card for a bad foul.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "yellow-card",
+       "player": "Natan",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'+4'",
        "text": "Ramy Bensebaini (Borussia Dortmund) is shown the yellow card for a bad foul.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "yellow-card",
+       "player": "Ramy Bensebaini",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+5'",
        "text": "First Half ends, Borussia Dortmund 0, Real Betis 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Borussia Dortmund 0, Real Betis 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "49'",
        "text": "Goal! Borussia Dortmund 1, Real Betis 0. Fábio Silva (Borussia Dortmund) right footed shot from very close range to the bottom left corner.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "goal",
+       "player": "Fábio Silva",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "52'",
        "text": "",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "52'",
        "text": "",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Real Betis. Aitor Ruibal replaces Dani Ceballos.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "Aitor Ruibal",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Real Betis. Isco replaces Antony.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "Isco",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "64'",
        "text": "Valentín Gómez (Real Betis) is shown the yellow card.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "yellow-card",
+       "player": "Valentín Gómez",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "67'",
        "text": "Goal! Borussia Dortmund 1, Real Betis 1. Aitor Ruibal (Real Betis) right footed shot from the centre of the box to the bottom left corner. Assisted by Abde Ezzalzouli.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "goal",
+       "player": "Aitor Ruibal",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Real Betis. Fran García replaces Valentín Gómez.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "Fran García",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "72'",
        "text": "Goal! Borussia Dortmund 2, Real Betis 1. Konstantinos Karetsas (Borussia Dortmund) left footed shot from the centre of the box to the bottom right corner. Assisted by Fábio Silva.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "goal",
+       "player": "Konstantinos Karetsas",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Borussia Dortmund. Maximilian Beier replaces Julian Ryerson.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "substitution",
+       "player": "Maximilian Beier",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Borussia Dortmund. Joane Gadou replaces Ramy Bensebaini.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "substitution",
+       "player": "Kouakou Gadou",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Borussia Dortmund. Carney Chukwuemeka replaces Felix Nmecha.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "substitution",
+       "player": "Carney Chukwuemeka",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "78'",
        "text": "Joey Veerman (Borussia Dortmund) is shown the yellow card for a bad foul.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "yellow-card",
+       "player": "Joey Veerman",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Real Betis. José Antonio Morante replaces Troy Parrott.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "José Morante",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Real Betis. Marc Roca replaces Facundo Bernal.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "Marc Roca",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "79'",
        "text": "Jobe Bellingham (Borussia Dortmund) is shown the yellow card for a bad foul.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "yellow-card",
+       "player": "Jobe Bellingham",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "88'",
        "text": "Ángel Ortiz (Real Betis) is shown the yellow card for a bad foul.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "yellow-card",
+       "player": "Ángel Ortiz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Borussia Dortmund. Ethan Nwaneri replaces Fábio Silva.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "substitution",
+       "player": "Ethan Nwaneri",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+3'",
        "text": "Isco (Real Betis) is shown the yellow card for a bad foul.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "yellow-card",
+       "player": "Isco",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915304"
+     "espn_id": "401915304",
+     "venue": {
+      "name": "Signal Iduna Park",
+      "city": "Aue",
+      "country": "Germany",
+      "attendance": 81365,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -16012,7 +16258,7 @@
     "settled_at": "2026-11-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -17771,7 +18017,7 @@
     "settled_at": "2026-11-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -20475,7 +20721,7 @@
     "settled_at": "2026-11-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -22334,7 +22580,7 @@
     "settled_at": "2026-11-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {

@@ -290,7 +290,7 @@
     "settled_at": "2026-10-20"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1339,7 +1339,7 @@
     "settled_at": "2026-10-20"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2830,148 +2830,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "10'",
        "text": "Goal! Sabah 0, Borussia Dortmund 1. Serhou Guirassy (Borussia Dortmund) left footed shot from the centre of the box to the bottom right corner.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "goal",
+       "player": "Serhou Guirassy",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "13'",
        "text": "Delay in match because of an injury Ramy Bensebaini (Borussia Dortmund).",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "13'",
        "text": "",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "13'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "13'",
        "text": "",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "22'",
        "text": "Steve Solvet (Sabah) is shown the yellow card for a bad foul.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "yellow-card",
+       "player": "Steve Solvet",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "39'",
        "text": "Goal! Sabah 1, Borussia Dortmund 1. Aden McCarthy (Sabah) header from very close range to the bottom left corner. Assisted by Tymoteusz Puchacz with a cross following a set piece situation.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "goal---header",
+       "player": "Aden McCarthy",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Sabah 1, Borussia Dortmund 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "49'",
        "text": "Ivan Lepinjica (Sabah) is shown the yellow card for a bad foul.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "yellow-card",
+       "player": "Ivan Lepinjica",
+       "scoring": false
       },
       {
        "type": "Goal - Volley",
        "minute": "53'",
        "text": "Goal! Sabah 1, Borussia Dortmund 2. Serhou Guirassy (Borussia Dortmund) left footed shot from the left side of the six yard box to the high centre of the goal. Assisted by Joey Veerman with a cross.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "goal---volley",
+       "player": "Serhou Guirassy",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "57'",
        "text": "Aden McCarthy (Sabah) is shown the yellow card for a bad foul.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "yellow-card",
+       "player": "Aden McCarthy",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Sabah. Aleksey Isayev replaces Du Queiroz.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "substitution",
+       "player": "Aleksey Isayev",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Sabah. Orphé Mbina replaces Kaheem Parris.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "substitution",
+       "player": "Orphé Mbina",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Borussia Dortmund. Marcel Sabitzer replaces Carney Chukwuemeka.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "substitution",
+       "player": "Marcel Sabitzer",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Borussia Dortmund. Jobe Bellingham replaces Felix Nmecha.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "substitution",
+       "player": "Jobe Bellingham",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Borussia Dortmund. Joane Gadou replaces Ramy Bensebaini.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "substitution",
+       "player": "Kouakou Gadou",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Borussia Dortmund. Maximilian Beier replaces Daniel Svensson.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "substitution",
+       "player": "Maximilian Beier",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Sabah. Abdulla Xaybulayev replaces Umarali Rakhmonaliev.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "substitution",
+       "player": "Abdulakh Khaybulaev",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Sabah. Christian Nwachukwu replaces Joy-Lance Mickels.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "substitution",
+       "player": "Christian Nwachukwu",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "89'",
        "text": "Akim Zedadka (Sabah) is shown the yellow card.",
-       "team": "Sabah FK"
+       "team": "Sabah FK",
+       "type_key": "yellow-card",
+       "player": "Akim Zedadka",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Borussia Dortmund. Ethan Nwaneri replaces Fábio Silva.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "substitution",
+       "player": "Ethan Nwaneri",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915404"
+     "espn_id": "401915404",
+     "venue": {
+      "name": "Baku Olympic Stadium",
+      "city": "Baku",
+      "country": "Azerbaijan",
+      "attendance": 47221,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -3268,7 +3347,7 @@
     "settled_at": "2026-10-20"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4410,160 +4489,245 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "3'",
        "text": "Delay in match because of an injury Hugo Bueno (Wolverhampton Wanderers).",
-       "team": "Wolverhampton Wanderers"
+       "team": "Wolverhampton Wanderers",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "3'",
        "text": "",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "5'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Wolverhampton Wanderers"
+       "team": "Wolverhampton Wanderers",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "5'",
        "text": "",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "22'",
        "text": "Sean Neave (Wolverhampton Wanderers) is shown the yellow card for a bad foul.",
-       "team": "Wolverhampton Wanderers"
+       "team": "Wolverhampton Wanderers",
+       "type_key": "yellow-card",
+       "player": "Sean Neave",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Wolverhampton Wanderers 0, Portsmouth 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Wolverhampton Wanderers. Jordan James replaces Marshall Munetsi.",
-       "team": "Wolverhampton Wanderers"
+       "team": "Wolverhampton Wanderers",
+       "type_key": "substitution",
+       "player": "Jordan James",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Wolverhampton Wanderers. Tawanda Chirewa replaces Sean Neave.",
-       "team": "Wolverhampton Wanderers"
+       "team": "Wolverhampton Wanderers",
+       "type_key": "substitution",
+       "player": "Tawanda Chirewa",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "53'",
        "text": "Substitution, Portsmouth. Ryan Kavuma-McQueen replaces Rocco Shein.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "substitution",
+       "player": "Ryan Kavuma-Mcqueen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "53'",
        "text": "Substitution, Portsmouth. Marezi replaces Tyrese Shade.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "substitution",
+       "player": "Marko Milovanovic",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "55'",
        "text": "Iyad Mohamed (Portsmouth) is shown the yellow card for a bad foul.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "yellow-card",
+       "player": "Iyad Mohamed",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "62'",
        "text": "Goal! Wolverhampton Wanderers 1, Portsmouth 0. Jordan James (Wolverhampton Wanderers) right footed shot from the right side of the box to the bottom right corner. Assisted by Fer López with a through ball.",
-       "team": "Wolverhampton Wanderers"
+       "team": "Wolverhampton Wanderers",
+       "type_key": "goal",
+       "player": "Jordan James",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Wolverhampton Wanderers. Tommy Doyle replaces Mateus Mané.",
-       "team": "Wolverhampton Wanderers"
+       "team": "Wolverhampton Wanderers",
+       "type_key": "substitution",
+       "player": "Tommy Doyle",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Wolverhampton Wanderers. Jean-Ricner Bellegarde replaces Rafiki Saïd.",
-       "team": "Wolverhampton Wanderers"
+       "team": "Wolverhampton Wanderers",
+       "type_key": "substitution",
+       "player": "Jean-Ricner Bellegarde",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Portsmouth. Odin Bailey replaces Iyad Mohamed.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "substitution",
+       "player": "Odin Bailey",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Portsmouth. Eoin Kenny replaces Abu Kamara.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "substitution",
+       "player": "Eoin Kenny",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "80'",
        "text": "Marezi (Portsmouth) is shown the yellow card.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "yellow-card",
+       "player": "Marko Milovanovic",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "83'",
        "text": "Jean-Ricner Bellegarde (Wolverhampton Wanderers) is shown the yellow card for a bad foul.",
-       "team": "Wolverhampton Wanderers"
+       "team": "Wolverhampton Wanderers",
+       "type_key": "yellow-card",
+       "player": "Jean-Ricner Bellegarde",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "84'",
        "text": "Tommy Doyle (Wolverhampton Wanderers) is shown the yellow card for a bad foul.",
-       "team": "Wolverhampton Wanderers"
+       "team": "Wolverhampton Wanderers",
+       "type_key": "yellow-card",
+       "player": "Tommy Doyle",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "86'",
        "text": "Goal! Wolverhampton Wanderers 1, Portsmouth 1. Terry Devlin (Portsmouth) right footed shot from the centre of the box to the bottom left corner following a set piece situation.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "goal",
+       "player": "Terry Devlin",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Wolverhampton Wanderers. Yerson Mosquera replaces André.",
-       "team": "Wolverhampton Wanderers"
+       "team": "Wolverhampton Wanderers",
+       "type_key": "substitution",
+       "player": "Yerson Mosquera",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+5'",
        "text": "Ryan Kavuma-McQueen (Portsmouth) is shown the yellow card for a bad foul.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "yellow-card",
+       "player": "Ryan Kavuma-Mcqueen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+6'",
        "text": "Substitution, Portsmouth. Marlon Pack replaces Adrian Segecic.",
-       "team": "Portsmouth"
+       "team": "Portsmouth",
+       "type_key": "substitution",
+       "player": "Marlon Pack",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+7'",
        "text": "Second Half ends, Wolverhampton Wanderers 1, Portsmouth 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401880277"
+     "espn_id": "401880277",
+     "venue": {
+      "name": "Molineux Stadium",
+      "city": "Wolverhampton",
+      "country": "England",
+      "attendance": 29058,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -4911,7 +5075,7 @@
     "settled_at": "2026-10-20"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5808,14 +5972,14 @@
      0.0
     ],
     "away": [
-     1.0,
      0.0,
      1.0,
      0.0,
      0.0,
      0.0,
      4.0,
-     1.0
+     1.0,
+     2.0
     ],
     "home_info": [
      "10-27 主 vs 卡利亚里 4:2",
@@ -5828,14 +5992,14 @@
      "12-08 主 vs 里斯本 0:0"
     ],
     "away_info": [
-     "10-09 客 vs 里斯本 1:3",
      "10-15 客 vs 哥本哈根 0:3",
      "10-19 客 vs 吉维森特 1:2",
      "10-20 客 vs 罗马 0:4",
      "11-03 客 vs LASK林茨 0:4",
      "11-24 客 vs 贝蒂斯 0:2",
      "11-26 客 vs 库奥皮奥 4:0",
-     "11-30 客 vs 卡萨皮亚 1:1"
+     "11-30 客 vs 卡萨皮亚 1:1",
+     "12-14 客 vs 本菲卡 2:3"
     ]
    },
    "forecasts": [
@@ -6036,7 +6200,7 @@
     "settled_at": "2026-10-20"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7523,178 +7687,272 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "20'",
        "text": "Tigran Barseghyan (Slovan Bratislava) is shown the yellow card.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "yellow-card",
+       "player": "Tigran Barseghyan",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "21'",
        "text": "Goal! Roma 1, Slovan Bratislava 0. Mario Hermoso (Roma) header from very close range to the top left corner. Assisted by Daniele Ghilardi with a headed pass following a set piece situation.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "goal---header",
+       "player": "Mario Hermoso",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "39'",
        "text": "Goal! Roma 2, Slovan Bratislava 0. Nahuel Molina (Roma) right footed shot from the right side of the six yard box to the bottom right corner.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "goal",
+       "player": "Nahuel Molina",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Roma 2, Slovan Bratislava 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Roma 2, Slovan Bratislava 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "50'",
        "text": "Delay in match because of an injury Lorenzo Pellegrini (Roma).",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "50'",
        "text": "",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "50'",
        "text": "Delay over. They are ready to continue.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "50'",
        "text": "",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "51'",
        "text": "Substitution, Roma. Matías Soulé replaces Lorenzo Pellegrini because of an injury.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Matìas Soulè",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "52'",
        "text": "Goal! Roma 3, Slovan Bratislava 0. Niccolò Pisilli (Roma) left footed shot from the centre of the box to the top left corner. Assisted by Donyell Malen.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "goal",
+       "player": "Niccolò Pisilli",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "55'",
        "text": "Substitution, Slovan Bratislava. Alasana Yirajang replaces Tigran Barseghyan.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "substitution",
+       "player": "Alasana Yirajang",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "58'",
        "text": "Goal! Roma 4, Slovan Bratislava 0. Donyell Malen (Roma) converts the penalty with a right footed shot to the bottom left corner.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "penalty---scored",
+       "player": "Donyell Malen",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Roma. Santiago Castro replaces Donyell Malen.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Santiago Castro",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Roma. Devyne Rensch replaces Wesley.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Devyne Rensch",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "62'",
        "text": "Delay in match (Roma).",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "62'",
        "text": "",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "62'",
        "text": "Delay over. They are ready to continue.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "62'",
        "text": "",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "65'",
        "text": "Suleiman Camara (Slovan Bratislava) is shown the yellow card for a bad foul.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "yellow-card",
+       "player": "Suleiman Camara",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Slovan Bratislava. Alen Mustafic replaces Rahim Ibrahim.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "substitution",
+       "player": "Alen Mustafic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Slovan Bratislava. Cristian Martínez replaces Artur Gajdos.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "substitution",
+       "player": "Cristian Martínez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Slovan Bratislava. Alexej Maros replaces Suleiman Camara.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "substitution",
+       "player": "Alexej Maros",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "75'",
        "text": "Cristian Martínez (Slovan Bratislava) is shown the yellow card.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "yellow-card",
+       "player": "Cristian Martínez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Roma. Konstantinos Koulierakis replaces Mario Hermoso.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Konstantinos Koulierakis",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Roma. Gianluca Mancini replaces Marten de Roon.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Gianluca Mancini",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Slovan Bratislava. Kevin Wimmer replaces Sandro Cruz.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "substitution",
+       "player": "Kevin Wimmer",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "Second Half ends, Roma 4, Slovan Bratislava 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915402"
+     "espn_id": "401915402",
+     "venue": {
+      "name": "Olimpico",
+      "city": "Roma",
+      "country": "Italy",
+      "attendance": 64399,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -8051,7 +8309,7 @@
     "settled_at": "2026-10-20"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -9550,202 +9808,308 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "17'",
        "text": "João Cancelo (Barcelona) is shown the yellow card for a bad foul.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "yellow-card",
+       "player": "João Cancelo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "20'",
        "text": "Substitution, Paris Saint Germain. Ferran Torres replaces Ousmane Dembélé because of an injury.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "Ferran Torres",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "25'",
        "text": "Delay in match because of an injury Dani Olmo (Barcelona).",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "25'",
        "text": "",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "26'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "26'",
        "text": "",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "27'",
        "text": "Substitution, Barcelona. Fermín López replaces Dani Olmo because of an injury.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Fermín López",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "38'",
        "text": "Goal! Paris Saint Germain 1, Barcelona 0. Désiré Doué (Paris Saint Germain) right footed shot from outside the box to the bottom left corner. Assisted by João Neves with a headed pass.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "goal",
+       "player": "Désiré Doué",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "41'",
        "text": "Delay in match because of an injury Willian Pacho (Paris Saint Germain).",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "41'",
        "text": "",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "43'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "43'",
        "text": "",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, Paris Saint Germain 1, Barcelona 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Paris Saint Germain 1, Barcelona 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "55'",
        "text": "Goal! Paris Saint Germain 1, Barcelona 1. Xavi Espart (Barcelona) right footed shot from the centre of the box to the bottom right corner. Assisted by Fermín López with a through ball.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "goal",
+       "player": "Xavi Espart",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "58'",
        "text": "Delay in match because of an injury Khvicha Kvaratskhelia (Paris Saint Germain).",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "58'",
        "text": "",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Paris Saint Germain. Illia Zabarnyi replaces Marquinhos because of an injury.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "Illia Zabarnyi",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "59'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "59'",
        "text": "",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Paris Saint Germain. Maghnes Akliouche replaces Khvicha Kvaratskhelia because of an injury.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "Maghnes Akliouche",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Barcelona. Karim Adeyemi replaces Raphinha.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Karim Adeyemi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Barcelona. Gavi replaces Pedri.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Gavi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Barcelona. Rodri replaces Marc Bernal.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Rodri",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "72'",
        "text": "Goal! Paris Saint Germain 2, Barcelona 1. Lucas Hernández (Paris Saint Germain) header from the centre of the box to the top right corner. Assisted by Désiré Doué with a cross following a corner.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "goal---header",
+       "player": "Lucas Hernández",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Barcelona. Alejandro Balde replaces Xavi Espart.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "substitution",
+       "player": "Alejandro Balde",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Paris Saint Germain. Warren Zaïre-Emery replaces Lucas Hernández.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "Warren Zaïre-Emery",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Paris Saint Germain. Senny Mayulu replaces Désiré Doué.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "substitution",
+       "player": "Senny Mayulu",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "79'",
        "text": "Goal! Paris Saint Germain 2, Barcelona 2. Lamine Yamal (Barcelona) left footed shot from a difficult angle on the right to the top right corner.",
-       "team": "Barcelona"
+       "team": "Barcelona",
+       "type_key": "goal",
+       "player": "Lamine Yamal",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "81'",
        "text": "Goal! Paris Saint Germain 3, Barcelona 2. Vitinha (Paris Saint Germain) right footed shot from outside the box to the bottom right corner.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "goal",
+       "player": "Vitinha",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "86'",
        "text": "Goal! Paris Saint Germain 4, Barcelona 2. Fabián Ruiz (Paris Saint Germain) left footed shot from very close range to the bottom left corner. Assisted by Achraf Hakimi.",
-       "team": "Paris Saint-Germain"
+       "team": "Paris Saint-Germain",
+       "type_key": "goal",
+       "player": "Fabián Ruiz",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915399"
+     "espn_id": "401915399",
+     "venue": {
+      "name": "Parc des Princes",
+      "city": "Paris",
+      "country": "France",
+      "attendance": 47421,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -10111,7 +10475,7 @@
     "settled_at": "2026-10-20"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -11200,7 +11564,7 @@
     "settled_at": "2026-10-20"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -12643,148 +13007,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "12'",
        "text": "Goal! Manchester City 1, AEK Athens 0. Elliot Anderson (Manchester City) left footed shot from very close range to the high centre of the goal following a set piece situation.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "goal",
+       "player": "Elliot Anderson",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "34'",
        "text": "Goal! Manchester City 2, AEK Athens 0. Phil Foden (Manchester City) right footed shot from the right side of the six yard box to the top right corner. Assisted by Rico Lewis.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "goal",
+       "player": "Phil Foden",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Manchester City 2, AEK Athens 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, AEK Athens. Aboubakary Koïta replaces Razvan Marin.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "substitution",
+       "player": "Aboubakary Koita",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, AEK Athens. Zine replaces Barnabás Varga.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "substitution",
+       "player": "Zini",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Manchester City 2, AEK Athens 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "52'",
        "text": "Goal! Manchester City 2, AEK Athens 1. Stavros Pilios (AEK Athens) left footed shot from the left side of the box to the bottom right corner. Assisted by Zine following a fast break.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "goal",
+       "player": "Stavros Pilios",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "57'",
        "text": "Goal! Manchester City 3, AEK Athens 1. Rayan Cherki (Manchester City) left footed shot from the centre of the box to the bottom left corner. Assisted by Phil Foden.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "goal",
+       "player": "Rayan Cherki",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "59'",
        "text": "Josko Gvardiol (Manchester City) is shown the yellow card for a bad foul.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "yellow-card",
+       "player": "Josko Gvardiol",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "60'",
        "text": "Delay in match because of an injury Lovro Majer (AEK Athens).",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "60'",
        "text": "Delay in match because of an injury Josko Gvardiol (Manchester City).",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "61'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "61'",
        "text": "",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Manchester City. Ryan McAidoo replaces Floyd Samba.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "substitution",
+       "player": "Ryan McAidoo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, AEK Athens. Oleksandr Zubkov replaces João Mário.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "substitution",
+       "player": "Oleksandr Zubkov",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "65'",
        "text": "Goal! Manchester City 4, AEK Athens 1. Phil Foden (Manchester City) left footed shot from the centre of the box to the top left corner. Assisted by Rico Lewis.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "goal",
+       "player": "Phil Foden",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Manchester City. Vitor Reis replaces Josko Gvardiol.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "substitution",
+       "player": "Vitor Reis",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Manchester City. Rayan Aït-Nouri replaces Enzo Fernández.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "substitution",
+       "player": "Rayan Aït-Nouri",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "76'",
        "text": "Goal! Manchester City 5, AEK Athens 1. Phil Foden (Manchester City) left footed shot from very close range to the top left corner. Assisted by Ryan McAidoo.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "goal",
+       "player": "Phil Foden",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Manchester City. Kaden Braithwaite replaces Rúben Dias.",
-       "team": "Manchester City"
+       "team": "Manchester City",
+       "type_key": "substitution",
+       "player": "Kaden Braithwaite",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, AEK Athens. Mijat Gacinovic replaces Kervin Arriaga.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "substitution",
+       "player": "Mijat Gacinovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, AEK Athens. Milán Vitális replaces Luka Jovic.",
-       "team": "AEK Athens"
+       "team": "AEK Athens",
+       "type_key": "substitution",
+       "player": "Milán Vitális",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+2'",
        "text": "Second Half ends, Manchester City 5, AEK Athens 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915401"
+     "espn_id": "401915401",
+     "venue": {
+      "name": "Etihad Stadium",
+      "city": "Manchester",
+      "country": "England",
+      "attendance": 40042,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -13141,7 +13584,7 @@
     "settled_at": "2026-10-20"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14632,130 +15075,200 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "17'",
        "text": "Maximilian Mittelstädt (Stuttgart) is shown the yellow card for a bad foul.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "yellow-card",
+       "player": "Maximilian Mittelstädt",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "36'",
        "text": "Goal! Stuttgart 1, Atletico Madrid 0. Jamie Leweling (Stuttgart) left footed shot from outside the box to the bottom left corner.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "goal",
+       "player": "Jamie Leweling",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'",
        "text": "First Half ends, Stuttgart 1, Atletico Madrid 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Atletico Madrid. Ademola Lookman replaces Jonathan David.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Ademola Lookman",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Stuttgart 1, Atletico Madrid 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "47'",
        "text": "Goal! Stuttgart 1, Atletico Madrid 1. Julián Alvarez (Atletico Madrid) left footed shot from the centre of the box to the top right corner. Assisted by Ademola Lookman.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "goal",
+       "player": "Julián Álvarez",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "52'",
        "text": "Substitution, Stuttgart. Lorenz Assignon replaces Josha Vagnoman because of an injury.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Lorenz Assignon",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "64'",
        "text": "Morten Hjulmand (Atletico Madrid) is shown the red card.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "red-card",
+       "player": "Morten Hjulmand",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "65'",
        "text": "Delay in match because of an injury Angelo Stiller (Stuttgart).",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "65'",
        "text": "",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "66'",
        "text": "Delay over. They are ready to continue.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "66'",
        "text": "",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Atletico Madrid. Johnny Cardoso replaces Álex Baena.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Johnny Cardoso",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Stuttgart. Ermedin Demirovic replaces Jamie Leweling.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Ermedin Demirovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Atletico Madrid. Obed Vargas replaces Julián Alvarez.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Obed Vargas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Atletico Madrid. Robin Le Normand replaces Pablo Barrios.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Robin Le Normand",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Atletico Madrid. Alexander Sørloth replaces Giuliano Simeone.",
-       "team": "Atlético Madrid"
+       "team": "Atlético Madrid",
+       "type_key": "substitution",
+       "player": "Alexander Sørloth",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Stuttgart. Dzenan Pejcinovic replaces Deniz Undav.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Dzenan Pejcinovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Stuttgart. Leo Sauer replaces Chris Führich.",
-       "team": "VfB Stuttgart"
+       "team": "VfB Stuttgart",
+       "type_key": "substitution",
+       "player": "Leo Sauer",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Stuttgart 1, Atletico Madrid 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915392"
+     "espn_id": "401915392",
+     "venue": {
+      "name": "MHPArena",
+      "city": "Stuttgart",
+      "country": "Germany",
+      "attendance": 58000,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -15121,7 +15634,7 @@
     "settled_at": "2026-10-20"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -16596,154 +17109,236 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "39'",
        "text": "Lutsharel Geertruida (PSV Eindhoven) is shown the yellow card for a bad foul.",
-       "team": "PSV Eindhoven"
+       "team": "PSV Eindhoven",
+       "type_key": "yellow-card",
+       "player": "Lutsharel Geertruida",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, FC Porto 0, PSV Eindhoven 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins FC Porto 0, PSV Eindhoven 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "49'",
        "text": "Delay in match because of an injury Jan Bednarek (FC Porto).",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "49'",
        "text": "",
-       "team": "PSV Eindhoven"
+       "team": "PSV Eindhoven",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "51'",
        "text": "Delay over. They are ready to continue.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "51'",
        "text": "",
-       "team": "PSV Eindhoven"
+       "team": "PSV Eindhoven",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "57'",
        "text": "Goal! FC Porto 0, PSV Eindhoven 1. Guus Til (PSV Eindhoven) left footed shot from very close range to the bottom left corner. Assisted by Sven Mijnans.",
-       "team": "PSV Eindhoven"
+       "team": "PSV Eindhoven",
+       "type_key": "goal",
+       "player": "Guus Til",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, FC Porto. André Silva replaces Samu Aghehowa.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "substitution",
+       "player": "André Silva",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, FC Porto. Borja Sainz replaces Oskar Pietuszewski.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "substitution",
+       "player": "Borja Sainz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, FC Porto. Hwang In-Beom replaces Gabri Veiga.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "substitution",
+       "player": "Hwang In-Beom",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, FC Porto. Souza replaces Zaidu Sanusi.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "substitution",
+       "player": "Souza",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, PSV Eindhoven. Armando Obispo replaces Yarek Gasiorowski.",
-       "team": "PSV Eindhoven"
+       "team": "PSV Eindhoven",
+       "type_key": "substitution",
+       "player": "Armando Obispo",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "75'",
        "text": "Mauro Júnior (PSV Eindhoven) is shown the yellow card.",
-       "team": "PSV Eindhoven"
+       "team": "PSV Eindhoven",
+       "type_key": "yellow-card",
+       "player": "Mauro Júnior",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, FC Porto. Seko Fofana replaces Victor Froholdt.",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "substitution",
+       "player": "Seko Fofana",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, PSV Eindhoven. Noah Fernandez replaces Mauro Júnior.",
-       "team": "PSV Eindhoven"
+       "team": "PSV Eindhoven",
+       "type_key": "substitution",
+       "player": "Noah Fernandez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, PSV Eindhoven. Dennis Man replaces Esmir Bajraktarevic.",
-       "team": "PSV Eindhoven"
+       "team": "PSV Eindhoven",
+       "type_key": "substitution",
+       "player": "Dennis Man",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "87'",
        "text": "Delay in match because of an injury Filip Kostic (PSV Eindhoven).",
-       "team": "PSV Eindhoven"
+       "team": "PSV Eindhoven",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "87'",
        "text": "",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "87'",
        "text": "Delay over. They are ready to continue.",
-       "team": "PSV Eindhoven"
+       "team": "PSV Eindhoven",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "87'",
        "text": "",
-       "team": "FC Porto"
+       "team": "FC Porto",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, PSV Eindhoven. Amir Bouhamdi replaces Ivan Perisic.",
-       "team": "PSV Eindhoven"
+       "team": "PSV Eindhoven",
+       "type_key": "substitution",
+       "player": "Amir Bouhamdi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, PSV Eindhoven. Ryan Flamingo replaces Filip Kostic because of an injury.",
-       "team": "PSV Eindhoven"
+       "team": "PSV Eindhoven",
+       "type_key": "substitution",
+       "player": "Ryan Flamingo",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915398"
+     "espn_id": "401915398",
+     "venue": {
+      "name": "Estádio do Dragão",
+      "city": "Porto",
+      "country": "Portugal",
+      "attendance": 48935,
+      "referee_en": ""
+     }
     }
    }
   }

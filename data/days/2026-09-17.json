@@ -275,7 +275,7 @@
     "settled_at": "2026-09-17"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -739,7 +739,7 @@
     "settled_at": "2026-09-17"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1166,7 +1166,7 @@
     "settled_at": "2026-09-17"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1996,7 +1996,7 @@
    "metrics_home": {
     "attack": 75,
     "defence": 46,
-    "control": 71,
+    "control": 67,
     "form": 90,
     "value": 68,
     "motivation": 82,
@@ -2266,7 +2266,7 @@
     "settled_at": "2026-09-17"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2475,6 +2475,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -2483,17 +2494,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -2509,13 +2509,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -3435,190 +3435,290 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "14'",
        "text": "Delay in match because of an injury Djené Dakonam (Getafe).",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "14'",
        "text": "",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "14'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "14'",
        "text": "",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "24'",
        "text": "Ángel Ortiz (Real Betis) is shown the yellow card for a bad foul.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "yellow-card",
+       "player": "Ángel Ortiz",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "25'",
        "text": "Davinchi (Getafe) is shown the yellow card for a bad foul.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "yellow-card",
+       "player": "Davinchi",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "45'",
        "text": "Goal! Real Betis 1, Getafe 0. Abde Ezzalzouli (Real Betis) right footed shot from the centre of the box to the bottom left corner. Assisted by Troy Parrott following a fast break.Goal awarded following VAR Review.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "goal",
+       "player": "Abde Ezzalzouli",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "45'+2'",
        "text": "",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+3'",
        "text": "",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Getafe. Johan Mojica replaces Davinchi.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "substitution",
+       "player": "Johan Mojica",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Getafe. Enes Ünal replaces Martín Satriano.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "substitution",
+       "player": "Enes Ünal",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Real Betis. Héctor Bellerín replaces Ángel Ortiz.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "Héctor Bellerín",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Real Betis 1, Getafe 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "53'",
        "text": "Mario Martín (Getafe) is shown the yellow card for a bad foul.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "yellow-card",
+       "player": "Mario Martín",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Real Betis. Dani Ceballos replaces Isco.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "Dani Ceballos",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Getafe. Sebastián Boselli replaces Andrés García.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "substitution",
+       "player": "Sebastián Boselli",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "70'",
        "text": "Nemanja Gudelj (Getafe) is shown the yellow card for a bad foul.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "yellow-card",
+       "player": "Nemanja Gudelj",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Real Betis. Cucho Hernández replaces Troy Parrott.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "Cucho Hernández",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Real Betis. Rodrigo Riquelme replaces Abde Ezzalzouli.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "Rodrigo Riquelme",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "74'",
        "text": "Sebastián Boselli (Getafe) is shown the yellow card for a bad foul.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "yellow-card",
+       "player": "Sebastián Boselli",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Getafe. Óscar López replaces Francho Serrano.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "substitution",
+       "player": "Óscar López",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Getafe. Alberto Risco replaces Orel Mangala.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "substitution",
+       "player": "Alberto Risco",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "87'",
        "text": "Second yellow card to Mario Martín (Getafe) for a bad foul.",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "red-card",
+       "player": "Mario Martín",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "87'",
        "text": "Delay in match because of an injury Natan (Real Betis).",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "87'",
        "text": "",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "88'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "88'",
        "text": "",
-       "team": "Getafe"
+       "team": "Getafe",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+2'",
        "text": "Substitution, Real Betis. Álvaro Fidalgo replaces Antony.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "Álvaro Fidalgo",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401882874"
+     "espn_id": "401882874",
+     "venue": {
+      "name": "Estadio Benito Villamarín",
+      "city": "Sevilla",
+      "country": "Spain",
+      "attendance": 57792,
+      "referee_en": "José María Sánchez Martínez"
+     }
     }
    }
   },
@@ -3906,7 +4006,7 @@
     "settled_at": "2026-09-17"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5415,136 +5515,209 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "10'",
        "text": "Goal! Crystal Palace 1, Lech Poznań 0. Yéremy Pino (Crystal Palace) right footed shot from the centre of the box to the bottom left corner.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "goal",
+       "player": "Yéremy Pino",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "27'",
        "text": "Goal! Crystal Palace 2, Lech Poznań 0. Chris Richards (Crystal Palace) header from the left side of the six yard box to the top right corner. Assisted by Adam Wharton with a cross following a corner.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "goal---header",
+       "player": "Chris Richards",
+       "scoring": true
       },
       {
        "type": "Penalty - Scored",
        "minute": "34'",
        "text": "Goal! Crystal Palace 3, Lech Poznań 0. Jørgen Strand Larsen (Crystal Palace) converts the penalty with a right footed shot to the top left corner.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "penalty---scored",
+       "player": "Jørgen Strand Larsen",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "37'",
        "text": "",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "38'",
        "text": "",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Crystal Palace 3, Lech Poznań 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Lech Poznań. Filip Jagiello replaces Allahyar Sayyadmanesh.",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "substitution",
+       "player": "Filip Jagiello",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Lech Poznań. Yannick Agnero replaces Mikael Ishak.",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "substitution",
+       "player": "Yannick Agnero",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Crystal Palace. Óscar Mingueza replaces Anan Khalaili.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "substitution",
+       "player": "Óscar Mingueza",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Crystal Palace. Dwight McNeil replaces Quinten Timber.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "substitution",
+       "player": "Dwight McNeil",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Lech Poznań. Robert Gumny replaces Joel Pereira.",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "substitution",
+       "player": "Robert Gumny",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Lech Poznań. Leo Bengtsson replaces Patrik Wålemark.",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "substitution",
+       "player": "Leo Bengtsson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Crystal Palace. Jaydee Canvot replaces Chris Richards.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "substitution",
+       "player": "Jaydee Canvot",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Crystal Palace. Ismaïla Sarr replaces Daichi Kamada.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "substitution",
+       "player": "Ismaïla Sarr",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Crystal Palace. Eddie Nketiah replaces Jørgen Strand Larsen.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "substitution",
+       "player": "Eddie Nketiah",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "76'",
        "text": "Radoslaw Murawski (Lech Poznań) is shown the yellow card for a bad foul.",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "yellow-card",
+       "player": "Radoslaw Murawski",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Lech Poznań. Daniel Håkans replaces Pablo Rodríguez because of an injury.",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "substitution",
+       "player": "Daniel Håkans",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "87'",
        "text": "Second yellow card to Radoslaw Murawski (Lech Poznań) for a bad foul.",
-       "team": "Lech Poznan"
+       "team": "Lech Poznan",
+       "type_key": "red-card",
+       "player": "Radoslaw Murawski",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "89'",
        "text": "Goal! Crystal Palace 4, Lech Poznań 0. Eddie Nketiah (Crystal Palace) left footed shot from the right side of the box to the bottom left corner. Assisted by Dwight McNeil with a through ball following a fast break.",
-       "team": "Crystal Palace"
+       "team": "Crystal Palace",
+       "type_key": "goal",
+       "player": "Eddie Nketiah",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "Second Half ends, Crystal Palace 4, Lech Poznań 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915569"
+     "espn_id": "401915569",
+     "venue": {
+      "name": "Selhurst Park",
+      "city": "London",
+      "country": "England",
+      "attendance": 18117,
+      "referee_en": "Michal Ocenas"
+     }
     }
    }
   },
@@ -5856,7 +6029,7 @@
     "settled_at": "2026-09-17"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6813,14 +6986,14 @@
      "T-1"
     ],
     "home": [
-     0.0,
      2.0,
      2.0,
      2.0,
      4.0,
      0.0,
      2.0,
-     4.0
+     4.0,
+     1.0
     ],
     "away": [
      1.0,
@@ -6833,14 +7006,14 @@
      3.0
     ],
     "home_info": [
-     "10-28 主 vs 热那亚 0:2",
      "11-01 主 vs 那不勒斯 2:0",
      "11-05 主 vs 阿尔克马 2:1",
      "11-08 主 vs 佛罗伦萨 2:2",
      "11-22 主 vs 威尼斯 4:0",
      "11-29 主 vs 科莫 0:3",
      "12-03 主 vs 萨索洛 2:1",
-     "12-06 主 vs 乌迪内斯 4:0"
+     "12-06 主 vs 乌迪内斯 4:0",
+     "12-14 主 vs 蒙扎 1:2"
     ],
     "away_info": [
      "08-19 客 vs 博德闪耀 1:3",
@@ -6988,7 +7161,7 @@
     "settled_at": "2026-09-17"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8509,202 +8682,308 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "9'",
        "text": "Goal! Juventus 1, NEC 0. Nico González (Juventus) left footed shot from the left side of the six yard box to the bottom left corner. Assisted by Kamil Grabara with a through ball.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "goal",
+       "player": "Nico González",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "24'",
        "text": "Goal! Juventus 2, NEC 0. Kerim Alajbegovic (Juventus) right footed shot from the centre of the box to the top left corner. Assisted by Weston McKennie.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "goal",
+       "player": "Kerim Alajbegovic",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "29'",
        "text": "Delay in match (NEC).",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "29'",
        "text": "",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "29'",
        "text": "Delay over. They are ready to continue.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "29'",
        "text": "",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "30'",
        "text": "Delay in match because of an injury Clement Bischoff (NEC).",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "30'",
        "text": "",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "32'",
        "text": "Delay over. They are ready to continue.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "32'",
        "text": "",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "32'",
        "text": "Substitution, NEC. Dennis Geiger replaces Clement Bischoff because of an injury.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "substitution",
+       "player": "Dennis Geiger",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "35'",
        "text": "Goal! Juventus 3, NEC 0. Nick Woltemade (Juventus) converts the penalty with a right footed shot to the bottom left corner.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "penalty---scored",
+       "player": "Nick Woltemade",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Juventus 3, NEC 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, NEC. Jamiro Monteiro replaces Almugera Kabar.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "substitution",
+       "player": "Jamiro Monteiro",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Juventus 3, NEC 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "52'",
        "text": "Jamiro Monteiro (NEC) is shown the yellow card for a bad foul.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "yellow-card",
+       "player": "Jamiro Monteiro",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "53'",
        "text": "Douglas Luiz (Juventus) is shown the yellow card for a bad foul.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "yellow-card",
+       "player": "Douglas Luiz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Juventus. Bremer replaces Weston McKennie.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "substitution",
+       "player": "Bremer",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Juventus. Teun Koopmeiners replaces Douglas Luiz.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "substitution",
+       "player": "Teun Koopmeiners",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Juventus. Francisco Conceição replaces Nico González.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "substitution",
+       "player": "Francisco Conceição",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, NEC. Perr Schuurs replaces Philippe Sandler.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "substitution",
+       "player": "Perr Schuurs",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Juventus. Randal Kolo Muani replaces Kerim Alajbegovic.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "substitution",
+       "player": "Randal Kolo Muani",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "75'",
        "text": "Goal! Juventus 4, NEC 0. Zeki Çelik (Juventus) right footed shot from very close range to the bottom left corner. Assisted by Randal Kolo Muani.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "goal",
+       "player": "Zeki Çelik",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, NEC. Kevin Kers replaces Noé Lebreton.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "substitution",
+       "player": "Kevin Kers",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, NEC. Bram Nuytinck replaces Bryan Linssen.",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "substitution",
+       "player": "Bram Nuytinck",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "82'",
        "text": "Goal! Juventus 5, NEC 0. Randal Kolo Muani (Juventus) right footed shot from very close range to the centre of the goal. Assisted by Jhon Lucumí.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "goal",
+       "player": "Randal Kolo Muani",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Juventus. Augusto Owusu replaces Nick Woltemade.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "substitution",
+       "player": "Augusto Owusu",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+1'",
        "text": "Delay in match because of an injury Federico Gatti (Juventus).",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+1'",
        "text": "",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+1'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Juventus"
+       "team": "Juventus",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+1'",
        "text": "",
-       "team": "NEC Nijmegen"
+       "team": "NEC Nijmegen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Juventus 5, NEC 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915582"
+     "espn_id": "401915582",
+     "venue": {
+      "name": "Allianz Stadium",
+      "city": "Torino",
+      "country": "Italy",
+      "attendance": 41407,
+      "referee_en": "Oleksiy Derevinskyi"
+     }
     }
    }
   },
@@ -8987,7 +9266,7 @@
     "settled_at": "2026-09-17"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10520,256 +10799,389 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "10'",
        "text": "Emmanuel Agbadou (Besiktas) is shown the yellow card for a bad foul.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "yellow-card",
+       "player": "Emmanuel Agbadou",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "11'",
        "text": "Delay in match because of an injury Neal Maupay (Marseille).",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "11'",
        "text": "",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "11'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "11'",
        "text": "",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "15'",
        "text": "Goal! Besiktas 1, Marseille 0. Ilhan Fakili (Besiktas) right footed shot from the centre of the box to the bottom left corner. Assisted by Junior Olaïtan with a through ball.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "goal",
+       "player": "Ilhan Fakili",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "25'",
        "text": "Delay in match because of an injury Jeffrey de Lange (Marseille).",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "25'",
        "text": "",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "25'",
        "text": "",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "29'",
        "text": "Goal! Besiktas 1, Marseille 1. Keyliane Abdallah (Marseille) left footed shot from the right side of the box to the bottom right corner. Assisted by Himad Abdelli with a through ball following a fast break.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "goal",
+       "player": "Keyliane Abdallah",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, Besiktas 1, Marseille 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Besiktas. Tiago Djaló replaces Emmanuel Agbadou.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Tiago Djaló",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Besiktas 1, Marseille 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "56'",
        "text": "Goal! Besiktas 2, Marseille 1. Václav Cerny (Besiktas) left footed shot from the right side of the box to the bottom left corner. Assisted by Orkun Kökçü.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "goal",
+       "player": "Václav Cerný",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Marseille. Emerson replaces Ulisses Garcia.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "substitution",
+       "player": "Emerson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Marseille. Igor Paixão replaces Angel Gomes.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "substitution",
+       "player": "Igor Paixão",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "59'",
        "text": "Goal! Besiktas 3, Marseille 1. Amir Murillo (Besiktas) header from the centre of the box to the bottom left corner. Assisted by Orkun Kökçü with a cross following a corner.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "goal---header",
+       "player": "Amir Murillo",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "65'",
        "text": "Delay in match because of an injury Derek Cornelius (Marseille).",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "65'",
        "text": "",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Marseille. Amine Gouiri replaces Neal Maupay.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "substitution",
+       "player": "Amine Gouiri",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "67'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "67'",
        "text": "",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Marseille. Nayef Aguerd replaces Derek Cornelius because of an injury.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "substitution",
+       "player": "Nayef Aguerd",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Besiktas. Ernest Poku replaces Václav Cerny because of an injury.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Ernest Poku",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Besiktas. Wilfred Ndidi replaces Orkun Kökçü.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Wilfred Ndidi",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "72'",
        "text": "Amine Harit (Marseille) is shown the yellow card.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "yellow-card",
+       "player": "Amine Harit",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "81'",
        "text": "Goal! Besiktas 4, Marseille 1. Ernest Poku (Besiktas) right footed shot from the centre of the box to the bottom right corner. Assisted by Junior Olaïtan.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "goal",
+       "player": "Ernest Poku",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Marseille. Tadjidine Mmadi replaces Keyliane Abdallah.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "substitution",
+       "player": "Tadjidine Mmadi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Besiktas. Oh Hyeon-Gyu replaces Junior Olaïtan.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Oh Hyeon-Gyu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Besiktas. Fabio Miretti replaces Ilhan Fakili.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "substitution",
+       "player": "Fabio Miretti",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'",
        "text": "Delay in match because of an injury Emirhan Topçu (Besiktas).",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'",
        "text": "",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'",
        "text": "",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+4'",
        "text": "Delay in match (Besiktas).",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+4'",
        "text": "Delay in match because of an injury Timothy Weah (Marseille).",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+4'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+4'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Marseille"
+       "team": "Marseille",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+5'",
        "text": "Fabio Miretti (Besiktas) is shown the yellow card for a bad foul.",
-       "team": "Besiktas"
+       "team": "Besiktas",
+       "type_key": "yellow-card",
+       "player": "Fabio Miretti",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "Second Half ends, Besiktas 4, Marseille 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915591"
+     "espn_id": "401915591",
+     "venue": {
+      "name": "Vodafone Park",
+      "city": "Istanbul",
+      "country": "Türkiye",
+      "attendance": 39831,
+      "referee_en": "Andrea Colombo"
+     }
     }
    }
   },
@@ -11023,7 +11435,7 @@
     "settled_at": "2026-09-17"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -11901,7 +12313,7 @@
    "metrics_away": {
     "attack": 75,
     "defence": 7,
-    "control": 43,
+    "control": 36,
     "form": 0,
     "value": 77,
     "motivation": 58,
@@ -12128,7 +12540,7 @@
     "settled_at": "2026-09-17"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -12337,6 +12749,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -12345,17 +12768,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -12371,13 +12783,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -12906,7 +13318,7 @@
     "settled_at": "2026-09-17"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14092,250 +14504,380 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "5'",
        "text": "Delay in match because of an injury Júnior Sornoza (Independiente del Valle).",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "5'",
        "text": "",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "6'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "6'",
        "text": "",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "24'",
        "text": "Delay in match for a drinks break.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "24'",
        "text": "",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "26'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "26'",
        "text": "",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "31'",
        "text": "Goal! Flamengo 0, Independiente del Valle 1. Djorkaeff Reasco (Independiente del Valle) right footed shot from very close range to the bottom right corner.",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "goal",
+       "player": "Djorkaeff Reasco",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "35'",
        "text": "Delay in match (Flamengo).",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "35'",
        "text": "",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "35'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "35'",
        "text": "",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'+4'",
        "text": "Delay in match because of an injury Aldair Quintana (Independiente del Valle).",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'+4'",
        "text": "",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+4'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+4'",
        "text": "",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+6'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Flamengo 0, Independiente del Valle 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "53'",
        "text": "Lucas Paquetá (Flamengo) is shown the yellow card for a bad foul.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "yellow-card",
+       "player": "Lucas Paquetá",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "55'",
        "text": "Jorginho (Flamengo) is shown the yellow card for a bad foul.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "yellow-card",
+       "player": "Jorginho",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "58'",
        "text": "Mateo Carabajal (Independiente del Valle) is shown the yellow card for a bad foul.",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "yellow-card",
+       "player": "Mateo Carabajal",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Flamengo. Giorgian de Arrascaeta replaces Lucas Paquetá.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "substitution",
+       "player": "Giorgian de Arrascaeta",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Flamengo. Gonzalo Plata replaces Jorge Carrascal.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "substitution",
+       "player": "Gonzalo Plata",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "65'",
        "text": "Second yellow card to Jorginho (Flamengo) for a bad foul.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "red-card",
+       "player": "Jorginho",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "Delay in match for a drinks break.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Flamengo. Saúl replaces Bruno Henrique.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "substitution",
+       "player": "Saúl Ñíguez",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "70'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "70'",
        "text": "",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Independiente del Valle. Yandri Vásquez replaces Djorkaeff Reasco.",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "substitution",
+       "player": "Yandri Vásquez",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "79'",
        "text": "",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "80'",
        "text": "Erick Pulgar (Flamengo) is shown the yellow card for a bad foul.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "yellow-card",
+       "player": "Erick Pulgar",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Independiente del Valle. Ronald Briones replaces Matías Perelló.",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "substitution",
+       "player": "Ronald Briones",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "83'",
        "text": "Goal! Flamengo 1, Independiente del Valle 1. Giorgian de Arrascaeta (Flamengo) header from the right side of the six yard box to the bottom right corner. Assisted by Agustín Rossi.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "goal---header",
+       "player": "Giorgian de Arrascaeta",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Independiente del Valle. Steven Góngora replaces Emerson Pata.",
-       "team": "Independiente del Valle"
+       "team": "Independiente del Valle",
+       "type_key": "substitution",
+       "player": "Steven Góngora",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Flamengo. Guillermo Varela replaces Samuel Lino.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "substitution",
+       "player": "Guillermo Varela",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+2'",
        "text": "Nicolás de la Cruz (Flamengo) is shown the yellow card.",
-       "team": "Flamengo"
+       "team": "Flamengo",
+       "type_key": "yellow-card",
+       "player": "Nicolás de la Cruz",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+7'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912526"
+     "espn_id": "401912526",
+     "venue": {
+      "name": "Estadio do Maracana",
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": "Andrés Matonte"
+     }
     }
    }
   }

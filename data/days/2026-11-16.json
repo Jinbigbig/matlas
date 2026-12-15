@@ -315,7 +315,7 @@
     "settled_at": "2026-11-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -882,7 +882,7 @@
     "settled_at": "2026-11-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1864,196 +1864,299 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "17'",
        "text": "Nuraly Alip (Kazakhstan) is shown the yellow card for a bad foul.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "yellow-card",
+       "player": "Nuraly Alip",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "29'",
        "text": "Goal! Kazakhstan 1, Slovakia 0. Islam Chesnokov (Kazakhstan) left footed shot from the centre of the box to the top left corner. Assisted by Galymzhan Kenzhebek.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "goal",
+       "player": "Islam Chesnokov",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "38'",
        "text": "Ivan Mesík (Slovakia) is shown the yellow card.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "yellow-card",
+       "player": "Ivan Mesik",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "38'",
        "text": "Arsen Ashirbek (Kazakhstan) is shown the yellow card.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "yellow-card",
+       "player": "Arsen Ashirbek",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Kazakhstan 1, Slovakia 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Slovakia. Ludovit Reis replaces Sebastian Nebyla.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "Ludovit Reis",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Slovakia. Artur Gajdos replaces Tomás Rigo.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "Artur Gajdos",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "50'",
        "text": "Delay in match because of an injury Dinmukhamed Karaman (Kazakhstan).",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "50'",
        "text": "",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "50'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "50'",
        "text": "",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "51'",
        "text": "Islam Chesnokov (Kazakhstan) is shown the yellow card for a bad foul.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "yellow-card",
+       "player": "Islam Chesnokov",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "56'",
        "text": "Goal! Kazakhstan 1, Slovakia 1. Róbert Bozeník (Slovakia) header from the centre of the box to the bottom left corner. Assisted by Dávid Krcík with a cross.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "goal---header",
+       "player": "Róbert Bozeník",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "58'",
        "text": "Peter Pokorny (Slovakia) is shown the yellow card for a bad foul.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "yellow-card",
+       "player": "Peter Pokorny",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Kazakhstan. Azamat Tuyakbayev replaces Dinmukhamed Karaman.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Azamat Tuyakbayev",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Kazakhstan. Almas Tyulyubay replaces Bauyrzhan Islamkhan.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Almas Tyulyubay",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "65'",
        "text": "Goal! Kazakhstan 2, Slovakia 1. Yan Vorogovskiy (Kazakhstan) left footed shot from the left side of the box to the bottom right corner. Assisted by Galymzhan Kenzhebek.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "goal",
+       "player": "Yan Vorogovskiy",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Slovakia. Nino Marcelli replaces Erik Prekop.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "Nino Marcelli",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "75'",
        "text": "Ludovit Reis (Slovakia) is shown the yellow card for a bad foul.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "yellow-card",
+       "player": "Ludovit Reis",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Slovakia. David Strelec replaces Peter Pokorny.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "David Strelec",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Kazakhstan. Ismail Bekbolat replaces Galymzhan Kenzhebek.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Ismail Bekbolat",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "85'",
        "text": "",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Kazakhstan. Aybol Abiken replaces Erkin Tapalov.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Aybol Abiken",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Kazakhstan. Nauryzbek Zhagorov replaces Arsen Ashirbek.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "substitution",
+       "player": "Nauryzbek Zhagorov",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Slovakia. Adrián Kaprálik replaces Tobiás Paliscák.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "substitution",
+       "player": "Adrian Kapralik",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+4'",
        "text": "Adilbek Zhumakhanov (Kazakhstan) is shown the yellow card for a bad foul.",
-       "team": "Kazakhstan"
+       "team": "Kazakhstan",
+       "type_key": "yellow-card",
+       "player": "Adilbek Zhumakhanov",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+5'",
        "text": "Goal! Kazakhstan 2, Slovakia 2. Adrián Kaprálik (Slovakia) right footed shot from outside the box to the bottom right corner following a set piece situation.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "goal",
+       "player": "Adrian Kapralik",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "90'+8'",
        "text": "Artur Gajdos (Slovakia) is shown the yellow card for a bad foul.",
-       "team": "Slovakia"
+       "team": "Slovakia",
+       "type_key": "yellow-card",
+       "player": "Artur Gajdos",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+10'",
        "text": "Second Half ends, Kazakhstan 2, Slovakia 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861181"
+     "espn_id": "401861181",
+     "venue": {
+      "name": "Astana Arena",
+      "city": "Astana",
+      "country": "Kazakhstan",
+      "attendance": 13877,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -2417,7 +2520,7 @@
     "settled_at": "2026-11-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3018,7 +3121,7 @@
     "settled_at": "2026-11-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3673,7 +3776,7 @@
     "settled_at": "2026-11-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4715,166 +4818,254 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Own Goal",
        "minute": "22'",
        "text": "Own Goal by Lewis Ferguson, Scotland. Switzerland 1, Scotland 0.",
-       "team": "Switzerland"
+       "team": "Switzerland",
+       "type_key": "own-goal",
+       "player": "Lewis Ferguson",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "35'",
        "text": "Delay in match because of an injury Aaron Hickey (Scotland).",
-       "team": "Scotland"
+       "team": "Scotland",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "35'",
        "text": "",
-       "team": "Switzerland"
+       "team": "Switzerland",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "37'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Scotland"
+       "team": "Scotland",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "37'",
        "text": "",
-       "team": "Switzerland"
+       "team": "Switzerland",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "37'",
        "text": "Substitution, Scotland. Nathan Patterson replaces Aaron Hickey because of an injury.",
-       "team": "Scotland"
+       "team": "Scotland",
+       "type_key": "substitution",
+       "player": "Nathan Patterson",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Switzerland 1, Scotland 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "47'",
        "text": "Goal! Switzerland 2, Scotland 0. Winsley Boteli (Switzerland) right footed shot from very close range to the bottom right corner. Assisted by Samuel Ballet.Goal confirmed following VAR Review.",
-       "team": "Switzerland"
+       "team": "Switzerland",
+       "type_key": "goal",
+       "player": "Winsley Boteli",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "47'",
        "text": "",
-       "team": "Switzerland"
+       "team": "Switzerland",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "49'",
        "text": "",
-       "team": "Switzerland"
+       "team": "Switzerland",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "51'",
        "text": "Goal! Switzerland 3, Scotland 0. Alvyn Sanches (Switzerland) left footed shot from the left side of the box to the bottom right corner. Assisted by Winsley Boteli.",
-       "team": "Switzerland"
+       "team": "Switzerland",
+       "type_key": "goal",
+       "player": "Alvyn Sanches",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "52'",
        "text": "Oliver McBurnie (Scotland) is shown the yellow card for a bad foul.",
-       "team": "Scotland"
+       "team": "Scotland",
+       "type_key": "yellow-card",
+       "player": "Oliver McBurnie",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "53'",
        "text": "Andy Robertson (Scotland) is shown the yellow card.",
-       "team": "Scotland"
+       "team": "Scotland",
+       "type_key": "yellow-card",
+       "player": "Andy Robertson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Scotland. Ryan Christie replaces Billy Gilmour.",
-       "team": "Scotland"
+       "team": "Scotland",
+       "type_key": "substitution",
+       "player": "Ryan Christie",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Scotland. Ben Gannon-Doak replaces Oliver McBurnie.",
-       "team": "Scotland"
+       "team": "Scotland",
+       "type_key": "substitution",
+       "player": "Ben Gannon-Doak",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Scotland. Kieron Bowie replaces John McGinn.",
-       "team": "Scotland"
+       "team": "Scotland",
+       "type_key": "substitution",
+       "player": "Kieron Bowie",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Switzerland. Zeki Amdouni replaces Winsley Boteli.",
-       "team": "Switzerland"
+       "team": "Switzerland",
+       "type_key": "substitution",
+       "player": "Zeki Amdouni",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Switzerland. Djibril Sow replaces Remo Freuler.",
-       "team": "Switzerland"
+       "team": "Switzerland",
+       "type_key": "substitution",
+       "player": "Djibril Sow",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Switzerland. Ricardo Rodríguez replaces Nico Elvedi.",
-       "team": "Switzerland"
+       "team": "Switzerland",
+       "type_key": "substitution",
+       "player": "Ricardo Rodríguez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Switzerland. Breel Embolo replaces Samuel Ballet.",
-       "team": "Switzerland"
+       "team": "Switzerland",
+       "type_key": "substitution",
+       "player": "Breel Embolo",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "73'",
        "text": "Ryan Christie (Scotland) is shown the yellow card for a bad foul.",
-       "team": "Scotland"
+       "team": "Scotland",
+       "type_key": "yellow-card",
+       "player": "Ryan Christie",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Scotland. Kristi Montgomery replaces Lewis Ferguson.",
-       "team": "Scotland"
+       "team": "Scotland",
+       "type_key": "substitution",
+       "player": "Kristi Montgomery",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Switzerland. Roggerio Nyakossi replaces Zachary Athekame.",
-       "team": "Switzerland"
+       "team": "Switzerland",
+       "type_key": "substitution",
+       "player": "Roggerio Nyakossi",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "89'",
        "text": "Goal! Switzerland 4, Scotland 0. Zeki Amdouni (Switzerland) left footed shot from the centre of the box to the high centre of the goal. Assisted by Alvyn Sanches following a corner.",
-       "team": "Switzerland"
+       "team": "Switzerland",
+       "type_key": "goal",
+       "player": "Zeki Amdouni",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861186"
+     "espn_id": "401861186",
+     "venue": {
+      "name": "Kybunpark",
+      "city": "St. Gallen",
+      "country": "Switzerland",
+      "attendance": 17742,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -5235,7 +5426,7 @@
     "settled_at": "2026-11-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6251,136 +6442,209 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "26'",
        "text": "",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "27'",
        "text": "",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "41'",
        "text": "Goal! Germany 1, Netherlands 0. Derry Scherhant (Germany) right footed shot from the left side of the box to the top right corner. Assisted by Joshua Kimmich.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "goal",
+       "player": "Derry Scherhant",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'",
        "text": "First Half ends, Germany 1, Netherlands 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Germany 1, Netherlands 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "60'",
        "text": "Goal! Germany 2, Netherlands 0. Florian Wirtz (Germany) left footed shot from outside the box to the top left corner.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "goal",
+       "player": "Florian Wirtz",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Netherlands. Justin Kluivert replaces Quinten Timber.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "substitution",
+       "player": "Justin Kluivert",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Germany. Maximilian Mittelstädt replaces Nathaniel Brown.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "substitution",
+       "player": "Maximilian Mittelstädt",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Germany. Younes Ebnoutalib replaces Kai Havertz.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "substitution",
+       "player": "Younes Ebnoutalib",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "65'",
        "text": "Goal! Germany 3, Netherlands 0. Nico Schlotterbeck (Germany) header from the centre of the box to the bottom right corner. Assisted by Brajan Gruda with a cross following a set piece situation.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "goal---header",
+       "player": "Nico Schlotterbeck",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "71'",
        "text": "Goal! Germany 4, Netherlands 0. Florian Wirtz (Germany) right footed shot from the right side of the six yard box to the high centre of the goal. Assisted by Brajan Gruda.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "goal",
+       "player": "Florian Wirtz",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Netherlands. Ian Maatsen replaces Jurriën Timber.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "substitution",
+       "player": "Ian Maatsen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Netherlands. Mexx Meerdink replaces Donyell Malen.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "substitution",
+       "player": "Mexx Meerdink",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Germany. Finn Jeltsch replaces Philipp Treu.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "substitution",
+       "player": "Finn Jeltsch",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Germany. Tom Bischof replaces Florian Wirtz.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "substitution",
+       "player": "Tom Bischof",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "77'",
        "text": "Goal! Germany 5, Netherlands 0. Brajan Gruda (Germany) left footed shot from the centre of the box to the high centre of the goal.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "goal",
+       "player": "Brajan Gruda",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Netherlands. Ruben van Bommel replaces Cody Gakpo.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "substitution",
+       "player": "Ruben Van Bommel",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Netherlands. Teun Koopmeiners replaces Tijjani Reijnders.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "substitution",
+       "player": "Teun Koopmeiners",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Germany. Lennart Karl replaces Brajan Gruda.",
-       "team": "Germany"
+       "team": "Germany",
+       "type_key": "substitution",
+       "player": "Lennart Karl",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "86'",
        "text": "Mexx Meerdink (Netherlands) is shown the yellow card for a bad foul.",
-       "team": "Netherlands"
+       "team": "Netherlands",
+       "type_key": "yellow-card",
+       "player": "Mexx Meerdink",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+2'",
        "text": "Second Half ends, Germany 5, Netherlands 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861185"
+     "espn_id": "401861185",
+     "venue": {
+      "name": "Olympic Stadium Berlin",
+      "city": "Berlin",
+      "country": "Germany",
+      "attendance": 71765,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -6759,7 +7023,7 @@
     "settled_at": "2026-11-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7774,130 +8038,200 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "22'",
        "text": "Adam Gnezda Cerin (Slovenia) is shown the yellow card for a bad foul.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "yellow-card",
+       "player": "Adam Gnezda Cerin",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "29'",
        "text": "Goal! North Macedonia 0, Slovenia 1. Danijel Sturm (Slovenia) left footed shot from the centre of the box to the top left corner. Assisted by Zan Vipotnik with a through ball following a fast break.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "goal",
+       "player": "Danijel Sturm",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'",
        "text": "First Half ends, North Macedonia 0, Slovenia 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, North Macedonia. Azer Omeragikj replaces Agon Elezi.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "substitution",
+       "player": "Azer Omeragikj",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, North Macedonia. Ljupcho Doriev replaces Bojan Ilievski.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "substitution",
+       "player": "Ljupco Doriev",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, North Macedonia. Hristijan Maleski replaces Darko Churlinov.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "substitution",
+       "player": "Hristijan Maleski",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Slovenia. Srdjan Kuzmic replaces Erik Janza.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "substitution",
+       "player": "Srdjan Kuzmic",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins North Macedonia 0, Slovenia 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "48'",
        "text": "Zan Karnicnik (Slovenia) is shown the yellow card for a bad foul.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "yellow-card",
+       "player": "Zan Karnicnik",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "57'",
        "text": "Ezgjan Alioski (North Macedonia) is shown the yellow card for a bad foul.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "yellow-card",
+       "player": "Ezgjan Alioski",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Slovenia. Mark Zabukovnik replaces Sandi Lovric.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "substitution",
+       "player": "Mark Zabukovnik",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "66'",
        "text": "Goal! North Macedonia 0, Slovenia 2. David Zec (Slovenia) right footed shot from very close range to the centre of the goal. Assisted by Zan Vipotnik with a headed pass following a corner.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "goal",
+       "player": "David Zec",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, North Macedonia. Marko Gjorgjievski replaces Elmin Rastoder.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "substitution",
+       "player": "Marko Gjorgjievski",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Slovenia. Benjamin Verbic replaces Aljosa Matko.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "substitution",
+       "player": "Benjamin Verbic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Slovenia. Andraz Sporar replaces Zan Vipotnik.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "substitution",
+       "player": "Andraz Sporar",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "75'",
        "text": "Benjamin Verbic (Slovenia) is shown the yellow card for a bad foul.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "yellow-card",
+       "player": "Benjamin Verbic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, North Macedonia. Jani Atanasov replaces Enis Bardhi.",
-       "team": "North Macedonia"
+       "team": "North Macedonia",
+       "type_key": "substitution",
+       "player": "Jani Atanasov",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Slovenia. Relja Obric replaces Vanja Drkusic.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "substitution",
+       "player": "Relja Obric",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+1'",
        "text": "Goal! North Macedonia 0, Slovenia 3. Danijel Sturm (Slovenia) right footed shot from the centre of the box to the bottom right corner. Assisted by Andraz Sporar.",
-       "team": "Slovenia"
+       "team": "Slovenia",
+       "type_key": "goal",
+       "player": "Danijel Sturm",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861187"
+     "espn_id": "401861187",
+     "venue": {
+      "name": "Toše Proeski Arena",
+      "city": "Skopje",
+      "country": "North Macedonia",
+      "attendance": 1875,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -8248,7 +8582,7 @@
     "settled_at": "2026-11-16"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {

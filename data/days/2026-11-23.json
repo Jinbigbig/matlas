@@ -324,7 +324,7 @@
     "settled_at": "2026-11-23"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1344,100 +1344,155 @@
        "type": "Goal",
        "minute": "1'",
        "text": "Vilmer Tyren (Kalmar FF) Goal at 1'",
-       "team": "Kalmar FF"
+       "team": "Kalmar FF",
+       "type_key": "goal",
+       "player": "Vilmer Tyren",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "35'",
        "text": "Daniel Paulson (Örgryte IS) Goal at 35'",
-       "team": "Örgryte IS"
+       "team": "Örgryte IS",
+       "type_key": "goal",
+       "player": "Daniel Paulson",
+       "scoring": true
       },
       {
        "type": "Penalty - Scored",
        "minute": "41'",
        "text": "Tobias Sana (Örgryte IS) Penalty - Scored at 41'",
-       "team": "Örgryte IS"
+       "team": "Örgryte IS",
+       "type_key": "penalty---scored",
+       "player": "Tobias Sana",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "44'",
        "text": "Rasmus Alm (Örgryte IS) Yellow Card at 44'",
-       "team": "Örgryte IS"
+       "team": "Örgryte IS",
+       "type_key": "yellow-card",
+       "player": "Rasmus Alm",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Alexander Almqvist (Kalmar FF) Substitution at 45'",
-       "team": "Kalmar FF"
+       "team": "Kalmar FF",
+       "type_key": "substitution",
+       "player": "Alexander Almqvist",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "51'",
        "text": "Victor Larsson (Kalmar FF) Yellow Card at 51'",
-       "team": "Kalmar FF"
+       "team": "Kalmar FF",
+       "type_key": "yellow-card",
+       "player": "Victor Larsson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "William Kenndal (Örgryte IS) Substitution at 58'",
-       "team": "Örgryte IS"
+       "team": "Örgryte IS",
+       "type_key": "substitution",
+       "player": "William Kenndal",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "68'",
        "text": "Marius Söderbäck (Kalmar FF) Goal at 68'",
-       "team": "Kalmar FF"
+       "team": "Kalmar FF",
+       "type_key": "goal",
+       "player": "Marius Söderbäck",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Amara Camara (Kalmar FF) Substitution at 69'",
-       "team": "Kalmar FF"
+       "team": "Kalmar FF",
+       "type_key": "substitution",
+       "player": "Amara Camara",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Jerome Tibbling Ugwo (Örgryte IS) Substitution at 73'",
-       "team": "Örgryte IS"
+       "team": "Örgryte IS",
+       "type_key": "substitution",
+       "player": "Jerome Tibbling Ugwo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Viktor Ekblom (Örgryte IS) Substitution at 73'",
-       "team": "Örgryte IS"
+       "team": "Örgryte IS",
+       "type_key": "substitution",
+       "player": "Viktor Ekblom",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Michael Parker (Örgryte IS) Substitution at 74'",
-       "team": "Örgryte IS"
+       "team": "Örgryte IS",
+       "type_key": "substitution",
+       "player": "Michael Parker",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Sivert Overby (Kalmar FF) Substitution at 81'",
-       "team": "Kalmar FF"
+       "team": "Kalmar FF",
+       "type_key": "substitution",
+       "player": "Sivert Overby",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Melker Hallberg (Kalmar FF) Substitution at 81'",
-       "team": "Kalmar FF"
+       "team": "Kalmar FF",
+       "type_key": "substitution",
+       "player": "Melker Hallberg",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "William Hofvander (Örgryte IS) Substitution at 83'",
-       "team": "Örgryte IS"
+       "team": "Örgryte IS",
+       "type_key": "substitution",
+       "player": "William Hofvander",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "86'",
        "text": "Sebastian Lagerlund (Örgryte IS) Goal at 86'",
-       "team": "Örgryte IS"
+       "team": "Örgryte IS",
+       "type_key": "goal",
+       "player": "Sebastian Lagerlund",
+       "scoring": true
       }
      ],
-     "espn_id": "401842884"
+     "espn_id": "401842884",
+     "venue": {
+      "name": "Gamla Ullevi",
+      "city": "Göteborg",
+      "country": "Sweden",
+      "attendance": 5553,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -1798,7 +1853,7 @@
     "settled_at": "2026-11-23"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2874,94 +2929,146 @@
        "type": "Yellow Card",
        "minute": "26'",
        "text": "Markus Karlsson (Hammarby IF) Yellow Card at 26'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "yellow-card",
+       "player": "Markus Karlsson",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "31'",
        "text": "Nino Zugelj (IFK Göteborg) Yellow Card at 31'",
-       "team": "IFK Göteborg"
+       "team": "IFK Göteborg",
+       "type_key": "yellow-card",
+       "player": "Nino Zugelj",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "39'",
        "text": "Paulos Abraham (Hammarby IF) Goal at 39'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "goal",
+       "player": "Paulos Abraham",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "49'",
        "text": "Montader Madjed (Hammarby IF) Goal at 49'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "goal",
+       "player": "Montader Madjed",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "54'",
        "text": "Kevin Ackermann (IFK Göteborg) Goal at 54'",
-       "team": "IFK Göteborg"
+       "team": "IFK Göteborg",
+       "type_key": "goal",
+       "player": "Kevin Ackermann",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Victor Eriksson (Hammarby IF) Substitution at 71'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "substitution",
+       "player": "Victor Eriksson",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "79'",
        "text": "Victor Lind (Hammarby IF) Goal at 79'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "goal",
+       "player": "Victor Lind",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Oscar Johansson Schellhas (Hammarby IF) Substitution at 79'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "substitution",
+       "player": "Oscar Johansson Schellhas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Tiago Coimbra (IFK Göteborg) Substitution at 82'",
-       "team": "IFK Göteborg"
+       "team": "IFK Göteborg",
+       "type_key": "substitution",
+       "player": "Tiago Coimbra",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Alfons Borén (IFK Göteborg) Substitution at 82'",
-       "team": "IFK Göteborg"
+       "team": "IFK Göteborg",
+       "type_key": "substitution",
+       "player": "Alfons Borén",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Alexander Jallow (IFK Göteborg) Substitution at 82'",
-       "team": "IFK Göteborg"
+       "team": "IFK Göteborg",
+       "type_key": "substitution",
+       "player": "Alexander Jallow",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "84'",
        "text": "Tiago Coimbra (IFK Göteborg) Yellow Card at 84'",
-       "team": "IFK Göteborg"
+       "team": "IFK Göteborg",
+       "type_key": "yellow-card",
+       "player": "Tiago Coimbra",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Nahir Besara (Hammarby IF) Substitution at 87'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "substitution",
+       "player": "Nahir Besara",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Oscar Steinke Brånby (Hammarby IF) Substitution at 87'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "substitution",
+       "player": "Oscar Steinke Brånby",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Waylon Renecke (Hammarby IF) Substitution at 87'",
-       "team": "Hammarby IF"
+       "team": "Hammarby IF",
+       "type_key": "substitution",
+       "player": "Waylon Renecke",
+       "scoring": false
       }
      ],
-     "espn_id": "401842888"
+     "espn_id": "401842888",
+     "venue": {
+      "name": "Tele2 Arena",
+      "city": "Stockholm",
+      "country": "Sweden",
+      "attendance": 29729,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -2980,9 +3087,9 @@
     "league": "意甲",
     "country": "",
     "rank": 14,
-    "points": 13,
-    "played": 14,
-    "win": 4,
+    "points": 16,
+    "played": 15,
+    "win": 5,
     "draw": 1,
     "loss": 9,
     "form": "",
@@ -3012,7 +3119,7 @@
    "metrics_home": {
     "attack": 54,
     "defence": 24,
-    "control": 39,
+    "control": 38,
     "form": 11,
     "value": 22,
     "motivation": 6,
@@ -3089,13 +3196,13 @@
      "T-1"
     ],
     "home": [
-     1.0,
      4.0,
      2.0,
      1.0,
      1.0,
      0.0,
      3.0,
+     2.0,
      2.0
     ],
     "away": [
@@ -3109,14 +3216,14 @@
      0.0
     ],
     "home_info": [
-     "10-11 主 vs 拉齐奥 1:3",
      "10-19 主 vs 卡利亚里 4:0",
      "10-23 主 vs 都灵 2:3",
      "10-28 主 vs 那不勒斯 1:4",
      "10-31 主 vs 博洛尼亚 1:2",
      "11-08 主 vs 亚特兰大 0:1",
      "11-23 主 vs 佛罗伦萨 3:0",
-     "12-05 主 vs 科莫 2:0"
+     "12-05 主 vs 科莫 2:0",
+     "12-14 主 vs 尤文图斯 2:1"
     ],
     "away_info": [
      "10-25 客 vs 国际米兰 1:2",
@@ -3349,7 +3456,7 @@
     "settled_at": "2026-11-23"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3431,12 +3538,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -3451,6 +3558,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -3461,26 +3579,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -3507,13 +3614,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -4753,130 +4860,200 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "27'",
        "text": "Delay in match because of an injury Viery (Fiorentina).",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "27'",
        "text": "",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "27'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "27'",
        "text": "",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "27'",
        "text": "Substitution, Fiorentina. Luca Ranieri replaces Viery because of an injury.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Luca Ranieri",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "45'",
        "text": "Goal! Monza 1, Fiorentina 0. Gustavo Varela (Monza) converts the penalty with a right footed shot to the bottom right corner.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "penalty---scored",
+       "player": "Gustavo Varela",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Fiorentina. Alieu Njie replaces Pote.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Alieu Njie",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "51'",
        "text": "Goal! Monza 2, Fiorentina 0. Gustavo Varela (Monza) left footed shot from the centre of the box to the bottom right corner. Assisted by Matteo Pessina with a cross following a fast break.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "goal",
+       "player": "Gustavo Varela",
+       "scoring": true
       },
       {
        "type": "Goal - Volley",
        "minute": "59'",
        "text": "Goal! Monza 3, Fiorentina 0. Jay Robinson (Monza) right footed shot from the centre of the box to the top left corner following a corner.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "goal---volley",
+       "player": "Jay Robinson",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Fiorentina. Valde replaces Wilfried Gnonto.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Víctor Valdepeñas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Fiorentina. Beto replaces Franco Mastantuono.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Beto",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Monza. Dany Mota replaces Jay Robinson.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "substitution",
+       "player": "Dany Mota",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Monza. Manga Foe Ondoa replaces Ebenezer Akinsanmiro.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "substitution",
+       "player": "Manga Foe Ondoa",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Monza. Jan Ziólkowski replaces Eddy Kouadio.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "substitution",
+       "player": "Jan Ziólkowski",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "80'",
        "text": "Radu Dragusin (Fiorentina) is shown the yellow card for a bad foul.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "yellow-card",
+       "player": "Radu Dragusin",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Monza. Idrissa Touré replaces Matteo Pessina.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "substitution",
+       "player": "Idrissa Touré",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Monza. Lorenzo Lucchesi replaces Samuele Birindelli.",
-       "team": "Monza"
+       "team": "Monza",
+       "type_key": "substitution",
+       "player": "Lorenzo Lucchesi",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401875009"
+     "espn_id": "401875009",
+     "venue": {
+      "name": "U-Power Stadium",
+      "city": "Monza",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -4894,11 +5071,11 @@
     "slug": "",
     "league": "法乙",
     "country": "",
-    "rank": 16,
-    "points": 12,
-    "played": 14,
+    "rank": 15,
+    "points": 13,
+    "played": 15,
     "win": 2,
-    "draw": 6,
+    "draw": 7,
     "loss": 6,
     "form": "",
     "logo": "assets/logo/teams/wy_510431.png"
@@ -4961,7 +5138,7 @@
    "metrics_away": {
     "attack": 89,
     "defence": 42,
-    "control": 53,
+    "control": 47,
     "form": 37,
     "value": 58,
     "motivation": 32,
@@ -4990,6 +5167,28 @@
       "motivation",
       "战意"
      ]
+    ]
+   },
+   "momentum": {
+    "labels": [
+     "T-2",
+     "T-1"
+    ],
+    "home": [
+     2.0,
+     0.0
+    ],
+    "away": [
+     0.0,
+     3.0
+    ],
+    "home_info": [
+     "11-23 主 vs 敦刻尔克 2:3",
+     "12-14 主 vs 蒙彼利埃 0:0"
+    ],
+    "away_info": [
+     "08-21 客 vs 蒙彼利埃 0:1",
+     "11-23 客 vs 索肖 3:2"
     ]
    },
    "forecasts": [
@@ -5120,7 +5319,7 @@
     "settled_at": "2026-11-23"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5171,10 +5370,10 @@
      {
       "rank": 4,
       "name": "蒙彼利埃",
-      "pts": 25,
-      "p": 14,
+      "pts": 26,
+      "p": 15,
       "w": 7,
-      "d": 4,
+      "d": 5,
       "l": 3,
       "gf": 19,
       "ga": 11
@@ -5375,6 +5574,29 @@
      },
      {
       "rank": 15,
+      "name": "索肖",
+      "pts": 13,
+      "p": 15,
+      "w": 2,
+      "d": 7,
+      "l": 6,
+      "gf": 10,
+      "ga": 18
+     },
+     {
+      "rank": 15,
+      "name": "索察",
+      "pts": 13,
+      "p": 15,
+      "w": 2,
+      "d": 7,
+      "l": 6,
+      "gf": 10,
+      "ga": 18,
+      "gd": -8
+     },
+     {
+      "rank": 16,
       "name": "拉瓦勒",
       "pts": 13,
       "p": 15,
@@ -5383,29 +5605,6 @@
       "l": 8,
       "gf": 20,
       "ga": 30
-     },
-     {
-      "rank": 16,
-      "name": "索肖",
-      "pts": 12,
-      "p": 14,
-      "w": 2,
-      "d": 6,
-      "l": 6,
-      "gf": 10,
-      "ga": 18
-     },
-     {
-      "rank": 16,
-      "name": "索察",
-      "pts": 12,
-      "p": 14,
-      "w": 2,
-      "d": 6,
-      "l": 6,
-      "gf": 10,
-      "ga": 18,
-      "gd": -8
      },
      {
       "rank": 17,
@@ -6310,118 +6509,182 @@
        "type": "Goal",
        "minute": "6'",
        "text": "Louicius Deedson (Sochaux) Goal at 6'",
-       "team": "Sochaux"
+       "team": "Sochaux",
+       "type_key": "goal",
+       "player": "Louicius Deedson",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "26'",
        "text": "Khalil Ayari (Dunkerque) Yellow Card at 26'",
-       "team": "Dunkerque"
+       "team": "Dunkerque",
+       "type_key": "yellow-card",
+       "player": "Khalil Ayari",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "40'",
        "text": "Arthylio Nade (Dunkerque) Goal at 40'",
-       "team": "Dunkerque"
+       "team": "Dunkerque",
+       "type_key": "goal",
+       "player": "Arthylio Nade",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Mathis Claricia (Sochaux) Substitution at 45'",
-       "team": "Sochaux"
+       "team": "Sochaux",
+       "type_key": "substitution",
+       "player": "Mathis Claricia",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "52'",
        "text": "Abner (Dunkerque) Yellow Card at 52'",
-       "team": "Dunkerque"
+       "team": "Dunkerque",
+       "type_key": "yellow-card",
+       "player": "Abner",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "56'",
        "text": "Arthylio Nade (Dunkerque) Goal at 56'",
-       "team": "Dunkerque"
+       "team": "Dunkerque",
+       "type_key": "goal",
+       "player": "Arthylio Nade",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "58'",
        "text": "Khalil Ayari (Dunkerque) Goal at 58'",
-       "team": "Dunkerque"
+       "team": "Dunkerque",
+       "type_key": "goal",
+       "player": "Khalil Ayari",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "60'",
        "text": "Mathieu Peybernes (Sochaux) Yellow Card at 60'",
-       "team": "Sochaux"
+       "team": "Sochaux",
+       "type_key": "yellow-card",
+       "player": "Mathieu Peybernes",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Bakary Diawara (Sochaux) Substitution at 63'",
-       "team": "Sochaux"
+       "team": "Sochaux",
+       "type_key": "substitution",
+       "player": "Bakary Diawara",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Benjaloud Youssouf (Sochaux) Substitution at 64'",
-       "team": "Sochaux"
+       "team": "Sochaux",
+       "type_key": "substitution",
+       "player": "Benjaloud Youssouf",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Théna Massock (Dunkerque) Substitution at 65'",
-       "team": "Dunkerque"
+       "team": "Dunkerque",
+       "type_key": "substitution",
+       "player": "Théna Massock",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Souleymane Keita (Dunkerque) Substitution at 65'",
-       "team": "Dunkerque"
+       "team": "Dunkerque",
+       "type_key": "substitution",
+       "player": "Souleymane Keita",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Victor Monthieu (Sochaux) Substitution at 65'",
-       "team": "Sochaux"
+       "team": "Sochaux",
+       "type_key": "substitution",
+       "player": "Victor Monthieu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Alex Daho (Dunkerque) Substitution at 73'",
-       "team": "Dunkerque"
+       "team": "Dunkerque",
+       "type_key": "substitution",
+       "player": "Alex Daho",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Lenny Vallier (Dunkerque) Substitution at 74'",
-       "team": "Dunkerque"
+       "team": "Dunkerque",
+       "type_key": "substitution",
+       "player": "Lenny Vallier",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Yohan Demoncy (Sochaux) Substitution at 74'",
-       "team": "Sochaux"
+       "team": "Sochaux",
+       "type_key": "substitution",
+       "player": "Yohan Demoncy",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "75'",
        "text": "Allan Linguet (Dunkerque) Yellow Card at 75'",
-       "team": "Dunkerque"
+       "team": "Dunkerque",
+       "type_key": "yellow-card",
+       "player": "Allan Linguet",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "85'",
        "text": "Yohan Demoncy (Sochaux) Penalty - Scored at 85'",
-       "team": "Sochaux"
+       "team": "Sochaux",
+       "type_key": "penalty---scored",
+       "player": "Yohan Demoncy",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Franck Atoen (Dunkerque) Substitution at 90'+1'",
-       "team": "Dunkerque"
+       "team": "Dunkerque",
+       "type_key": "substitution",
+       "player": "Franck Atoen",
+       "scoring": false
       }
      ],
-     "espn_id": "401876683"
+     "espn_id": "401876683",
+     "venue": {
+      "name": "Stade Bonal",
+      "city": "Montbéliard",
+      "country": "France",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -6826,7 +7089,7 @@
     "settled_at": "2026-11-23"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6895,6 +7158,17 @@
      },
      {
       "rank": 6,
+      "name": "赫尔城",
+      "pts": 24,
+      "p": 15,
+      "w": 6,
+      "d": 6,
+      "l": 3,
+      "gf": 21,
+      "ga": 14
+     },
+     {
+      "rank": 7,
       "name": "利兹联",
       "pts": 24,
       "p": 15,
@@ -6905,7 +7179,7 @@
       "ga": 12
      },
      {
-      "rank": 7,
+      "rank": 8,
       "name": "切尔西",
       "pts": 23,
       "p": 15,
@@ -6925,7 +7199,7 @@
       "l": 2
      },
      {
-      "rank": 8,
+      "rank": 9,
       "name": "维拉",
       "pts": 22,
       "p": 15,
@@ -6934,28 +7208,6 @@
       "l": 3,
       "gf": 27,
       "ga": 23
-     },
-     {
-      "rank": 9,
-      "name": "纽卡斯尔",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 20
-     },
-     {
-      "rank": 10,
-      "name": "伯恩茅斯",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 21
      },
      {
       "rank": 10,
@@ -6967,6 +7219,28 @@
       "l": 3
      },
      {
+      "rank": 10,
+      "name": "纽卡斯尔",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 20
+     },
+     {
+      "rank": 11,
+      "name": "伯恩茅斯",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 21
+     },
+     {
       "rank": 11,
       "name": "托特纳姆热刺",
       "pts": 12,
@@ -6974,17 +7248,6 @@
       "w": 3,
       "d": 3,
       "l": 4
-     },
-     {
-      "rank": 11,
-      "name": "赫尔城",
-      "pts": 21,
-      "p": 14,
-      "w": 5,
-      "d": 6,
-      "l": 3,
-      "gf": 19,
-      "ga": 14
      },
      {
       "rank": 12,
@@ -6999,12 +7262,12 @@
       "rank": 12,
       "name": "热刺",
       "pts": 20,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 5,
-      "l": 4,
+      "l": 5,
       "gf": 16,
-      "ga": 13
+      "ga": 15
      },
      {
       "rank": 13,
@@ -7411,7 +7674,7 @@
    "metrics_home": {
     "attack": 69,
     "defence": 19,
-    "control": 48,
+    "control": 47,
     "form": 27,
     "value": 14,
     "motivation": 61,
@@ -7445,7 +7708,7 @@
    "metrics_away": {
     "attack": 38,
     "defence": 53,
-    "control": 51,
+    "control": 50,
     "form": 27,
     "value": 13,
     "motivation": 13,
@@ -7757,7 +8020,7 @@
     "settled_at": "2026-11-23"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7966,6 +8229,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -7974,17 +8248,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -8000,13 +8263,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -9089,184 +9352,281 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "20'",
        "text": "Delay in match because of an injury Jeremy Toljan (Levante).",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "20'",
        "text": "",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "22'",
        "text": "Substitution, Levante. Nacho Pérez replaces Jeremy Toljan because of an injury.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "substitution",
+       "player": "Nacho Pérez",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "22'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "22'",
        "text": "",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "40'",
        "text": "Aïssa Mandi (Levante) is shown the yellow card.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "yellow-card",
+       "player": "Aïssa Mandi",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'+2'",
        "text": "",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+2'",
        "text": "",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Elche. Thomas Lemar replaces Abiel Osorio.",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "substitution",
+       "player": "Thomas Lemar",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Levante 0, Elche 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "53'",
        "text": "Thiago Fernández (Levante) is shown the yellow card.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "yellow-card",
+       "player": "Thiago Fernández",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "54'",
        "text": "Delay in match because of an injury Manu Sánchez (Levante).",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "54'",
        "text": "",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "56'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "56'",
        "text": "",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "56'",
        "text": "Substitution, Levante. Marc Santos replaces Manu Sánchez because of an injury.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "substitution",
+       "player": "Marc Santos Gavilán",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "62'",
        "text": "Goal! Levante 0, Elche 1. Roy Revivo (Elche) right footed shot from a difficult angle on the left to the bottom right corner. Assisted by Germán Valera.",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "goal",
+       "player": "Roy Revivo",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Elche. Martim Neto replaces Gonzalo Villar.",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "substitution",
+       "player": "Martim Neto",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "71'",
        "text": "Oriol Rey (Levante) is shown the yellow card for a bad foul.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "yellow-card",
+       "player": "Orio Rey",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Levante. Petar Ratkov replaces Iván Romero.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "substitution",
+       "player": "Petar Ratkov",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Levante. Karl Etta Eyong replaces Oriol Rey.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "substitution",
+       "player": "Etta Eyong",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Elche. Tete Morente replaces Lucas Cepeda.",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "substitution",
+       "player": "José Antonio Morente",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Elche. Matia Barzic replaces Roy Revivo.",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "substitution",
+       "player": "Matia Barzic",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "84'",
        "text": "Federico Redondo (Elche) is shown the yellow card.",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "yellow-card",
+       "player": "Federico Redondo",
+       "scoring": false
       },
       {
        "type": "Goal - Volley",
        "minute": "88'",
        "text": "Goal! Levante 1, Elche 1. Dani Requena (Levante) right footed shot from the centre of the box to the bottom right corner. Assisted by Jon Ander Olasagasti with a headed pass.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "goal---volley",
+       "player": "Dani Requena",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Elche. Grady Diangana replaces Thomas Lemar.",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "substitution",
+       "player": "Grady Diangana",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+4'",
        "text": "Dani Requena (Levante) is shown the yellow card for a bad foul.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "yellow-card",
+       "player": "Dani Requena",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401882802"
+     "espn_id": "401882802",
+     "venue": {
+      "name": "Estadi Ciutat de València",
+      "city": "Manises",
+      "country": "Spain",
+      "attendance": 18260,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -9605,7 +9965,7 @@
     "settled_at": "2026-11-23"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.258,
     "lam_away": 0.947,
@@ -10594,220 +10954,335 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "11'",
        "text": "Delay in match because of an injury Luciano (São Paulo).",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "11'",
        "text": "",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "13'",
        "text": "Delay over. They are ready to continue.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "13'",
        "text": "",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "23'",
        "text": "Newton (São Paulo) is shown the yellow card for a bad foul.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "yellow-card",
+       "player": "Newton",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "28'",
        "text": "Goal! Botafogo 0, São Paulo 1. Pedro Lima (São Paulo) left footed shot from the centre of the box to the bottom right corner. Assisted by Luciano with a through ball.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "goal",
+       "player": "Pedro Lima",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "31'",
        "text": "Luis Osorio (São Paulo) is shown the yellow card for a bad foul.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "yellow-card",
+       "player": "Luis Osorio",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "33'",
        "text": "Rafael (São Paulo) is shown the yellow card.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "yellow-card",
+       "player": "Rafael",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+5'",
        "text": "First Half ends, Botafogo 0, São Paulo 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Botafogo. Danilo Santos replaces Gabriel Justino.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Danilo Santos",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Botafogo 0, São Paulo 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "56'",
        "text": "Substitution, Botafogo. Álvaro Montoro replaces Hakim Ziyech.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Álvaro Montoro",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "56'",
        "text": "Substitution, Botafogo. Kauan Toledo replaces Matheus Martins.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Kauan Toledo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, São Paulo. Danielzinho replaces Djhordney because of an injury.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "substitution",
+       "player": "Danielzinho",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Botafogo. Edenílson replaces Allan.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Edenilson",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "65'",
        "text": "Pedro Lima (São Paulo) is shown the yellow card.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "yellow-card",
+       "player": "Pedro Lima",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, São Paulo. Wendell replaces Iago Borduchi.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "substitution",
+       "player": "Wendell",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Botafogo. Arthur Cabral replaces Cristian Medina.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "substitution",
+       "player": "Arthur Cabral",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "78'",
        "text": "Nahuel Ferraresi (Botafogo) is shown the yellow card for a bad foul.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "yellow-card",
+       "player": "Nahuel Ferraresi",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "81'",
        "text": "Goal! Botafogo 1, São Paulo 1. Tiquinho Soares (Botafogo) right footed shot from the centre of the box to the centre of the goal.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "goal",
+       "player": "Tiquinho Soares",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, São Paulo. Pedro Bezerra replaces Damián Bobadilla.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "substitution",
+       "player": "Bezerra",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, São Paulo. Lucca Marques replaces Luciano.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "substitution",
+       "player": "Lucca Marques",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+1'",
        "text": "Delay in match because of an injury Rafael (São Paulo).",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+1'",
        "text": "",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+2'",
        "text": "Delay over. They are ready to continue.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+2'",
        "text": "",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "90'+2'",
        "text": "Marçal (Botafogo) is shown the red card for violent conduct.",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "red-card",
+       "player": "Fernando Marçal",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+2'",
        "text": "Delay in match because of an injury Jonathan Calleri (São Paulo).",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+2'",
        "text": "",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+5'",
        "text": "Delay over. They are ready to continue.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+5'",
        "text": "",
-       "team": "Botafogo"
+       "team": "Botafogo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+6'",
        "text": "Delay in match (São Paulo). VAR checking.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+7'",
        "text": "Delay over. They are ready to continue.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "90'+7'",
        "text": "Wendell (São Paulo) is shown the red card.",
-       "team": "São Paulo"
+       "team": "São Paulo",
+       "type_key": "red-card",
+       "player": "Wendell",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+11'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401841326"
+     "espn_id": "401841326",
+     "venue": {
+      "name": "Joao Havelange Stadium",
+      "city": "Rio de Janeiro",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -11119,7 +11594,7 @@
     "settled_at": "2026-11-23"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.686,
     "lam_away": 1.527,
@@ -12041,184 +12516,281 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "34'",
        "text": "Goal! St. Louis City SC 1, Los Angeles Football Club 0. Daniel Edelman (St. Louis City SC) right footed shot from the centre of the box to the bottom left corner. Assisted by Rafael Navarro.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "goal",
+       "player": "Daniel Edelman",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins St. Louis City SC 1, Los Angeles Football Club 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "51'",
        "text": "Goal! St. Louis City SC 2, Los Angeles Football Club 0. Jeong Sang-Bin (St. Louis City SC) right footed shot from outside the box to the bottom left corner. Assisted by Chris Durkin following a corner.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "goal",
+       "player": "Jeong Sang-Bin",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Los Angeles Football Club. Igor Jesus replaces Mark Delgado.",
-       "team": "LAFC"
+       "team": "LAFC",
+       "type_key": "substitution",
+       "player": "Igor Jesus",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Los Angeles Football Club. Sergio Vasquez replaces Leo Walta.",
-       "team": "LAFC"
+       "team": "LAFC",
+       "type_key": "substitution",
+       "player": "Sergio Vásquez",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "62'",
        "text": "Goal! St. Louis City SC 2, Los Angeles Football Club 1. Sergi Palencia (Los Angeles Football Club) header from the centre of the box to the bottom left corner. Assisted by Ryan Porteous with a cross.",
-       "team": "LAFC"
+       "team": "LAFC",
+       "type_key": "goal---header",
+       "player": "Sergi Palencia",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "71'",
        "text": "Delay in match (St. Louis City SC).",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "71'",
        "text": "",
-       "team": "LAFC"
+       "team": "LAFC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "71'",
        "text": "Delay over. They are ready to continue.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "71'",
        "text": "",
-       "team": "LAFC"
+       "team": "LAFC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "76'",
        "text": "Delay in match because of an injury Alexandru Matan (St. Louis City SC).",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "76'",
        "text": "",
-       "team": "LAFC"
+       "team": "LAFC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "76'",
        "text": "Delay over. They are ready to continue.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "76'",
        "text": "",
-       "team": "LAFC"
+       "team": "LAFC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, St. Louis City SC. Simon Becher replaces Jeong Sang-Bin.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "substitution",
+       "player": "Simon Becher",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, St. Louis City SC. Tomás Ostrák replaces Alexandru Matan because of an injury.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "substitution",
+       "player": "Tomas Ostrak",
+       "scoring": false
       },
       {
        "type": "Goal - Volley",
        "minute": "78'",
        "text": "Goal! St. Louis City SC 3, Los Angeles Football Club 1. Simon Becher (St. Louis City SC) right footed shot from outside the box to the bottom left corner. Assisted by Chris Durkin.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "goal---volley",
+       "player": "Simon Becher",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Los Angeles Football Club. Tommy Mihalic replaces Mathieu Choinière.",
-       "team": "LAFC"
+       "team": "LAFC",
+       "type_key": "substitution",
+       "player": "Tommy Mihalic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Los Angeles Football Club. Ryan Hollingshead replaces Yevhen Cheberko.",
-       "team": "LAFC"
+       "team": "LAFC",
+       "type_key": "substitution",
+       "player": "Ryan Hollingshead",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "80'",
        "text": "Eddie Segura (Los Angeles Football Club) is shown the yellow card for a bad foul.",
-       "team": "LAFC"
+       "team": "LAFC",
+       "type_key": "yellow-card",
+       "player": "Eddie Segura",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "85'",
        "text": "Goal! St. Louis City SC 3, Los Angeles Football Club 2. Denis Bouanga (Los Angeles Football Club) converts the penalty with a right footed shot to the bottom right corner.",
-       "team": "LAFC"
+       "team": "LAFC",
+       "type_key": "penalty---scored",
+       "player": "Denis Bouanga",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "85'",
        "text": "Tomás Ostrák (St. Louis City SC) is shown the yellow card.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "yellow-card",
+       "player": "Tomas Ostrak",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "89'",
        "text": "Delay in match because of an injury Conrad Wallem (St. Louis City SC).",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "89'",
        "text": "",
-       "team": "LAFC"
+       "team": "LAFC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, St. Louis City SC. Jaziel Orozco replaces Conrad Wallem because of an injury.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "substitution",
+       "player": "Jaziel Orozco",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+1'",
        "text": "Delay over. They are ready to continue.",
-       "team": "St. Louis CITY SC"
+       "team": "St. Louis CITY SC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+1'",
        "text": "",
-       "team": "LAFC"
+       "team": "LAFC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+13'",
        "text": "Second Half ends, St. Louis City SC 3, Los Angeles Football Club 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401933728"
+     "espn_id": "401933728",
+     "venue": {
+      "name": "Energizer Park",
+      "city": "St. Louis, Missouri",
+      "country": "USA",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

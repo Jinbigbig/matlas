@@ -368,7 +368,7 @@
     "settled_at": "2026-11-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1529,7 +1529,7 @@
    "metrics_home": {
     "attack": 54,
     "defence": 3,
-    "control": 19,
+    "control": 18,
     "form": 3,
     "value": 35,
     "motivation": 18,
@@ -1563,7 +1563,7 @@
    "metrics_away": {
     "attack": 35,
     "defence": 6,
-    "control": 14,
+    "control": 12,
     "form": 8,
     "value": 40,
     "motivation": 23,
@@ -1875,7 +1875,7 @@
     "settled_at": "2026-11-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1957,12 +1957,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -1977,6 +1977,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -1987,26 +1998,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -2033,13 +2033,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -3840,214 +3840,326 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "25'",
        "text": "Goal! Sassuolo 1, Fiorentina 0. Armand Laurienté (Sassuolo) right footed shot from the centre of the box to the bottom left corner. Assisted by Sebastiano Esposito with a through ball following a fast break.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "goal",
+       "player": "Armand Laurienté",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "32'",
        "text": "Delay in match because of an injury Domenico Berardi (Sassuolo).",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "32'",
        "text": "",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "33'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "33'",
        "text": "",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "38'",
        "text": "Delay in match because of an injury Viery (Fiorentina).",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "38'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "39'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "39'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "40'",
        "text": "Ibrahim Sulemana (Sassuolo) is shown the yellow card for a bad foul.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "yellow-card",
+       "player": "Sulemana",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "42'",
        "text": "Radu Dragusin (Fiorentina) is shown the yellow card for a bad foul.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "yellow-card",
+       "player": "Radu Dragusin",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "44'",
        "text": "Alieu Njie (Fiorentina) is shown the yellow card for a bad foul.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "yellow-card",
+       "player": "Alieu Njie",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "45'+2'",
        "text": "Goal! Sassuolo 1, Fiorentina 1. Mateo Pellegrino (Fiorentina) right footed shot from the centre of the box to the bottom left corner. Assisted by Alieu Njie.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "goal",
+       "player": "Mateo Pellegrino",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Sassuolo. Darryl Bakola replaces Ibrahim Sulemana.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Darryl Bakola",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "50'",
        "text": "Goal! Sassuolo 1, Fiorentina 2. Alieu Njie (Fiorentina) right footed shot from outside the box to the bottom right corner. Assisted by Marco Brescianini.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "goal",
+       "player": "Alieu Njie",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Sassuolo. Kieron Bowie replaces Vasilije Adzic.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Kieron Bowie",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Fiorentina. Christ Inao Oulaï replaces Nicolò Fagioli.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Christ Inao Oulaï",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Fiorentina. Wilfried Gnonto replaces Alieu Njie.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Wilfried Gnonto",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "65'",
        "text": "Goal! Sassuolo 2, Fiorentina 2. Armand Laurienté (Sassuolo) right footed shot from a difficult angle on the left to the top right corner. Assisted by Nemanja Matic.Goal confirmed following VAR Review.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "goal",
+       "player": "Armand Laurienté",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "65'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "68'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Fiorentina. Beto replaces Mateo Pellegrino.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Beto",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Fiorentina. Pote replaces Marco Brescianini.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Pedro Gonçalves",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Sassuolo. Simone Cinquegrano replaces Sebastian Walukiewicz.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Simone Cinquegrano",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Sassuolo. Rafa Obrador replaces Josh Doig.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Rafael Obrador",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "79'",
        "text": "Goal! Sassuolo 2, Fiorentina 3. Franco Mastantuono (Fiorentina) left footed shot from the centre of the box to the bottom left corner. Assisted by Pote.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "goal",
+       "player": "Franco Mastantuono",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Sassuolo. Gabriel Kulla replaces Sebastiano Esposito.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Gabriel Kulla",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Fiorentina. Valde replaces Franco Mastantuono.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Víctor Valdepeñas",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+2'",
        "text": "Wilfried Gnonto (Fiorentina) is shown the yellow card for a bad foul.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "yellow-card",
+       "player": "Wilfried Gnonto",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+3'",
        "text": "Goal! Sassuolo 2, Fiorentina 4. Valde (Fiorentina) left footed shot from very close range to the centre of the goal. Assisted by Cher Ndour following a fast break.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "goal",
+       "player": "Víctor Valdepeñas",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "90'+5'",
        "text": "Gabriel Kulla (Sassuolo) is shown the yellow card.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "yellow-card",
+       "player": "Gabriel Kulla",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401874963"
+     "espn_id": "401874963",
+     "venue": {
+      "name": "Mapei Stadium",
+      "city": "Reggio Emilia",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -4399,7 +4511,7 @@
     "settled_at": "2026-11-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5575,10 +5687,10 @@
     "slug": "",
     "league": "意甲",
     "country": "",
-    "rank": 10,
-    "points": 19,
-    "played": 14,
-    "win": 5,
+    "rank": 9,
+    "points": 22,
+    "played": 15,
+    "win": 6,
     "draw": 4,
     "loss": 5,
     "form": "",
@@ -5608,7 +5720,7 @@
    "metrics_home": {
     "attack": 61,
     "defence": 18,
-    "control": 43,
+    "control": 38,
     "form": 32,
     "value": 61,
     "motivation": 56,
@@ -5954,7 +6066,7 @@
     "settled_at": "2026-11-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6036,12 +6148,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -6056,6 +6168,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -6066,26 +6189,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -6112,13 +6224,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -7952,112 +8064,173 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "8'",
        "text": "",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "9'",
        "text": "",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "41'",
        "text": "Goal! Atalanta 0, Parma 1. Giovanni Fabbian (Parma) header from very close range to the centre of the goal. Assisted by Vincent Sierro with a cross following a corner.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "goal---header",
+       "player": "Giovanni Fabbian",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Parma. Abdoulaye Ndiaye replaces Dominik Drobnic.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "substitution",
+       "player": "Abdoulaye Ndiaye",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Atalanta 0, Parma 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Own Goal",
        "minute": "47'",
        "text": "Own Goal by Davide Zappacosta, Atalanta. Atalanta 0, Parma 2.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "own-goal",
+       "player": "Davide Zappacosta",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "58'",
        "text": "Goal! Atalanta 0, Parma 3. Simone Lontani (Parma) right footed shot from outside the box to the bottom right corner. Assisted by Giovanni Fabbian.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "goal",
+       "player": "Simone Lontani",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Atalanta. Eljif Elmas replaces Éderson.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "substitution",
+       "player": "Eljif Elmas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Atalanta. Kamaldeen Sulemana replaces Jonathan Rowe.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "substitution",
+       "player": "Kamaldeen Sulemana",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Parma. Christian Ordóñez replaces Simone Lontani.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "substitution",
+       "player": "Christian Ordoñez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Parma. Nesta Elphege replaces El Bilal Touré.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "substitution",
+       "player": "Nesta Elphege",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Parma. Matija Frigan replaces Giovanni Fabbian.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "substitution",
+       "player": "Matija Frigan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Atalanta. Lazar Samardzic replaces Nicola Zalewski.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "substitution",
+       "player": "Lazar Samardzic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Atalanta. Javison Idele replaces Davide Zappacosta.",
-       "team": "Atalanta"
+       "team": "Atalanta",
+       "type_key": "substitution",
+       "player": "Javison Idele",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Parma. Hans Nicolussi Caviglia replaces Vincent Sierro.",
-       "team": "Parma"
+       "team": "Parma",
+       "type_key": "substitution",
+       "player": "Hans Nicolussi Caviglia",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401874971"
+     "espn_id": "401874971",
+     "venue": {
+      "name": "New Balance Arena",
+      "city": "Bergamo",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -8362,7 +8535,7 @@
     "settled_at": "2026-11-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8413,10 +8586,10 @@
      {
       "rank": 4,
       "name": "蒙彼利埃",
-      "pts": 25,
-      "p": 14,
+      "pts": 26,
+      "p": 15,
       "w": 7,
-      "d": 4,
+      "d": 5,
       "l": 3,
       "gf": 19,
       "ga": 11
@@ -8617,6 +8790,29 @@
      },
      {
       "rank": 15,
+      "name": "索肖",
+      "pts": 13,
+      "p": 15,
+      "w": 2,
+      "d": 7,
+      "l": 6,
+      "gf": 10,
+      "ga": 18
+     },
+     {
+      "rank": 15,
+      "name": "索察",
+      "pts": 13,
+      "p": 15,
+      "w": 2,
+      "d": 7,
+      "l": 6,
+      "gf": 10,
+      "ga": 18,
+      "gd": -8
+     },
+     {
+      "rank": 16,
       "name": "拉瓦勒",
       "pts": 13,
       "p": 15,
@@ -8625,29 +8821,6 @@
       "l": 8,
       "gf": 20,
       "ga": 30
-     },
-     {
-      "rank": 16,
-      "name": "索肖",
-      "pts": 12,
-      "p": 14,
-      "w": 2,
-      "d": 6,
-      "l": 6,
-      "gf": 10,
-      "ga": 18
-     },
-     {
-      "rank": 16,
-      "name": "索察",
-      "pts": 12,
-      "p": 14,
-      "w": 2,
-      "d": 6,
-      "l": 6,
-      "gf": 10,
-      "ga": 18,
-      "gd": -8
      },
      {
       "rank": 17,
@@ -10354,130 +10527,200 @@
        "type": "Goal",
        "minute": "21'",
        "text": "Ilyes Housni (AS Nancy Lorraine) Goal at 21'",
-       "team": "AS Nancy Lorraine"
+       "team": "AS Nancy Lorraine",
+       "type_key": "goal",
+       "player": "Ilyes Housni",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "30'",
        "text": "Théo Magnin (Red Star FC 93) Goal at 30'",
-       "team": "Red Star FC 93"
+       "team": "Red Star FC 93",
+       "type_key": "goal",
+       "player": "Théo Magnin",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "31'",
        "text": "Samuel Renel (Red Star FC 93) Yellow Card at 31'",
-       "team": "Red Star FC 93"
+       "team": "Red Star FC 93",
+       "type_key": "yellow-card",
+       "player": "Samuel Renel",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "38'",
        "text": "Enzo Tacafred (AS Nancy Lorraine) Yellow Card at 38'",
-       "team": "AS Nancy Lorraine"
+       "team": "AS Nancy Lorraine",
+       "type_key": "yellow-card",
+       "player": "Enzo Tacafred",
+       "scoring": false
       },
       {
        "type": "Penalty - Missed",
        "minute": "39'",
        "text": "Damien Durand (Red Star FC 93) Penalty - Missed at 39'",
-       "team": "Red Star FC 93"
+       "team": "Red Star FC 93",
+       "type_key": "penalty---missed",
+       "player": "Damien Durand",
+       "scoring": false
       },
       {
        "type": "Penalty - Saved",
        "minute": "39'",
        "text": "Enzo Basilio (AS Nancy Lorraine) Penalty - Saved at 39'",
-       "team": "AS Nancy Lorraine"
+       "team": "AS Nancy Lorraine",
+       "type_key": "penalty---saved",
+       "player": "Enzo Basilio",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'+3'",
        "text": "Elyaz Zidane (Red Star FC 93) Yellow Card at 45'+3'",
-       "team": "Red Star FC 93"
+       "team": "Red Star FC 93",
+       "type_key": "yellow-card",
+       "player": "Elyaz Zidane",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "45'+4'",
        "text": "Nehemiah Fernandez (AS Nancy Lorraine) Goal at 45'+4'",
-       "team": "AS Nancy Lorraine"
+       "team": "AS Nancy Lorraine",
+       "type_key": "goal",
+       "player": "Nehemiah Fernandez",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "61'",
        "text": "Jérémy Gelin (AS Nancy Lorraine) Goal at 61'",
-       "team": "AS Nancy Lorraine"
+       "team": "AS Nancy Lorraine",
+       "type_key": "goal",
+       "player": "Jérémy Gelin",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Idrissa Sabaly (Red Star FC 93) Substitution at 64'",
-       "team": "Red Star FC 93"
+       "team": "Red Star FC 93",
+       "type_key": "substitution",
+       "player": "Idrissa Sabaly",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Kévin Cabral (Red Star FC 93) Substitution at 64'",
-       "team": "Red Star FC 93"
+       "team": "Red Star FC 93",
+       "type_key": "substitution",
+       "player": "Kévin Cabral",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Jovany Ikanga (Red Star FC 93) Substitution at 65'",
-       "team": "Red Star FC 93"
+       "team": "Red Star FC 93",
+       "type_key": "substitution",
+       "player": "Jovany Ikanga",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Logan Ndenbe (AS Nancy Lorraine) Substitution at 65'",
-       "team": "AS Nancy Lorraine"
+       "team": "AS Nancy Lorraine",
+       "type_key": "substitution",
+       "player": "Logan Ndenbe",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Chafik El Hansar (AS Nancy Lorraine) Substitution at 65'",
-       "team": "AS Nancy Lorraine"
+       "team": "AS Nancy Lorraine",
+       "type_key": "substitution",
+       "player": "Chafik El Hansar",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "70'",
        "text": "Nehemiah Fernandez (AS Nancy Lorraine) Yellow Card at 70'",
-       "team": "AS Nancy Lorraine"
+       "team": "AS Nancy Lorraine",
+       "type_key": "yellow-card",
+       "player": "Nehemiah Fernandez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Cheick Konate (Red Star FC 93) Substitution at 79'",
-       "team": "Red Star FC 93"
+       "team": "Red Star FC 93",
+       "type_key": "substitution",
+       "player": "Cheick Konate",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Kouroufia Kebe (AS Nancy Lorraine) Substitution at 84'",
-       "team": "AS Nancy Lorraine"
+       "team": "AS Nancy Lorraine",
+       "type_key": "substitution",
+       "player": "Kouroufia Kebe",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Ilija Despotovic (Red Star FC 93) Substitution at 85'",
-       "team": "Red Star FC 93"
+       "team": "Red Star FC 93",
+       "type_key": "substitution",
+       "player": "Ilija Despotovic",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "86'",
        "text": "El Hadary Raheriniaina (AS Nancy Lorraine) Goal at 86'",
-       "team": "AS Nancy Lorraine"
+       "team": "AS Nancy Lorraine",
+       "type_key": "goal",
+       "player": "El Hadary Raheriniaina",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Thierno Balde (AS Nancy Lorraine) Substitution at 90'",
-       "team": "AS Nancy Lorraine"
+       "team": "AS Nancy Lorraine",
+       "type_key": "substitution",
+       "player": "Thierno Balde",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Sidi Cissé (AS Nancy Lorraine) Substitution at 90'",
-       "team": "AS Nancy Lorraine"
+       "team": "AS Nancy Lorraine",
+       "type_key": "substitution",
+       "player": "Sidi Cissé",
+       "scoring": false
       }
      ],
-     "espn_id": "401876703"
+     "espn_id": "401876703",
+     "venue": {
+      "name": "Stade Bauer",
+      "city": "Saint-Ouen, Paris",
+      "country": "France",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -10495,7 +10738,7 @@
     "slug": "",
     "league": "英超",
     "country": "",
-    "rank": 9,
+    "rank": 10,
     "points": 22,
     "played": 15,
     "win": 6,
@@ -10528,7 +10771,7 @@
    "metrics_home": {
     "attack": 57,
     "defence": 10,
-    "control": 31,
+    "control": 25,
     "form": 37,
     "value": 69,
     "motivation": 34,
@@ -10882,7 +11125,7 @@
     "settled_at": "2026-11-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10951,6 +11194,17 @@
      },
      {
       "rank": 6,
+      "name": "赫尔城",
+      "pts": 24,
+      "p": 15,
+      "w": 6,
+      "d": 6,
+      "l": 3,
+      "gf": 21,
+      "ga": 14
+     },
+     {
+      "rank": 7,
       "name": "利兹联",
       "pts": 24,
       "p": 15,
@@ -10961,7 +11215,7 @@
       "ga": 12
      },
      {
-      "rank": 7,
+      "rank": 8,
       "name": "切尔西",
       "pts": 23,
       "p": 15,
@@ -10981,7 +11235,7 @@
       "l": 2
      },
      {
-      "rank": 8,
+      "rank": 9,
       "name": "维拉",
       "pts": 22,
       "p": 15,
@@ -10990,28 +11244,6 @@
       "l": 3,
       "gf": 27,
       "ga": 23
-     },
-     {
-      "rank": 9,
-      "name": "纽卡斯尔",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 20
-     },
-     {
-      "rank": 10,
-      "name": "伯恩茅斯",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 21
      },
      {
       "rank": 10,
@@ -11023,6 +11255,28 @@
       "l": 3
      },
      {
+      "rank": 10,
+      "name": "纽卡斯尔",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 20
+     },
+     {
+      "rank": 11,
+      "name": "伯恩茅斯",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 21
+     },
+     {
       "rank": 11,
       "name": "托特纳姆热刺",
       "pts": 12,
@@ -11030,17 +11284,6 @@
       "w": 3,
       "d": 3,
       "l": 4
-     },
-     {
-      "rank": 11,
-      "name": "赫尔城",
-      "pts": 21,
-      "p": 14,
-      "w": 5,
-      "d": 6,
-      "l": 3,
-      "gf": 19,
-      "ga": 14
      },
      {
       "rank": 12,
@@ -11055,12 +11298,12 @@
       "rank": 12,
       "name": "热刺",
       "pts": 20,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 5,
-      "l": 4,
+      "l": 5,
       "gf": 16,
-      "ga": 13
+      "ga": 15
      },
      {
       "rank": 13,
@@ -12285,7 +12528,7 @@
    "metrics_away": {
     "attack": 17,
     "defence": 7,
-    "control": 10,
+    "control": 9,
     "form": 16,
     "value": 44,
     "motivation": 22,
@@ -12588,7 +12831,7 @@
     "settled_at": "2026-11-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -12797,6 +13040,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -12805,17 +13059,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -12831,13 +13074,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -13880,9 +14123,9 @@
     "league": "葡超",
     "country": "",
     "rank": 2,
-    "points": 34,
-    "played": 13,
-    "win": 11,
+    "points": 37,
+    "played": 14,
+    "win": 12,
     "draw": 1,
     "loss": 1,
     "form": "",
@@ -13989,14 +14232,14 @@
      "T-1"
     ],
     "home": [
-     1.0,
      2.0,
      4.0,
      2.0,
      1.0,
      3.0,
      0.0,
-     4.0
+     4.0,
+     3.0
     ],
     "away": [
      1.0,
@@ -14009,14 +14252,14 @@
      4.0
     ],
     "home_info": [
-     "09-20 主 vs 波尔图 1:3",
      "10-11 主 vs 吉马良斯 2:0",
      "10-15 主 vs 凯尔特人 4:1",
      "10-26 主 vs 圣克拉拉 2:1",
      "11-02 主 vs 阿尔维卡 1:0",
      "11-05 主 vs 波兹南 3:1",
      "11-26 主 vs 比尔森 0:4",
-     "11-30 主 vs 法马利康 4:0"
+     "11-30 主 vs 法马利康 4:0",
+     "12-14 主 vs 布拉迪斯 3:2"
     ],
     "away_info": [
      "02-13 客 vs 通德拉 1:1",
@@ -14222,7 +14465,7 @@
     "settled_at": "2026-11-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14239,13 +14482,13 @@
      {
       "rank": 2,
       "name": "本菲卡",
-      "pts": 34,
-      "p": 13,
-      "w": 11,
+      "pts": 37,
+      "p": 14,
+      "w": 12,
       "d": 1,
       "l": 1,
-      "gf": 38,
-      "ga": 10
+      "gf": 41,
+      "ga": 12
      },
      {
       "rank": 3,
@@ -14318,12 +14561,12 @@
       "rank": 8,
       "name": "布拉加",
       "pts": 21,
-      "p": 13,
+      "p": 14,
       "w": 6,
       "d": 3,
-      "l": 4,
-      "gf": 17,
-      "ga": 14
+      "l": 5,
+      "gf": 19,
+      "ga": 17
      },
      {
       "rank": 9,
@@ -15788,7 +16031,7 @@
     "settled_at": "2026-11-02"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.453,
     "lam_away": 1.11,
@@ -17547,142 +17790,218 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Own Goal",
        "minute": "4'",
        "text": "Own Goal by Rodinei, Santos. RB Bragantino 1, Santos 0.",
-       "team": "Red Bull Bragantino"
+       "team": "Red Bull Bragantino",
+       "type_key": "own-goal",
+       "player": "Rodinei",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "20'",
        "text": "João Alencar (Santos) is shown the yellow card for a bad foul.",
-       "team": "Santos"
+       "team": "Santos",
+       "type_key": "yellow-card",
+       "player": "João Alencar",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "37'",
        "text": "Goal! RB Bragantino 1, Santos 1. Philippe Coutinho (Santos) right footed shot from the centre of the box to the bottom right corner. Assisted by Gabriel Barbosa.",
-       "team": "Santos"
+       "team": "Santos",
+       "type_key": "goal",
+       "player": "Philippe Coutinho",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "41'",
        "text": "Goal! RB Bragantino 2, Santos 1. Wallace Yan (RB Bragantino) header from the centre of the box to the centre of the goal. Assisted by Henry Mosquera with a cross.",
-       "team": "Red Bull Bragantino"
+       "team": "Red Bull Bragantino",
+       "type_key": "goal---header",
+       "player": "Wallace Yan",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Lucas Barbosa (RB Bragantino) is shown the yellow card.",
-       "team": "Red Bull Bragantino"
+       "team": "Red Bull Bragantino",
+       "type_key": "yellow-card",
+       "player": "Lucas Barbosa",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'+1'",
        "text": "Álvaro Barreal (Santos) is shown the yellow card.",
-       "team": "Santos"
+       "team": "Santos",
+       "type_key": "yellow-card",
+       "player": "Álvaro Barreal",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+5'",
        "text": "First Half ends, RB Bragantino 2, Santos 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, RB Bragantino. Isidro Pitta replaces Eduardo Sasha.",
-       "team": "Red Bull Bragantino"
+       "team": "Red Bull Bragantino",
+       "type_key": "substitution",
+       "player": "Isidro Pitta",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Santos. Arthur replaces Christian Oliva.",
-       "team": "Santos"
+       "team": "Santos",
+       "type_key": "substitution",
+       "player": "Arthur",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, RB Bragantino. Gabriel replaces Fabinho.",
-       "team": "Red Bull Bragantino"
+       "team": "Red Bull Bragantino",
+       "type_key": "substitution",
+       "player": "Gabriel",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, RB Bragantino. Matheus Fernandes replaces Eric Ramires.",
-       "team": "Red Bull Bragantino"
+       "team": "Red Bull Bragantino",
+       "type_key": "substitution",
+       "player": "Matheus Fernandes",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Santos. Rafael Gonzaga replaces Álvaro Barreal because of an injury.",
-       "team": "Santos"
+       "team": "Santos",
+       "type_key": "substitution",
+       "player": "Rafael Gonzaga",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "79'",
        "text": "Luan Peres (Santos) is shown the yellow card for a bad foul.",
-       "team": "Santos"
+       "team": "Santos",
+       "type_key": "yellow-card",
+       "player": "Luan Peres",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Santos. Rony replaces Everton.",
-       "team": "Santos"
+       "team": "Santos",
+       "type_key": "substitution",
+       "player": "Rony",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Santos. Gustavo Caballero replaces Philippe Coutinho.",
-       "team": "Santos"
+       "team": "Santos",
+       "type_key": "substitution",
+       "player": "Gustavo Caballero",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Santos. Benjamín Rollheiser replaces Gabriel Bontempo.",
-       "team": "Santos"
+       "team": "Santos",
+       "type_key": "substitution",
+       "player": "Benjamín Rollheiser",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, RB Bragantino. José Herrera replaces Wallace Yan.",
-       "team": "Red Bull Bragantino"
+       "team": "Red Bull Bragantino",
+       "type_key": "substitution",
+       "player": "José Herrera",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, RB Bragantino. Alix replaces Henry Mosquera.",
-       "team": "Red Bull Bragantino"
+       "team": "Red Bull Bragantino",
+       "type_key": "substitution",
+       "player": "Alix Vinicius",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "81'",
        "text": "",
-       "team": "Santos"
+       "team": "Santos",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "82'",
        "text": "",
-       "team": "Santos"
+       "team": "Santos",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "Second Half ends, RB Bragantino 2, Santos 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401841299"
+     "espn_id": "401841299",
+     "venue": {
+      "name": "Estádio Municipal Cicero de Souza Marques",
+      "city": "Bragança Paulista",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

@@ -238,7 +238,7 @@
     "settled_at": "2026-10-12"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -592,10 +592,10 @@
     "slug": "",
     "league": "意甲",
     "country": "",
-    "rank": 10,
-    "points": 19,
-    "played": 14,
-    "win": 5,
+    "rank": 9,
+    "points": 22,
+    "played": 15,
+    "win": 6,
     "draw": 4,
     "loss": 5,
     "form": "",
@@ -625,7 +625,7 @@
    "metrics_home": {
     "attack": 27,
     "defence": 49,
-    "control": 39,
+    "control": 38,
     "form": 38,
     "value": 66,
     "motivation": 59,
@@ -904,7 +904,7 @@
     "settled_at": "2026-10-12"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -986,12 +986,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -1006,6 +1006,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -1016,26 +1027,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -1062,13 +1062,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -1639,7 +1639,7 @@
     "settled_at": "2026-10-12"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2623,94 +2623,146 @@
        "type": "Yellow Card",
        "minute": "40'",
        "text": "Carl Gustafsson (Kalmar FF) Yellow Card at 40'",
-       "team": "Kalmar FF"
+       "team": "Kalmar FF",
+       "type_key": "yellow-card",
+       "player": "Carl Gustafsson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Sead Haksabanovic (Malmö FF) Substitution at 45'",
-       "team": "Malmö FF"
+       "team": "Malmö FF",
+       "type_key": "substitution",
+       "player": "Sead Haksabanovic",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "57'",
        "text": "Andrej Duric (Malmö FF) Yellow Card at 57'",
-       "team": "Malmö FF"
+       "team": "Malmö FF",
+       "type_key": "yellow-card",
+       "player": "Andrej Duric",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "68'",
        "text": "Miska Ylitolva (Kalmar FF) Yellow Card at 68'",
-       "team": "Kalmar FF"
+       "team": "Kalmar FF",
+       "type_key": "yellow-card",
+       "player": "Miska Ylitolva",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Anders Christiansen (Malmö FF) Substitution at 69'",
-       "team": "Malmö FF"
+       "team": "Malmö FF",
+       "type_key": "substitution",
+       "player": "Anders Christiansen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Tobias Lauritsen (Kalmar FF) Substitution at 69'",
-       "team": "Kalmar FF"
+       "team": "Kalmar FF",
+       "type_key": "substitution",
+       "player": "Tobias Lauritsen",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "72'",
        "text": "Otto Rosengren (Malmö FF) Goal at 72'",
-       "team": "Malmö FF"
+       "team": "Malmö FF",
+       "type_key": "goal",
+       "player": "Otto Rosengren",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Noah Shamoun (Kalmar FF) Substitution at 73'",
-       "team": "Kalmar FF"
+       "team": "Kalmar FF",
+       "type_key": "substitution",
+       "player": "Noah Shamoun",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Eskild Munk Dall (Kalmar FF) Substitution at 73'",
-       "team": "Kalmar FF"
+       "team": "Kalmar FF",
+       "type_key": "substitution",
+       "player": "Eskild Munk Dall",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Theodor Lundbergh (Malmö FF) Substitution at 78'",
-       "team": "Malmö FF"
+       "team": "Malmö FF",
+       "type_key": "substitution",
+       "player": "Theodor Lundbergh",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Emmanuel Ekong (Malmö FF) Substitution at 78'",
-       "team": "Malmö FF"
+       "team": "Malmö FF",
+       "type_key": "substitution",
+       "player": "Emmanuel Ekong",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Sivert Overby (Kalmar FF) Substitution at 80'",
-       "team": "Kalmar FF"
+       "team": "Kalmar FF",
+       "type_key": "substitution",
+       "player": "Sivert Overby",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Amara Camara (Kalmar FF) Substitution at 80'",
-       "team": "Kalmar FF"
+       "team": "Kalmar FF",
+       "type_key": "substitution",
+       "player": "Amara Camara",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "88'",
        "text": "Emmanuel Ekong (Malmö FF) Yellow Card at 88'",
-       "team": "Malmö FF"
+       "team": "Malmö FF",
+       "type_key": "yellow-card",
+       "player": "Emmanuel Ekong",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Bleon Kurtulus (Malmö FF) Substitution at 88'",
-       "team": "Malmö FF"
+       "team": "Malmö FF",
+       "type_key": "substitution",
+       "player": "Bleon Kurtulus",
+       "scoring": false
       }
      ],
-     "espn_id": "401874018"
+     "espn_id": "401874018",
+     "venue": {
+      "name": "Eleda Stadion",
+      "city": "Malmo",
+      "country": "Sweden",
+      "attendance": 15367,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -3003,7 +3055,7 @@
     "settled_at": "2026-10-12"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4049,94 +4101,146 @@
        "type": "Goal",
        "minute": "26'",
        "text": "Aaron Olsen (Valerenga) Goal at 26'",
-       "team": "Vålerenga"
+       "team": "Vålerenga",
+       "type_key": "goal",
+       "player": "Aaron Olsen",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "31'",
        "text": "Bilal Njie (KFUM Oslo) Goal at 31'",
-       "team": "KFUM Oslo"
+       "team": "KFUM Oslo",
+       "type_key": "goal",
+       "player": "Bilal Njie",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "53'",
        "text": "Magnus Westergaard (Valerenga) Yellow Card at 53'",
-       "team": "Vålerenga"
+       "team": "Vålerenga",
+       "type_key": "yellow-card",
+       "player": "Magnus Westergaard",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "55'",
        "text": "Bjørn Martin Kristensen (KFUM Oslo) Penalty - Scored at 55'",
-       "team": "KFUM Oslo"
+       "team": "KFUM Oslo",
+       "type_key": "penalty---scored",
+       "player": "Bjørn Martin Kristensen",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "59'",
        "text": "Ghayas Zahid (Valerenga) Yellow Card at 59'",
-       "team": "Vålerenga"
+       "team": "Vålerenga",
+       "type_key": "yellow-card",
+       "player": "Ghayas Zahid",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Fidele Brice Ambina (Valerenga) Substitution at 61'",
-       "team": "Vålerenga"
+       "team": "Vålerenga",
+       "type_key": "substitution",
+       "player": "Fidele Brice Ambina",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Mathias Grundetjern (Valerenga) Substitution at 61'",
-       "team": "Vålerenga"
+       "team": "Vålerenga",
+       "type_key": "substitution",
+       "player": "Mathias Grundetjern",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Odin Holm (Valerenga) Substitution at 72'",
-       "team": "Vålerenga"
+       "team": "Vålerenga",
+       "type_key": "substitution",
+       "player": "Odin Holm",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Rasmus Vinge (KFUM Oslo) Substitution at 73'",
-       "team": "KFUM Oslo"
+       "team": "KFUM Oslo",
+       "type_key": "substitution",
+       "player": "Rasmus Vinge",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Magnus Retsius Grødem (KFUM Oslo) Substitution at 74'",
-       "team": "KFUM Oslo"
+       "team": "KFUM Oslo",
+       "type_key": "substitution",
+       "player": "Magnus Retsius Grødem",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "David Hickson (KFUM Oslo) Substitution at 83'",
-       "team": "KFUM Oslo"
+       "team": "KFUM Oslo",
+       "type_key": "substitution",
+       "player": "David Hickson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Ivan Näsberg (Valerenga) Substitution at 83'",
-       "team": "Vålerenga"
+       "team": "Vålerenga",
+       "type_key": "substitution",
+       "player": "Ivan Näsberg",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Amin Nouri (KFUM Oslo) Substitution at 83'",
-       "team": "KFUM Oslo"
+       "team": "KFUM Oslo",
+       "type_key": "substitution",
+       "player": "Amin Nouri",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Gabriel Rajkovic (Valerenga) Substitution at 83'",
-       "team": "Vålerenga"
+       "team": "Vålerenga",
+       "type_key": "substitution",
+       "player": "Gabriel Rajkovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Robin Rasch (KFUM Oslo) Substitution at 89'",
-       "team": "KFUM Oslo"
+       "team": "KFUM Oslo",
+       "type_key": "substitution",
+       "player": "Robin Rasch",
+       "scoring": false
       }
      ],
-     "espn_id": "401843453"
+     "espn_id": "401843453",
+     "venue": {
+      "name": "KFUM Arena",
+      "city": "Oslo",
+      "country": "Norway",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -4187,7 +4291,7 @@
    "metrics_home": {
     "attack": 27,
     "defence": 32,
-    "control": 28,
+    "control": 29,
     "form": 20,
     "value": 30,
     "motivation": 43,
@@ -4483,7 +4587,7 @@
     "settled_at": "2026-10-12"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4565,12 +4669,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -4585,6 +4689,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -4595,26 +4710,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -4641,13 +4745,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -5616,148 +5720,227 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "36'",
        "text": "Goal! Torino 1, Udinese 0. Daniel Bragança (Torino) left footed shot from very close range to the bottom left corner following a corner.",
-       "team": "Torino"
+       "team": "Torino",
+       "type_key": "goal",
+       "player": "Daniel Bragança",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "43'",
        "text": "Goal! Torino 1, Udinese 1. Jurgen Ekkelenkamp (Udinese) left footed shot from the left side of the box to the bottom right corner.Goal confirmed following VAR Review.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "goal",
+       "player": "Jurgen Ekkelenkamp",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "43'",
        "text": "",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'",
        "text": "",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Torino 1, Udinese 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Torino. Ardian Ismajli replaces Ricardo Rodríguez.",
-       "team": "Torino"
+       "team": "Torino",
+       "type_key": "substitution",
+       "player": "Adrian Ismajli",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "54'",
        "text": "Substitution, Torino. Nikola Vlasic replaces Gaetano Oristanio.",
-       "team": "Torino"
+       "team": "Torino",
+       "type_key": "substitution",
+       "player": "Nikola Vlasic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "54'",
        "text": "Substitution, Torino. Emirhan Ilkhan replaces Daniel Bragança.",
-       "team": "Torino"
+       "team": "Torino",
+       "type_key": "substitution",
+       "player": "Emirhan Ilkhan",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "58'",
        "text": "Delay in match because of an injury James Abankwah (Udinese).",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "58'",
        "text": "",
-       "team": "Torino"
+       "team": "Torino",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "58'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "58'",
        "text": "",
-       "team": "Torino"
+       "team": "Torino",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Udinese. Nicolò Bertola replaces James Abankwah because of an injury.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "substitution",
+       "player": "Nicolò Bertola",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Torino. Sandro Kulenovic replaces Ché Adams.",
-       "team": "Torino"
+       "team": "Torino",
+       "type_key": "substitution",
+       "player": "Sandro Kulenovic",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "67'",
        "text": "Goal! Torino 2, Udinese 1. Sandro Kulenovic (Torino) right footed shot from the centre of the box to the bottom left corner.",
-       "team": "Torino"
+       "team": "Torino",
+       "type_key": "goal",
+       "player": "Sandro Kulenovic",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Udinese. Lazar Jovanovic replaces Oier Zarraga.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "substitution",
+       "player": "Lazar Jovanovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Udinese. Keinan Davis replaces Unai Gómez.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "substitution",
+       "player": "Keinan Davis",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Udinese. David Alaba replaces Mërgim Vojvoda.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "substitution",
+       "player": "David Alaba",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Torino. Gvidas Gineitis replaces Emirhan Ilkhan because of an injury.",
-       "team": "Torino"
+       "team": "Torino",
+       "type_key": "substitution",
+       "player": "Gvidas Gineitis",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Udinese. Juan Arizala replaces Hassane Kamara.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "substitution",
+       "player": "Juan David Arizala",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "89'",
        "text": "Nicolò Bertola (Udinese) is shown the yellow card for a bad foul.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "yellow-card",
+       "player": "Nicolò Bertola",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "Second Half ends, Torino 2, Udinese 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401874763"
+     "espn_id": "401874763",
+     "venue": {
+      "name": "Stadio Olimpico Grande Torino",
+      "city": "Torino",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -5842,7 +6025,7 @@
    "metrics_away": {
     "attack": 16,
     "defence": 11,
-    "control": 11,
+    "control": 5,
     "form": 0,
     "value": 32,
     "motivation": 11,
@@ -6016,7 +6199,7 @@
     "settled_at": "2026-10-12"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6067,10 +6250,10 @@
      {
       "rank": 4,
       "name": "蒙彼利埃",
-      "pts": 25,
-      "p": 14,
+      "pts": 26,
+      "p": 15,
       "w": 7,
-      "d": 4,
+      "d": 5,
       "l": 3,
       "gf": 19,
       "ga": 11
@@ -6271,6 +6454,29 @@
      },
      {
       "rank": 15,
+      "name": "索肖",
+      "pts": 13,
+      "p": 15,
+      "w": 2,
+      "d": 7,
+      "l": 6,
+      "gf": 10,
+      "ga": 18
+     },
+     {
+      "rank": 15,
+      "name": "索察",
+      "pts": 13,
+      "p": 15,
+      "w": 2,
+      "d": 7,
+      "l": 6,
+      "gf": 10,
+      "ga": 18,
+      "gd": -8
+     },
+     {
+      "rank": 16,
       "name": "拉瓦勒",
       "pts": 13,
       "p": 15,
@@ -6279,29 +6485,6 @@
       "l": 8,
       "gf": 20,
       "ga": 30
-     },
-     {
-      "rank": 16,
-      "name": "索肖",
-      "pts": 12,
-      "p": 14,
-      "w": 2,
-      "d": 6,
-      "l": 6,
-      "gf": 10,
-      "ga": 18
-     },
-     {
-      "rank": 16,
-      "name": "索察",
-      "pts": 12,
-      "p": 14,
-      "w": 2,
-      "d": 6,
-      "l": 6,
-      "gf": 10,
-      "ga": 18,
-      "gd": -8
      },
      {
       "rank": 17,
@@ -7184,118 +7367,182 @@
        "type": "Goal",
        "minute": "19'",
        "text": "Hugo Vargas Ríos (Dijon FCO) Goal at 19'",
-       "team": "Dijon FCO"
+       "team": "Dijon FCO",
+       "type_key": "goal",
+       "player": "Hugo Vargas Ríos",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "23'",
        "text": "Jean Ruiz (Metz) Yellow Card at 23'",
-       "team": "Metz"
+       "team": "Metz",
+       "type_key": "yellow-card",
+       "player": "Jean Ruiz",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "24'",
        "text": "Ange Lago (Dijon FCO) Goal at 24'",
-       "team": "Dijon FCO"
+       "team": "Dijon FCO",
+       "type_key": "goal",
+       "player": "Ange Lago",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "32'",
        "text": "Júlio Tavares (Dijon FCO) Goal at 32'",
-       "team": "Dijon FCO"
+       "team": "Dijon FCO",
+       "type_key": "goal",
+       "player": "Júlio Tavares",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "44'",
        "text": "Pape Fall (Metz) Goal at 44'",
-       "team": "Metz"
+       "team": "Metz",
+       "type_key": "goal",
+       "player": "Pape Fall",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "51'",
        "text": "Abdourahmane Mbodj (Metz) Substitution at 51'",
-       "team": "Metz"
+       "team": "Metz",
+       "type_key": "substitution",
+       "player": "Abdourahmane Mbodj",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Alexis Ntamack (Dijon FCO) Substitution at 62'",
-       "team": "Dijon FCO"
+       "team": "Dijon FCO",
+       "type_key": "substitution",
+       "player": "Alexis Ntamack",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Brandon Nsimba Ndezi (Dijon FCO) Substitution at 62'",
-       "team": "Dijon FCO"
+       "team": "Dijon FCO",
+       "type_key": "substitution",
+       "player": "Brandon Nsimba Ndezi",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "62'",
        "text": "Florian Miguel (Metz) Yellow Card at 62'",
-       "team": "Metz"
+       "team": "Metz",
+       "type_key": "yellow-card",
+       "player": "Florian Miguel",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Morgan Bokele (Metz) Substitution at 66'",
-       "team": "Metz"
+       "team": "Metz",
+       "type_key": "substitution",
+       "player": "Morgan Bokele",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Ibou Sané (Metz) Substitution at 66'",
-       "team": "Metz"
+       "team": "Metz",
+       "type_key": "substitution",
+       "player": "Ibou Sané",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "69'",
        "text": "Quentin Bernard (Dijon FCO) Goal at 69'",
-       "team": "Dijon FCO"
+       "team": "Dijon FCO",
+       "type_key": "goal",
+       "player": "Quentin Bernard",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "72'",
        "text": "Cristian Devenish (Metz) Yellow Card at 72'",
-       "team": "Metz"
+       "team": "Metz",
+       "type_key": "yellow-card",
+       "player": "Cristian Devenish",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Samy Chouchane (Dijon FCO) Substitution at 76'",
-       "team": "Dijon FCO"
+       "team": "Dijon FCO",
+       "type_key": "substitution",
+       "player": "Samy Chouchane",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Tyris Dong (Dijon FCO) Substitution at 76'",
-       "team": "Dijon FCO"
+       "team": "Dijon FCO",
+       "type_key": "substitution",
+       "player": "Tyris Dong",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Luis Puleri (Dijon FCO) Substitution at 84'",
-       "team": "Dijon FCO"
+       "team": "Dijon FCO",
+       "type_key": "substitution",
+       "player": "Luis Puleri",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Bryan Rigobert Song Bahanag (Metz) Substitution at 84'",
-       "team": "Metz"
+       "team": "Metz",
+       "type_key": "substitution",
+       "player": "Bryan Rigobert Song Bahanag",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Abdoulaye Ba (Metz) Substitution at 84'",
-       "team": "Metz"
+       "team": "Metz",
+       "type_key": "substitution",
+       "player": "Abdoulaye Ba",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "88'",
        "text": "Pape Fall (Metz) Goal at 88'",
-       "team": "Metz"
+       "team": "Metz",
+       "type_key": "goal",
+       "player": "Pape Fall",
+       "scoring": true
       }
      ],
-     "espn_id": "401876735"
+     "espn_id": "401876735",
+     "venue": {
+      "name": "Stade Gaston-Gérard",
+      "city": "Dijon",
+      "country": "France",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -7327,7 +7574,7 @@
     "slug": "",
     "league": "英超",
     "country": "",
-    "rank": 9,
+    "rank": 10,
     "points": 22,
     "played": 15,
     "win": 6,
@@ -7625,7 +7872,7 @@
     "settled_at": "2026-10-12"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7694,6 +7941,17 @@
      },
      {
       "rank": 6,
+      "name": "赫尔城",
+      "pts": 24,
+      "p": 15,
+      "w": 6,
+      "d": 6,
+      "l": 3,
+      "gf": 21,
+      "ga": 14
+     },
+     {
+      "rank": 7,
       "name": "利兹联",
       "pts": 24,
       "p": 15,
@@ -7704,7 +7962,7 @@
       "ga": 12
      },
      {
-      "rank": 7,
+      "rank": 8,
       "name": "切尔西",
       "pts": 23,
       "p": 15,
@@ -7724,7 +7982,7 @@
       "l": 2
      },
      {
-      "rank": 8,
+      "rank": 9,
       "name": "维拉",
       "pts": 22,
       "p": 15,
@@ -7733,28 +7991,6 @@
       "l": 3,
       "gf": 27,
       "ga": 23
-     },
-     {
-      "rank": 9,
-      "name": "纽卡斯尔",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 20
-     },
-     {
-      "rank": 10,
-      "name": "伯恩茅斯",
-      "pts": 22,
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 21
      },
      {
       "rank": 10,
@@ -7766,6 +8002,28 @@
       "l": 3
      },
      {
+      "rank": 10,
+      "name": "纽卡斯尔",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 20
+     },
+     {
+      "rank": 11,
+      "name": "伯恩茅斯",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 21,
+      "ga": 21
+     },
+     {
       "rank": 11,
       "name": "托特纳姆热刺",
       "pts": 12,
@@ -7773,17 +8031,6 @@
       "w": 3,
       "d": 3,
       "l": 4
-     },
-     {
-      "rank": 11,
-      "name": "赫尔城",
-      "pts": 21,
-      "p": 14,
-      "w": 5,
-      "d": 6,
-      "l": 3,
-      "gf": 19,
-      "ga": 14
      },
      {
       "rank": 12,
@@ -7798,12 +8045,12 @@
       "rank": 12,
       "name": "热刺",
       "pts": 20,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 5,
-      "l": 4,
+      "l": 5,
       "gf": 16,
-      "ga": 13
+      "ga": 15
      },
      {
       "rank": 13,
@@ -8786,154 +9033,236 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "6'",
        "text": "Goal! Coventry City 1, Newcastle United 0. Jack Rudoni (Coventry City) converts the penalty with a left footed shot to the bottom right corner.",
-       "team": "Coventry City"
+       "team": "Coventry City",
+       "type_key": "penalty---scored",
+       "player": "Jack Rudoni",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Coventry City 1, Newcastle United 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "46'",
        "text": "Delay in match because of an injury Joe Willock (Newcastle United).",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "46'",
        "text": "",
-       "team": "Coventry City"
+       "team": "Coventry City",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "48'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "48'",
        "text": "",
-       "team": "Coventry City"
+       "team": "Coventry City",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "48'",
        "text": "Goal! Coventry City 2, Newcastle United 0. Sidiki Cherif (Coventry City) right footed shot from outside the box to the bottom right corner.",
-       "team": "Coventry City"
+       "team": "Coventry City",
+       "type_key": "goal",
+       "player": "Sidiki Cherif",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Newcastle United. Amar Dedic replaces Lewis Miley.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "substitution",
+       "player": "Amar Dedic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Newcastle United. Bazoumana Touré replaces Jacob Murphy.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "substitution",
+       "player": "Bazoumana Touré",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Newcastle United. Joelinton replaces Joe Willock.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "substitution",
+       "player": "Joelinton",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Coventry City. Tatsuhiro Sakamoto replaces Ephron Mason-Clark.",
-       "team": "Coventry City"
+       "team": "Coventry City",
+       "type_key": "substitution",
+       "player": "Tatsuhiro Sakamoto",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "66'",
        "text": "Milan van Ewijk (Coventry City) is shown the yellow card.",
-       "team": "Coventry City"
+       "team": "Coventry City",
+       "type_key": "yellow-card",
+       "player": "Milan van Ewijk",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "70'",
        "text": "Goal! Coventry City 2, Newcastle United 1. Sven Botman (Newcastle United) left footed shot from outside the box to the top left corner. Assisted by Nico González.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "goal",
+       "player": "Sven Botman",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Coventry City. Frank Onyeka replaces Caleb Yirenkyi.",
-       "team": "Coventry City"
+       "team": "Coventry City",
+       "type_key": "substitution",
+       "player": "Frank Onyeka",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Coventry City. Ellis Simms replaces Sidiki Cherif.",
-       "team": "Coventry City"
+       "team": "Coventry City",
+       "type_key": "substitution",
+       "player": "Ellis Simms",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Newcastle United. William Osula replaces Yoane Wissa.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "substitution",
+       "player": "William Osula",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "81'",
        "text": "Goal! Coventry City 3, Newcastle United 1. Ellis Simms (Coventry City) right footed shot from the centre of the box to the bottom right corner. Assisted by Brandon Thomas-Asante.",
-       "team": "Coventry City"
+       "team": "Coventry City",
+       "type_key": "goal",
+       "player": "Ellis Simms",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "81'",
        "text": "Joelinton (Newcastle United) is shown the yellow card for a bad foul.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "yellow-card",
+       "player": "Joelinton",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Coventry City. Victor Torp replaces Jack Rudoni.",
-       "team": "Coventry City"
+       "team": "Coventry City",
+       "type_key": "substitution",
+       "player": "Victor Torp",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Coventry City. Stephen Mfuni replaces Matt Grimes.",
-       "team": "Coventry City"
+       "team": "Coventry City",
+       "type_key": "substitution",
+       "player": "Stephen Mfuni",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "86'",
        "text": "Goal! Coventry City 4, Newcastle United 1. Stephen Mfuni (Coventry City) left footed shot from the left side of the box to the bottom right corner. Assisted by Jay Dasilva.",
-       "team": "Coventry City"
+       "team": "Coventry City",
+       "type_key": "goal",
+       "player": "Stephen Mfuni",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Newcastle United. Dan Burn replaces Bazoumana Touré because of an injury.",
-       "team": "Newcastle United"
+       "team": "Newcastle United",
+       "type_key": "substitution",
+       "player": "Dan Burn",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Coventry City 4, Newcastle United 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401879267"
+     "espn_id": "401879267",
+     "venue": {
+      "name": "Coventry Building Society Arena",
+      "city": "Coventry",
+      "country": "England",
+      "attendance": 30811,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -8984,7 +9313,7 @@
    "metrics_home": {
     "attack": 75,
     "defence": 19,
-    "control": 51,
+    "control": 50,
     "form": 27,
     "value": 26,
     "motivation": 72,
@@ -9289,7 +9618,7 @@
     "settled_at": "2026-10-12"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -9498,6 +9827,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -9506,17 +9846,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -9532,13 +9861,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -10462,238 +10791,362 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "13'",
        "text": "Goal! Levante 0, Sevilla 1. Robbie Ure (Sevilla) right footed shot from the centre of the box to the top right corner.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "goal",
+       "player": "Robbie Ure",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "39'",
        "text": "Adrián de la Fuente (Levante) is shown the yellow card for a bad foul.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "yellow-card",
+       "player": "Adrián de la Fuente",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Levante 0, Sevilla 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "48'",
        "text": "Félix Correia (Sevilla) is shown the yellow card for a bad foul.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "yellow-card",
+       "player": "Felix Correia",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "54'",
        "text": "Goal! Levante 0, Sevilla 2. Félix Correia (Sevilla) right footed shot from very close range to the bottom left corner. Assisted by Robbie Ure with a headed pass.Goal awarded following VAR Review.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "goal",
+       "player": "Felix Correia",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "55'",
        "text": "",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "55'",
        "text": "",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "56'",
        "text": "Substitution, Levante. Petar Ratkov replaces Yanis Musuayi.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "substitution",
+       "player": "Petar Ratkov",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "56'",
        "text": "Substitution, Levante. Thiago Fernández replaces Víctor García.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "substitution",
+       "player": "Thiago Fernández",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "57'",
        "text": "Goal! Levante 1, Sevilla 2. Iván Romero (Levante) right footed shot from a difficult angle on the right to the top right corner. Assisted by Roger Brugué with a through ball.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "goal",
+       "player": "Iván Romero",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "61'",
        "text": "Delay in match because of an injury Roger Brugué (Levante).",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "61'",
        "text": "",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "62'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "62'",
        "text": "",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "63'",
        "text": "Andrés Castrín (Sevilla) is shown the yellow card for a bad foul.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "yellow-card",
+       "player": "Andrés Castrín",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "66'",
        "text": "Delay in match because of an injury Miguel Sierra (Sevilla).",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "66'",
        "text": "",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Sevilla. Alfon González replaces Miguel Sierra because of an injury.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "substitution",
+       "player": "Alfonso González",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Sevilla. Isaac Romero replaces Robbie Ure.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "substitution",
+       "player": "Isaac Romero",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Levante. Dani Requena replaces Oriol Rey.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "substitution",
+       "player": "Dani Requena",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "68'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "68'",
        "text": "",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Sevilla. Julio Díaz replaces Félix Correia because of an injury.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "substitution",
+       "player": "Julio Díaz",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "76'",
        "text": "Dani Requena (Levante) is shown the yellow card for a bad foul.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "yellow-card",
+       "player": "Dani Requena",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "84'",
        "text": "Alfon González (Sevilla) is shown the yellow card for a bad foul.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "yellow-card",
+       "player": "Alfonso González",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Sevilla. Jon Guridi replaces Giorgi Kochorashvili.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "substitution",
+       "player": "Jon Guridi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Levante. Nacho Pérez replaces Jeremy Toljan.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "substitution",
+       "player": "Nacho Pérez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Levante. Paco Cortés replaces Jon Ander Olasagasti.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "substitution",
+       "player": "Paco Cortés",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+2'",
        "text": "Isaac Romero (Sevilla) is shown the yellow card for a bad foul.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "yellow-card",
+       "player": "Isaac Romero",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+2'",
        "text": "Goal! Levante 2, Sevilla 2. Adrián de la Fuente (Levante) left footed shot from outside the box to the top right corner.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "goal",
+       "player": "Adrián de la Fuente",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "90'+5'",
        "text": "Goal! Levante 2, Sevilla 3. Isaac Romero (Sevilla) left footed shot from outside the box to the bottom right corner. Assisted by Youssouf Fofana.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "goal",
+       "player": "Isaac Romero",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "90'+6'",
        "text": "Juan Iglesias (Sevilla) is shown the yellow card for excessive celebration.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "yellow-card",
+       "player": "Juan Iglesias",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "90'+6'",
        "text": "Second yellow card to Isaac Romero (Sevilla) for excessive celebration.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "red-card",
+       "player": "Isaac Romero",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+10'",
        "text": "Goal! Levante 3, Sevilla 3. Ifeanyi Ndukwe (Levante) right footed shot from the centre of the box to the bottom left corner.Goal confirmed following VAR Review.",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "goal",
+       "player": "Ifeanyi Ndukwe",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "90'+10'",
        "text": "",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+12'",
        "text": "",
-       "team": "Levante"
+       "team": "Levante",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+14'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401882852"
+     "espn_id": "401882852",
+     "venue": {
+      "name": "Estadi Ciutat de València",
+      "city": "Manises",
+      "country": "Spain",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -10991,7 +11444,7 @@
     "settled_at": "2026-10-12"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.599,
     "lam_away": 1.652,
@@ -11456,7 +11909,7 @@
     "settled_at": "2026-10-12"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -11473,13 +11926,13 @@
      {
       "rank": 2,
       "name": "本菲卡",
-      "pts": 34,
-      "p": 13,
-      "w": 11,
+      "pts": 37,
+      "p": 14,
+      "w": 12,
       "d": 1,
       "l": 1,
-      "gf": 38,
-      "ga": 10
+      "gf": 41,
+      "ga": 12
      },
      {
       "rank": 3,
@@ -11552,12 +12005,12 @@
       "rank": 8,
       "name": "布拉加",
       "pts": 21,
-      "p": 13,
+      "p": 14,
       "w": 6,
       "d": 3,
-      "l": 4,
-      "gf": 17,
-      "ga": 14
+      "l": 5,
+      "gf": 19,
+      "ga": 17
      },
      {
       "rank": 9,
@@ -12550,220 +13003,335 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "11'",
        "text": "Delay in match because of an injury Chiquinho (Alverca).",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "11'",
        "text": "",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "11'",
        "text": "Pedro Bondo (Famalicão) is shown the yellow card for a bad foul.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "yellow-card",
+       "player": "Pedro Bondo",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "12'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "12'",
        "text": "",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "13'",
        "text": "Víctor Rofino (Famalicão) is shown the yellow card for a bad foul.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "yellow-card",
+       "player": "Víctor Rofino",
+       "scoring": false
       },
       {
        "type": "Goal - Free-kick",
        "minute": "14'",
        "text": "Goal! Famalicão 0, Alverca 1. Chiquinho (Alverca) from a free kick with a right footed shot to the bottom left corner.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "goal---free-kick",
+       "player": "Chiquinho",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "18'",
        "text": "Delay in match because of an injury Matheus Mattara (Famalicão).",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "18'",
        "text": "",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "19'",
        "text": "Delay over. They are ready to continue.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "19'",
        "text": "",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "20'",
        "text": "Substitution, Famalicão. Léo Realpe replaces Matheus Mattara because of an injury.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "substitution",
+       "player": "Léo Realpe",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "34'",
        "text": "Francisco Chissumba (Alverca) is shown the yellow card for a bad foul.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "yellow-card",
+       "player": "Chissumba",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "37'",
        "text": "Mathias de Amorim (Famalicão) is shown the yellow card for a bad foul.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "yellow-card",
+       "player": "Mathias De Amorim",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "39'",
        "text": "Goal! Famalicão 1, Alverca 1. Víctor Rofino (Famalicão) header from the right side of the six yard box to the top right corner. Assisted by Marcos Peña with a cross following a corner.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "goal---header",
+       "player": "Víctor Rofino",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "45'+2'",
        "text": "Diogo Spencer (Alverca) is shown the yellow card for a bad foul.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "yellow-card",
+       "player": "Diogo Spencer",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'+4'",
        "text": "Delay in match because of an injury Pedro Bondo (Famalicão).",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'+4'",
        "text": "",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+4'",
        "text": "Delay over. They are ready to continue.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+4'",
        "text": "",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, Famalicão 1, Alverca 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Famalicão 1, Alverca 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "56'",
        "text": "Goal! Famalicão 1, Alverca 2. Figueiredo (Alverca) right footed shot from the centre of the box to the bottom left corner. Assisted by Diogo Spencer with a through ball.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "goal",
+       "player": "Lucas Figueiredo",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Famalicão. Tom van de Looi replaces Tamás Szűcs.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "substitution",
+       "player": "Tom van de Looi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Famalicão. Patricio Salas replaces Pedro Bondo.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "substitution",
+       "player": "Patricio Salas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Famalicão. Pedro Santos replaces Marcos Peña.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "substitution",
+       "player": "Pedro Santos",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Alverca. André Vidigal replaces Dawda Camara.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "André Vidigal",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Alverca. Zé Rafael replaces Davy Gui.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "Zé Rafael",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Alverca. Matheus França replaces Chiquinho.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "Matheus França",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Alverca. Vivaldo Semedo replaces Figueiredo.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "Vivaldo Semedo",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "77'",
        "text": "Goal! Famalicão 1, Alverca 3. Vivaldo Semedo (Alverca) left footed shot from the centre of the box to the bottom left corner. Assisted by Matheus Mendes.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "goal",
+       "player": "Vivaldo Semedo",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Famalicão. Umar Abubakar replaces Georgios Koutsias.",
-       "team": "FC Famalicao"
+       "team": "FC Famalicao",
+       "type_key": "substitution",
+       "player": "Umar Abubakar",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Alverca. Mofe Jemide replaces Isaac James.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "Mofe Jemide",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "85'",
        "text": "Goal! Famalicão 1, Alverca 4. André Vidigal (Alverca) converts the penalty with a right footed shot to the bottom left corner.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "penalty---scored",
+       "player": "André Vidigal",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401885425"
+     "espn_id": "401885425",
+     "venue": {
+      "name": "Estádio Municipal 22 de Junho",
+      "city": "Vila Nova de Famalicão",
+      "country": "Portugal",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

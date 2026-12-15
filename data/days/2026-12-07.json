@@ -48,7 +48,7 @@
    "metrics_home": {
     "attack": 2,
     "defence": 24,
-    "control": 7,
+    "control": 6,
     "form": 20,
     "value": 18,
     "motivation": 3,
@@ -385,7 +385,7 @@
     "settled_at": "2026-12-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -467,12 +467,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -487,6 +487,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -497,26 +508,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -543,13 +543,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -2451,322 +2451,488 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "11'",
        "text": "Goal! Venezia 0, Sassuolo 1. Kieron Bowie (Sassuolo) left footed shot from the centre of the box to the centre of the goal following a corner.Goal confirmed following VAR Review.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "goal",
+       "player": "Kieron Bowie",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "11'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "12'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "17'",
        "text": "Delay in match because of an injury Juan Jesus (Venezia).",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "17'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "18'",
        "text": "Delay in match (Sassuolo). VAR checking.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "18'",
        "text": "Kieron Bowie (Sassuolo) is shown the red card.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "red-card",
+       "player": "Kieron Bowie",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "19'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "19'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "19'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "22'",
        "text": "Simon Sohm (Venezia) is shown the yellow card for a bad foul.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "yellow-card",
+       "player": "Simon Sohm",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "24'",
        "text": "Delay in match (Venezia).",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "24'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "24'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "24'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "32'",
        "text": "Delay in match (Venezia).",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "32'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "32'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "32'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Matías Moreno (Venezia) is shown the yellow card for a bad foul.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "yellow-card",
+       "player": "Matías Moreno",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'+3'",
        "text": "Delay in match because of an injury Kike Pérez (Venezia).",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'+3'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+4'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+4'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, Venezia 0, Sassuolo 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Venezia. Andrea Adorante replaces Matías Moreno.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "substitution",
+       "player": "Andrea Adorante",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Sassuolo. Ignace Van der Brempt replaces Darryl Bakola.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Ignace van der Brempt",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Venezia. Matteo Dagasso replaces Simon Sohm.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "substitution",
+       "player": "Matteo Dagasso",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Venezia 0, Sassuolo 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "48'",
        "text": "Goal! Venezia 1, Sassuolo 1. Andrea Adorante (Venezia) left footed shot from the centre of the box to the bottom left corner. Assisted by Antoine Hainaut with a cross.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "goal",
+       "player": "Andrea Adorante",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "49'",
        "text": "Kike Pérez (Venezia) is shown the yellow card for a bad foul.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "yellow-card",
+       "player": "Enrique Perez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "53'",
        "text": "Substitution, Venezia. Toma Basic replaces Kike Pérez.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "substitution",
+       "player": "Toma Basic",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "64'",
        "text": "Armand Laurienté (Sassuolo) is shown the yellow card.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "yellow-card",
+       "player": "Armand Laurienté",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "66'",
        "text": "Gianluca Busio (Venezia) is shown the yellow card.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "yellow-card",
+       "player": "Gianluca Busio",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Venezia. Toni Fernández replaces Gianluca Busio.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "substitution",
+       "player": "Toni Fernández",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Sassuolo. Ibrahim Sulemana replaces Armand Laurienté.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Sulemana",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "73'",
        "text": "Goal! Venezia 2, Sassuolo 1. Andrea Adorante (Venezia) header from very close range to the high centre of the goal.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "goal---header",
+       "player": "Andrea Adorante",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "79'",
        "text": "Duje Caleta-Car (Sassuolo) is shown the yellow card for a bad foul.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "yellow-card",
+       "player": "Duje Caleta-Car",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Sassuolo. Sebastiano Esposito replaces Sebastian Walukiewicz.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Sebastiano Esposito",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Sassuolo. Benja Domínguez replaces Kristian Thorstvedt.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Benjamín Domínguez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Sassuolo. Rafa Obrador replaces Josh Doig.",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "substitution",
+       "player": "Rafael Obrador",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Venezia. Pasquale Mazzocchi replaces Akor Adams.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "substitution",
+       "player": "Pasquale Mazzocchi",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "88'",
        "text": "Delay in match because of an injury Ridgeciano Haps (Venezia).",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "88'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "88'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "88'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+3'",
        "text": "Delay in match because of an injury Pasquale Mazzocchi (Venezia).",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+3'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+6'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+6'",
        "text": "",
-       "team": "Sassuolo"
+       "team": "Sassuolo",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+6'",
        "text": "Antoine Hainaut (Venezia) is shown the yellow card.",
-       "team": "Venezia"
+       "team": "Venezia",
+       "type_key": "yellow-card",
+       "player": "Antoine Hainaut",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+8'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401875011"
+     "espn_id": "401875011",
+     "venue": {
+      "name": "Stadio Pier Luigi Penzo",
+      "city": "Venezia",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -2817,7 +2983,7 @@
    "metrics_home": {
     "attack": 61,
     "defence": 14,
-    "control": 37,
+    "control": 33,
     "form": 32,
     "value": 57,
     "motivation": 23,
@@ -3163,7 +3329,7 @@
     "settled_at": "2026-12-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3245,12 +3411,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -3265,6 +3431,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -3275,26 +3452,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -3321,13 +3487,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -5179,226 +5345,344 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "9'",
        "text": "Delay in match (Fiorentina).",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "9'",
        "text": "",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "9'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "9'",
        "text": "",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "14'",
        "text": "Goal! Fiorentina 0, Cagliari 1. Michel Adopo (Cagliari) right footed shot from the centre of the box to the bottom left corner. Assisted by Daniel Maldini.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "goal",
+       "player": "Michel Adopo",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "29'",
        "text": "Delay in match because of an injury Valde (Fiorentina).",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "29'",
        "text": "",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "30'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "30'",
        "text": "",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "30'",
        "text": "Substitution, Fiorentina. João Mário replaces Valde because of an injury.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "João Mário",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "39'",
        "text": "Goal! Fiorentina 1, Cagliari 1. Mateo Pellegrino (Fiorentina) header from the centre of the box to the bottom left corner. Assisted by Álex Jiménez with a cross.Goal confirmed following VAR Review.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "goal---header",
+       "player": "Mateo Pellegrino",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "39'",
        "text": "",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "41'",
        "text": "",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "44'",
        "text": "Goal! Fiorentina 2, Cagliari 1. Mateo Pellegrino (Fiorentina) left footed shot from outside the box to the bottom right corner.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "goal",
+       "player": "Mateo Pellegrino",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Cagliari. Nicola Grandu replaces Juan Rodríguez.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "Nicola Grandu",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Fiorentina 2, Cagliari 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "52'",
        "text": "Alessandro Deiola (Cagliari) is shown the yellow card for a bad foul.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "yellow-card",
+       "player": "Alessandro Deiola",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "56'",
        "text": "Delay in match (Fiorentina).",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "56'",
        "text": "",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "56'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "56'",
        "text": "",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Cagliari. Riyad Idrissi replaces Jacopo Fazzini.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "Riyad Idrissi",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "65'",
        "text": "Pote (Fiorentina) is shown the yellow card for a bad foul.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "yellow-card",
+       "player": "Pedro Gonçalves",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "70'",
        "text": "Alessandro Romano (Cagliari) is shown the yellow card for a bad foul.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "yellow-card",
+       "player": "Alessandro Romano",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Fiorentina. Arthur Atta replaces Franco Mastantuono.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Arthur Atta",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Fiorentina. Alieu Njie replaces Pote.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Alieu Njie",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Cagliari. Alieu Fadera replaces Alessandro Romano.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "Alieu Fadera",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Cagliari. Roberto Gagliardini replaces Harry Winks.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "Roberto Gagliardini",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "87'",
        "text": "",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "87'",
        "text": "",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "87'",
        "text": "Paul Mendy (Cagliari) is shown the red card for violent conduct.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "red-card",
+       "player": "Paul Mendy",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "88'",
        "text": "Substitution, Fiorentina. Beto replaces Mateo Pellegrino.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "substitution",
+       "player": "Beto",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Cagliari. Kevin Carlos replaces Alessandro Deiola.",
-       "team": "Cagliari"
+       "team": "Cagliari",
+       "type_key": "substitution",
+       "player": "Kevin Carlos",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+2'",
        "text": "Goal! Fiorentina 3, Cagliari 1. Christ Inao Oulaï (Fiorentina) right footed shot from the centre of the box to the bottom right corner. Assisted by Beto following a fast break.",
-       "team": "Fiorentina"
+       "team": "Fiorentina",
+       "type_key": "goal",
+       "player": "Christ Inao Oulaï",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401875107"
+     "espn_id": "401875107",
+     "venue": {
+      "name": "Stadio Artemio Franchi",
+      "city": "Firenze",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -5723,7 +6007,7 @@
     "settled_at": "2026-12-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5774,10 +6058,10 @@
      {
       "rank": 4,
       "name": "蒙彼利埃",
-      "pts": 25,
-      "p": 14,
+      "pts": 26,
+      "p": 15,
       "w": 7,
-      "d": 4,
+      "d": 5,
       "l": 3,
       "gf": 19,
       "ga": 11
@@ -5978,6 +6262,29 @@
      },
      {
       "rank": 15,
+      "name": "索肖",
+      "pts": 13,
+      "p": 15,
+      "w": 2,
+      "d": 7,
+      "l": 6,
+      "gf": 10,
+      "ga": 18
+     },
+     {
+      "rank": 15,
+      "name": "索察",
+      "pts": 13,
+      "p": 15,
+      "w": 2,
+      "d": 7,
+      "l": 6,
+      "gf": 10,
+      "ga": 18,
+      "gd": -8
+     },
+     {
+      "rank": 16,
       "name": "拉瓦勒",
       "pts": 13,
       "p": 15,
@@ -5986,29 +6293,6 @@
       "l": 8,
       "gf": 20,
       "ga": 30
-     },
-     {
-      "rank": 16,
-      "name": "索肖",
-      "pts": 12,
-      "p": 14,
-      "w": 2,
-      "d": 6,
-      "l": 6,
-      "gf": 10,
-      "ga": 18
-     },
-     {
-      "rank": 16,
-      "name": "索察",
-      "pts": 12,
-      "p": 14,
-      "w": 2,
-      "d": 6,
-      "l": 6,
-      "gf": 10,
-      "ga": 18,
-      "gd": -8
      },
      {
       "rank": 17,
@@ -7770,82 +8054,128 @@
        "type": "Goal",
        "minute": "31'",
        "text": "Mohamed Daramy (Stade de Reims) Goal at 31'",
-       "team": "Stade de Reims"
+       "team": "Stade de Reims",
+       "type_key": "goal",
+       "player": "Mohamed Daramy",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "37'",
        "text": "Seydou Dembélé (Stade de Reims) Substitution at 37'",
-       "team": "Stade de Reims"
+       "team": "Stade de Reims",
+       "type_key": "substitution",
+       "player": "Seydou Dembélé",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "59'",
        "text": "Damjan Pavlovic (Rodez Aveyron) Yellow Card at 59'",
-       "team": "Rodez Aveyron"
+       "team": "Rodez Aveyron",
+       "type_key": "yellow-card",
+       "player": "Damjan Pavlovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Jean Lambert Evans (Rodez Aveyron) Substitution at 68'",
-       "team": "Rodez Aveyron"
+       "team": "Rodez Aveyron",
+       "type_key": "substitution",
+       "player": "Jean Lambert Evans",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Mathis Touho (Rodez Aveyron) Substitution at 68'",
-       "team": "Rodez Aveyron"
+       "team": "Rodez Aveyron",
+       "type_key": "substitution",
+       "player": "Mathis Touho",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "73'",
        "text": "Ange Tia (Stade de Reims) Yellow Card at 73'",
-       "team": "Stade de Reims"
+       "team": "Stade de Reims",
+       "type_key": "yellow-card",
+       "player": "Ange Tia",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Youssef El Kachati (Stade de Reims) Substitution at 76'",
-       "team": "Stade de Reims"
+       "team": "Stade de Reims",
+       "type_key": "substitution",
+       "player": "Youssef El Kachati",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "John Finn (Stade de Reims) Substitution at 76'",
-       "team": "Stade de Reims"
+       "team": "Stade de Reims",
+       "type_key": "substitution",
+       "player": "John Finn",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "N'Tamon Elie Ahouonon (Stade de Reims) Substitution at 82'",
-       "team": "Stade de Reims"
+       "team": "Stade de Reims",
+       "type_key": "substitution",
+       "player": "N'Tamon Elie Ahouonon",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Mohamed Sylla (Rodez Aveyron) Substitution at 83'",
-       "team": "Rodez Aveyron"
+       "team": "Rodez Aveyron",
+       "type_key": "substitution",
+       "player": "Mohamed Sylla",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Marco Essimi (Rodez Aveyron) Substitution at 83'",
-       "team": "Rodez Aveyron"
+       "team": "Rodez Aveyron",
+       "type_key": "substitution",
+       "player": "Marco Essimi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Kenny Nagera (Rodez Aveyron) Substitution at 89'",
-       "team": "Rodez Aveyron"
+       "team": "Rodez Aveyron",
+       "type_key": "substitution",
+       "player": "Kenny Nagera",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+1'",
        "text": "Mathis Magnin (Rodez Aveyron) Yellow Card at 90'+1'",
-       "team": "Rodez Aveyron"
+       "team": "Rodez Aveyron",
+       "type_key": "yellow-card",
+       "player": "Mathis Magnin",
+       "scoring": false
       }
      ],
-     "espn_id": "401876675"
+     "espn_id": "401876675",
+     "venue": {
+      "name": "Stade Paul-Lignon",
+      "city": "Rodez",
+      "country": "France",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -7896,7 +8226,7 @@
    "metrics_home": {
     "attack": 27,
     "defence": 46,
-    "control": 43,
+    "control": 36,
     "form": 27,
     "value": 50,
     "motivation": 33,
@@ -8233,7 +8563,7 @@
     "settled_at": "2026-12-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8442,6 +8772,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -8450,17 +8791,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -8476,13 +8806,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -10296,160 +10626,245 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "8'",
        "text": "Goal! Sevilla 1, Malaga 0. Rubén Vargas (Sevilla) right footed shot from the right side of the box to the bottom left corner. Assisted by Lucas Stassin.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "goal",
+       "player": "Rubén Vargas",
+       "scoring": true
       },
       {
        "type": "Own Goal",
        "minute": "13'",
        "text": "Own Goal by Kike Salas, Sevilla. Sevilla 1, Malaga 1.",
-       "team": "Málaga"
+       "team": "Málaga",
+       "type_key": "own-goal",
+       "player": "Enrique Salas",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "27'",
        "text": "Rubén Vargas (Sevilla) is shown the yellow card.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "yellow-card",
+       "player": "Rubén Vargas",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "30'",
        "text": "Goal! Sevilla 2, Malaga 1. Gabriel Suazo (Sevilla) left footed shot from the centre of the box to the top left corner. Assisted by Juan Iglesias.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "goal",
+       "player": "Gabriel Suazo",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "38'",
        "text": "Ángel Recio (Malaga) is shown the yellow card for a bad foul.",
-       "team": "Málaga"
+       "team": "Málaga",
+       "type_key": "yellow-card",
+       "player": "Ángel Recio",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "50'",
        "text": "Goal! Sevilla 3, Malaga 1. Youssouf Fofana (Sevilla) left footed shot from the centre of the box to the centre of the goal. Assisted by Félix Correia.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "goal",
+       "player": "Youssouf Fofana",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "55'",
        "text": "Diego Murillo (Malaga) is shown the yellow card for a bad foul.",
-       "team": "Málaga"
+       "team": "Málaga",
+       "type_key": "yellow-card",
+       "player": "Diego Murillo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "56'",
        "text": "Substitution, Malaga. Ramón Enríquez replaces Joaquín Muñoz.",
-       "team": "Málaga"
+       "team": "Málaga",
+       "type_key": "substitution",
+       "player": "Ramón Enríquez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "56'",
        "text": "Substitution, Malaga. José Salinas replaces Ángel Recio.",
-       "team": "Málaga"
+       "team": "Málaga",
+       "type_key": "substitution",
+       "player": "José Salinas",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "59'",
        "text": "Carlos Puga (Malaga) is shown the yellow card.",
-       "team": "Málaga"
+       "team": "Málaga",
+       "type_key": "yellow-card",
+       "player": "Carlos Puga",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Sevilla. Chidera Ejuke replaces Félix Correia.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "substitution",
+       "player": "Chidera Ejuke",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Sevilla. Isaac Romero replaces Lucas Stassin.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "substitution",
+       "player": "Isaac Romero",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "68'",
        "text": "Goal! Sevilla 4, Malaga 1. Rubén Vargas (Sevilla) left footed shot from the centre of the box to the centre of the goal. Assisted by Chidera Ejuke with a through ball.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "goal",
+       "player": "Rubén Vargas",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Malaga. Dani Lorenzo replaces Izan Merino.",
-       "team": "Málaga"
+       "team": "Málaga",
+       "type_key": "substitution",
+       "player": "Daniel Lorenzo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Malaga. Juan Cruz replaces Jens Cajuste.",
-       "team": "Málaga"
+       "team": "Málaga",
+       "type_key": "substitution",
+       "player": "Juan Cruz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Sevilla. Robbie Ure replaces Rubén Vargas.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "substitution",
+       "player": "Robbie Ure",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Sevilla. Peque Fernández replaces Lucien Agoumé.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "substitution",
+       "player": "Peque",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Malaga. Juan Berrocal replaces Carlos Puga.",
-       "team": "Málaga"
+       "team": "Málaga",
+       "type_key": "substitution",
+       "player": "Juan Berrocal",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "81'",
        "text": "Goal! Sevilla 5, Malaga 1. Peque Fernández (Sevilla) left footed shot from a difficult angle on the left to the high centre of the goal. Assisted by Chidera Ejuke.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "goal",
+       "player": "Peque",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, Sevilla. Arouna Sangante replaces Juan Iglesias.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "substitution",
+       "player": "Arouna Sangante",
+       "scoring": false
       },
       {
        "type": "Goal - Volley",
        "minute": "85'",
        "text": "Goal! Sevilla 6, Malaga 1. Isaac Romero (Sevilla) right footed shot from very close range to the bottom right corner. Assisted by Kike Salas following a set piece situation.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "goal---volley",
+       "player": "Isaac Romero",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "90'",
        "text": "Giorgi Kochorashvili (Sevilla) is shown the yellow card for a bad foul.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "yellow-card",
+       "player": "Giorgi Kochorashvili",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401882778"
+     "espn_id": "401882778",
+     "venue": {
+      "name": "Ramón Sánchez Pizjuán Stadium",
+      "city": "Sevilla",
+      "country": "Spain",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -10792,7 +11207,7 @@
     "settled_at": "2026-12-07"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10809,13 +11224,13 @@
      {
       "rank": 2,
       "name": "本菲卡",
-      "pts": 34,
-      "p": 13,
-      "w": 11,
+      "pts": 37,
+      "p": 14,
+      "w": 12,
       "d": 1,
       "l": 1,
-      "gf": 38,
-      "ga": 10
+      "gf": 41,
+      "ga": 12
      },
      {
       "rank": 3,
@@ -10888,12 +11303,12 @@
       "rank": 8,
       "name": "布拉加",
       "pts": 21,
-      "p": 13,
+      "p": 14,
       "w": 6,
       "d": 3,
-      "l": 4,
-      "gf": 17,
-      "ga": 14
+      "l": 5,
+      "gf": 19,
+      "ga": 17
      },
      {
       "rank": 9,
@@ -12758,184 +13173,281 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "13'",
        "text": "Kevyn Monteiro (Moreirense) is shown the yellow card for a bad foul.",
-       "team": "Moreirense"
+       "team": "Moreirense",
+       "type_key": "yellow-card",
+       "player": "Kevyn",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "20'",
        "text": "Maracás (Moreirense) is shown the yellow card for a bad foul.",
-       "team": "Moreirense"
+       "team": "Moreirense",
+       "type_key": "yellow-card",
+       "player": "Jóbson Maracás",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "28'",
        "text": "Goal! Alverca 1, Moreirense 0. André Vidigal (Alverca) right footed shot from the centre of the box to the bottom right corner.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "goal",
+       "player": "André Vidigal",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "36'",
        "text": "Goal! Alverca 2, Moreirense 0. Dawda Camara (Alverca) header from very close range to the top left corner. Assisted by Isaac James with a cross.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "goal---header",
+       "player": "Dawda Camara",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "43'",
        "text": "Delay in match because of an injury Guilherme Liberato (Moreirense).",
-       "team": "Moreirense"
+       "team": "Moreirense",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "43'",
        "text": "",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "43'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Moreirense"
+       "team": "Moreirense",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "43'",
        "text": "",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Alverca 2, Moreirense 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Moreirense. Rodri Alonso replaces Nile John.",
-       "team": "Moreirense"
+       "team": "Moreirense",
+       "type_key": "substitution",
+       "player": "Rodri Alonso",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Moreirense. Alexandre Duville-Parsemain replaces Manuel Mendonça.",
-       "team": "Moreirense"
+       "team": "Moreirense",
+       "type_key": "substitution",
+       "player": "Alexandre Parsemain",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Alverca 2, Moreirense 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "46'",
        "text": "Goal! Alverca 3, Moreirense 0. Figueiredo (Alverca) right footed shot from the right side of the box to the bottom right corner.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "goal",
+       "player": "Lucas Figueiredo",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "49'",
        "text": "Guilherme Liberato (Moreirense) is shown the yellow card for a bad foul.",
-       "team": "Moreirense"
+       "team": "Moreirense",
+       "type_key": "yellow-card",
+       "player": "Guilherme Liberato",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "52'",
        "text": "Julián Martínez (Alverca) is shown the yellow card for a bad foul.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "yellow-card",
+       "player": "Julián Martinez",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "54'",
        "text": "Goal! Alverca 3, Moreirense 1. Tiago Andrade (Moreirense) right footed shot from the left side of the box to the bottom left corner. Assisted by Alexandre Duville-Parsemain.",
-       "team": "Moreirense"
+       "team": "Moreirense",
+       "type_key": "goal",
+       "player": "Tiago Andrade",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Moreirense. Chipyoka Songa replaces Landerson.",
-       "team": "Moreirense"
+       "team": "Moreirense",
+       "type_key": "substitution",
+       "player": "Songa Chipyoka",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Alverca. Matheus França replaces André Vidigal.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "Matheus França",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Alverca. Vivaldo Semedo replaces Dawda Camara.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "Vivaldo Semedo",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "74'",
        "text": "Goal! Alverca 3, Moreirense 2. Leonardo Vonic (Moreirense) right footed shot from the centre of the box to the bottom right corner. Assisted by Tiago Andrade.",
-       "team": "Moreirense"
+       "team": "Moreirense",
+       "type_key": "goal",
+       "player": "Leonardo Vonic",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Moreirense. Leandro Santos replaces Álvaro Martínez.",
-       "team": "Moreirense"
+       "team": "Moreirense",
+       "type_key": "substitution",
+       "player": "Leandro Santos",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "79'",
        "text": "Goal! Alverca 4, Moreirense 2. Matheus França (Alverca) right footed shot from the centre of the box to the high centre of the goal. Assisted by Sergi Gómez with a headed pass.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "goal",
+       "player": "Matheus França",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "81'",
        "text": "Vivaldo Semedo (Alverca) is shown the yellow card for a bad foul.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "yellow-card",
+       "player": "Vivaldo Semedo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Alverca. Rayan Lucas replaces Isaac James.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "Rayan Lucas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Alverca. Vasco Moreira replaces Figueiredo.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "Vasco Moreira",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Alverca. Francisco Chissumba replaces Ian Luccas.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "substitution",
+       "player": "Chissumba",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "83'",
        "text": "Rayan Lucas (Alverca) is shown the yellow card.",
-       "team": "Alverca"
+       "team": "Alverca",
+       "type_key": "yellow-card",
+       "player": "Rayan Lucas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, Moreirense. Maranhão replaces Leonardo Vonic.",
-       "team": "Moreirense"
+       "team": "Moreirense",
+       "type_key": "substitution",
+       "player": "Yan Maranhão",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Alverca 4, Moreirense 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401885384"
+     "espn_id": "401885384",
+     "venue": {
+      "name": "Complexo Desportivo FC Alverca",
+      "city": "Alverca do Ribatejo",
+      "country": "Portugal",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

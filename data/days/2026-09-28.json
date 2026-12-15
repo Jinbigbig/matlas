@@ -239,7 +239,7 @@
     "settled_at": "2026-09-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -867,7 +867,7 @@
     "settled_at": "2026-09-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1512,7 +1512,7 @@
     "settled_at": "2026-09-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2438,190 +2438,290 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Own Goal",
        "minute": "20'",
        "text": "Own Goal by Erik Piloyan, Armenia. Armenia 0, Montenegro 1.",
-       "team": "Montenegro"
+       "team": "Montenegro",
+       "type_key": "own-goal",
+       "player": "Erik Piloyan",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "34'",
        "text": "Goal! Armenia 1, Montenegro 1. Artur Serobyan (Armenia) left footed shot from the centre of the box to the bottom right corner. Assisted by Ognjen Cancarevic following a fast break.",
-       "team": "Armenia"
+       "team": "Armenia",
+       "type_key": "goal",
+       "player": "Artur Serobyan",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "38'",
        "text": "Goal! Armenia 1, Montenegro 2. Nikola Krstovic (Montenegro) right footed shot from outside the box to the top right corner. Assisted by Andrej Djuric.",
-       "team": "Montenegro"
+       "team": "Montenegro",
+       "type_key": "goal",
+       "player": "Nikola Krstovic",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "39'",
        "text": "Delay in match because of an injury Ognjen Cancarevic (Armenia).",
-       "team": "Armenia"
+       "team": "Armenia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "39'",
        "text": "",
-       "team": "Montenegro"
+       "team": "Montenegro",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "40'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Armenia"
+       "team": "Armenia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "40'",
        "text": "",
-       "team": "Montenegro"
+       "team": "Montenegro",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Armenia 1, Montenegro 2.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Armenia. Narek Hovhannisyan replaces Zhirayr Shaghoyan.",
-       "team": "Armenia"
+       "team": "Armenia",
+       "type_key": "substitution",
+       "player": "Narek Hovhannisyan",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "46'",
        "text": "Artur Serobyan (Armenia) is shown the yellow card for a bad foul.",
-       "team": "Armenia"
+       "team": "Armenia",
+       "type_key": "yellow-card",
+       "player": "Artur Serobyan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "54'",
        "text": "Substitution, Montenegro. Marko Vesovic replaces Dusan Vukovic.",
-       "team": "Montenegro"
+       "team": "Montenegro",
+       "type_key": "substitution",
+       "player": "Marko Vesovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "55'",
        "text": "Substitution, Armenia. Artur Gharibyan replaces Artur Miranyan.",
-       "team": "Armenia"
+       "team": "Armenia",
+       "type_key": "substitution",
+       "player": "Artur Gharibyan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "55'",
        "text": "Substitution, Armenia. Karlen Hovhannisyan replaces Ugochukwu Iwu.",
-       "team": "Armenia"
+       "team": "Armenia",
+       "type_key": "substitution",
+       "player": "Karlen Hovhannisyan",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "59'",
        "text": "Milutin Osmajic (Montenegro) is shown the yellow card for a bad foul.",
-       "team": "Montenegro"
+       "team": "Montenegro",
+       "type_key": "yellow-card",
+       "player": "Milutin Osmajic",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "65'",
        "text": "Goal! Armenia 2, Montenegro 2. Eduard Spertsyan (Armenia) right footed shot from outside the box to the high centre of the goal. Assisted by Georgi Harutyunyan.",
-       "team": "Armenia"
+       "team": "Armenia",
+       "type_key": "goal",
+       "player": "Eduard Spertsyan",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Montenegro. Vasilije Adzic replaces Stefan Loncar.",
-       "team": "Montenegro"
+       "team": "Montenegro",
+       "type_key": "substitution",
+       "player": "Vasilije Adzic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, Montenegro. Risto Radunovic replaces Ognjen Gasevic.",
-       "team": "Montenegro"
+       "team": "Montenegro",
+       "type_key": "substitution",
+       "player": "Risto Radunovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Montenegro. Aleksa Latkovic replaces Milan Roganovic.",
-       "team": "Montenegro"
+       "team": "Montenegro",
+       "type_key": "substitution",
+       "player": "Aleksa Latkovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Armenia. Edgar Sevikyan replaces Artur Serobyan.",
-       "team": "Armenia"
+       "team": "Armenia",
+       "type_key": "substitution",
+       "player": "Edgar Sevikyan",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "76'",
        "text": "Edgar Sevikyan (Armenia) is shown the yellow card for a bad foul.",
-       "team": "Armenia"
+       "team": "Armenia",
+       "type_key": "yellow-card",
+       "player": "Edgar Sevikyan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Montenegro. Stevan Jovetic replaces Milutin Osmajic.",
-       "team": "Montenegro"
+       "team": "Montenegro",
+       "type_key": "substitution",
+       "player": "Stevan Jovetic",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "82'",
        "text": "Aleksa Latkovic (Montenegro) is shown the yellow card for a bad foul.",
-       "team": "Montenegro"
+       "team": "Montenegro",
+       "type_key": "yellow-card",
+       "player": "Aleksa Latkovic",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "85'",
        "text": "",
-       "team": "Armenia"
+       "team": "Armenia",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "85'",
        "text": "",
-       "team": "Armenia"
+       "team": "Armenia",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Volley",
        "minute": "89'",
        "text": "Goal! Armenia 2, Montenegro 3. Aleksa Latkovic (Montenegro) right footed shot from the centre of the box to the bottom left corner.Goal confirmed following VAR Review.",
-       "team": "Montenegro"
+       "team": "Montenegro",
+       "type_key": "goal---volley",
+       "player": "Aleksa Latkovic",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "89'",
        "text": "",
-       "team": "Montenegro"
+       "team": "Montenegro",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+1'",
        "text": "",
-       "team": "Montenegro"
+       "team": "Montenegro",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+2'",
        "text": "Substitution, Armenia. Gor Manvelyan replaces Erik Piloyan.",
-       "team": "Armenia"
+       "team": "Armenia",
+       "type_key": "substitution",
+       "player": "Gor Manvelyan",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861076"
+     "espn_id": "401861076",
+     "venue": {
+      "name": "Vazgen Sargsyan Republican Stadium",
+      "city": "Yerevan",
+      "country": "Armenia",
+      "attendance": 11400,
+      "referee_en": "José Luis Munuera Montero"
+     }
     }
    }
   },
@@ -2915,7 +3015,7 @@
     "settled_at": "2026-09-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3881,136 +3981,209 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "9'",
        "text": "Goal! Türkiye 0, Italy 1. Alessandro Bastoni (Italy) left footed shot from the centre of the box to the top right corner following a corner.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "goal",
+       "player": "Alessandro Bastoni",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "22'",
        "text": "Goal! Türkiye 0, Italy 2. Davide Frattesi (Italy) left footed shot from the left side of the six yard box to the bottom left corner.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "goal",
+       "player": "Davide Frattesi",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "27'",
        "text": "Goal! Türkiye 0, Italy 3. Michael Kayode (Italy) right footed shot from the centre of the box to the bottom right corner. Assisted by Francesco Pio Esposito.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "goal",
+       "player": "Michael Kayode",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "38'",
        "text": "Can Uzun (Türkiye) is shown the yellow card for a bad foul.",
-       "team": "Türkiye"
+       "team": "Türkiye",
+       "type_key": "yellow-card",
+       "player": "Can Uzun",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Italy. Nicolò Cambiaghi replaces Giacomo Raspadori.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "substitution",
+       "player": "Nicolò Cambiaghi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Türkiye. Abdülkerim Bardakci replaces Merih Demiral.",
-       "team": "Türkiye"
+       "team": "Türkiye",
+       "type_key": "substitution",
+       "player": "Abdülkerim Bardakçi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Türkiye. Kerem Aktürkoglu replaces Can Uzun.",
-       "team": "Türkiye"
+       "team": "Türkiye",
+       "type_key": "substitution",
+       "player": "Kerem Aktürkoglu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Ismail Yüksek (Türkiye) Substitution at 45'",
-       "team": "Türkiye"
+       "team": "Türkiye",
+       "type_key": "substitution",
+       "player": "Ismail Yüksek",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Türkiye 0, Italy 3.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "47'",
        "text": "Goal! Türkiye 1, Italy 3. Baris Alper Yilmaz (Türkiye) right footed shot from the centre of the box to the centre of the goal. Assisted by Oguz Aydin.",
-       "team": "Türkiye"
+       "team": "Türkiye",
+       "type_key": "goal",
+       "player": "Baris Alper Yilmaz",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "50'",
        "text": "Goal! Türkiye 1, Italy 4. Francesco Pio Esposito (Italy) header from the centre of the box to the centre of the goal.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "goal---header",
+       "player": "Pio Esposito",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "54'",
        "text": "Baris Alper Yilmaz (Türkiye) is shown the yellow card.",
-       "team": "Türkiye"
+       "team": "Türkiye",
+       "type_key": "yellow-card",
+       "player": "Baris Alper Yilmaz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Italy. Issa Doumbia replaces Sebastiano Esposito.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "substitution",
+       "player": "Issa Doumbia",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "72'",
        "text": "Ozan Kabak (Türkiye) is shown the yellow card for a bad foul.",
-       "team": "Türkiye"
+       "team": "Türkiye",
+       "type_key": "yellow-card",
+       "player": "Ozan Kabak",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Italy. Gianluca Scamacca replaces Francesco Pio Esposito.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "substitution",
+       "player": "Gianluca Scamacca",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Türkiye. Demir Ege Tiknaz replaces Salih Özcan.",
-       "team": "Türkiye"
+       "team": "Türkiye",
+       "type_key": "substitution",
+       "player": "Demir Ege Tiknaz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Italy. Alessandro Romano replaces Nicolò Fagioli.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "substitution",
+       "player": "Alessandro Romano",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Türkiye. Deniz Gül replaces Baris Alper Yilmaz.",
-       "team": "Türkiye"
+       "team": "Türkiye",
+       "type_key": "substitution",
+       "player": "Deniz Gül",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Italy. Giovanni Di Lorenzo replaces Davide Frattesi.",
-       "team": "Italy"
+       "team": "Italy",
+       "type_key": "substitution",
+       "player": "Giovanni Di Lorenzo",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Türkiye 1, Italy 4.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861077"
+     "espn_id": "401861077",
+     "venue": {
+      "name": "Yüzüncü Yil Atatürk Stadyumu",
+      "city": "Bursa",
+      "country": "Türkiye",
+      "attendance": 33891,
+      "referee_en": "Michael Oliver"
+     }
     }
    }
   },
@@ -4304,7 +4477,7 @@
     "settled_at": "2026-09-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4852,7 +5025,7 @@
     "settled_at": "2026-09-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5818,136 +5991,209 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "12'",
        "text": "Goal! Romania 0, Bosnia and Herzegovina 1. Armin Gigovic (Bosnia and Herzegovina) header from very close range to the top left corner. Assisted by Esmir Bajraktarevic with a cross.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "goal---header",
+       "player": "Armin Gigovic",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "16'",
        "text": "Ermin Mahmic (Bosnia and Herzegovina) is shown the yellow card for a bad foul.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "yellow-card",
+       "player": "Ermin Mahmic",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "19'",
        "text": "Goal! Romania 0, Bosnia and Herzegovina 2. Tarik Muharemovic (Bosnia and Herzegovina) header from very close range to the top right corner. Assisted by Ivan Basic with a cross following a corner.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "goal---header",
+       "player": "Tarik Muharemovic",
+       "scoring": true
       },
       {
        "type": "Goal - Header",
        "minute": "28'",
        "text": "Goal! Romania 1, Bosnia and Herzegovina 2. Daniel Bîrligea (Romania) header from the centre of the box to the bottom left corner. Assisted by Lisav Eissat with a cross.",
-       "team": "Romania"
+       "team": "Romania",
+       "type_key": "goal---header",
+       "player": "Daniel Birligea",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "40'",
        "text": "Goal! Romania 1, Bosnia and Herzegovina 3. Haris Tabakovic (Bosnia and Herzegovina) left footed shot from the centre of the box to the bottom right corner.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "goal",
+       "player": "Haris Tabakovic",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "First Half ends, Romania 1, Bosnia and Herzegovina 3.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Romania. Louis Munteanu replaces Valentin Mihaila.",
-       "team": "Romania"
+       "team": "Romania",
+       "type_key": "substitution",
+       "player": "Louis Munteanu",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Romania. Alexandru Cicâldau replaces Darius Olaru.",
-       "team": "Romania"
+       "team": "Romania",
+       "type_key": "substitution",
+       "player": "Alexandru Cicaldau",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Romania 1, Bosnia and Herzegovina 3.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "55'",
        "text": "Goal! Romania 1, Bosnia and Herzegovina 4. Ermin Mahmic (Bosnia and Herzegovina) header from the centre of the box to the centre of the goal. Assisted by Esmir Bajraktarevic with a cross.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "goal---header",
+       "player": "Ermin Mahmic",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "62'",
        "text": "Goal! Romania 2, Bosnia and Herzegovina 4. Alexandru Cicâldau (Romania) right footed shot from outside the box to the bottom right corner.",
-       "team": "Romania"
+       "team": "Romania",
+       "type_key": "goal",
+       "player": "Alexandru Cicaldau",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Bosnia and Herzegovina. Ajdin Hasic replaces Esmir Bajraktarevic.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "substitution",
+       "player": "Ajdin Hasic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Bosnia and Herzegovina. Ermedin Demirovic replaces Ermin Mahmic.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "substitution",
+       "player": "Ermedin Demirovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Romania. David Matei replaces Vladimir Screciu.",
-       "team": "Romania"
+       "team": "Romania",
+       "type_key": "substitution",
+       "player": "David Matei",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Romania. Olimpiu Morutan replaces Nicolae Stanciu.",
-       "team": "Romania"
+       "team": "Romania",
+       "type_key": "substitution",
+       "player": "Olimpiu Morutan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Substitution, Bosnia and Herzegovina. Jovo Lukic replaces Haris Tabakovic.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "substitution",
+       "player": "Jovo Lukic",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "80'",
        "text": "Tarik Muharemovic (Bosnia and Herzegovina) is shown the yellow card for a bad foul.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "yellow-card",
+       "player": "Tarik Muharemovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Romania. Tony Strata replaces Andrei Burca.",
-       "team": "Romania"
+       "team": "Romania",
+       "type_key": "substitution",
+       "player": "Tony Strata",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Bosnia and Herzegovina. Benjamin Tahirovic replaces Armin Gigovic.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "substitution",
+       "player": "Benjamin Tahirovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Bosnia and Herzegovina. Nihad Mujakic replaces Sead Kolasinac.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "substitution",
+       "player": "Nihad Mujakic",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861078"
+     "espn_id": "401861078",
+     "venue": {
+      "name": "National Arena",
+      "city": "Bucuresti",
+      "country": "Romania",
+      "attendance": "",
+      "referee_en": "Luís Godinho"
+     }
     }
    }
   },
@@ -6250,7 +6496,7 @@
     "settled_at": "2026-09-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6754,7 +7000,7 @@
     "settled_at": "2026-09-28"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {

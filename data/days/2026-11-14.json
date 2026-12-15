@@ -261,7 +261,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.46,
     "lam_away": 1.903,
@@ -1473,7 +1473,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 2.11,
     "lam_away": 1.041,
@@ -2734,7 +2734,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3422,7 +3422,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3816,12 +3816,12 @@
     "slug": "",
     "league": "荷乙",
     "country": "",
-    "rank": 7,
+    "rank": 8,
     "points": 28,
-    "played": 18,
+    "played": 19,
     "win": 9,
     "draw": 1,
-    "loss": 8,
+    "loss": 9,
     "form": "",
     "logo": "assets/logo/teams/208.png"
    },
@@ -3867,7 +3867,7 @@
     ]
    },
    "metrics_away": {
-    "attack": 65,
+    "attack": 70,
     "defence": 3,
     "control": 5,
     "form": 43,
@@ -4080,7 +4080,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4151,17 +4151,28 @@
      },
      {
       "rank": 7,
-      "name": "埃门",
+      "name": "福伦丹",
       "pts": 28,
-      "p": 18,
+      "p": 19,
       "w": 9,
       "d": 1,
-      "l": 8,
-      "gf": 32,
-      "ga": 39
+      "l": 9,
+      "gf": 40,
+      "ga": 33
      },
      {
       "rank": 8,
+      "name": "埃门",
+      "pts": 28,
+      "p": 19,
+      "w": 9,
+      "d": 1,
+      "l": 9,
+      "gf": 34,
+      "ga": 42
+     },
+     {
+      "rank": 9,
       "name": "阿贾青年",
       "pts": 27,
       "p": 19,
@@ -4172,7 +4183,7 @@
       "ga": 38
      },
      {
-      "rank": 9,
+      "rank": 10,
       "name": "格拉夫",
       "pts": 27,
       "p": 19,
@@ -4183,7 +4194,7 @@
       "ga": 33
      },
      {
-      "rank": 10,
+      "rank": 11,
       "name": "奥斯",
       "pts": 26,
       "p": 19,
@@ -4194,7 +4205,7 @@
       "ga": 25
      },
      {
-      "rank": 11,
+      "rank": 12,
       "name": "马斯特里",
       "pts": 26,
       "p": 19,
@@ -4203,17 +4214,6 @@
       "l": 9,
       "gf": 25,
       "ga": 41
-     },
-     {
-      "rank": 12,
-      "name": "福伦丹",
-      "pts": 25,
-      "p": 18,
-      "w": 8,
-      "d": 1,
-      "l": 9,
-      "gf": 36,
-      "ga": 33
      },
      {
       "rank": 13,
@@ -4261,25 +4261,25 @@
      },
      {
       "rank": 17,
-      "name": "埃因FC",
-      "pts": 20,
-      "p": 18,
+      "name": "海尔蒙特",
+      "pts": 21,
+      "p": 19,
       "w": 6,
-      "d": 2,
+      "d": 3,
       "l": 10,
-      "gf": 24,
-      "ga": 36
+      "gf": 37,
+      "ga": 45
      },
      {
       "rank": 18,
-      "name": "海尔蒙特",
-      "pts": 18,
-      "p": 18,
-      "w": 5,
-      "d": 3,
-      "l": 10,
-      "gf": 34,
-      "ga": 43
+      "name": "埃因FC",
+      "pts": 20,
+      "p": 19,
+      "w": 6,
+      "d": 2,
+      "l": 11,
+      "gf": 24,
+      "ga": 40
      },
      {
       "rank": 19,
@@ -5959,118 +5959,182 @@
        "type": "Substitution",
        "minute": "6'",
        "text": "Pepijn Reulen (NAC Breda) Substitution at 6'",
-       "team": "NAC Breda"
+       "team": "NAC Breda",
+       "type_key": "substitution",
+       "player": "Pepijn Reulen",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "32'",
        "text": "Jack Cooper Love (FC Emmen) Penalty - Scored at 32'",
-       "team": "FC Emmen"
+       "team": "FC Emmen",
+       "type_key": "penalty---scored",
+       "player": "Jack Cooper Love",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "36'",
        "text": "Michael Breij (FC Emmen) Yellow Card at 36'",
-       "team": "FC Emmen"
+       "team": "FC Emmen",
+       "type_key": "yellow-card",
+       "player": "Michael Breij",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Christian Østergaard (FC Emmen) Substitution at 45'",
-       "team": "FC Emmen"
+       "team": "FC Emmen",
+       "type_key": "substitution",
+       "player": "Christian Østergaard",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "52'",
        "text": "Boyd Lucassen (NAC Breda) Goal at 52'",
-       "team": "NAC Breda"
+       "team": "NAC Breda",
+       "type_key": "goal",
+       "player": "Boyd Lucassen",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "54'",
        "text": "Rio Hillen (NAC Breda) Yellow Card at 54'",
-       "team": "NAC Breda"
+       "team": "NAC Breda",
+       "type_key": "yellow-card",
+       "player": "Rio Hillen",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "55'",
        "text": "Alessandro Hojabrpour (FC Emmen) Yellow Card at 55'",
-       "team": "FC Emmen"
+       "team": "FC Emmen",
+       "type_key": "yellow-card",
+       "player": "Alessandro Hojabrpour",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "57'",
        "text": "Moussa Soumano (NAC Breda) Goal at 57'",
-       "team": "NAC Breda"
+       "team": "NAC Breda",
+       "type_key": "goal",
+       "player": "Moussa Soumano",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Stan Van Manen (FC Emmen) Substitution at 65'",
-       "team": "FC Emmen"
+       "team": "FC Emmen",
+       "type_key": "substitution",
+       "player": "Stan Van Manen",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "65'",
        "text": "Jack Cooper Love (FC Emmen) Goal at 65'",
-       "team": "FC Emmen"
+       "team": "FC Emmen",
+       "type_key": "goal",
+       "player": "Jack Cooper Love",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "69'",
        "text": "Maximilien Balard (NAC Breda) Goal at 69'",
-       "team": "NAC Breda"
+       "team": "NAC Breda",
+       "type_key": "goal",
+       "player": "Maximilien Balard",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Freddy Quispel (FC Emmen) Substitution at 73'",
-       "team": "FC Emmen"
+       "team": "FC Emmen",
+       "type_key": "substitution",
+       "player": "Freddy Quispel",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Mats Seuntjens (NAC Breda) Substitution at 74'",
-       "team": "NAC Breda"
+       "team": "NAC Breda",
+       "type_key": "substitution",
+       "player": "Mats Seuntjens",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Luca Denk (FC Emmen) Substitution at 83'",
-       "team": "FC Emmen"
+       "team": "FC Emmen",
+       "type_key": "substitution",
+       "player": "Luca Denk",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Daan Lambers (FC Emmen) Substitution at 83'",
-       "team": "FC Emmen"
+       "team": "FC Emmen",
+       "type_key": "substitution",
+       "player": "Daan Lambers",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Paul Gladon (NAC Breda) Substitution at 86'",
-       "team": "NAC Breda"
+       "team": "NAC Breda",
+       "type_key": "substitution",
+       "player": "Paul Gladon",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Jayden Candelaria (NAC Breda) Substitution at 87'",
-       "team": "NAC Breda"
+       "team": "NAC Breda",
+       "type_key": "substitution",
+       "player": "Jayden Candelaria",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'",
        "text": "Joshua Mukeh (FC Emmen) Yellow Card at 90'",
-       "team": "FC Emmen"
+       "team": "FC Emmen",
+       "type_key": "yellow-card",
+       "player": "Joshua Mukeh",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+2'",
        "text": "Mats Seuntjens (NAC Breda) Goal at 90'+2'",
-       "team": "NAC Breda"
+       "team": "NAC Breda",
+       "type_key": "goal",
+       "player": "Mats Seuntjens",
+       "scoring": true
       }
      ],
-     "espn_id": "401875854"
+     "espn_id": "401875854",
+     "venue": {
+      "name": "Rat Verlegh Stadion",
+      "city": "Breda",
+      "country": "Netherlands",
+      "attendance": 19712,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -6375,7 +6439,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6966,7 +7030,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7974,172 +8038,263 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "16'",
        "text": "Ethan Ampadu (Wales) is shown the yellow card for a bad foul.",
-       "team": "Wales"
+       "team": "Wales",
+       "type_key": "yellow-card",
+       "player": "Ethan Ampadu",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "35'",
        "text": "Delay in match because of an injury Daniel James (Wales).",
-       "team": "Wales"
+       "team": "Wales",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "35'",
        "text": "",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "35'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Wales"
+       "team": "Wales",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "35'",
        "text": "",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Norway 0, Wales 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "59'",
        "text": "Goal! Norway 1, Wales 0. Antonio Nusa (Norway) right footed shot from the centre of the box to the bottom left corner following a corner.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "goal",
+       "player": "Antonio Nusa",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Wales. Mark Harris replaces Lewis Koumas.",
-       "team": "Wales"
+       "team": "Wales",
+       "type_key": "substitution",
+       "player": "Mark Harris",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Norway. Andreas Schjelderup replaces Oscar Bobb.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "substitution",
+       "player": "Andreas Schjelderup",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "66'",
        "text": "Substitution, Norway. Patrick Berg replaces Thelo Aasgaard.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "substitution",
+       "player": "Patrick Berg",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "68'",
        "text": "Goal! Norway 2, Wales 0. Andreas Schjelderup (Norway) right footed shot from the centre of the box to the bottom right corner. Assisted by Erling Haaland.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "goal",
+       "player": "Andreas Schjelderup",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "70'",
        "text": "Delay in match because of an injury Neco Williams (Wales).",
-       "team": "Wales"
+       "team": "Wales",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "70'",
        "text": "Delay in match (Norway).",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "72'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Wales"
+       "team": "Wales",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "72'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Wales. Rubin Colwill replaces Liam Cullen.",
-       "team": "Wales"
+       "team": "Wales",
+       "type_key": "substitution",
+       "player": "Rubin Colwill",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Wales. David Brooks replaces Daniel James.",
-       "team": "Wales"
+       "team": "Wales",
+       "type_key": "substitution",
+       "player": "David Brooks",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Wales. Connor Roberts replaces Neco Williams because of an injury.",
-       "team": "Wales"
+       "team": "Wales",
+       "type_key": "substitution",
+       "player": "Connor Roberts",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "79'",
        "text": "Goal! Norway 2, Wales 1. David Brooks (Wales) left footed shot from the centre of the box to the bottom right corner. Assisted by Harry Wilson.",
-       "team": "Wales"
+       "team": "Wales",
+       "type_key": "goal",
+       "player": "David Brooks",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Norway. Marcus Pedersen replaces Julian Ryerson.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "substitution",
+       "player": "Marcus Holmgren Pedersen",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "85'",
        "text": "Connor Roberts (Wales) is shown the yellow card for a bad foul.",
-       "team": "Wales"
+       "team": "Wales",
+       "type_key": "yellow-card",
+       "player": "Connor Roberts",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "87'",
        "text": "Harry Wilson (Wales) is shown the yellow card.",
-       "team": "Wales"
+       "team": "Wales",
+       "type_key": "yellow-card",
+       "player": "Harry Wilson",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "88'",
        "text": "Goal! Norway 3, Wales 1. Erling Haaland (Norway) converts the penalty with a left footed shot to the bottom right corner.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "penalty---scored",
+       "player": "Erling Haaland",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "90'+2'",
        "text": "Substitution, Norway. Felix Myhre replaces Martin Ødegaard.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "substitution",
+       "player": "Felix Horn Myhre",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+2'",
        "text": "Substitution, Norway. Leo Østigård replaces David Møller Wolfe.",
-       "team": "Norway"
+       "team": "Norway",
+       "type_key": "substitution",
+       "player": "Leo Østigard",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+7'",
        "text": "Second Half ends, Norway 3, Wales 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861165"
+     "espn_id": "401861165",
+     "venue": {
+      "name": "Ullevaal Stadion",
+      "city": "Oslo",
+      "country": "Norway",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -8171,10 +8326,10 @@
     "slug": "",
     "league": "荷乙",
     "country": "",
-    "rank": 12,
-    "points": 25,
-    "played": 18,
-    "win": 8,
+    "rank": 7,
+    "points": 28,
+    "played": 19,
+    "win": 9,
     "draw": 1,
     "loss": 9,
     "form": "",
@@ -8188,7 +8343,7 @@
     "bookmaker": ""
    },
    "metrics_home": {
-    "attack": 68,
+    "attack": 62,
     "defence": 100,
     "control": 95,
     "form": 70,
@@ -8277,14 +8432,14 @@
      3.0
     ],
     "away": [
-     0.0,
      1.0,
      0.0,
      2.0,
      1.0,
      3.0,
      1.0,
-     1.0
+     1.0,
+     4.0
     ],
     "home_info": [
      "03-20 主 vs 海尔蒙特 1:1",
@@ -8297,14 +8452,14 @@
      "11-14 主 vs 福伦丹 3:1"
     ],
     "away_info": [
-     "04-05 客 vs 费耶诺德 0:0",
      "04-10 客 vs 特温特 1:2",
      "05-03 客 vs 海伦芬 0:2",
      "05-20 客 vs 威廉二世 2:1",
      "05-23 客 vs 威廉二世 1:2",
      "09-04 客 vs 埃门 3:5",
      "10-30 客 vs 格拉夫 1:2",
-     "11-14 客 vs 罗达JC 1:3"
+     "11-14 客 vs 罗达JC 1:3",
+     "12-14 客 vs 埃因FC 4:0"
     ]
    },
    "forecasts": [
@@ -8455,7 +8610,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8526,17 +8681,28 @@
      },
      {
       "rank": 7,
-      "name": "埃门",
+      "name": "福伦丹",
       "pts": 28,
-      "p": 18,
+      "p": 19,
       "w": 9,
       "d": 1,
-      "l": 8,
-      "gf": 32,
-      "ga": 39
+      "l": 9,
+      "gf": 40,
+      "ga": 33
      },
      {
       "rank": 8,
+      "name": "埃门",
+      "pts": 28,
+      "p": 19,
+      "w": 9,
+      "d": 1,
+      "l": 9,
+      "gf": 34,
+      "ga": 42
+     },
+     {
+      "rank": 9,
       "name": "阿贾青年",
       "pts": 27,
       "p": 19,
@@ -8547,7 +8713,7 @@
       "ga": 38
      },
      {
-      "rank": 9,
+      "rank": 10,
       "name": "格拉夫",
       "pts": 27,
       "p": 19,
@@ -8558,7 +8724,7 @@
       "ga": 33
      },
      {
-      "rank": 10,
+      "rank": 11,
       "name": "奥斯",
       "pts": 26,
       "p": 19,
@@ -8569,7 +8735,7 @@
       "ga": 25
      },
      {
-      "rank": 11,
+      "rank": 12,
       "name": "马斯特里",
       "pts": 26,
       "p": 19,
@@ -8578,17 +8744,6 @@
       "l": 9,
       "gf": 25,
       "ga": 41
-     },
-     {
-      "rank": 12,
-      "name": "福伦丹",
-      "pts": 25,
-      "p": 18,
-      "w": 8,
-      "d": 1,
-      "l": 9,
-      "gf": 36,
-      "ga": 33
      },
      {
       "rank": 13,
@@ -8636,25 +8791,25 @@
      },
      {
       "rank": 17,
-      "name": "埃因FC",
-      "pts": 20,
-      "p": 18,
+      "name": "海尔蒙特",
+      "pts": 21,
+      "p": 19,
       "w": 6,
-      "d": 2,
+      "d": 3,
       "l": 10,
-      "gf": 24,
-      "ga": 36
+      "gf": 37,
+      "ga": 45
      },
      {
       "rank": 18,
-      "name": "海尔蒙特",
-      "pts": 18,
-      "p": 18,
-      "w": 5,
-      "d": 3,
-      "l": 10,
-      "gf": 34,
-      "ga": 43
+      "name": "埃因FC",
+      "pts": 20,
+      "p": 19,
+      "w": 6,
+      "d": 2,
+      "l": 11,
+      "gf": 24,
+      "ga": 40
      },
      {
       "rank": 19,
@@ -10311,82 +10466,128 @@
        "type": "Goal",
        "minute": "12'",
        "text": "Anthony van der Hurk (Roda JC Kerkrade) Goal at 12'",
-       "team": "Roda JC Kerkrade"
+       "team": "Roda JC Kerkrade",
+       "type_key": "goal",
+       "player": "Anthony van der Hurk",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "31'",
        "text": "Nick Doodeman (FC Volendam) Goal at 31'",
-       "team": "FC Volendam"
+       "team": "FC Volendam",
+       "type_key": "goal",
+       "player": "Nick Doodeman",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Xander Van Den Berg (Roda JC Kerkrade) Substitution at 68'",
-       "team": "Roda JC Kerkrade"
+       "team": "Roda JC Kerkrade",
+       "type_key": "substitution",
+       "player": "Xander Van Den Berg",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Cain Seedorf (Roda JC Kerkrade) Substitution at 68'",
-       "team": "Roda JC Kerkrade"
+       "team": "Roda JC Kerkrade",
+       "type_key": "substitution",
+       "player": "Cain Seedorf",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Luuk Verheij (Roda JC Kerkrade) Substitution at 68'",
-       "team": "Roda JC Kerkrade"
+       "team": "Roda JC Kerkrade",
+       "type_key": "substitution",
+       "player": "Luuk Verheij",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "71'",
        "text": "Anthony van der Hurk (Roda JC Kerkrade) Goal at 71'",
-       "team": "Roda JC Kerkrade"
+       "team": "Roda JC Kerkrade",
+       "type_key": "goal",
+       "player": "Anthony van der Hurk",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Bram Marsman (Roda JC Kerkrade) Substitution at 77'",
-       "team": "Roda JC Kerkrade"
+       "team": "Roda JC Kerkrade",
+       "type_key": "substitution",
+       "player": "Bram Marsman",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Frederik Ihler (FC Volendam) Substitution at 77'",
-       "team": "FC Volendam"
+       "team": "FC Volendam",
+       "type_key": "substitution",
+       "player": "Frederik Ihler",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Daan Bisschops (FC Volendam) Substitution at 77'",
-       "team": "FC Volendam"
+       "team": "FC Volendam",
+       "type_key": "substitution",
+       "player": "Daan Bisschops",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Luca Blondeau (FC Volendam) Substitution at 86'",
-       "team": "FC Volendam"
+       "team": "FC Volendam",
+       "type_key": "substitution",
+       "player": "Luca Blondeau",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Serigne Deme (FC Volendam) Substitution at 86'",
-       "team": "FC Volendam"
+       "team": "FC Volendam",
+       "type_key": "substitution",
+       "player": "Serigne Deme",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+2'",
        "text": "Fynn Schenten (Roda JC Kerkrade) Substitution at 90'+2'",
-       "team": "Roda JC Kerkrade"
+       "team": "Roda JC Kerkrade",
+       "type_key": "substitution",
+       "player": "Fynn Schenten",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+3'",
        "text": "Fynn Schenten (Roda JC Kerkrade) Goal at 90'+3'",
-       "team": "Roda JC Kerkrade"
+       "team": "Roda JC Kerkrade",
+       "type_key": "goal",
+       "player": "Fynn Schenten",
+       "scoring": true
       }
      ],
-     "espn_id": "401875849"
+     "espn_id": "401875849",
+     "venue": {
+      "name": "Parkstad Limburg Stadion",
+      "city": "Kerkrade",
+      "country": "Netherlands",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -10436,7 +10637,7 @@
    },
    "metrics_home": {
     "attack": 27,
-    "defence": 57,
+    "defence": 62,
     "control": 49,
     "form": 5,
     "value": 86,
@@ -10729,7 +10930,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -10800,17 +11001,28 @@
      },
      {
       "rank": 7,
-      "name": "埃门",
+      "name": "福伦丹",
       "pts": 28,
-      "p": 18,
+      "p": 19,
       "w": 9,
       "d": 1,
-      "l": 8,
-      "gf": 32,
-      "ga": 39
+      "l": 9,
+      "gf": 40,
+      "ga": 33
      },
      {
       "rank": 8,
+      "name": "埃门",
+      "pts": 28,
+      "p": 19,
+      "w": 9,
+      "d": 1,
+      "l": 9,
+      "gf": 34,
+      "ga": 42
+     },
+     {
+      "rank": 9,
       "name": "阿贾青年",
       "pts": 27,
       "p": 19,
@@ -10821,7 +11033,7 @@
       "ga": 38
      },
      {
-      "rank": 9,
+      "rank": 10,
       "name": "格拉夫",
       "pts": 27,
       "p": 19,
@@ -10832,7 +11044,7 @@
       "ga": 33
      },
      {
-      "rank": 10,
+      "rank": 11,
       "name": "奥斯",
       "pts": 26,
       "p": 19,
@@ -10843,7 +11055,7 @@
       "ga": 25
      },
      {
-      "rank": 11,
+      "rank": 12,
       "name": "马斯特里",
       "pts": 26,
       "p": 19,
@@ -10852,17 +11064,6 @@
       "l": 9,
       "gf": 25,
       "ga": 41
-     },
-     {
-      "rank": 12,
-      "name": "福伦丹",
-      "pts": 25,
-      "p": 18,
-      "w": 8,
-      "d": 1,
-      "l": 9,
-      "gf": 36,
-      "ga": 33
      },
      {
       "rank": 13,
@@ -10910,25 +11111,25 @@
      },
      {
       "rank": 17,
-      "name": "埃因FC",
-      "pts": 20,
-      "p": 18,
+      "name": "海尔蒙特",
+      "pts": 21,
+      "p": 19,
       "w": 6,
-      "d": 2,
+      "d": 3,
       "l": 10,
-      "gf": 24,
-      "ga": 36
+      "gf": 37,
+      "ga": 45
      },
      {
       "rank": 18,
-      "name": "海尔蒙特",
-      "pts": 18,
-      "p": 18,
-      "w": 5,
-      "d": 3,
-      "l": 10,
-      "gf": 34,
-      "ga": 43
+      "name": "埃因FC",
+      "pts": 20,
+      "p": 19,
+      "w": 6,
+      "d": 2,
+      "l": 11,
+      "gf": 24,
+      "ga": 40
      },
      {
       "rank": 19,
@@ -12571,112 +12772,173 @@
        "type": "Goal",
        "minute": "10'",
        "text": "Sven Van Der Plas (RKC Waalwijk) Goal at 10'",
-       "team": "RKC Waalwijk"
+       "team": "RKC Waalwijk",
+       "type_key": "goal",
+       "player": "Sven Van Der Plas",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "32'",
        "text": "Thijs van Leeuwen (RKC Waalwijk) Yellow Card at 32'",
-       "team": "RKC Waalwijk"
+       "team": "RKC Waalwijk",
+       "type_key": "yellow-card",
+       "player": "Thijs van Leeuwen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Jack De Vries (FC Den Bosch) Substitution at 45'",
-       "team": "FC Den Bosch"
+       "team": "FC Den Bosch",
+       "type_key": "substitution",
+       "player": "Jack De Vries",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Loek Postma (RKC Waalwijk) Yellow Card at 45'",
-       "team": "RKC Waalwijk"
+       "team": "RKC Waalwijk",
+       "type_key": "yellow-card",
+       "player": "Loek Postma",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Kévin Monzialo (FC Den Bosch) Yellow Card at 45'",
-       "team": "FC Den Bosch"
+       "team": "FC Den Bosch",
+       "type_key": "yellow-card",
+       "player": "Kévin Monzialo",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "59'",
        "text": "Roy Kuijpers (RKC Waalwijk) Goal at 59'",
-       "team": "RKC Waalwijk"
+       "team": "RKC Waalwijk",
+       "type_key": "goal",
+       "player": "Roy Kuijpers",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Emian-Johar Semedo (FC Den Bosch) Substitution at 60'",
-       "team": "FC Den Bosch"
+       "team": "FC Den Bosch",
+       "type_key": "substitution",
+       "player": "Emian-Johar Semedo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Rafi Wolters (FC Den Bosch) Substitution at 61'",
-       "team": "FC Den Bosch"
+       "team": "FC Den Bosch",
+       "type_key": "substitution",
+       "player": "Rafi Wolters",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Tim Van De Loo (RKC Waalwijk) Substitution at 71'",
-       "team": "RKC Waalwijk"
+       "team": "RKC Waalwijk",
+       "type_key": "substitution",
+       "player": "Tim Van De Loo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Virgil Misidjan (RKC Waalwijk) Substitution at 72'",
-       "team": "RKC Waalwijk"
+       "team": "RKC Waalwijk",
+       "type_key": "substitution",
+       "player": "Virgil Misidjan",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "74'",
        "text": "Yorem Van Der Veen (RKC Waalwijk) Goal at 74'",
-       "team": "RKC Waalwijk"
+       "team": "RKC Waalwijk",
+       "type_key": "goal",
+       "player": "Yorem Van Der Veen",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "76'",
        "text": "Faissal Al Mazyani (RKC Waalwijk) Goal at 76'",
-       "team": "RKC Waalwijk"
+       "team": "RKC Waalwijk",
+       "type_key": "goal",
+       "player": "Faissal Al Mazyani",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Jochem Nap (RKC Waalwijk) Substitution at 80'",
-       "team": "RKC Waalwijk"
+       "team": "RKC Waalwijk",
+       "type_key": "substitution",
+       "player": "Jochem Nap",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Bart Kemmeren (RKC Waalwijk) Substitution at 81'",
-       "team": "RKC Waalwijk"
+       "team": "RKC Waalwijk",
+       "type_key": "substitution",
+       "player": "Bart Kemmeren",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "81'",
        "text": "Jordy de Wijs (RKC Waalwijk) Yellow Card at 81'",
-       "team": "RKC Waalwijk"
+       "team": "RKC Waalwijk",
+       "type_key": "yellow-card",
+       "player": "Jordy de Wijs",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Kai de Rooij (FC Den Bosch) Substitution at 84'",
-       "team": "FC Den Bosch"
+       "team": "FC Den Bosch",
+       "type_key": "substitution",
+       "player": "Kai de Rooij",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Levi Moniharapon (FC Den Bosch) Substitution at 84'",
-       "team": "FC Den Bosch"
+       "team": "FC Den Bosch",
+       "type_key": "substitution",
+       "player": "Levi Moniharapon",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Finn Stokkers (RKC Waalwijk) Substitution at 85'",
-       "team": "RKC Waalwijk"
+       "team": "RKC Waalwijk",
+       "type_key": "substitution",
+       "player": "Finn Stokkers",
+       "scoring": false
       }
      ],
-     "espn_id": "401875850"
+     "espn_id": "401875850",
+     "venue": {
+      "name": "Mandemakers Stadion",
+      "city": "Waalwijk",
+      "country": "Netherlands",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -12708,10 +12970,10 @@
     "slug": "",
     "league": "荷乙",
     "country": "",
-    "rank": 18,
-    "points": 18,
-    "played": 18,
-    "win": 5,
+    "rank": 17,
+    "points": 21,
+    "played": 19,
+    "win": 6,
     "draw": 3,
     "loss": 10,
     "form": "",
@@ -13005,7 +13267,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -13076,17 +13338,28 @@
      },
      {
       "rank": 7,
-      "name": "埃门",
+      "name": "福伦丹",
       "pts": 28,
-      "p": 18,
+      "p": 19,
       "w": 9,
       "d": 1,
-      "l": 8,
-      "gf": 32,
-      "ga": 39
+      "l": 9,
+      "gf": 40,
+      "ga": 33
      },
      {
       "rank": 8,
+      "name": "埃门",
+      "pts": 28,
+      "p": 19,
+      "w": 9,
+      "d": 1,
+      "l": 9,
+      "gf": 34,
+      "ga": 42
+     },
+     {
+      "rank": 9,
       "name": "阿贾青年",
       "pts": 27,
       "p": 19,
@@ -13097,7 +13370,7 @@
       "ga": 38
      },
      {
-      "rank": 9,
+      "rank": 10,
       "name": "格拉夫",
       "pts": 27,
       "p": 19,
@@ -13108,7 +13381,7 @@
       "ga": 33
      },
      {
-      "rank": 10,
+      "rank": 11,
       "name": "奥斯",
       "pts": 26,
       "p": 19,
@@ -13119,7 +13392,7 @@
       "ga": 25
      },
      {
-      "rank": 11,
+      "rank": 12,
       "name": "马斯特里",
       "pts": 26,
       "p": 19,
@@ -13128,17 +13401,6 @@
       "l": 9,
       "gf": 25,
       "ga": 41
-     },
-     {
-      "rank": 12,
-      "name": "福伦丹",
-      "pts": 25,
-      "p": 18,
-      "w": 8,
-      "d": 1,
-      "l": 9,
-      "gf": 36,
-      "ga": 33
      },
      {
       "rank": 13,
@@ -13186,25 +13448,25 @@
      },
      {
       "rank": 17,
-      "name": "埃因FC",
-      "pts": 20,
-      "p": 18,
+      "name": "海尔蒙特",
+      "pts": 21,
+      "p": 19,
       "w": 6,
-      "d": 2,
+      "d": 3,
       "l": 10,
-      "gf": 24,
-      "ga": 36
+      "gf": 37,
+      "ga": 45
      },
      {
       "rank": 18,
-      "name": "海尔蒙特",
-      "pts": 18,
-      "p": 18,
-      "w": 5,
-      "d": 3,
-      "l": 10,
-      "gf": 34,
-      "ga": 43
+      "name": "埃因FC",
+      "pts": 20,
+      "p": 19,
+      "w": 6,
+      "d": 2,
+      "l": 11,
+      "gf": 24,
+      "ga": 40
      },
      {
       "rank": 19,
@@ -14824,106 +15086,164 @@
        "type": "Goal",
        "minute": "24'",
        "text": "Jamie Lawrence (Almere City) Goal at 24'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "goal",
+       "player": "Jamie Lawrence",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "26'",
        "text": "Marley Dors (Almere City) Goal at 26'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "goal",
+       "player": "Marley Dors",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "42'",
        "text": "Ferdy Druijf (Almere City) Goal at 42'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "goal",
+       "player": "Ferdy Druijf",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Mauro Lenaerts (Helmond Sport) Substitution at 45'",
-       "team": "Helmond Sport"
+       "team": "Helmond Sport",
+       "type_key": "substitution",
+       "player": "Mauro Lenaerts",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "50'",
        "text": "Joey Jacobs (Almere City) Yellow Card at 50'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "yellow-card",
+       "player": "Joey Jacobs",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Hamza El Dahri (Almere City) Substitution at 64'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "substitution",
+       "player": "Hamza El Dahri",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Bas Huisman (Almere City) Substitution at 65'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "substitution",
+       "player": "Bas Huisman",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Jochem Ritmeester Van De Kamp (Almere City) Substitution at 65'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "substitution",
+       "player": "Jochem Ritmeester Van De Kamp",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "74'",
        "text": "Damian Van Bruggen (Almere City) Substitution at 74'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "substitution",
+       "player": "Damian Van Bruggen",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "76'",
        "text": "Brian Koglin (Helmond Sport) Yellow Card at 76'",
-       "team": "Helmond Sport"
+       "team": "Helmond Sport",
+       "type_key": "yellow-card",
+       "player": "Brian Koglin",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "79'",
        "text": "Hamza El Dahri (Almere City) Goal at 79'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "goal",
+       "player": "Hamza El Dahri",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Emmanuel Van De Blaak (Almere City) Substitution at 80'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "substitution",
+       "player": "Emmanuel Van De Blaak",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Kiton Boteti Ekoli (Helmond Sport) Substitution at 81'",
-       "team": "Helmond Sport"
+       "team": "Helmond Sport",
+       "type_key": "substitution",
+       "player": "Kiton Boteti Ekoli",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "86'",
        "text": "Bas Huisman (Almere City) Penalty - Scored at 86'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "penalty---scored",
+       "player": "Bas Huisman",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Flor Van Den Eynden (Helmond Sport) Substitution at 87'",
-       "team": "Helmond Sport"
+       "team": "Helmond Sport",
+       "type_key": "substitution",
+       "player": "Flor Van Den Eynden",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'",
        "text": "Mauro Lenaerts (Helmond Sport) Goal at 90'",
-       "team": "Helmond Sport"
+       "team": "Helmond Sport",
+       "type_key": "goal",
+       "player": "Mauro Lenaerts",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "90'+3'",
        "text": "Marley Dors (Almere City) Goal at 90'+3'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "goal",
+       "player": "Marley Dors",
+       "scoring": true
       }
      ],
-     "espn_id": "401875853"
+     "espn_id": "401875853",
+     "venue": {
+      "name": "Yanmar Stadion",
+      "city": "Almere",
+      "country": "Netherlands",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -15229,7 +15549,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -15845,7 +16165,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -16864,190 +17184,290 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "5'",
        "text": "Goal! Sweden 1, Bosnia and Herzegovina 0. Daniel Svensson (Sweden) header from the centre of the box to the bottom left corner. Assisted by Anthony Elanga with a cross.",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "goal---header",
+       "player": "Daniel Svensson",
+       "scoring": true
       },
       {
        "type": "Penalty - Scored",
        "minute": "11'",
        "text": "Goal! Sweden 2, Bosnia and Herzegovina 0. Viktor Gyökeres (Sweden) converts the penalty with a right footed shot to the bottom right corner.",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "penalty---scored",
+       "player": "Viktor Gyökeres",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "24'",
        "text": "",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "24'",
        "text": "",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "33'",
        "text": "Delay in match because of an injury Haris Tabakovic (Bosnia and Herzegovina).",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "33'",
        "text": "",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "35'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "35'",
        "text": "",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "39'",
        "text": "Substitution, Bosnia and Herzegovina. Ermin Mahmic replaces Haris Tabakovic because of an injury.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "substitution",
+       "player": "Ermin Mahmic",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "45'+2'",
        "text": "Goal! Sweden 3, Bosnia and Herzegovina 0. Viktor Gyökeres (Sweden) converts the penalty with a right footed shot to the top left corner.",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "penalty---scored",
+       "player": "Viktor Gyökeres",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, Sweden 3, Bosnia and Herzegovina 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "47'",
        "text": "Goal! Sweden 3, Bosnia and Herzegovina 1. Armin Gigovic (Bosnia and Herzegovina) header from the centre of the box to the bottom left corner. Assisted by Ermin Mahmic with a cross.Goal confirmed following VAR Review.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "goal---header",
+       "player": "Armin Gigovic",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "48'",
        "text": "",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "49'",
        "text": "",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Sweden. Dejan Kulusevski replaces Anthony Elanga.",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "substitution",
+       "player": "Dejan Kulusevski",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Sweden. Benjamin Nygren replaces Sebastian Nanasi.",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "substitution",
+       "player": "Benjamin Nygren",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "62'",
        "text": "Goal! Sweden 3, Bosnia and Herzegovina 2. Sead Kolasinac (Bosnia and Herzegovina) header from the left side of the six yard box to the top right corner. Assisted by Kerim Alajbegovic with a cross following a corner.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "goal---header",
+       "player": "Sead Kolasinac",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "63'",
        "text": "Delay in match because of an injury Kerim Alajbegovic (Bosnia and Herzegovina).",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "63'",
        "text": "",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "64'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "64'",
        "text": "",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Bosnia and Herzegovina. Arjan Malic replaces Esmir Bajraktarevic.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "substitution",
+       "player": "Arjan Malic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Bosnia and Herzegovina. Amar Memic replaces Stjepan Radeljic.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "substitution",
+       "player": "Amar Memic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Bosnia and Herzegovina. Benjamin Tahirovic replaces Ivan Basic.",
-       "team": "Bosnia-Herzegovina"
+       "team": "Bosnia-Herzegovina",
+       "type_key": "substitution",
+       "player": "Benjamin Tahirovic",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "76'",
        "text": "Gustaf Lagerbielke (Sweden) is shown the yellow card for a bad foul.",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "yellow-card",
+       "player": "Gustaf Lagerbielke",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Sweden. Elliot Stroud replaces Alexander Isak.",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "substitution",
+       "player": "Elliot Stroud",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Sweden. Felix Beijmo replaces Daniel Svensson.",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "substitution",
+       "player": "Felix Beijmo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Sweden. Jesper Karlström replaces Yasin Ayari.",
-       "team": "Sweden"
+       "team": "Sweden",
+       "type_key": "substitution",
+       "player": "Jesper Karlström",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+6'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401861166"
+     "espn_id": "401861166",
+     "venue": {
+      "name": "Friends Arena",
+      "city": "Stockholm",
+      "country": "Sweden",
+      "attendance": 51049,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -17399,7 +17819,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -17992,7 +18412,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -18594,7 +19014,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.34,
     "lam_away": 1.264,
@@ -20365,190 +20785,290 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "7'",
        "text": "Neto Moura (Mirassol) is shown the yellow card.",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "yellow-card",
+       "player": "Neto Moura",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "31'",
        "text": "Delay in match for a drinks break.",
-       "team": "Atlético-MG"
+       "team": "Atlético-MG",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "31'",
        "text": "",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "34'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Atlético-MG"
+       "team": "Atlético-MG",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "34'",
        "text": "",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "40'",
        "text": "Delay in match because of an injury João Victor (Mirassol).",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "40'",
        "text": "",
-       "team": "Atlético-MG"
+       "team": "Atlético-MG",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "40'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "40'",
        "text": "",
-       "team": "Atlético-MG"
+       "team": "Atlético-MG",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, Mirassol 0, Atlético Mineiro 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Mirassol. José Aldo replaces Neto Moura.",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "substitution",
+       "player": "José Aldo",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Mirassol 0, Atlético Mineiro 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "47'",
        "text": "Alesson (Mirassol) is shown the yellow card for handball.",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "yellow-card",
+       "player": "Alesson",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "56'",
        "text": "Substitution, Mirassol. Edson Carioca replaces Carlos Eduardo.",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "substitution",
+       "player": "Edson Carioca",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Atlético Mineiro. Mamady Cissé replaces Fred.",
-       "team": "Atlético-MG"
+       "team": "Atlético-MG",
+       "type_key": "substitution",
+       "player": "Mamady Cissé",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Atlético Mineiro. Alexsander replaces Bernard.",
-       "team": "Atlético-MG"
+       "team": "Atlético-MG",
+       "type_key": "substitution",
+       "player": "Alexsander",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Mirassol. Eduardo replaces Shaylon.",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "substitution",
+       "player": "Carlos Eduardo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Mirassol. Fernandinho replaces Alesson.",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "substitution",
+       "player": "Fernando",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Atlético Mineiro. Gustavo Scarpa replaces Igor Gomes.",
-       "team": "Atlético-MG"
+       "team": "Atlético-MG",
+       "type_key": "substitution",
+       "player": "Gustavo Scarpa",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Atlético Mineiro. Dudu replaces Tomás Cuello.",
-       "team": "Atlético-MG"
+       "team": "Atlético-MG",
+       "type_key": "substitution",
+       "player": "Dudu",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "Delay in match for a drinks break.",
-       "team": "Atlético-MG"
+       "team": "Atlético-MG",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "Delay in match for a drinks break.",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "81'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Atlético-MG"
+       "team": "Atlético-MG",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "81'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Mirassol. Chico replaces Denilson.",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "substitution",
+       "player": "Chico",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Atlético Mineiro. Vitor Hugo replaces Ruan Tressoldi.",
-       "team": "Atlético-MG"
+       "team": "Atlético-MG",
+       "type_key": "substitution",
+       "player": "Vitor Hugo",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+2'",
        "text": "José Aldo (Mirassol) is shown the yellow card.",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "yellow-card",
+       "player": "José Aldo",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+5'",
        "text": "Natanael (Atlético Mineiro) is shown the yellow card for a bad foul.",
-       "team": "Atlético-MG"
+       "team": "Atlético-MG",
+       "type_key": "yellow-card",
+       "player": "Natanael",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "90'+6'",
        "text": "Edson Carioca (Mirassol) is shown the red card.",
-       "team": "Mirassol"
+       "team": "Mirassol",
+       "type_key": "red-card",
+       "player": "Edson Carioca",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+7'",
        "text": "Second Half ends, Mirassol 0, Atlético Mineiro 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401841311"
+     "espn_id": "401841311",
+     "venue": {
+      "name": "Estadio Municipal José Maria de Campos Maia",
+      "city": "Mirassol",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -20837,7 +21357,7 @@
     "settled_at": "2026-11-14"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 0.595,
     "lam_away": 1.917,
@@ -21798,160 +22318,245 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "24'",
        "text": "Robert Renan (Vasco da Gama) is shown the yellow card for a bad foul.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "yellow-card",
+       "player": "Robert",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "36'",
        "text": "Goal! Chapecoense 0, Vasco da Gama 1. Bruno Duarte (Vasco da Gama) header from very close range to the high centre of the goal. Assisted by Andrés Gómez with a cross.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "goal---header",
+       "player": "Bruno Duarte",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "First Half ends, Chapecoense 0, Vasco da Gama 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Chapecoense. David replaces Yago Felipe.",
-       "team": "Chapecoense"
+       "team": "Chapecoense",
+       "type_key": "substitution",
+       "player": "David",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Chapecoense 0, Vasco da Gama 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "56'",
        "text": "Dylan Borrero (Chapecoense) is shown the yellow card for a bad foul.",
-       "team": "Chapecoense"
+       "team": "Chapecoense",
+       "type_key": "yellow-card",
+       "player": "Dylan Borrero",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "57'",
        "text": "Substitution, Chapecoense. Fernando replaces Dylan Borrero.",
-       "team": "Chapecoense"
+       "team": "Chapecoense",
+       "type_key": "substitution",
+       "player": "Fernando",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "58'",
        "text": "Delay in match because of an injury Robert Renan (Vasco da Gama).",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "58'",
        "text": "Delay in match (Chapecoense).",
-       "team": "Chapecoense"
+       "team": "Chapecoense",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "59'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "59'",
        "text": "",
-       "team": "Chapecoense"
+       "team": "Chapecoense",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Vasco da Gama. Lucas Freitas replaces Robert Renan because of an injury.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "substitution",
+       "player": "Lucas Freitas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Vasco da Gama. Ramon Rique replaces Marino Hinestroza.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "substitution",
+       "player": "Ramon Rique",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Vasco da Gama. Loide Augusto replaces Facundo Colidio.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "substitution",
+       "player": "Loide",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Vasco da Gama. Cuiabano replaces Lucas Piton.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "substitution",
+       "player": "Cuiabano",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Chapecoense. Rodrigo Endrio replaces Max.",
-       "team": "Chapecoense"
+       "team": "Chapecoense",
+       "type_key": "substitution",
+       "player": "Rodrigo Endrio Azevedo Tiago",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "80'",
        "text": "Camilo (Chapecoense) is shown the yellow card for a bad foul.",
-       "team": "Chapecoense"
+       "team": "Chapecoense",
+       "type_key": "yellow-card",
+       "player": "Camilo",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "81'",
        "text": "Goal! Chapecoense 0, Vasco da Gama 2. Bruno Duarte (Vasco da Gama) right footed shot from the centre of the box to the bottom left corner. Assisted by Loide Augusto.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "goal",
+       "player": "Bruno Duarte",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Vasco da Gama. Brenner replaces Bruno Duarte.",
-       "team": "Vasco da Gama"
+       "team": "Vasco da Gama",
+       "type_key": "substitution",
+       "player": "Brenner",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "88'",
        "text": "",
-       "team": "Chapecoense"
+       "team": "Chapecoense",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "89'",
        "text": "",
-       "team": "Chapecoense"
+       "team": "Chapecoense",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "89'",
        "text": "Bruno Pacheco (Chapecoense) is shown the yellow card for a bad foul.",
-       "team": "Chapecoense"
+       "team": "Chapecoense",
+       "type_key": "yellow-card",
+       "player": "Bruno Pacheco",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Chapecoense. Miguel Carvalho replaces Giovanni Augusto.",
-       "team": "Chapecoense"
+       "team": "Chapecoense",
+       "type_key": "substitution",
+       "player": "Miguel Carvalho",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Substitution, Chapecoense. Vinicius replaces Victor Caetano.",
-       "team": "Chapecoense"
+       "team": "Chapecoense",
+       "type_key": "substitution",
+       "player": "Vinicius Eduardo De Almeida Gomes Da Silva",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401841175"
+     "espn_id": "401841175",
+     "venue": {
+      "name": "Arena Condá",
+      "city": "Chapecó",
+      "country": "Brazil",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }

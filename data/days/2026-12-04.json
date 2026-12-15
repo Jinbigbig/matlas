@@ -373,7 +373,7 @@
     "settled_at": "2026-12-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 2.121,
     "lam_away": 1.15,
@@ -1680,7 +1680,7 @@
     "settled_at": "2026-12-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3548,76 +3548,119 @@
        "type": "Yellow Card",
        "minute": "37'",
        "text": "Jakob Lemmer (Dynamo Dresden) Yellow Card at 37'",
-       "team": "Dynamo Dresden"
+       "team": "Dynamo Dresden",
+       "type_key": "yellow-card",
+       "player": "Jakob Lemmer",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Nicolai Rapp (Dynamo Dresden) Substitution at 45'",
-       "team": "Dynamo Dresden"
+       "team": "Dynamo Dresden",
+       "type_key": "substitution",
+       "player": "Nicolai Rapp",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "49'",
        "text": "Henri Koudossou (Arminia Bielefeld) Yellow Card at 49'",
-       "team": "Arminia Bielefeld"
+       "team": "Arminia Bielefeld",
+       "type_key": "yellow-card",
+       "player": "Henri Koudossou",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "David Min (Arminia Bielefeld) Substitution at 64'",
-       "team": "Arminia Bielefeld"
+       "team": "Arminia Bielefeld",
+       "type_key": "substitution",
+       "player": "David Min",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Isaiah Young (Arminia Bielefeld) Substitution at 64'",
-       "team": "Arminia Bielefeld"
+       "team": "Arminia Bielefeld",
+       "type_key": "substitution",
+       "player": "Isaiah Young",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Ben Bobzien (Dynamo Dresden) Substitution at 69'",
-       "team": "Dynamo Dresden"
+       "team": "Dynamo Dresden",
+       "type_key": "substitution",
+       "player": "Ben Bobzien",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Vincent Vermeij (Dynamo Dresden) Substitution at 69'",
-       "team": "Dynamo Dresden"
+       "team": "Dynamo Dresden",
+       "type_key": "substitution",
+       "player": "Vincent Vermeij",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Tobias Raschl (Dynamo Dresden) Substitution at 77'",
-       "team": "Dynamo Dresden"
+       "team": "Dynamo Dresden",
+       "type_key": "substitution",
+       "player": "Tobias Raschl",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Niklas Hauptmann (Dynamo Dresden) Substitution at 77'",
-       "team": "Dynamo Dresden"
+       "team": "Dynamo Dresden",
+       "type_key": "substitution",
+       "player": "Niklas Hauptmann",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Tim Handwerker (Arminia Bielefeld) Substitution at 83'",
-       "team": "Arminia Bielefeld"
+       "team": "Arminia Bielefeld",
+       "type_key": "substitution",
+       "player": "Tim Handwerker",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Felix Hagmann (Arminia Bielefeld) Substitution at 83'",
-       "team": "Arminia Bielefeld"
+       "team": "Arminia Bielefeld",
+       "type_key": "substitution",
+       "player": "Felix Hagmann",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'",
        "text": "Sam Schreck (Arminia Bielefeld) Substitution at 90'",
-       "team": "Arminia Bielefeld"
+       "team": "Arminia Bielefeld",
+       "type_key": "substitution",
+       "player": "Sam Schreck",
+       "scoring": false
       }
      ],
-     "espn_id": "401885031"
+     "espn_id": "401885031",
+     "venue": {
+      "name": "SchücoArena",
+      "city": "Bielefeld",
+      "country": "Germany",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -4014,7 +4057,7 @@
     "settled_at": "2026-12-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5850,178 +5893,272 @@
        "type": "Yellow Card",
        "minute": "5'",
        "text": "Sivert Hansen (Molde) Yellow Card at 5'",
-       "team": "Molde"
+       "team": "Molde",
+       "type_key": "yellow-card",
+       "player": "Sivert Hansen",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "14'",
        "text": "Erik Botheim (Viking FK) Yellow Card at 14'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "yellow-card",
+       "player": "Erik Botheim",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "14'",
        "text": "Peter Christiansen (Viking FK) Goal at 14'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "goal",
+       "player": "Peter Christiansen",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "26'",
        "text": "Oskar Spiten-Nysæter (Molde) Goal at 26'",
-       "team": "Molde"
+       "team": "Molde",
+       "type_key": "goal",
+       "player": "Oskar Spiten-Nysæter",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "34'",
        "text": "Kristoffer Haugen (Viking FK) Yellow Card at 34'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "yellow-card",
+       "player": "Kristoffer Haugen",
+       "scoring": false
       },
       {
        "type": "Own Goal",
        "minute": "40'",
        "text": "Mads Myklebust (Molde) Own Goal at 40'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "own-goal",
+       "player": "Mads Myklebust",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "43'",
        "text": "Halldor Stenevik (Molde) Yellow Card at 43'",
-       "team": "Molde"
+       "team": "Molde",
+       "type_key": "yellow-card",
+       "player": "Halldor Stenevik",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'",
        "text": "Henrik Falchener (Viking FK) Yellow Card at 45'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "yellow-card",
+       "player": "Henrik Falchener",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "45'+1'",
        "text": "Daniel Daga (Molde) Goal at 45'+1'",
-       "team": "Molde"
+       "team": "Molde",
+       "type_key": "goal",
+       "player": "Daniel Daga",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "51'",
        "text": "Henrik Heggheim (Viking FK) Goal at 51'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "goal",
+       "player": "Henrik Heggheim",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "59'",
        "text": "Zlatko Tripic (Viking FK) Goal at 59'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "goal",
+       "player": "Zlatko Tripic",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Sondre Granaas (Molde) Substitution at 60'",
-       "team": "Molde"
+       "team": "Molde",
+       "type_key": "substitution",
+       "player": "Sondre Granaas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Vetle Auklend (Viking FK) Substitution at 64'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "substitution",
+       "player": "Vetle Auklend",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "68'",
        "text": "Oskar Spiten-Nysæter (Molde) Yellow Card at 68'",
-       "team": "Molde"
+       "team": "Molde",
+       "type_key": "yellow-card",
+       "player": "Oskar Spiten-Nysæter",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "74'",
        "text": "Oskar Spiten-Nysæter (Molde) Goal at 74'",
-       "team": "Molde"
+       "team": "Molde",
+       "type_key": "goal",
+       "player": "Oskar Spiten-Nysæter",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Viktor Larsen (Molde) Substitution at 77'",
-       "team": "Molde"
+       "team": "Molde",
+       "type_key": "substitution",
+       "player": "Viktor Larsen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Kristian Lonebu (Molde) Substitution at 77'",
-       "team": "Molde"
+       "team": "Molde",
+       "type_key": "substitution",
+       "player": "Kristian Lonebu",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "78'",
        "text": "Henrik Heggheim (Viking FK) Yellow Card at 78'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "yellow-card",
+       "player": "Henrik Heggheim",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Joe Bell (Viking FK) Substitution at 80'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "substitution",
+       "player": "Joe Bell",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Herman Haugen (Viking FK) Substitution at 80'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "substitution",
+       "player": "Herman Haugen",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "83'",
        "text": "Zlatko Tripic (Viking FK) Yellow Card at 83'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "yellow-card",
+       "player": "Zlatko Tripic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Veton Berisha (Viking FK) Substitution at 85'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "substitution",
+       "player": "Veton Berisha",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Simen Kvia-Egeskog (Viking FK) Substitution at 85'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "substitution",
+       "player": "Simen Kvia-Egeskog",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'",
        "text": "Veton Berisha (Viking FK) Goal at 90'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "goal",
+       "player": "Veton Berisha",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "90'+2'",
        "text": "Emil Breivik (Molde) Yellow Card at 90'+2'",
-       "team": "Molde"
+       "team": "Molde",
+       "type_key": "yellow-card",
+       "player": "Emil Breivik",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+3'",
        "text": "Mathias Løvik (Molde) Substitution at 90'+3'",
-       "team": "Molde"
+       "team": "Molde",
+       "type_key": "substitution",
+       "player": "Mathias Løvik",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+3'",
        "text": "Caleb Sery (Molde) Substitution at 90'+3'",
-       "team": "Molde"
+       "team": "Molde",
+       "type_key": "substitution",
+       "player": "Caleb Sery",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+5'",
        "text": "Peter Christiansen (Viking FK) Yellow Card at 90'+5'",
-       "team": "Viking FK"
+       "team": "Viking FK",
+       "type_key": "yellow-card",
+       "player": "Peter Christiansen",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+6'",
        "text": "Mathias Løvik (Molde) Yellow Card at 90'+6'",
-       "team": "Molde"
+       "team": "Molde",
+       "type_key": "yellow-card",
+       "player": "Mathias Løvik",
+       "scoring": false
       }
      ],
-     "espn_id": "401843502"
+     "espn_id": "401843502",
+     "venue": {
+      "name": "Aker Stadion",
+      "city": "Molde",
+      "country": "Norway",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -6394,7 +6531,7 @@
     "settled_at": "2026-12-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8359,178 +8496,272 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "19'",
        "text": "Isaiah Ahmed (Telstar) is shown the yellow card for a bad foul.",
-       "team": "Telstar"
+       "team": "Telstar",
+       "type_key": "yellow-card",
+       "player": "Isaiah Ahmed",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "22'",
        "text": "Delay in match (Telstar).",
-       "team": "Telstar"
+       "team": "Telstar",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "22'",
        "text": "",
-       "team": "FC Groningen"
+       "team": "FC Groningen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "23'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Telstar"
+       "team": "Telstar",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "23'",
        "text": "",
-       "team": "FC Groningen"
+       "team": "FC Groningen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "27'",
        "text": "",
-       "team": "FC Groningen"
+       "team": "FC Groningen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "29'",
        "text": "",
-       "team": "FC Groningen"
+       "team": "FC Groningen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "33'",
        "text": "Goal! Telstar 0, Groningen 1. Brynjólfur Willumsson (Groningen) left footed shot from the left side of the box to the bottom right corner. Assisted by Pelle Clement with a through ball.",
-       "team": "FC Groningen"
+       "team": "FC Groningen",
+       "type_key": "goal",
+       "player": "Brynjólfur Willumsson",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "38'",
        "text": "Wouter Prins (Groningen) is shown the yellow card for a bad foul.",
-       "team": "FC Groningen"
+       "team": "FC Groningen",
+       "type_key": "yellow-card",
+       "player": "Wouter Prins",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'+1'",
        "text": "Delay in match because of an injury David van der Werff (Groningen).",
-       "team": "FC Groningen"
+       "team": "FC Groningen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'+1'",
        "text": "Delay in match because of an injury Ar'Jany Martha (Telstar).",
-       "team": "Telstar"
+       "team": "Telstar",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+2'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Telstar"
+       "team": "Telstar",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+2'",
        "text": "Delay over. They are ready to continue.",
-       "team": "FC Groningen"
+       "team": "FC Groningen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Groningen. Jacob Ondrejka replaces David van der Werff because of an injury.",
-       "team": "FC Groningen"
+       "team": "FC Groningen",
+       "type_key": "substitution",
+       "player": "Jacob Ondrejka",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Groningen. Tyrique Mercera replaces Wouter Prins.",
-       "team": "FC Groningen"
+       "team": "FC Groningen",
+       "type_key": "substitution",
+       "player": "Tyrique Mercera",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Telstar. Rui Mendes replaces Nökkvi Thórisson because of an injury.",
-       "team": "Telstar"
+       "team": "Telstar",
+       "type_key": "substitution",
+       "player": "Rui Mendes",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "76'",
        "text": "Goal! Telstar 1, Groningen 1. Rui Mendes (Telstar) right footed shot from outside the box to the bottom left corner. Assisted by Abdelnour Soualhia.",
-       "team": "Telstar"
+       "team": "Telstar",
+       "type_key": "goal",
+       "player": "Rui Mendes",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "Delay in match because of an injury Ronald Koeman (Telstar).",
-       "team": "Telstar"
+       "team": "Telstar",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "",
-       "team": "FC Groningen"
+       "team": "FC Groningen",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "79'",
        "text": "Substitution, Groningen. Marco Rente replaces Tygo Land.",
-       "team": "FC Groningen"
+       "team": "FC Groningen",
+       "type_key": "substitution",
+       "player": "Marco Rente",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "79'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Telstar"
+       "team": "Telstar",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "79'",
        "text": "",
-       "team": "FC Groningen"
+       "team": "FC Groningen",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "86'",
        "text": "Thom van Bergen (Groningen) is shown the yellow card.",
-       "team": "FC Groningen"
+       "team": "FC Groningen",
+       "type_key": "yellow-card",
+       "player": "Thom Van Bergen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Telstar. Prince Aning replaces Marvin Peersman.",
-       "team": "Telstar"
+       "team": "Telstar",
+       "type_key": "substitution",
+       "player": "Prince Aning",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+4'",
        "text": "Ar'Jany Martha (Telstar) is shown the yellow card for a bad foul.",
-       "team": "Telstar"
+       "team": "Telstar",
+       "type_key": "yellow-card",
+       "player": "Ar'jany Martha",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401875522"
+     "espn_id": "401875522",
+     "venue": {
+      "name": "711 Stadion",
+      "city": "Velsen-Zuid",
+      "country": "Netherlands",
+      "attendance": 5363,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -8548,7 +8779,7 @@
     "slug": "",
     "league": "荷乙",
     "country": "",
-    "rank": 10,
+    "rank": 11,
     "points": 26,
     "played": 19,
     "win": 8,
@@ -8580,7 +8811,7 @@
    },
    "metrics_home": {
     "attack": 24,
-    "defence": 65,
+    "defence": 59,
     "control": 41,
     "form": 22,
     "value": 24,
@@ -8614,7 +8845,7 @@
    },
    "metrics_away": {
     "attack": 100,
-    "defence": 57,
+    "defence": 62,
     "control": 100,
     "form": 78,
     "value": 100,
@@ -8854,7 +9085,7 @@
     "settled_at": "2026-12-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8925,17 +9156,28 @@
      },
      {
       "rank": 7,
-      "name": "埃门",
+      "name": "福伦丹",
       "pts": 28,
-      "p": 18,
+      "p": 19,
       "w": 9,
       "d": 1,
-      "l": 8,
-      "gf": 32,
-      "ga": 39
+      "l": 9,
+      "gf": 40,
+      "ga": 33
      },
      {
       "rank": 8,
+      "name": "埃门",
+      "pts": 28,
+      "p": 19,
+      "w": 9,
+      "d": 1,
+      "l": 9,
+      "gf": 34,
+      "ga": 42
+     },
+     {
+      "rank": 9,
       "name": "阿贾青年",
       "pts": 27,
       "p": 19,
@@ -8946,7 +9188,7 @@
       "ga": 38
      },
      {
-      "rank": 9,
+      "rank": 10,
       "name": "格拉夫",
       "pts": 27,
       "p": 19,
@@ -8957,7 +9199,7 @@
       "ga": 33
      },
      {
-      "rank": 10,
+      "rank": 11,
       "name": "奥斯",
       "pts": 26,
       "p": 19,
@@ -8968,7 +9210,7 @@
       "ga": 25
      },
      {
-      "rank": 11,
+      "rank": 12,
       "name": "马斯特里",
       "pts": 26,
       "p": 19,
@@ -8977,17 +9219,6 @@
       "l": 9,
       "gf": 25,
       "ga": 41
-     },
-     {
-      "rank": 12,
-      "name": "福伦丹",
-      "pts": 25,
-      "p": 18,
-      "w": 8,
-      "d": 1,
-      "l": 9,
-      "gf": 36,
-      "ga": 33
      },
      {
       "rank": 13,
@@ -9035,25 +9266,25 @@
      },
      {
       "rank": 17,
-      "name": "埃因FC",
-      "pts": 20,
-      "p": 18,
+      "name": "海尔蒙特",
+      "pts": 21,
+      "p": 19,
       "w": 6,
-      "d": 2,
+      "d": 3,
       "l": 10,
-      "gf": 24,
-      "ga": 36
+      "gf": 37,
+      "ga": 45
      },
      {
       "rank": 18,
-      "name": "海尔蒙特",
-      "pts": 18,
-      "p": 18,
-      "w": 5,
-      "d": 3,
-      "l": 10,
-      "gf": 34,
-      "ga": 43
+      "name": "埃因FC",
+      "pts": 20,
+      "p": 19,
+      "w": 6,
+      "d": 2,
+      "l": 11,
+      "gf": 24,
+      "ga": 40
      },
      {
       "rank": 19,
@@ -10749,100 +10980,155 @@
        "type": "Penalty - Scored",
        "minute": "7'",
        "text": "Andy Visser (TOP Oss) Penalty - Scored at 7'",
-       "team": "TOP Oss"
+       "team": "TOP Oss",
+       "type_key": "penalty---scored",
+       "player": "Andy Visser",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "25'",
        "text": "Jochem Ritmeester Van De Kamp (Almere City) Yellow Card at 25'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "yellow-card",
+       "player": "Jochem Ritmeester Van De Kamp",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "31'",
        "text": "Jafar Bynoe (TOP Oss) Yellow Card at 31'",
-       "team": "TOP Oss"
+       "team": "TOP Oss",
+       "type_key": "yellow-card",
+       "player": "Jafar Bynoe",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "34'",
        "text": "Franslyn Nsingi (TOP Oss) Substitution at 34'",
-       "team": "TOP Oss"
+       "team": "TOP Oss",
+       "type_key": "substitution",
+       "player": "Franslyn Nsingi",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'+3'",
        "text": "Teun Bijleveld (Almere City) Yellow Card at 45'+3'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "yellow-card",
+       "player": "Teun Bijleveld",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Marley Dors (Almere City) Substitution at 45'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "substitution",
+       "player": "Marley Dors",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Tiziano Vianello (Almere City) Substitution at 45'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "substitution",
+       "player": "Tiziano Vianello",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Marcelencio Esajas (TOP Oss) Substitution at 62'",
-       "team": "TOP Oss"
+       "team": "TOP Oss",
+       "type_key": "substitution",
+       "player": "Marcelencio Esajas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Jamie Jacobs (Almere City) Substitution at 62'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "substitution",
+       "player": "Jamie Jacobs",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Olivier De Nijs (Almere City) Substitution at 62'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "substitution",
+       "player": "Olivier De Nijs",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "70'",
        "text": "Franslyn Nsingi (TOP Oss) Goal at 70'",
-       "team": "TOP Oss"
+       "team": "TOP Oss",
+       "type_key": "goal",
+       "player": "Franslyn Nsingi",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Quint Jansen (TOP Oss) Substitution at 70'",
-       "team": "TOP Oss"
+       "team": "TOP Oss",
+       "type_key": "substitution",
+       "player": "Quint Jansen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Byron Burgering (Almere City) Substitution at 77'",
-       "team": "Almere City"
+       "team": "Almere City",
+       "type_key": "substitution",
+       "player": "Byron Burgering",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Lars Mol (TOP Oss) Substitution at 82'",
-       "team": "TOP Oss"
+       "team": "TOP Oss",
+       "type_key": "substitution",
+       "player": "Lars Mol",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Maxim Mariani (TOP Oss) Substitution at 83'",
-       "team": "TOP Oss"
+       "team": "TOP Oss",
+       "type_key": "substitution",
+       "player": "Maxim Mariani",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Ckene Doucouré (TOP Oss) Substitution at 83'",
-       "team": "TOP Oss"
+       "team": "TOP Oss",
+       "type_key": "substitution",
+       "player": "Ckene Doucouré",
+       "scoring": false
       }
      ],
-     "espn_id": "401876065"
+     "espn_id": "401876065",
+     "venue": {
+      "name": "Frans Heesen Stadion",
+      "city": "Oss",
+      "country": "Netherlands",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -11230,7 +11516,7 @@
     "settled_at": "2026-12-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -13209,124 +13495,191 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "11'",
        "text": "Goal! Bayern Munich 1, Paderborn 0. Michael Olise (Bayern Munich) left footed shot from the centre of the box to the bottom left corner. Assisted by Lennart Karl with a through ball.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "goal",
+       "player": "Michael Olise",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Bayern Munich 1, Paderborn 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Bayern Munich. Luis Díaz replaces Lennart Karl.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "substitution",
+       "player": "Luis Díaz",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Paderborn. Steffen Tigges replaces Stefano Marino.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "substitution",
+       "player": "Steffen Tigges",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Paderborn. Laurin Ulrich replaces Ruben Müller.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "substitution",
+       "player": "Laurin Ulrich",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "69'",
        "text": "Substitution, Paderborn. Oliver Batista Meier replaces Deniz Zeitler.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "substitution",
+       "player": "Oliver Batista Meier",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "76'",
        "text": "Mattes Hansen (Paderborn) is shown the yellow card for a bad foul.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "yellow-card",
+       "player": "Mattes Hansen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Paderborn. Niklas Mohr replaces Tom Baack.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "substitution",
+       "player": "Niklas Mohr",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Paderborn. Rayan Philippe replaces Clemens Lippmann.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "substitution",
+       "player": "Rayan Philippe",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "85'",
        "text": "Michael Olise (Bayern Munich) is shown the yellow card.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "yellow-card",
+       "player": "Michael Olise",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Bayern Munich. Hiroki Ito replaces Nathaniel Brown.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "substitution",
+       "player": "Hiroki Ito",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+2'",
        "text": "Substitution, Bayern Munich. Bara Sapoko Ndiaye replaces Michael Olise.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "substitution",
+       "player": "Bara Sapoko Ndiaye",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+3'",
        "text": "Josip Stanisic (Bayern Munich) is shown the yellow card.",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "yellow-card",
+       "player": "Josip Stanisic",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+3'",
        "text": "Delay in match because of an injury Laurin Curda (Paderborn).",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+3'",
        "text": "",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+5'",
        "text": "Delay over. They are ready to continue.",
-       "team": "SC Paderborn 07"
+       "team": "SC Paderborn 07",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+5'",
        "text": "",
-       "team": "Bayern Munich"
+       "team": "Bayern Munich",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401884718"
+     "espn_id": "401884718",
+     "venue": {
+      "name": "Allianz Arena",
+      "city": "München",
+      "country": "Germany",
+      "attendance": 75000,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -13411,7 +13764,7 @@
    "metrics_away": {
     "attack": 100,
     "defence": 29,
-    "control": 95,
+    "control": 96,
     "form": 68,
     "value": 89,
     "motivation": 93,
@@ -13739,7 +14092,7 @@
     "settled_at": "2026-12-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -13821,12 +14174,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -13841,6 +14194,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -13851,26 +14215,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -13897,13 +14250,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -15706,160 +16059,245 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "14'",
        "text": "Substitution, Roma. Emanuele Lulli replaces Wesley because of an injury.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Emanuele Lulli",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "17'",
        "text": "Delay in match (Roma).",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "17'",
        "text": "",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "17'",
        "text": "Delay over. They are ready to continue.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "17'",
        "text": "",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "30'",
        "text": "Substitution, Bologna. Juan Miranda replaces Rahim Alhassane.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "substitution",
+       "player": "Juan Miranda",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "44'",
        "text": "Goal! Bologna 1, Roma 0. Tommaso Pobega (Bologna) left footed shot from outside the box to the bottom left corner following a set piece situation.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "goal",
+       "player": "Tommaso Pobega",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Bologna. Torbjørn Heggem replaces Arthur Theate.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "substitution",
+       "player": "Torbjørn Heggem",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Roma. Matías Soulé replaces Rodrigo Mora.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Matìas Soulè",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Roma. Donyell Malen replaces Santiago Castro.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Donyell Malen",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Bologna 1, Roma 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "47'",
        "text": "Leonardo Balerdi (Roma) is shown the yellow card for a bad foul.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "yellow-card",
+       "player": "Leonardo Balerdi",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "50'",
        "text": "Marten de Roon (Roma) is shown the yellow card for a bad foul.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "yellow-card",
+       "player": "Marten de Roon",
+       "scoring": false
       },
       {
        "type": "Penalty - Saved",
        "minute": "53'",
        "text": "Penalty saved. Donyell Malen (Roma) right footed shot saved in the bottom left corner by Lukasz Skorupski (Bologna).",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "penalty---saved",
+       "player": "Donyell Malen",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "61'",
        "text": "Tommaso Pobega (Bologna) is shown the yellow card for a bad foul.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "yellow-card",
+       "player": "Tommaso Pobega",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Bologna. Federico Bernardeschi replaces Riccardo Orsolini.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "substitution",
+       "player": "Federico Bernardeschi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Bologna. Roberto Piccoli replaces Jens Odgaard.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "substitution",
+       "player": "Roberto Piccoli",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "73'",
        "text": "Gianluca Mancini (Roma) is shown the yellow card for a bad foul.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "yellow-card",
+       "player": "Gianluca Mancini",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Roma. Evan Ndicka replaces Gianluca Mancini.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Evan Ndicka",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Roma. Niccolò Pisilli replaces Nahuel Molina.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "substitution",
+       "player": "Niccolò Pisilli",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Bologna. Eivind Helland replaces Matteo Darmian.",
-       "team": "Bologna"
+       "team": "Bologna",
+       "type_key": "substitution",
+       "player": "Eivind Helland",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'",
        "text": "Donyell Malen (Roma) is shown the yellow card for a bad foul.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "yellow-card",
+       "player": "Donyell Malen",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+2'",
        "text": "Matías Soulé (Roma) is shown the yellow card.",
-       "team": "AS Roma"
+       "team": "AS Roma",
+       "type_key": "yellow-card",
+       "player": "Matìas Soulè",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Bologna 1, Roma 0.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401874984"
+     "espn_id": "401874984",
+     "venue": {
+      "name": "Renato Dall'Ara",
+      "city": "Bologna",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -16247,7 +16685,7 @@
     "settled_at": "2026-12-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -17810,7 +18248,7 @@
     "settled_at": "2026-12-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -19048,11 +19486,11 @@
     "slug": "",
     "league": "西甲",
     "country": "",
-    "rank": 14,
-    "points": 17,
-    "played": 15,
+    "rank": 13,
+    "points": 18,
+    "played": 16,
     "win": 4,
-    "draw": 5,
+    "draw": 6,
     "loss": 6,
     "form": "",
     "logo": "assets/logo/teams/540.png"
@@ -19067,7 +19505,7 @@
    "metrics_home": {
     "attack": 23,
     "defence": 40,
-    "control": 23,
+    "control": 26,
     "form": 3,
     "value": 28,
     "motivation": 30,
@@ -19154,14 +19592,14 @@
      3.0
     ],
     "away": [
-     1.0,
      0.0,
      1.0,
      1.0,
      0.0,
      1.0,
      0.0,
-     2.0
+     2.0,
+     1.0
     ],
     "home_info": [
      "09-19 主 vs 毕尔巴鄂 0:0",
@@ -19174,14 +19612,14 @@
      "12-12 主 vs 莱万特 3:3"
     ],
     "away_info": [
-     "10-09 客 vs 马拉加 1:1",
      "10-17 客 vs 马竞 0:1",
      "10-24 客 vs 桑坦德 1:2",
      "10-30 客 vs 比利亚雷 1:0",
      "11-07 客 vs 拉科 0:0",
      "11-20 客 vs 毕尔巴鄂 1:0",
      "11-30 客 vs 赫塔费 0:0",
-     "12-04 客 vs 阿拉维斯 2:2"
+     "12-04 客 vs 阿拉维斯 2:2",
+     "12-14 客 vs 塞尔塔 1:1"
     ]
    },
    "forecasts": [
@@ -19413,7 +19851,7 @@
     "settled_at": "2026-12-04"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -19622,6 +20060,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -19630,17 +20079,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -19656,13 +20094,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -21418,256 +21856,389 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "9'",
        "text": "",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "10'",
        "text": "",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "11'",
        "text": "Goal! Alaves 1, Espanyol 0. Lucas Boyé (Alaves) converts the penalty with a right footed shot to the centre of the goal.",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "penalty---scored",
+       "player": "Lucas Boyé",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "20'",
        "text": "Substitution, Alaves. Mariano Díaz replaces Lucas Boyé because of an injury.",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "substitution",
+       "player": "Mariano Díaz",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "30'",
        "text": "Delay in match because of an injury Gabriel Moscardo (Espanyol).",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "30'",
        "text": "",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "31'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "31'",
        "text": "",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "33'",
        "text": "Substitution, Espanyol. Pol Lozano replaces Gabriel Moscardo because of an injury.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "substitution",
+       "player": "Pol Lozano",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "43'",
        "text": "Goal! Alaves 1, Espanyol 1. Clemens Riedel (Espanyol) header from very close range to the bottom right corner. Assisted by Pere Milla with a headed pass following a corner.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "goal---header",
+       "player": "Clemens Riedel",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "45'+2'",
        "text": "",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "45'+2'",
        "text": "",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+7'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Alaves. Youssef Enriquez replaces Abde Rebbach.",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "substitution",
+       "player": "Youssef Lekhedim",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "67'",
        "text": "Substitution, Alaves. Ander Guevara replaces Pablo Ibáñez.",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "substitution",
+       "player": "Ander Guevara",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "69'",
        "text": "Ángel Pérez (Alaves) is shown the yellow card for a bad foul.",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "yellow-card",
+       "player": "Ángel Pérez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Espanyol. Marcos Fernández replaces Tyrhys Dolan.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "substitution",
+       "player": "Marcos Fernández",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Espanyol. Jofre Carreras replaces Pere Milla.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "substitution",
+       "player": "Jofre Carreras",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "72'",
        "text": "Delay in match because of an injury Ángel Fortuño (Espanyol).",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "72'",
        "text": "",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "73'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "73'",
        "text": "",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "76'",
        "text": "Goal! Alaves 1, Espanyol 2. Roberto Fernández (Espanyol) left footed shot from very close range to the bottom left corner. Assisted by Javi Hernández with a cross.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "goal",
+       "player": "Roberto Fernández",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "79'",
        "text": "Delay in match because of an injury Roberto Fernández (Espanyol).",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "79'",
        "text": "",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "80'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "80'",
        "text": "",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "81'",
        "text": "Ander Guevara (Alaves) is shown the yellow card for a bad foul.",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "yellow-card",
+       "player": "Ander Guevara",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Espanyol. Rafel Bauzà replaces Alejandro Santiago.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "substitution",
+       "player": "Rafael Bauza",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Espanyol. Quilindschy Hartman replaces Roberto Fernández because of an injury.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "substitution",
+       "player": "Quilindschy Hartman",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Alaves. Miguel Rodríguez replaces Antonio Blanco.",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "substitution",
+       "player": "Miguel Rodríguez",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+1'",
        "text": "Quilindschy Hartman (Espanyol) is shown the yellow card for a bad foul.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "yellow-card",
+       "player": "Quilindschy Hartman",
+       "scoring": false
       },
       {
        "type": "Red Card",
        "minute": "90'+3'",
        "text": "Omar El Hilali (Espanyol) is shown the red card.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "red-card",
+       "player": "Omar El Hilali",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+3'",
        "text": "Edu Expósito (Espanyol) is shown the yellow card.",
-       "team": "Espanyol"
+       "team": "Espanyol",
+       "type_key": "yellow-card",
+       "player": "Edu Expósito",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+3'",
        "text": "Miguel Rodríguez (Alaves) is shown the yellow card.",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "yellow-card",
+       "player": "Miguel Rodríguez",
+       "scoring": false
       },
       {
        "type": "Penalty - Scored",
        "minute": "90'+4'",
        "text": "Goal! Alaves 2, Espanyol 2. Toni Martínez (Alaves) converts the penalty with a right footed shot to the bottom right corner.",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "penalty---scored",
+       "player": "Toni Martínez",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "90'+8'",
        "text": "",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+9'",
        "text": "",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+9'",
        "text": "Mariano Díaz (Alaves) is shown the yellow card for a bad foul.",
-       "team": "Alavés"
+       "team": "Alavés",
+       "type_key": "yellow-card",
+       "player": "Mariano Díaz",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+12'",
        "text": "Second Half ends, Alaves 2, Espanyol 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401882786"
+     "espn_id": "401882786",
+     "venue": {
+      "name": "Mendizorrotza",
+      "city": "Vitoria-Gasteiz",
+      "country": "Spain",
+      "attendance": 16077,
+      "referee_en": ""
+     }
     }
    }
   }

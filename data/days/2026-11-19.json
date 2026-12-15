@@ -329,7 +329,7 @@
     "settled_at": "2026-11-19"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.119,
     "lam_away": 1.425,
@@ -1663,7 +1663,7 @@
     "settled_at": "2026-11-19"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.322,
     "lam_away": 1.292,
@@ -2986,7 +2986,7 @@
     "settled_at": "2026-11-19"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 2.129,
     "lam_away": 2.071,
@@ -4483,166 +4483,254 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "26'",
        "text": "Goal! Orlando City SC 1, FC Cincinnati 0. Martín Ojeda (Orlando City SC) left footed shot from the left side of the box to the bottom right corner. Assisted by Iván Angulo with a through ball.",
-       "team": "Orlando City SC"
+       "team": "Orlando City SC",
+       "type_key": "goal",
+       "player": "Martín Ojeda",
+       "scoring": true
       },
       {
        "type": "Penalty - Scored",
        "minute": "43'",
        "text": "Goal! Orlando City SC 1, FC Cincinnati 1. Evander (FC Cincinnati) converts the penalty with a right footed shot to the bottom left corner.",
-       "team": "FC Cincinnati"
+       "team": "FC Cincinnati",
+       "type_key": "penalty---scored",
+       "player": "Evander",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+4'",
        "text": "First Half ends, Orlando City SC 1, FC Cincinnati 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, FC Cincinnati. Alvas Powell replaces Miles Robinson.",
-       "team": "FC Cincinnati"
+       "team": "FC Cincinnati",
+       "type_key": "substitution",
+       "player": "Alvas Powell",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, FC Cincinnati. José Martínez replaces Nick Hagglund.",
-       "team": "FC Cincinnati"
+       "team": "FC Cincinnati",
+       "type_key": "substitution",
+       "player": "José Andrés Martínez",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "49'",
        "text": "Goal! Orlando City SC 1, FC Cincinnati 2. Evander (FC Cincinnati) right footed shot from the centre of the box to the centre of the goal. Assisted by Tom Barlow.",
-       "team": "FC Cincinnati"
+       "team": "FC Cincinnati",
+       "type_key": "goal",
+       "player": "Evander",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "51'",
        "text": "Tom Barlow (FC Cincinnati) is shown the yellow card.",
-       "team": "FC Cincinnati"
+       "team": "FC Cincinnati",
+       "type_key": "yellow-card",
+       "player": "Tom Barlow",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "53'",
        "text": "Substitution, Orlando City SC. Justin Ellis replaces Marco Pasalic.",
-       "team": "Orlando City SC"
+       "team": "Orlando City SC",
+       "type_key": "substitution",
+       "player": "Justin Ellis",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "53'",
        "text": "Substitution, Orlando City SC. Adrián Marín replaces Iago Teodoro.",
-       "team": "Orlando City SC"
+       "team": "Orlando City SC",
+       "type_key": "substitution",
+       "player": "Adrián Marín",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "55'",
        "text": "Substitution, Orlando City SC. Joran Gerbet replaces Luis Otávio.",
-       "team": "Orlando City SC"
+       "team": "Orlando City SC",
+       "type_key": "substitution",
+       "player": "Joran Gerbet",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "59'",
        "text": "Pavel Bucha (FC Cincinnati) is shown the yellow card.",
-       "team": "FC Cincinnati"
+       "team": "FC Cincinnati",
+       "type_key": "yellow-card",
+       "player": "Pavel Bucha",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "63'",
        "text": "Obinna Nwobodo (FC Cincinnati) is shown the yellow card for a bad foul.",
-       "team": "FC Cincinnati"
+       "team": "FC Cincinnati",
+       "type_key": "yellow-card",
+       "player": "Obinna Nwobodo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, FC Cincinnati. Ender Echenique replaces David Doudera.",
-       "team": "FC Cincinnati"
+       "team": "FC Cincinnati",
+       "type_key": "substitution",
+       "player": "Ender Echenique",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Orlando City SC. Daryl Dike replaces Griffin Dorsey.",
-       "team": "Orlando City SC"
+       "team": "Orlando City SC",
+       "type_key": "substitution",
+       "player": "Daryl Dike",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "76'",
        "text": "José Martínez (FC Cincinnati) is shown the yellow card.",
-       "team": "FC Cincinnati"
+       "team": "FC Cincinnati",
+       "type_key": "yellow-card",
+       "player": "José Andrés Martínez",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "77'",
        "text": "Daryl Dike (Orlando City SC) is shown the yellow card for a bad foul.",
-       "team": "Orlando City SC"
+       "team": "Orlando City SC",
+       "type_key": "yellow-card",
+       "player": "Daryl Dike",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "Delay in match because of an injury Daryl Dike (Orlando City SC).",
-       "team": "Orlando City SC"
+       "team": "Orlando City SC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "",
-       "team": "FC Cincinnati"
+       "team": "FC Cincinnati",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "79'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Orlando City SC"
+       "team": "Orlando City SC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "79'",
        "text": "",
-       "team": "FC Cincinnati"
+       "team": "FC Cincinnati",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, FC Cincinnati. Julián Malatini replaces Pavel Bucha.",
-       "team": "FC Cincinnati"
+       "team": "FC Cincinnati",
+       "type_key": "substitution",
+       "player": "Julian Malatini",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "85'",
        "text": "Goal! Orlando City SC 1, FC Cincinnati 3. Samuel Gidi (FC Cincinnati) right footed shot from the centre of the box to the top right corner. Assisted by Evander.",
-       "team": "FC Cincinnati"
+       "team": "FC Cincinnati",
+       "type_key": "goal",
+       "player": "Samuel Gidi",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, FC Cincinnati. Bryan Ramírez replaces Evander.",
-       "team": "FC Cincinnati"
+       "team": "FC Cincinnati",
+       "type_key": "substitution",
+       "player": "Bryan Ramirez",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+2'",
        "text": "Iván Angulo (Orlando City SC) is shown the yellow card.",
-       "team": "Orlando City SC"
+       "team": "Orlando City SC",
+       "type_key": "yellow-card",
+       "player": "Iván Angulo",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+8'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401933535"
+     "espn_id": "401933535",
+     "venue": {
+      "name": "Inter&Co Stadium",
+      "city": "Orlando, Florida",
+      "country": "USA",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -4963,7 +5051,7 @@
     "settled_at": "2026-11-19"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "lam_home": 1.587,
     "lam_away": 0.982,
@@ -6446,310 +6534,470 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "1'",
        "text": "Delay in match because of an injury Hassani Dotson (Seattle Sounders FC).",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "1'",
        "text": "",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "2'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "2'",
        "text": "",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "26'",
        "text": "",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "29'",
        "text": "",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Penalty - Saved",
        "minute": "31'",
        "text": "Penalty saved. Albert Rusnák (Seattle Sounders FC) right footed shot saved in the bottom left corner by Rafael Cabral (Real Salt Lake).",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "penalty---saved",
+       "player": "Albert Rusnák",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "34'",
        "text": "Dominik Marczuk (Real Salt Lake) is shown the yellow card for a bad foul.",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "yellow-card",
+       "player": "Dominik Marczuk",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "36'",
        "text": "Goal! Seattle Sounders FC 1, Real Salt Lake 0. Albert Rusnák (Seattle Sounders FC) right footed shot from the centre of the box to the bottom left corner. Assisted by Sebastian Gomez.",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "goal",
+       "player": "Albert Rusnák",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "41'",
        "text": "Morgan Guilavogui (Real Salt Lake) is shown the yellow card.",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "yellow-card",
+       "player": "Morgan Guilavogui",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "45'+2'",
        "text": "Kim Kee-Hee (Seattle Sounders FC) is shown the yellow card for a bad foul.",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "yellow-card",
+       "player": "Kim Kee-Hee",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+9'",
        "text": "First Half ends, Seattle Sounders FC 1, Real Salt Lake 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Real Salt Lake. Zach Booth replaces Dominik Marczuk.",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "substitution",
+       "player": "Zach Booth",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'",
        "text": "Delay in match because of an injury Morgan Guilavogui (Real Salt Lake).",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "45'",
        "text": "",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "60'",
        "text": "Substitution, Real Salt Lake. Lukas Engel replaces Kobi Henry.",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "substitution",
+       "player": "Lukas Engel",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "63'",
        "text": "Goal! Seattle Sounders FC 1, Real Salt Lake 1. Morgan Guilavogui (Real Salt Lake) right footed shot from the centre of the box to the top right corner. Assisted by Sergi Solans.",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "goal",
+       "player": "Morgan Guilavogui",
+       "scoring": true
       },
       {
        "type": "End Delay",
        "minute": "68'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "68'",
        "text": "Delay in match (Seattle Sounders FC).",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "Delay in match because of an injury Morgan Guilavogui (Real Salt Lake).",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "69'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Seattle Sounders FC. Kalani Kossa-Rienzi replaces Kim Kee-Hee.",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "substitution",
+       "player": "Kalani Kossa-Rienzi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Seattle Sounders FC. Paul Arriola replaces Sebastian Gomez.",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "substitution",
+       "player": "Paul Arriola",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "76'",
        "text": "Cristian Roldan (Seattle Sounders FC) is shown the yellow card for a bad foul.",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "yellow-card",
+       "player": "Cristian Roldan",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "77'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "77'",
        "text": "",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "77'",
        "text": "Substitution, Real Salt Lake. Samuel Junqua replaces Juan Manuel Sanabria.",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "substitution",
+       "player": "Samuel Junqua",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "78'",
        "text": "Delay in match because of an injury Ariath Piol (Real Salt Lake).",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "78'",
        "text": "",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Real Salt Lake. Ariath Piol replaces Morgan Guilavogui because of an injury.",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "substitution",
+       "player": "Ariath Piol",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "84'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "84'",
        "text": "",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "85'",
        "text": "Delay in match because of an injury Zach Booth (Real Salt Lake).",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "85'",
        "text": "",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Real Salt Lake. Aiden Hezarkhani replaces Ariath Piol because of an injury.",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "substitution",
+       "player": "Aiden Hezarkhani",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Seattle Sounders FC. Snyder Brunell replaces Hassani Dotson.",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "substitution",
+       "player": "Snyder Brunell",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+3'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+3'",
        "text": "",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+4'",
        "text": "Substitution, Seattle Sounders FC. Paul Rothrock replaces Nouhou Tolo.",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "substitution",
+       "player": "Paul Rothrock",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+4'",
        "text": "Substitution, Seattle Sounders FC. Peter Kingston replaces Jesús Ferreira.",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "substitution",
+       "player": "Peter Kingston",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+6'",
        "text": "Substitution, Real Salt Lake. DeAndre Yedlin replaces Zach Booth because of an injury.",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "substitution",
+       "player": "DeAndre Yedlin",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+11'",
        "text": "Delay in match because of an injury Andrew Thomas (Seattle Sounders FC).",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "90'+11'",
        "text": "",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+11'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "90'+11'",
        "text": "",
-       "team": "Real Salt Lake"
+       "team": "Real Salt Lake",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+12'",
        "text": "Substitution, Seattle Sounders FC. Yeimar Gómez replaces Alex Roldan because of an injury.",
-       "team": "Seattle Sounders FC"
+       "team": "Seattle Sounders FC",
+       "type_key": "substitution",
+       "player": "Yeimar Gómez",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+12'",
        "text": "Second Half ends, Seattle Sounders FC 1, Real Salt Lake 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Shootout",
        "minute": "90'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-shootout",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Match",
        "minute": "102'",
        "text": "Penalty Shootout ends, Seattle Sounders FC 1(2), Real Salt Lake 1(4).",
-       "team": ""
+       "team": "",
+       "type_key": "end-match",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401933555"
+     "espn_id": "401933555",
+     "venue": {
+      "name": "Lumen Field",
+      "city": "Seattle, Washington",
+      "country": "USA",
+      "attendance": 29628,
+      "referee_en": ""
+     }
     }
    }
   }

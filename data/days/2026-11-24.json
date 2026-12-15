@@ -365,7 +365,7 @@
     "settled_at": "2026-11-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1552,136 +1552,209 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "7'",
        "text": "Goal! Newcastle Jets 0, Kashiwa Reysol 1. Hinata Yamauchi (Kashiwa Reysol) right footed shot from the centre of the box to the centre of the goal.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "goal",
+       "player": "Hinata Yamauchi",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "24'",
        "text": "Goal! Newcastle Jets 1, Kashiwa Reysol 1. Zach Clough (Newcastle Jets) right footed shot from outside the box to the top right corner. Assisted by Will Dobson.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "goal",
+       "player": "Zach Clough",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+2'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins Newcastle Jets 1, Kashiwa Reysol 1.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "51'",
        "text": "Max Burgess (Newcastle Jets) is shown the yellow card for a bad foul.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "yellow-card",
+       "player": "Max Burgess",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "52'",
        "text": "Delay in match because of an injury Nobuteru Nakagawa (Kashiwa Reysol).",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "52'",
        "text": "",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "53'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "53'",
        "text": "",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "56'",
        "text": "Substitution, Kashiwa Reysol. Kenshin Yuba replaces Keita Endo.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "substitution",
+       "player": "Kenshin Yuba",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "57'",
        "text": "",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "57'",
        "text": "",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Newcastle Jets. Nikos Vergos replaces Will Dobson.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "substitution",
+       "player": "Nikolaos Vergos",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Kashiwa Reysol. Mao Hosoya replaces Shota Fujio.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "substitution",
+       "player": "Mao Hosoya",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "70'",
        "text": "Goal! Newcastle Jets 1, Kashiwa Reysol 2. Kenshin Yuba (Kashiwa Reysol) left footed shot from the left side of the box to the bottom left corner. Assisted by Hinata Yamauchi.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "goal",
+       "player": "Kenshin Yuba",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Newcastle Jets. Alex Badolato replaces Joe Lolley.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "substitution",
+       "player": "Alexander Badolato",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "78'",
        "text": "Substitution, Newcastle Jets. Oscar Fryer replaces Xavier Bertoncello.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "substitution",
+       "player": "Oscar Fryer",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "83'",
        "text": "Substitution, Newcastle Jets. Julian Recchia replaces Max Burgess.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "substitution",
+       "player": "Julian Recchia",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "84'",
        "text": "Thomas Aquilina (Newcastle Jets) is shown the yellow card for a bad foul.",
-       "team": "Newcastle Jets"
+       "team": "Newcastle Jets",
+       "type_key": "yellow-card",
+       "player": "Thomas Aquilina",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Kashiwa Reysol. Masaki Watai replaces Hinata Yamauchi.",
-       "team": "Kashiwa Reysol"
+       "team": "Kashiwa Reysol",
+       "type_key": "substitution",
+       "player": "Masaki Watai",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401912609"
+     "espn_id": "401912609",
+     "venue": {
+      "name": "Central Coast Stadium",
+      "city": "New South Wales",
+      "country": "Australia",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -2050,7 +2123,7 @@
     "settled_at": "2026-11-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -2828,7 +2901,7 @@
     "settled_at": "2026-11-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3626,7 +3699,7 @@
     "settled_at": "2026-11-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -4859,7 +4932,7 @@
     "settled_at": "2026-11-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -6054,7 +6127,7 @@
     "settled_at": "2026-11-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7254,7 +7327,7 @@
     "settled_at": "2026-11-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -8836,166 +8909,254 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Free-kick",
        "minute": "6'",
        "text": "Goal! RB Leipzig 1, Lens 0. David Raum (RB Leipzig) from a free kick with a left footed shot to the bottom left corner.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "goal---free-kick",
+       "player": "David Raum",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "9'",
        "text": "Goal! RB Leipzig 2, Lens 0. Antonio Nusa (RB Leipzig) right footed shot from the centre of the box to the bottom right corner.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "goal",
+       "player": "Antonio Nusa",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "34'",
        "text": "Delay in match (RB Leipzig).",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "34'",
        "text": "",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "34'",
        "text": "Delay over. They are ready to continue.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "34'",
        "text": "",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "35'",
        "text": "Ismaëlo Ganiou (Lens) is shown the yellow card for a bad foul.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "yellow-card",
+       "player": "Pierre Ganiou",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "43'",
        "text": "Florian Sotoca (Lens) is shown the yellow card for a bad foul.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "yellow-card",
+       "player": "Florian Sotoca",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, RB Leipzig 2, Lens 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "Second Half begins RB Leipzig 2, Lens 0.",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "58'",
        "text": "Goal! RB Leipzig 2, Lens 1. Matthieu Udol (Lens) right footed shot from the centre of the box to the bottom left corner following a fast break.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "goal",
+       "player": "Matthieu Udol",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "61'",
        "text": "Matthieu Udol (Lens) is shown the yellow card for a bad foul.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "yellow-card",
+       "player": "Matthieu Udol",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "63'",
        "text": "Brajan Gruda (RB Leipzig) is shown the yellow card.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "yellow-card",
+       "player": "Brajan Gruda",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, RB Leipzig. Rômulo replaces Brajan Gruda.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "substitution",
+       "player": "Rômulo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, RB Leipzig. Ezechiel Banzuzi replaces Rocco Reitz.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "substitution",
+       "player": "Ezechiel Banzuzi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, RB Leipzig. Christopher Nkunku replaces Christoph Baumgartner.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "substitution",
+       "player": "Christopher Nkunku",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Lens. Mezian Mesloub replaces Abdallah Sima.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "substitution",
+       "player": "Mezian Soares",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Lens. Junior Kadile replaces Florian Sotoca.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "substitution",
+       "player": "Junior Kadile",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "68'",
        "text": "Substitution, RB Leipzig. Nicolas Seiwald replaces Maxime Estève.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "substitution",
+       "player": "Nicolas Seiwald",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Lens. Michal Skóras replaces Saud Abdulhamid.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "substitution",
+       "player": "Michal Skoras",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "79'",
        "text": "Michal Skóras (Lens) is shown the yellow card for a bad foul.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "yellow-card",
+       "player": "Michal Skoras",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Lens. Andrija Bulatovic replaces Amadou Haidara.",
-       "team": "Lens"
+       "team": "Lens",
+       "type_key": "substitution",
+       "player": "Andrija Bulatovic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+2'",
        "text": "Substitution, RB Leipzig. Andrija Maksimovic replaces Tidiam Gomis.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "substitution",
+       "player": "Andrija Maksimovic",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+3'",
        "text": "Neil El Aynaoui (RB Leipzig) is shown the yellow card for a bad foul.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "yellow-card",
+       "player": "Neil El Aynaoui",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "90'+4'",
        "text": "Goal! RB Leipzig 3, Lens 1. Antonio Nusa (RB Leipzig) right footed shot from the centre of the box to the bottom right corner. Assisted by Christopher Nkunku following a fast break.",
-       "team": "RB Leipzig"
+       "team": "RB Leipzig",
+       "type_key": "goal",
+       "player": "Antonio Nusa",
+       "scoring": true
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, RB Leipzig 3, Lens 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915299"
+     "espn_id": "401915299",
+     "venue": {
+      "name": "Red Bull Arena",
+      "city": "Leipzig",
+      "country": "Germany",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -9383,7 +9544,7 @@
     "settled_at": "2026-11-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -11075,112 +11236,173 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "10'",
        "text": "Goal! Arsenal 1, Borussia Dortmund 0. Viktor Gyökeres (Arsenal) right footed shot from outside the box to the high centre of the goal. Assisted by Noni Madueke.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "goal",
+       "player": "Viktor Gyökeres",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Arsenal 1, Borussia Dortmund 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "55'",
        "text": "Goal! Arsenal 1, Borussia Dortmund 1. Maximilian Beier (Borussia Dortmund) left footed shot from the centre of the box to the bottom right corner. Assisted by Joane Gadou.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "goal",
+       "player": "Maximilian Beier",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Borussia Dortmund. Konstantinos Karetsas replaces Maximilian Beier.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "substitution",
+       "player": "Konstantinos Karetsas",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Borussia Dortmund. Serhou Guirassy replaces Fábio Silva.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "substitution",
+       "player": "Serhou Guirassy",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Arsenal. Eberechi Eze replaces Christos Tzolis.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "substitution",
+       "player": "Eberechi Eze",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Arsenal. Jurriën Timber replaces Ben White.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "substitution",
+       "player": "Jurriën Timber",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Arsenal. Bruno Guimarães replaces Myles Lewis-Skelly.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "substitution",
+       "player": "Bruno Guimarães",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Borussia Dortmund. Marcel Sabitzer replaces Jobe Bellingham.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "substitution",
+       "player": "Marcel Sabitzer",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "80'",
        "text": "Delay in match because of an injury Gregor Kobel (Borussia Dortmund).",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "80'",
        "text": "",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "81'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "81'",
        "text": "",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Arsenal. Mikel Merino replaces Viktor Gyökeres.",
-       "team": "Arsenal"
+       "team": "Arsenal",
+       "type_key": "substitution",
+       "player": "Mikel Merino",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "89'",
        "text": "Substitution, Borussia Dortmund. Filippo Mane replaces Joane Gadou.",
-       "team": "Borussia Dortmund"
+       "team": "Borussia Dortmund",
+       "type_key": "substitution",
+       "player": "Filippo Mané",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "Second Half ends, Arsenal 1, Borussia Dortmund 1.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915295"
+     "espn_id": "401915295",
+     "venue": {
+      "name": "Emirates Stadium",
+      "city": "London",
+      "country": "England",
+      "attendance": 60704,
+      "referee_en": ""
+     }
     }
    }
   },
@@ -11568,7 +11790,7 @@
     "settled_at": "2026-11-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -12525,14 +12747,14 @@
      "T-1"
     ],
     "home": [
-     1.0,
      0.0,
      1.0,
      0.0,
      0.0,
      0.0,
      4.0,
-     1.0
+     1.0,
+     2.0
     ],
     "away": [
      2.0,
@@ -12545,14 +12767,14 @@
      0.0
     ],
     "home_info": [
-     "10-09 主 vs 里斯本 1:3",
      "10-15 主 vs 哥本哈根 0:3",
      "10-19 主 vs 吉维森特 1:2",
      "10-20 主 vs 罗马 0:4",
      "11-03 主 vs LASK林茨 0:4",
      "11-24 主 vs 贝蒂斯 0:2",
      "11-26 主 vs 库奥皮奥 4:0",
-     "11-30 主 vs 卡萨皮亚 1:1"
+     "11-30 主 vs 卡萨皮亚 1:1",
+     "12-14 主 vs 本菲卡 2:3"
     ],
     "away_info": [
      "10-31 客 vs 马拉加 2:1",
@@ -12802,7 +13024,7 @@
     "settled_at": "2026-11-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14297,106 +14519,164 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "7'",
        "text": "Facundo Bernal (Real Betis) is shown the yellow card for a bad foul.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "yellow-card",
+       "player": "Facundo Bernal",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "29'",
        "text": "Rahim Ibrahim (Slovan Bratislava) is shown the yellow card for a bad foul.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "yellow-card",
+       "player": "Rahim Ibrahim",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "43'",
        "text": "Goal! Slovan Bratislava 0, Real Betis 1. Cucho Hernández (Real Betis) header from the centre of the box to the bottom left corner. Assisted by Ángel Ortiz with a cross.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "goal---header",
+       "player": "Cucho Hernández",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Slovan Bratislava 0, Real Betis 1.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Real Betis. Marc Roca replaces Facundo Bernal.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "Marc Roca",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "57'",
        "text": "Goal! Slovan Bratislava 0, Real Betis 2. Cucho Hernández (Real Betis) header from the centre of the box to the high centre of the goal. Assisted by Isco with a cross following a corner.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "goal---header",
+       "player": "Cucho Hernández",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Real Betis. Álvaro Fidalgo replaces Isco.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "Álvaro Fidalgo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "63'",
        "text": "Substitution, Real Betis. Troy Parrott replaces Cucho Hernández.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "Troy Parrott",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Slovan Bratislava. Alasana Yirajang replaces Nino Marcelli.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "substitution",
+       "player": "Alasana Yirajang",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "70'",
        "text": "Substitution, Slovan Bratislava. Cristian Martínez replaces Rahim Ibrahim.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "substitution",
+       "player": "Cristian Martínez",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Real Betis. Aitor Ruibal replaces Antony.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "Aitor Ruibal",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "75'",
        "text": "Substitution, Slovan Bratislava. Adam Griger replaces Andraz Sporar.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "substitution",
+       "player": "Adam Griger",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "85'",
        "text": "Substitution, Slovan Bratislava. Alexej Maros replaces Tigran Barseghyan.",
-       "team": "Slovan Bratislava"
+       "team": "Slovan Bratislava",
+       "type_key": "substitution",
+       "player": "Alexej Maros",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "87'",
        "text": "Substitution, Real Betis. Rodrigo Riquelme replaces Abde Ezzalzouli.",
-       "team": "Real Betis"
+       "team": "Real Betis",
+       "type_key": "substitution",
+       "player": "Rodrigo Riquelme",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "Second Half ends, Slovan Bratislava 0, Real Betis 2.",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401915297"
+     "espn_id": "401915297",
+     "venue": {
+      "name": "Národny Futbalovy Stadión",
+      "city": "Bratislava",
+      "country": "Slovakia",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -14784,7 +15064,7 @@
     "settled_at": "2026-11-24"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {

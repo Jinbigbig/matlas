@@ -375,7 +375,7 @@
     "settled_at": "2026-12-11"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -1993,7 +1993,7 @@
     "settled_at": "2026-12-11"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -3550,7 +3550,7 @@
     "settled_at": "2026-12-11"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -5212,7 +5212,7 @@
     "settled_at": "2026-12-11"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7228,184 +7228,281 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "10'",
        "text": "Goal! Hamburger SV 0, Schalke 04 1. Kenan Karaman (Schalke 04) right footed shot from the centre of the box to the high centre of the goal. Assisted by Nikola Katic with a headed pass following a set piece situation.",
-       "team": "Schalke 04"
+       "team": "Schalke 04",
+       "type_key": "goal",
+       "player": "Kenan Karaman",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "11'",
        "text": "Goal! Hamburger SV 0, Schalke 04 2. Moussa Sylla (Schalke 04) right footed shot from very close range to the bottom right corner. Assisted by Robin Gosens.",
-       "team": "Schalke 04"
+       "team": "Schalke 04",
+       "type_key": "goal",
+       "player": "Moussa Sylla",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "31'",
        "text": "Martin Adeline (Hamburger SV) is shown the yellow card for a bad foul.",
-       "team": "Hamburg SV"
+       "team": "Hamburg SV",
+       "type_key": "yellow-card",
+       "player": "Martin Adeline",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "31'",
        "text": "Nicolás Capaldo (Hamburger SV) is shown the yellow card.",
-       "team": "Hamburg SV"
+       "team": "Hamburg SV",
+       "type_key": "yellow-card",
+       "player": "Nicolás Capaldo",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "32'",
        "text": "Delay in match because of an injury Moussa Sylla (Schalke 04).",
-       "team": "Schalke 04"
+       "team": "Schalke 04",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "32'",
        "text": "",
-       "team": "Hamburg SV"
+       "team": "Hamburg SV",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "33'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Schalke 04"
+       "team": "Schalke 04",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "33'",
        "text": "",
-       "team": "Hamburg SV"
+       "team": "Hamburg SV",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "45'+4'",
        "text": "Goal! Hamburger SV 0, Schalke 04 3. Hwang Hee-Chan (Schalke 04) right footed shot from the centre of the box to the top right corner. Assisted by Soufiane El-Faouzi.",
-       "team": "Schalke 04"
+       "team": "Schalke 04",
+       "type_key": "goal",
+       "player": "Hwang Hee-Chan",
+       "scoring": true
       },
       {
        "type": "Halftime",
        "minute": "45'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "62'",
        "text": "Dejan Ljubicic (Schalke 04) is shown the yellow card for a bad foul.",
-       "team": "Schalke 04"
+       "team": "Schalke 04",
+       "type_key": "yellow-card",
+       "player": "Dejan Ljubicic",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Hamburger SV. Terem Moffi replaces Martin Adeline.",
-       "team": "Hamburg SV"
+       "team": "Hamburg SV",
+       "type_key": "substitution",
+       "player": "Terem Moffi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Hamburger SV. Patson Daka replaces Otto Stange.",
-       "team": "Hamburg SV"
+       "team": "Hamburg SV",
+       "type_key": "substitution",
+       "player": "Patson Daka",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Schalke 04. Junior Adamu replaces Hwang Hee-Chan.",
-       "team": "Schalke 04"
+       "team": "Schalke 04",
+       "type_key": "substitution",
+       "player": "Junior Adamu",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "69'",
        "text": "Zakaria El Ouahdi (Hamburger SV) is shown the yellow card for a bad foul.",
-       "team": "Hamburg SV"
+       "team": "Hamburg SV",
+       "type_key": "yellow-card",
+       "player": "Zakaria El Ouahdi",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "Delay in match because of an injury Kenan Karaman (Schalke 04).",
-       "team": "Schalke 04"
+       "team": "Schalke 04",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "69'",
        "text": "",
-       "team": "Hamburg SV"
+       "team": "Hamburg SV",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "70'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Schalke 04"
+       "team": "Schalke 04",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "70'",
        "text": "",
-       "team": "Hamburg SV"
+       "team": "Hamburg SV",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Schalke 04. Edin Dzeko replaces Moussa Sylla.",
-       "team": "Schalke 04"
+       "team": "Schalke 04",
+       "type_key": "substitution",
+       "player": "Edin Dzeko",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Schalke 04. Timo Becker replaces Dejan Ljubicic.",
-       "team": "Schalke 04"
+       "team": "Schalke 04",
+       "type_key": "substitution",
+       "player": "Timo Becker",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "76'",
        "text": "Substitution, Schalke 04. Janik Bachmann replaces Kenan Karaman.",
-       "team": "Schalke 04"
+       "team": "Schalke 04",
+       "type_key": "substitution",
+       "player": "Janik Bachmann",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "81'",
        "text": "Substitution, Schalke 04. Adrian Gantenbein replaces Robin Gosens.",
-       "team": "Schalke 04"
+       "team": "Schalke 04",
+       "type_key": "substitution",
+       "player": "Adrian Gantenbein",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "83'",
        "text": "Goal! Hamburger SV 1, Schalke 04 3. Sebastiaan Bornauw (Hamburger SV) header from very close range to the centre of the goal. Assisted by Fábio Vieira with a cross following a corner.",
-       "team": "Hamburg SV"
+       "team": "Hamburg SV",
+       "type_key": "goal---header",
+       "player": "Sebastiaan Bornauw",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, Hamburger SV. Jannes von Diczelski replaces Alexander Røssing-Lelesiit.",
-       "team": "Hamburg SV"
+       "team": "Hamburg SV",
+       "type_key": "substitution",
+       "player": "Jannes Von Diczelski",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "84'",
        "text": "Substitution, Hamburger SV. Albert Sambi Lokonga replaces Sebastiaan Bornauw.",
-       "team": "Hamburg SV"
+       "team": "Hamburg SV",
+       "type_key": "substitution",
+       "player": "Albert Sambi Lokonga",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "85'",
        "text": "Edin Dzeko (Schalke 04) is shown the yellow card for a bad foul.",
-       "team": "Schalke 04"
+       "team": "Schalke 04",
+       "type_key": "yellow-card",
+       "player": "Edin Dzeko",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401884704"
+     "espn_id": "401884704",
+     "venue": {
+      "name": "Volksparkstadion",
+      "city": "Hamburg Norderstedt",
+      "country": "Germany",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -7456,7 +7553,7 @@
    "metrics_home": {
     "attack": 2,
     "defence": 14,
-    "control": 1,
+    "control": 2,
     "form": 20,
     "value": 47,
     "motivation": 29,
@@ -7490,7 +7587,7 @@
    "metrics_away": {
     "attack": 90,
     "defence": 14,
-    "control": 72,
+    "control": 73,
     "form": 46,
     "value": 60,
     "motivation": 62,
@@ -7793,7 +7890,7 @@
     "settled_at": "2026-12-11"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -7875,12 +7972,12 @@
       "rank": 7,
       "name": "尤文图斯",
       "pts": 24,
-      "p": 14,
+      "p": 15,
       "w": 7,
       "d": 3,
-      "l": 4,
-      "gf": 23,
-      "ga": 15
+      "l": 5,
+      "gf": 24,
+      "ga": 17
      },
      {
       "rank": 8,
@@ -7895,6 +7992,17 @@
      },
      {
       "rank": 9,
+      "name": "亚特兰大",
+      "pts": 22,
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 28,
+      "ga": 27
+     },
+     {
+      "rank": 10,
       "name": "那不勒斯",
       "pts": 20,
       "p": 15,
@@ -7905,26 +8013,15 @@
       "ga": 16
      },
      {
-      "rank": 10,
-      "name": "亚特兰大",
-      "pts": 19,
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 25,
-      "ga": 27
-     },
-     {
       "rank": 11,
       "name": "热那亚",
       "pts": 17,
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 2,
-      "l": 7,
+      "l": 8,
       "gf": 15,
-      "ga": 22
+      "ga": 25
      },
      {
       "rank": 12,
@@ -7951,13 +8048,13 @@
      {
       "rank": 14,
       "name": "蒙扎",
-      "pts": 13,
-      "p": 14,
-      "w": 4,
+      "pts": 16,
+      "p": 15,
+      "w": 5,
       "d": 1,
       "l": 9,
-      "gf": 22,
-      "ga": 29
+      "gf": 24,
+      "ga": 30
      },
      {
       "rank": 15,
@@ -9823,226 +9920,344 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "3'",
        "text": "Goal! Udinese 0, Frosinone 1. Farès Ghedjemis (Frosinone) right footed shot from the centre of the box to the centre of the goal. Assisted by Alessio Zerbin.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "goal",
+       "player": "Farès Ghedjemis",
+       "scoring": true
       },
       {
        "type": "Goal",
        "minute": "10'",
        "text": "Goal! Udinese 0, Frosinone 2. Romano Schmid (Frosinone) right footed shot from the right side of the box to the bottom left corner. Assisted by Farès Ghedjemis following a fast break.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "goal",
+       "player": "Romano Schmid",
+       "scoring": true
       },
       {
        "type": "Start Delay",
        "minute": "20'",
        "text": "Delay in match because of an injury Oumar Solet (Udinese).",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "20'",
        "text": "",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "20'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "20'",
        "text": "",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "32'",
        "text": "Goal! Udinese 1, Frosinone 2. James Abankwah (Udinese) right footed shot from the centre of the box to the high centre of the goal following a corner.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "goal",
+       "player": "James Abankwah",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "42'",
        "text": "Ilario Monterisi (Frosinone) is shown the yellow card for a bad foul.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "yellow-card",
+       "player": "Ilario Monterisi",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+3'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "47'",
        "text": "Delay in match (Udinese).",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "47'",
        "text": "Delay in match (Frosinone).",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "47'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "47'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "50'",
        "text": "Gabriele Bracaglia (Frosinone) is shown the yellow card for a bad foul.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "yellow-card",
+       "player": "Gabriele Bracaglia",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "56'",
        "text": "Giorgio Cittadini (Frosinone) is shown the yellow card for a bad foul.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "yellow-card",
+       "player": "Giorgio Cittadini",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "59'",
        "text": "Substitution, Frosinone. Omar Fayed replaces Giorgio Cittadini.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Omar Fayed",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "62'",
        "text": "Substitution, Udinese. Lazar Jovanovic replaces Hassane Kamara.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "substitution",
+       "player": "Lazar Jovanovic",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "66'",
        "text": "Delay in match because of an injury Omar Fayed (Frosinone).",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Start Delay",
        "minute": "66'",
        "text": "",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "start-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "66'",
        "text": "Delay over. They are ready to continue.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "End Delay",
        "minute": "66'",
        "text": "",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "end-delay",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "66'",
        "text": "Omar Fayed (Frosinone) is shown the yellow card.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "yellow-card",
+       "player": "Omar Fayed",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Frosinone. Seydou Fini replaces Alessio Zerbin.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Seydou Fini",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "71'",
        "text": "Substitution, Frosinone. Antonio Raimondo replaces Tomás Bobcek.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Antonio Raimondo",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "75'",
        "text": "Goal! Udinese 2, Frosinone 2. Nicolò Zaniolo (Udinese) right footed shot from the right side of the box to the bottom left corner. Assisted by Mërgim Vojvoda.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "goal",
+       "player": "Nicolò Zaniolo",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "81'",
        "text": "James Abankwah (Udinese) is shown the yellow card for a bad foul.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "yellow-card",
+       "player": "James Abankwah",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Udinese. Juan Arizala replaces James Abankwah.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "substitution",
+       "player": "Juan David Arizala",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "85'",
        "text": "Nicolò Zaniolo (Udinese) is shown the yellow card.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "yellow-card",
+       "player": "Nicolò Zaniolo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Udinese. Giulio Vinciati replaces Nicolò Zaniolo.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "substitution",
+       "player": "Giulio Vinciati",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Udinese. Lennon Miller replaces Sandi Lovric.",
-       "team": "Udinese"
+       "team": "Udinese",
+       "type_key": "substitution",
+       "player": "Lennon Miller",
+       "scoring": false
       },
       {
        "type": "Goal - Header",
        "minute": "90'+3'",
        "text": "Goal! Udinese 2, Frosinone 3. Ilario Monterisi (Frosinone) header from the centre of the box to the top left corner. Assisted by Giacomo Calò with a cross following a corner.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "goal---header",
+       "player": "Ilario Monterisi",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "90'+5'",
        "text": "Substitution, Frosinone. Florian Grillitsch replaces Farès Ghedjemis.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Florian Grillitsch",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+5'",
        "text": "Substitution, Frosinone. Gabriele Calvani replaces Romano Schmid.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "substitution",
+       "player": "Gabriele Calvani",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "90'+7'",
        "text": "Patrizio Masini (Frosinone) is shown the yellow card for a bad foul.",
-       "team": "Frosinone"
+       "team": "Frosinone",
+       "type_key": "yellow-card",
+       "player": "Patrizio Masini",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+8'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401874775"
+     "espn_id": "401874775",
+     "venue": {
+      "name": "Stadio Friuli",
+      "city": "Udine",
+      "country": "Italy",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -10412,7 +10627,7 @@
     "settled_at": "2026-12-11"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -12325,112 +12540,173 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "First Half begins.",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "42'",
        "text": "Mamoudou Cissokho (Auxerre) is shown the yellow card for a bad foul.",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "yellow-card",
+       "player": "Mamoudou Cissokho",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Auxerre 0, Toulouse 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Auxerre. Danny Namaso replaces Mamoudou Cissokho.",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "substitution",
+       "player": "Danny Namaso",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Goal",
        "minute": "49'",
        "text": "Goal! Auxerre 0, Toulouse 1. Ismaïl Diallo (Toulouse) right footed shot from the right side of the six yard box to the high centre of the goal.",
-       "team": "Toulouse"
+       "team": "Toulouse",
+       "type_key": "goal",
+       "player": "Ismail Diallo",
+       "scoring": true
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Auxerre. Aristide Zossou replaces Rémy Labeau Lascary.",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "substitution",
+       "player": "Aristide Zossou",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "64'",
        "text": "Thomas Jørgensen (Toulouse) is shown the yellow card.",
-       "team": "Toulouse"
+       "team": "Toulouse",
+       "type_key": "yellow-card",
+       "player": "Thomas Jørgensen",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "64'",
        "text": "Substitution, Toulouse. Jacen Russell-Rowe replaces Sion Oppong.",
-       "team": "Toulouse"
+       "team": "Toulouse",
+       "type_key": "substitution",
+       "player": "Jacen Russell-Rowe",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "65'",
        "text": "Substitution, Toulouse. Ilyas Azizi replaces Aron Dønnum.",
-       "team": "Toulouse"
+       "team": "Toulouse",
+       "type_key": "substitution",
+       "player": "Ilyas Azizi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Auxerre. Fredrik Oppegård replaces Pierre Ekwah.",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "substitution",
+       "player": "Fredrik Oppegard",
+       "scoring": false
       },
       {
        "type": "Own Goal",
        "minute": "79'",
        "text": "Own Goal by Christ Tapé, Toulouse. Auxerre 1, Toulouse 1.",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "own-goal",
+       "player": "Christ Tapé",
+       "scoring": true
       },
       {
        "type": "Yellow Card",
        "minute": "83'",
        "text": "Ilyas Azizi (Toulouse) is shown the yellow card for a bad foul.",
-       "team": "Toulouse"
+       "team": "Toulouse",
+       "type_key": "yellow-card",
+       "player": "Ilyas Azizi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Toulouse. Rafik Messali replaces Ismaïl Diallo.",
-       "team": "Toulouse"
+       "team": "Toulouse",
+       "type_key": "substitution",
+       "player": "Rafik Messali",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "86'",
        "text": "Substitution, Toulouse. Santiago Hidalgo replaces Thomas Jørgensen.",
-       "team": "Toulouse"
+       "team": "Toulouse",
+       "type_key": "substitution",
+       "player": "Santiago Hidalgo",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "87'",
        "text": "Cristian Cásseres (Toulouse) is shown the yellow card for a bad foul.",
-       "team": "Toulouse"
+       "team": "Toulouse",
+       "type_key": "yellow-card",
+       "player": "Cristian Cásseres Jr.",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "90'+1'",
        "text": "Substitution, Auxerre. Christ Makosso replaces Marvin Senaya.",
-       "team": "AJ Auxerre"
+       "team": "AJ Auxerre",
+       "type_key": "substitution",
+       "player": "Christ Makosso",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+5'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401876375"
+     "espn_id": "401876375",
+     "venue": {
+      "name": "Stade de l'Abbé-Deschamps",
+      "city": "Auxerre",
+      "country": "France",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   },
@@ -12754,7 +13030,7 @@
     "settled_at": "2026-12-11"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14013,7 +14289,7 @@
    "metrics_home": {
     "attack": 23,
     "defence": 61,
-    "control": 46,
+    "control": 47,
     "form": 0,
     "value": 21,
     "motivation": 11,
@@ -14047,7 +14323,7 @@
    "metrics_away": {
     "attack": 75,
     "defence": 46,
-    "control": 71,
+    "control": 67,
     "form": 70,
     "value": 72,
     "motivation": 37,
@@ -14359,7 +14635,7 @@
     "settled_at": "2026-12-11"
    },
    "source_url": "",
-   "generated_at": "2026-12-15T01:15:44+08:00",
+   "generated_at": "2026-12-15T08:46:56+08:00",
    "extras": {
     "table": [
      {
@@ -14568,6 +14844,17 @@
      },
      {
       "rank": 13,
+      "name": "西班牙人",
+      "pts": 18,
+      "p": 16,
+      "w": 4,
+      "d": 6,
+      "l": 6,
+      "gf": 17,
+      "ga": 17
+     },
+     {
+      "rank": 14,
       "name": "巴列卡诺",
       "pts": 18,
       "p": 16,
@@ -14576,17 +14863,6 @@
       "l": 8,
       "gf": 18,
       "ga": 30
-     },
-     {
-      "rank": 14,
-      "name": "西班牙人",
-      "pts": 17,
-      "p": 15,
-      "w": 4,
-      "d": 5,
-      "l": 6,
-      "gf": 16,
-      "ga": 16
      },
      {
       "rank": 15,
@@ -14602,13 +14878,13 @@
      {
       "rank": 16,
       "name": "塞尔塔",
-      "pts": 13,
-      "p": 15,
+      "pts": 14,
+      "p": 16,
       "w": 2,
-      "d": 7,
+      "d": 8,
       "l": 6,
-      "gf": 13,
-      "ga": 18
+      "gf": 14,
+      "ga": 19
      },
      {
       "rank": 17,
@@ -16466,100 +16742,155 @@
        "type": "Kickoff",
        "minute": "ET1",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "kickoff",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "42'",
        "text": "Gabriel Suazo (Sevilla) is shown the yellow card for a bad foul.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "yellow-card",
+       "player": "Gabriel Suazo",
+       "scoring": false
       },
       {
        "type": "Halftime",
        "minute": "45'+1'",
        "text": "First Half ends, Elche 0, Sevilla 0.",
-       "team": ""
+       "team": "",
+       "type_key": "halftime",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "45'",
        "text": "Substitution, Elche. Federico Redondo replaces Pedro Bigas.",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "substitution",
+       "player": "Federico Redondo",
+       "scoring": false
       },
       {
        "type": "Start 2nd Half",
        "minute": "45'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "start-2nd-half",
+       "player": "",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "54'",
        "text": "Marc Aguado (Elche) is shown the yellow card for a bad foul.",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "yellow-card",
+       "player": "Marc Aguado",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "58'",
        "text": "Substitution, Elche. Javi Morcillo replaces Gonzalo Villar.",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "substitution",
+       "player": "Javier Morcillo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "61'",
        "text": "Substitution, Sevilla. Isaac Romero replaces Lucas Stassin.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "substitution",
+       "player": "Isaac Romero",
+       "scoring": false
       },
       {
        "type": "Yellow Card",
        "minute": "65'",
        "text": "Federico Redondo (Elche) is shown the yellow card for a bad foul.",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "yellow-card",
+       "player": "Federico Redondo",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "72'",
        "text": "Substitution, Sevilla. Jon Guridi replaces Giorgi Kochorashvili.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "substitution",
+       "player": "Jon Guridi",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Sevilla. Chidera Ejuke replaces Rubén Vargas.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "substitution",
+       "player": "Chidera Ejuke",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Elche. Abiel Osorio replaces Fer Niño.",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "substitution",
+       "player": "Abiel Osorio",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "73'",
        "text": "Substitution, Elche. Josan replaces Buba Sangaré.",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "substitution",
+       "player": "Josan",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "80'",
        "text": "Substitution, Elche. Grady Diangana replaces Marc Aguado.",
-       "team": "Elche"
+       "team": "Elche",
+       "type_key": "substitution",
+       "player": "Grady Diangana",
+       "scoring": false
       },
       {
        "type": "Substitution",
        "minute": "82'",
        "text": "Substitution, Sevilla. Peque Fernández replaces Félix Correia.",
-       "team": "Sevilla"
+       "team": "Sevilla",
+       "type_key": "substitution",
+       "player": "Peque",
+       "scoring": false
       },
       {
        "type": "End Regular Time",
        "minute": "90'+4'",
        "text": "",
-       "team": ""
+       "team": "",
+       "type_key": "end-regular-time",
+       "player": "",
+       "scoring": false
       }
      ],
-     "espn_id": "401882773"
+     "espn_id": "401882773",
+     "venue": {
+      "name": "Estadio Martínez Valero",
+      "city": "Elche",
+      "country": "Spain",
+      "attendance": "",
+      "referee_en": ""
+     }
     }
    }
   }
