@@ -1764,6 +1764,13 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   flex-wrap: wrap; }
 .fm-pred .mc-tag { flex: none; text-align: center;
   font-size: 12.5px; padding: 4px 10px; }
+/* 首页比赛卡四个预测维度标签：全部高亮选中态（品牌蓝底 + 蓝字），
+   保留 ✓/× 真实命中图标，仅提亮底色表达“已选中”。 */
+.fm-pred .mc-tag, .fm-pred .mc-tag.miss, .fm-pred .mc-tag.hit {
+  background: #eaf1ff; color: #2563eb; border: 1px solid #b9cdf5; font-weight: 600; }
+.fm-pred .mc-tag .tag-state { color: #2563eb; }
+.fm-pred .mc-tag.miss .tag-state { color: #e0441a; }
+.fm-pred .mc-tag-ph { background: #eaf1ff; color: #2563eb; border: 1px dashed #b9cdf5; }
 .fm-pred .mc-footer { display: flex; flex-wrap: nowrap; min-width: 0;
   margin: 7px 0 0; padding: 7px 0 0; background: none;
   border-top: 1px dashed #f0f0f0; font-size: 12px; }
@@ -2741,46 +2748,73 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 .md-ev-badge.md-ev-card { background: #fef2f2; color: #dc2626; }
 .md-ev-badge.md-ev-sub { background: #f5f3ff; color: #7c3aed; }
 .md-ev-text { color: #444; line-height: 1.45; }
-/* FotMob 实况页：顶部势头+重点数据并排，下方事件列表 */
-.md-live-top { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+/* FotMob 实况页 1:1：顶部势头+重点数据并排，下方事件列表 */
+.md-live-top { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 720px) { .md-live-top { grid-template-columns: 1fr; } }
-.md-momentum .md-sub-hd small { font-weight: 400; color: #bbb; font-size: 11px; margin-left: 4px; }
-.mm-chart { display: flex; align-items: flex-end; gap: 2px; height: 90px;
-  padding: 6px 2px 0; border-bottom: 1px dashed #e3e3e3; }
-.mm-col { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 1px; }
-.mm-bar { width: 42%; min-height: 2px; border-radius: 2px 2px 0 0; }
-.mm-bar.h { background: #2563eb; }
-.mm-bar.a { background: #f59e0b; }
-.mm-axis { display: flex; justify-content: space-between; font-size: 10px; color: #aaa; margin-top: 4px; }
-.mm-legend { display: flex; gap: 16px; font-size: 11px; color: #888; margin-top: 6px; }
-.mm-legend .h { color: #2563eb; }
-.mm-legend .a { color: #f59e0b; }
-.kstat { margin-bottom: 8px; }
-.kstat-l { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center;
-  font-size: 13px; }
-.kstat-v { font-weight: 700; font-variant-numeric: tabular-nums; }
-.kstat-v.h { text-align: left; color: #222; }
-.kstat-v.a { text-align: right; color: #222; }
-.kstat-lab { text-align: center; color: #888; font-size: 12px; }
-.kstat-bar { display: flex; height: 6px; border-radius: 4px; overflow: hidden;
-  background: #f0f0f0; margin-top: 3px; }
-.kstat-bar i.h { background: #2563eb; }
-.kstat-bar i.a { background: #f59e0b; }
-.md-events-hd { font-size: 13px; color: #555; border-top: 1px solid var(--rule); padding-top: 12px; }
+.md-momentum, .md-kstats { border: 1px solid var(--rule); border-radius: 12px; padding: 12px 16px 14px; }
+.md-momentum .md-sub-hd, .md-kstats .md-sub-hd { margin: 0 0 10px; font-size: 13px; color: #444; font-weight: 600; }
+/* 比赛势头：中线基准，主队深蓝向下、客队橙向上，45' 竖虚线，事件图标在柱顶 */
+.mm-chart { position: relative; display: flex; align-items: center; gap: 1px; height: 104px; }
+.mm-halfline { position: absolute; top: 4px; bottom: 14px; width: 0; border-left: 1px dashed #d5d8de; z-index: 1; }
+.mm-col { position: relative; flex: 1; height: 100%; display: flex; flex-direction: column;
+  align-items: stretch; justify-content: center; }
+.mm-mid { position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid #ececec; }
+.mm-bar { position: absolute; left: 15%; right: 15%; height: 0; }
+.mm-bar.h { bottom: 50%; background: #1e3a6d; border-radius: 0 0 3px 3px; }
+.mm-bar.a { top: 50%; background: #f59e0b; border-radius: 3px 3px 0 0; }
+.mm-marks { position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap;
+  gap: 1px; justify-content: center; z-index: 2; }
+.mm-mk { width: 7px; height: 7px; border-radius: 50%; display: inline-block; border: 1px solid #fff; }
+.mm-mk.goal { background: #1e3a6d; }
+.mm-mk.yellow { background: #f5c518; }
+.mm-mk.red { background: #dc2626; }
+.mm-axis { display: flex; justify-content: space-between; font-size: 10px; color: #999; margin-top: 4px; }
+.mm-legend { display: flex; gap: 16px; font-size: 11px; color: #888; margin-top: 8px; }
+.mm-legend .h::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #1e3a6d; border-radius: 2px; margin-right: 4px; }
+.mm-legend .a::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #f59e0b; border-radius: 2px; margin-right: 4px; }
+/* 重点数据：控球率大对比条 + 三行数值胶囊 */
+.kposs { margin-bottom: 12px; }
+.kposs-bar { display: flex; height: 26px; border-radius: 6px; overflow: hidden; }
+.kposs-seg { display: flex; align-items: center; font-size: 12px; font-weight: 700;
+  color: #fff; font-variant-numeric: tabular-nums; }
+.kposs-seg.away { justify-content: flex-start; padding-left: 8px; background: #f59e0b; }
+.kposs-seg.home { justify-content: flex-end; padding-right: 8px; background: #1e3a6d; }
+.kstat-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
+  padding: 7px 0; border-bottom: 1px solid #f4f4f4; font-size: 13px; }
+.kstat-row:last-of-type { border-bottom: none; }
+.kr-v { font-variant-numeric: tabular-nums; color: #333; font-size: 13px; }
+.kr-v.h { text-align: left; }
+.kr-v.a { text-align: right; }
+.kr-v.a b { display: inline-block; min-width: 34px; text-align: center; background: #1e3a6d;
+  color: #fff; border-radius: 12px; padding: 3px 8px; font-size: 12px; font-weight: 600; }
+.kr-lab { color: #777; font-size: 12px; text-align: center; white-space: nowrap; }
+.kstat-all { display: block; text-align: center; color: #2563eb; font-size: 12px;
+  text-decoration: none; padding: 10px 0 2px; }
+/* 事件列表：球员名(比分) + 图标/类型 + 分钟胶囊，补时/半场分段行 */
+.md-events-hd { font-size: 14px; color: #333; font-weight: 600; padding: 16px 2px 4px; text-align: center; }
 .md-timeline2 { list-style: none; margin: 0; padding: 0; }
-.md-ev2 { display: grid; grid-template-columns: 1fr auto 46px; align-items: center; gap: 10px;
-  padding: 8px 2px; border-bottom: 1px solid #fafafa; font-size: 13px; }
+.md-ev2 { display: grid; grid-template-columns: 1fr 96px 44px; align-items: center; gap: 8px;
+  padding: 7px 2px; border-bottom: 1px solid #fafafa; font-size: 13px; }
 .md-ev2:last-child { border-bottom: none; }
-.md-ev2-name { color: #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.md-ev2-type { font-size: 11px; padding: 2px 7px; border-radius: 10px; white-space: nowrap;
-  background: #f2f2f2; color: #888; }
-.md-ev2-type.goal { background: #eff6ff; color: #2563eb; }
-.md-ev2-type.yellow { background: #fef3c7; color: #b45309; }
-.md-ev2-type.red { background: #fee2e2; color: #dc2626; }
-.md-ev2-type.sub { background: #f5f3ff; color: #7c3aed; }
+.md-ev2-name { color: #333; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.md-ev2-score { color: #888; font-size: 11px; }
+.md-ev2-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.md-ev-ico { width: 13px; height: 13px; border-radius: 3px; display: inline-block; }
+.md-ev-ico.goal { background: #1e3a6d; border-radius: 50%; }
+.md-ev-ico.yellow { background: #f5c518; }
+.md-ev-ico.red { background: #dc2626; }
+.md-ev-ico.sub { background: #22a06b; border-radius: 50%; }
+.md-ev2-type { font-size: 11px; color: #888; white-space: nowrap; }
 .md-ev2-min { flex: none; text-align: center; background: #f2f2f2; color: #6b7280;
-  font-size: 12px; font-weight: 700; padding: 3px 0; border-radius: 10px;
+  font-size: 12px; font-weight: 700; padding: 5px 0; border-radius: 12px;
   font-variant-numeric: tabular-nums; }
+.md-ev-split { text-align: center; padding: 10px 0 4px; font-size: 12px; color: #999; }
+.md-ev-extra { color: #888; }
+.md-ev-half { color: #555; font-weight: 600; position: relative; margin-top: 4px; }
+.md-ev-half::before, .md-ev-half::after { content: ''; position: absolute; top: 50%; width: 28%;
+  border-top: 1px solid var(--rule); }
+.md-ev-half::before { left: 0; }
+.md-ev-half::after { right: 0; }
 .md-lineups { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .md-team-hd { display: flex; align-items: center; justify-content: space-between;
   font-weight: 700; font-size: 15px; color: #222; padding-bottom: 8px;
