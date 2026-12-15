@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页面跳转中 · Matlas</title>
+</head>
+<body>
+<p>该地址为旧版比赛链接，正在跳转到新地址…<a href="/">返回首页</a></p>
+<script>
+(function () {
+  var p = location.pathname;
+  // 旧版复数路径 /matches/ID(.html) -> 新版 /match/ID，保留站点前缀与查询串。
+  var m = p.match(/^(.*?\/)?matches\/([^/?#]+?)(?:\.html)?\/?$/i);
+  if (m) {
+    var base = m[1] || '/';
+    location.replace(base + 'match/' + m[2] + location.search + location.hash);
+  }
+})();
+</script>
+</body>
+</html>
