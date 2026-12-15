@@ -120,8 +120,9 @@ a.feat-item:hover { transform: translateY(-3px); border-color: transparent;
   .feat-grid { grid-template-columns: repeat(5, 1fr); }
 }
 @media (max-width: 640px) {
-  .feat-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
-  .feat-item { gap: 6px; padding: 6px 2px; border-radius: 12px; }
+  .feat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .feat-item { gap: 6px; padding: 6px 2px; border-radius: 12px; aspect-ratio: auto; }
+  .feat-ico { width: 100%; max-width: 56px; }
   .feat-name { font-size: 12px; }
 }
 .site-sec { margin: 26px 0 10px; padding-top: 16px; border-top: 1px dashed var(--rule); }

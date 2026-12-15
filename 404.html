@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>页面跳转中 · Matlas</title>
+<title>Matlas</title>
 </head>
-<body>
-<p>该地址为旧版比赛链接，正在跳转到新地址…<a href="/">返回首页</a></p>
+<body style="margin:0">
 <script>
 (function () {
   var p = location.pathname;
@@ -15,7 +14,10 @@
   if (m) {
     var base = m[1] || '/';
     location.replace(base + 'match/' + m[2] + location.search + location.hash);
+    return;
   }
+  // 其余 404 静默回首页，不留空白描述页。
+  location.replace((location.pathname.indexOf('/matlas') === 0 ? '/matlas' : '') + '/');
 })();
 </script>
 </body>
