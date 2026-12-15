@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/news/2026-12-13-007-112201.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797301934">
+<link rel="stylesheet" href="../assets/style.css?v=1797303907">
 <meta property="og:type" content="article">
 <meta property="og:title" content="卢基恩：格罗宁根与费耶诺德同陷低谷，都渴望一场胜利 - Matlas">
 <meta property="og:description" content="卢基恩：格罗宁根与费耶诺德同陷低谷，都渴望一场胜利｜格罗宁根 vs 费耶诺德">
@@ -72,6 +72,49 @@ document.addEventListener("click", function (e) {
   e.stopPropagation();
   window.location.href = t.getAttribute("data-goto");
 });
+// 球员详情弹窗（FotMob 1:1）：点阵容球员打开浮层，左右箭头切换
+(function () {
+  var players = [], cur = 0;
+  function fill(p) {
+    var box = document.querySelector(".pdl-box"); if (!box) return;
+    var nm = box.querySelector("#pdl-name"), pos = box.querySelector("#pdl-pos");
+    var img = box.querySelector("#pdl-img");
+    if (nm) nm.textContent = p.name || "—";
+    if (pos) pos.textContent = p.pos || "—";
+    if (img) { if (p.img) img.src = p.img; else img.removeAttribute("src"); }
+  }
+  function show(idx) {
+    var mask = document.getElementById("pdl-mask");
+    if (!mask || !players.length) return;
+    cur = (idx + players.length) % players.length;
+    fill(players[cur]);
+    mask.classList.add("open");
+  }
+  function hide() {
+    var mask = document.getElementById("pdl-mask");
+    if (mask) mask.classList.remove("open");
+  }
+  document.addEventListener("click", function (e) {
+    var pl = e.target.closest(".mf-player, .mf-bench-row");
+    if (pl) {
+      var nodes = Array.prototype.slice.call(document.querySelectorAll(".mf-player, .mf-bench-row"));
+      players = nodes.map(function (n) {
+        var raw = n.getAttribute("data-p");
+        if (raw) { try { return JSON.parse(raw); } catch (err) {} }
+        return { name: (n.querySelector(".md-nm, .mf-bench-nm b") || {}).textContent || "—",
+                  pos: (n.querySelector(".mf-bench-nm small") || {}).textContent || "", img: "" };
+      });
+      var idx = nodes.indexOf(pl);
+      e.preventDefault(); e.stopPropagation();
+      show(idx >= 0 ? idx : 0);
+      return;
+    }
+    var nav = e.target.closest(".pdl-nav");
+    if (nav) { e.stopPropagation(); show(cur + parseInt(nav.getAttribute("data-d") || "0", 10)); return; }
+    if (e.target.closest(".pdl-close") || e.target.id === "pdl-mask") { hide(); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+})();
 // 日历日期选择（input[type=date]）：无数据的日期自动吸附到最近的有数据日期
 function snapDate(arr, v) {
   if (arr.indexOf(v) >= 0) return v;

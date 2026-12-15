@@ -8,12 +8,12 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/favicon.png">
 <link rel="canonical" href="https://jinbigbig.github.io/matlas/review/2026-09-18-012.html">
-<link rel="stylesheet" href="../assets/style.css?v=1797301934">
+<link rel="stylesheet" href="../assets/style.css?v=1797303907">
 <meta property="og:type" content="article">
 <meta property="og:title" content="布城 vs 沃特福德 赛后复盘 2026-09-18 - Matlas">
 <meta property="og:description" content="英冠 布城 vs 沃特福德 赛后复盘：略看好主胜，把握不大。方向概率、比分概率、赔率与赛果">
 <meta name="robots" content="index,follow">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-09-18-012.html","url":"https://jinbigbig.github.io/matlas/review/2026-09-18-012.html","headline":"布城 vs 沃特福德 赛后复盘 2026-09-18","description":"英冠 布城 vs 沃特福德 赛后复盘：略看好主胜，把握不大。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-15T10:32:15","dateModified":"2026-12-15T10:32:15","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","AnalysisNewsArticle"],"@id":"https://jinbigbig.github.io/matlas/review/2026-09-18-012.html","url":"https://jinbigbig.github.io/matlas/review/2026-09-18-012.html","headline":"布城 vs 沃特福德 赛后复盘 2026-09-18","description":"英冠 布城 vs 沃特福德 赛后复盘：略看好主胜，把握不大。方向概率、比分概率、赔率与赛果","datePublished":"2026-12-15T11:05:07","dateModified":"2026-12-15T11:05:07","author":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"publisher":{"@type":"Organization","name":"Matlas","url":"https://jinbigbig.github.io/matlas"},"inLanguage":"zh-CN"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"布城 vs 沃特福德","startDate":"","location":{"@type":"Place","name":"—"},"competition":"英冠","homeTeam":{"@type":"SportsTeam","name":"布城"},"awayTeam":{"@type":"SportsTeam","name":"沃特福德"}}</script>
 </head>
 <body>
@@ -73,6 +73,49 @@ document.addEventListener("click", function (e) {
   e.stopPropagation();
   window.location.href = t.getAttribute("data-goto");
 });
+// 球员详情弹窗（FotMob 1:1）：点阵容球员打开浮层，左右箭头切换
+(function () {
+  var players = [], cur = 0;
+  function fill(p) {
+    var box = document.querySelector(".pdl-box"); if (!box) return;
+    var nm = box.querySelector("#pdl-name"), pos = box.querySelector("#pdl-pos");
+    var img = box.querySelector("#pdl-img");
+    if (nm) nm.textContent = p.name || "—";
+    if (pos) pos.textContent = p.pos || "—";
+    if (img) { if (p.img) img.src = p.img; else img.removeAttribute("src"); }
+  }
+  function show(idx) {
+    var mask = document.getElementById("pdl-mask");
+    if (!mask || !players.length) return;
+    cur = (idx + players.length) % players.length;
+    fill(players[cur]);
+    mask.classList.add("open");
+  }
+  function hide() {
+    var mask = document.getElementById("pdl-mask");
+    if (mask) mask.classList.remove("open");
+  }
+  document.addEventListener("click", function (e) {
+    var pl = e.target.closest(".mf-player, .mf-bench-row");
+    if (pl) {
+      var nodes = Array.prototype.slice.call(document.querySelectorAll(".mf-player, .mf-bench-row"));
+      players = nodes.map(function (n) {
+        var raw = n.getAttribute("data-p");
+        if (raw) { try { return JSON.parse(raw); } catch (err) {} }
+        return { name: (n.querySelector(".md-nm, .mf-bench-nm b") || {}).textContent || "—",
+                  pos: (n.querySelector(".mf-bench-nm small") || {}).textContent || "", img: "" };
+      });
+      var idx = nodes.indexOf(pl);
+      e.preventDefault(); e.stopPropagation();
+      show(idx >= 0 ? idx : 0);
+      return;
+    }
+    var nav = e.target.closest(".pdl-nav");
+    if (nav) { e.stopPropagation(); show(cur + parseInt(nav.getAttribute("data-d") || "0", 10)); return; }
+    if (e.target.closest(".pdl-close") || e.target.id === "pdl-mask") { hide(); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+})();
 // 日历日期选择（input[type=date]）：无数据的日期自动吸附到最近的有数据日期
 function snapDate(arr, v) {
   if (arr.indexOf(v) >= 0) return v;
