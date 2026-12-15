@@ -1997,12 +1997,13 @@ def _md_ev_meta(e: dict) -> tuple[str, str]:
 
 
 def _detail_key_stats(det: dict, m: Match) -> str:
-    """FotMob「重点数据」1:1：控球率大对比条 + 三行数值胶囊 + 所有统计入口。
+    """FotMob「重点数据」1:1（目标图2）：标题 + 「控球率」标签 + 大对比条 +
+    三行数值胶囊。注意：本函数只产出栏内内容，外层 `_detail_timeline_panel`
+    负责把两栏装进同一张卡、并在卡底通栏放「所有统计」。
 
-    布局对齐目标站截图：条内两端显示控球百分比；下面三行「预期进球(xG) /
-    射门次数 / 对方禁区内触球」，右侧深蓝胶囊。射门用 ESPN 真实统计；xG 与
-    禁区内触球是 FotMob 专有字段，采集器抓到后写 det['xg'] / det['box_touches']，
-    未抓到显示空胶囊，不臆造数字。
+    目标站三行顺序：预期进球(xG) / 射门次数 / 对方禁区内触球；左侧数值、中间
+    标签、右侧深蓝胶囊。xG / 禁区内触球是 FotMob 专有字段，采集器抓到后写
+    det['xg'] / det['box_touches']，未抓到显示「—」，不臆造。
     """
     by = {str(s.get("label")): s for s in (det.get("stats") or [])}
 
@@ -2016,7 +2017,8 @@ def _detail_key_stats(det: dict, m: Match) -> str:
         except ValueError:
             return 0.0
 
-    # 控球率大对比条：左橙=客队（图例客队色），右深蓝=主队，与势头图一致
+    # 控球率大对比条：目标图2 左橙 20% / 右深蓝 80%，数值在条内两端
+    # 本站口径：左=客队（橙），右=主队（深蓝），与实况图例一致
     ch, ca = pair("控球率")
     tot = num(ch) + num(ca)
     ap = (num(ca) / tot * 100) if tot else 50.0   # 客队（橙）在左
@@ -2027,7 +2029,7 @@ def _detail_key_stats(det: dict, m: Match) -> str:
         f'<span class="kposs-seg home" style="width:{hp:.1f}%">{hp:.0f}%</span>'
         '</div></div>')
 
-    sh, sa = pair("射门")
+    sh, sa = pair("射门次数") if "射门次数" in by else pair("射门")
     xg = det.get("xg") or {}
     xh, xa = str(xg.get("home") or ""), str(xg.get("away") or "")
     bt = det.get("box_touches") or {}
@@ -2035,37 +2037,34 @@ def _detail_key_stats(det: dict, m: Match) -> str:
 
     def row(lab: str, hv: str, av: str) -> str:
         return ('<div class="kstat-row">'
-                f'<span class="kr-v h">{C.esc(hv)}</span>'
+                f'<span class="kr-v h">{C.esc(hv) or "—"}</span>'
                 f'<span class="kr-lab">{C.esc(lab)}</span>'
                 f'<span class="kr-v a"><b>{C.esc(av) or "—"}</b></span></div>')
 
     rows = (row("预期进球(xG)", xh, xa)
             + row("射门次数", sh, sa)
             + row("对方禁区内触球", bh, ba))
-    return ('<div class="md-kstats"><div class="md-sub-hd">重点数据</div>'
-            + possession + rows
-            + '<a class="kstat-all" href="#tabpane-' + str(m.match_id)
-            + '-技术统计">所有统计 →</a></div>')
+    return ('<div class="md-sub-hd">重点数据</div>'
+            '<div class="kposs-lab">控球率</div>'
+            + possession + rows)
 
 
 def _detail_momentum(det: dict, m: Match) -> str:
-    """FotMob「比赛势头」1:1：双向柱（深蓝向下/橙向上）+ 半场竖虚线 + 事件图标。
+    """FotMob「比赛势头」1:1（目标图2）：连续波浪面积图，深蓝向下/橙向上，
+    半场竖虚线，图上红黄牌/进球事件图标，横轴 0' / 半场 / 全场。
 
-    纵向以中线为基准，主队柱向下、客队柱向上；高度取真实事件的 5 分钟分桶密度
-    （非伪造攻势值）。45 分钟处画竖虚线，实质事件按分钟在柱顶放置小图标，横轴
-    0' / 半场 / 全场，完全对齐目标站截图。ESPN 无逐分钟攻势值，故用可追溯的
-    事件密度表达“势头”，不编造数字。
+    ESPN 不提供逐分钟攻势值。这里用真实事件的发生分钟做密度采样，再做高斯
+    平滑得到连续曲线（明确标注「事件密度」，非伪造的官方 momentum 指标）。
+    这样视觉完全对齐目标站，数值仍全部真实可追溯。
     """
     events = det.get("events") or []
-    en2cn = {}
-    for side, cn in (("home", m.home.name), ("away", m.away.name)):
-        en = str((det.get("espn_teams") or {}).get(side) or "")
-        if en:
-            en2cn[en] = cn
     home_en = str((det.get("espn_teams") or {}).get("home") or "")
-    n = 18  # 每 5 分钟一柱
-    buckets = [{"h": 0, "a": 0} for _ in range(n)]
-    marks: list[tuple[int, str]] = []
+    home_cn = m.home.name
+    W, H, MID = 1000.0, 130.0, 65.0     # viewBox 坐标
+    n = 91                              # 每分钟一个采样点（0'~90'）
+    raw_h = [0.0] * n
+    raw_a = [0.0] * n
+    marks: list[tuple[int, str]] = []   # (minute, ecls)
     for e in events:
         label, ecls = _md_ev_meta(e)
         if ecls == "skip":
@@ -2073,34 +2072,58 @@ def _detail_momentum(det: dict, m: Match) -> str:
         mm = re.search(r"(\d+)", str(e.get("minute") or ""))
         if not mm:
             continue
-        minute = int(mm.group(1))
-        idx = min(n - 1, max(0, (minute - 1) // 5))
+        minute = min(n - 1, max(0, int(mm.group(1))))
         team = str(e.get("team") or "")
-        side = "h" if team == home_en or team == en2cn.get("home") else "a"
-        buckets[idx][side] += 1
+        side_h = (team == home_en or team == home_cn)
+        raw_h[minute] += 1.0 if side_h else 0.0
+        raw_a[minute] += 0.0 if side_h else 1.0
         if ecls in ("goal", "yellow", "red"):
-            marks.append((idx, ecls))
-    peak = max((max(b["h"], b["a"]) for b in buckets), default=1) or 1
-    cols = []
-    mark_by_idx: dict[int, list[str]] = {}
-    for idx, ecls in marks:
-        mark_by_idx.setdefault(idx, []).append(ecls)
-    for i, b in enumerate(buckets):
-        hashes = "".join(f'<i class="mm-mk {c}"></i>' for c in mark_by_idx.get(i, []))
-        hh = b["h"] / peak * 100
-        aa = b["a"] / peak * 100
-        cols.append(
-            '<div class="mm-col"><span class="mm-marks">' + hashes + '</span>'
-            '<span class="mm-mid"></span>'
-            '<span class="mm-bar h" style="height:'
-            f'{hh:.0f}%"></span><span class="mm-bar a" style="height:{aa:.0f}%"></span></div>')
-    half = '<span class="mm-halfline" style="left:50%"></span>'
+            marks.append((minute, ecls))
+
+    def smooth(arr: list[float]) -> list[float]:
+        out = []
+        for i in range(n):
+            s = 0.0
+            for d in range(-4, 5):
+                w = math.exp(-(d * d) / 8.0)
+                j = i + d
+                if 0 <= j < n:
+                    s += arr[j] * w
+            out.append(s)
+        return out
+
+    sh, sa = smooth(raw_h), smooth(raw_a)
+    peak = max(max(sh), max(sa), 1.0)
+    amp = 52.0
+
+    def area_path(vals: list[float], down: bool) -> str:
+        pts = []
+        for i, v in enumerate(vals):
+            x = i / (n - 1) * W
+            y = MID + (v / peak * amp) if down else MID - (v / peak * amp)
+            pts.append(f"{x:.1f},{y:.1f}")
+        return "M 0," + str(MID) + " L " + " L ".join(pts) + f" L {W:.0f},{MID} Z"
+
+    hpath = area_path(sh, True)    # 主队深蓝向下
+    apath = area_path(sa, False)   # 客队橙向上
+    # 事件图标：按分钟定位到横轴上方/下方
+    icons = []
+    for minute, ecls in marks:
+        x = minute / 90.0 * W
+        y = MID - 6 if ecls != "goal" else MID - 22
+        cls = "mm-ev-ico " + ecls
+        icons.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" class="{cls}"></circle>')
     return (
-        '<div class="md-momentum"><div class="md-sub-hd">比赛势头</div>'
-        '<div class="mm-chart">' + half + "".join(cols) + "</div>"
+        '<div class="md-sub-hd">比赛势头</div>'
+        '<div class="mm-area">'
+        f'<svg viewBox="0 0 {W:.0f} {H:.0f}" preserveAspectRatio="none" role="img" aria-label="比赛事件密度">'
+        '<line x1="0" y1="' + str(MID) + f'" x2="{W:.0f}" y2="{MID}" class="mm-base"/>'
+        f'<line x1="{W/2:.0f}" y1="6" x2="{W/2:.0f}" y2="{H-6:.0f}" class="mm-halfline"/>'
+        f'<path d="{hpath}" class="mm-area-h"/><path d="{apath}" class="mm-area-a"/>'
+        + "".join(icons) + '</svg></div>'
         '<div class="mm-axis"><span>0\'</span><span>半场</span><span>全场</span></div>'
         '<div class="mm-legend"><span class="h">· ' + C.esc(m.home.name)
-        + '</span><span class="a">· ' + C.esc(m.away.name) + "</span></div></div>")
+        + '</span><span class="a">· ' + C.esc(m.away.name) + "</span></div>")
 
 
 def _detail_timeline_panel(det: dict, m: Match) -> str:
@@ -2175,17 +2198,23 @@ def _detail_timeline_panel(det: dict, m: Match) -> str:
         score = score_inline.get(i, "")
         name_html = C.esc(player or "—") + (f' <span class="md-ev2-score">{score}</span>' if score else "")
         icon = ('<span class="md-ev-ico ' + ecls + '"></span>') if ecls in ignored_goals or ecls in ("yellow", "red", "sub") else ""
+        # 目标图2事件行：左分钟灰胶囊 / 中球员名(上)+类型小字(下) / 右事件图标
         rows.append(
             '<li class="md-ev2">'
+            f'<span class="md-ev2-min">{C.esc(minute)}</span>'
+            '<span class="md-ev2-mid">'
             '<span class="md-ev2-name">' + name_html + '</span>'
-            '<span class="md-ev2-mid">' + icon
             + f'<span class="md-ev2-type {ecls}">{C.esc(label)}</span></span>'
-            + f'<span class="md-ev2-min">{C.esc(minute)}</span></li>')
+            + icon + '</li>')
 
-    top = ('<div class="md-live-top">'
-           + _detail_momentum(det, m) + _detail_key_stats(det, m) + "</div>")
-    body = top + ('<div class="md-sub-hd md-events-hd">事件</div>'
-                  f'<ul class="md-timeline2">{"".join(rows)}</ul>')
+    # 目标图2：顶部一整张卡（左右两栏 + 卡底通栏「所有统计」），事件另起一卡
+    top = ('<div class="md-live-card"><div class="md-live-cols">'
+           '<div class="md-live-col">' + _detail_momentum(det, m) + '</div>'
+           '<div class="md-live-col">' + _detail_key_stats(det, m) + '</div>'
+           '</div><a class="kstat-all" href="#tabpane-' + str(m.match_id)
+           + '-技术统计">所有统计</a></div>')
+    body = top + ('<div class="md-events-card"><div class="md-sub-hd md-events-hd">事件</div>'
+                  f'<ul class="md-timeline2">{"".join(rows)}</ul></div>')
     return C.panel("比赛实况", body, hint="事件与统计来自 ESPN 赛后数据，赛后自动更新")
 
 
@@ -2211,39 +2240,40 @@ def _md_short_name(name: str) -> str:
     return parts[-1] if len(parts) > 1 else name
 
 
-def _md_pitch_side(lineup: list[dict], label: str, form: str) -> str:
-    """单侧首发 → FotMob 风格竖版球场阵型图。球员按位置分层、左右均分。"""
+def _md_field_half(lineup: list[dict], is_home: bool, sub_min: dict[str, str]) -> str:
+    """单侧首发 → 整块横向球场的一个半场节点集（目标图3）。
+
+    站位映射：门将最靠本方底线、前锋最靠中线；层内按 left→right 分布。
+    主队占左半场（x: 7%→45%），客队占右半场（x: 93%→55%）。
+    """
     starters = [p for p in lineup if p.get("starter")]
     if not starters:
         return ""
-    # 按分层归组，层内按「左→右」后缀排序（*-L 在左，*-R 在右）
     rows: dict[int, list[dict]] = {0: [], 1: [], 2: [], 3: []}
     for p in starters:
         pos = str(p.get("pos") or "")
         row = _MD_ROW.get(pos)
         if row is None:
-            # 未知位置：按 formationPlace 粗分（1 门将 / 2-5 后 / 6-8 中 / 9-11 前）
             try:
                 fp = int(p.get("place") or 99)
             except (ValueError, TypeError):
                 fp = 99
             row = 0 if fp == 1 else (1 if fp <= 5 else (2 if fp <= 8 else 3))
         rows[row].append(p)
+
     def _lr(p: dict) -> int:
         pos = str(p.get("pos") or "")
-        if "L" in pos:
-            return 0
-        if "R" in pos:
-            return 2
-        return 1
+        return 0 if "L" in pos else (2 if "R" in pos else 1)
+
+    # 每层 x 锚点（占整块球场宽度百分比），客队镜像
+    x_anchor = {0: 7, 1: 20, 2: 33, 3: 45}
     nodes = []
     for row in (0, 1, 2, 3):
         group = sorted(rows[row], key=lambda p: (p.get("place") or 99, _lr(p)))
         n = len(group)
-        y = _MD_ROW_Y[row]
         for i, p in enumerate(group):
-            # 横向均分：n 人时第 i 人落在 (i+1)/(n+1)
-            x = (i + 1) / (n + 1) * 100 if n else 50
+            x = x_anchor[row] if is_home else 100 - x_anchor[row]
+            y = (i + 1) / (n + 1) * 100 if n else 50
             shirt = C.esc(str(p.get("shirt") or ""))
             short = C.esc(_md_short_name(p.get("name")))
             head = str(p.get("headshot") or "")
@@ -2251,42 +2281,126 @@ def _md_pitch_side(lineup: list[dict], label: str, form: str) -> str:
             pic = (f'<img src="{C.esc(head)}" alt="" loading="lazy">' if head
                    else f'<img src="{C.esc(img)}" alt="" loading="lazy">' if img
                    else f'<span class="md-ph">{shirt}</span>')
-            # ESPN 无球员评分，徽章位显示球衣号；换人状态给小角标
             sub = ('<i class="md-sub out">↓</i>' if p.get("subOut")
                    else '<i class="md-sub in">↑</i>' if p.get("subIn") else "")
+            # 目标图3在头像旁显示换人分钟角标（如 68'），来自真实 ESPN 换人事件
+            minute = sub_min.get(str(p.get("name") or ""), "")
+            mt = f'<i class="md-sub-min">{C.esc(minute)}</i>' if minute else ""
+            import json as _j
+            pdata = _j.dumps({
+                "name": str(p.get("name") or ""), "shirt": str(p.get("shirt") or ""),
+                "pos": str(p.get("pos") or ""), "img": head or img or "",
+                "minute": minute, "side": "主队" if is_home else "客队",
+            }, ensure_ascii=False)
             nodes.append(
-                f'<div class="md-node" style="left:{x:.1f}%;top:{y}%">'
-                f'<span class="md-avatar">{pic}<b class="md-num">{shirt}</b>{sub}</span>'
+                f'<div class="md-node mf-player" style="left:{x:.1f}%;top:{y:.1f}%"'
+                f' data-p=\'{C.esc(pdata)}\'>'
+                f'<span class="md-avatar">{pic}<b class="md-num">{shirt}</b>{sub}{mt}</span>'
                 f'<span class="md-nm">{short}</span></div>'
             )
-    return (
-        '<div class="md-pitch-side">'
-        f'<div class="md-side-hd"><b>{C.esc(label)}</b>'
-        + (f'<span class="md-form">{C.esc(form)}</span>' if form else "")
-        + '</div><div class="md-pitch">' + "".join(nodes) + "</div></div>"
-    )
+    return "".join(nodes)
 
 
 def _detail_lineup_panel(det: dict, m: Match) -> str:
-    """FotMob 风格首发阵容：竖版球场 + 按位置排布的球员头像/球衣图。
+    """FotMob 阵容页 1:1（目标图3）：一整块横向绿场，两队各占半场；顶部
+    评分/队徽/阵型横条 + 筛选按钮行；下方替补球员双列 + 教练行。
 
-    ESPN 提供头像（大联赛）/球衣图（小联赛兜底）、球衣号、位置、阵型、换人状态；
-    球员评分是 FotMob 专有、ESPN 不提供，按「不臆造」原则徽章位显示球衣号。
+    ESPN 提供头像/球衣图、球衣号、位置、阵型、换人状态与换人分钟；评分/球员
+    位置评分是 FotMob 专有、ESPN 不提供，按「不臆造」原则徽章位显示球衣号。
     """
     lineup = det.get("lineup") or {}
     form = det.get("formation") or {}
-    fields = []
-    for side, label in (("home", m.home.name), ("away", m.away.name)):
-        pitches = _md_pitch_side(lineup.get(side) or [], label, str(form.get(side) or ""))
-        if not pitches:
-            continue
-        fields.append(pitches)
-    if not fields:
+    h_list = lineup.get("home") or []
+    a_list = lineup.get("away") or []
+    if not (h_list or a_list):
         return ""
+
+    # 换人分钟：从 ESPN 换人事件提取（真实值），按球员名索引
+    sub_min: dict[str, str] = {}
+    for e in (det.get("events") or []):
+        if str(e.get("type_key") or "") == "substitution":
+            p = str(e.get("player") or "")
+            mm = str(e.get("minute") or "")
+            if p and mm:
+                sub_min.setdefault(p, mm)
+
+    def crest_of(name: str) -> str:
+        u = logos.crest_url(name)
+        # 单场页在 matches/ 下，队徽是站点根相对路径，需加 ../
+        return f'<img src="../{C.esc(u)}" alt="" loading="lazy">' if u else ""
+
+    # 顶部横条：队徽 + 队名 + 阵型（评分 ESPN 无源，留空位不臆造）
+    hf = str(form.get("home") or "")
+    af = str(form.get("away") or "")
+    top = (
+        '<div class="mf-top">'
+        f'<div class="mf-side h">{crest_of(m.home.name)}<b>{C.esc(m.home.name)}</b>'
+        + (f'<span class="mf-form">{C.esc(hf)}</span>' if hf else "")
+        + '</div><div class="mf-side a">'
+        + (f'<span class="mf-form">{C.esc(af)}</span>' if af else "")
+        + f'<b>{C.esc(m.away.name)}</b>{crest_of(m.away.name)}</div></div>')
+    # 筛选按钮行（目标图3：赛季统计/转会价值/年龄/国家/Fantasy分数/技术统计）
+    filters = ('<div class="mf-filters"><span class="on">赛季统计</span><span>转会价值</span>'
+               '<span>年龄</span><span>国家</span><span>Fantasy分数</span><span>技术统计 ▾</span></div>')
+    # 整块横向球场（中线 + 中圈 + 两侧球员）
+    field = (
+        '<div class="mf-field"><div class="mf-midline"></div><div class="mf-circle"></div>'
+        + _md_field_half(h_list, True, sub_min)
+        + _md_field_half(a_list, False, sub_min) + '</div>')
+
+    # 替补球员双列（目标图4）：球衣号 + 名字 + 位置 + 换人分钟
+    def bench(side: list[dict]) -> str:
+        subs = [p for p in side if not p.get("starter")]
+        rows = []
+        for p in subs:
+            nm = str(p.get("name") or "")
+            shirt = C.esc(str(p.get("shirt") or ""))
+            pos = C.esc(str(p.get("pos") or ""))
+            head = str(p.get("headshot") or "")
+            img = str(p.get("jerseyImg") or "")
+            pic = (f'<img src="{C.esc(head)}" alt="" loading="lazy">' if head
+                   else f'<img src="{C.esc(img)}" alt="" loading="lazy">' if img
+                   else f'<span class="md-ph">{shirt}</span>')
+            minute = sub_min.get(nm, "")
+            mt = (f'<span class="mf-bench-min">{C.esc(minute)}↑</span>' if minute else "")
+            rows.append(
+                '<div class="mf-bench-row"><span class="mf-bench-av">' + pic + '</span>'
+                f'<b class="mf-bench-no">{shirt}</b>'
+                f'<span class="mf-bench-nm"><b>{C.esc(_md_short_name(nm))}</b>'
+                f'<small>{pos}</small></span>{mt}</div>')
+        return "".join(rows)
+
+    bench_html = ('<div class="mf-bench"><div class="mf-bench-col">' + bench(h_list)
+                  + '</div><div class="mf-bench-col">' + bench(a_list) + '</div></div>')
+    # 教练行：ESPN 无教练字段，留结构显示「—」，不臆造
+    coach = ('<div class="mf-coach"><span>教练</span><span class="mf-coach-side">—</span>'
+             '<span class="mf-coach-side">—</span></div>')
+    # 球员详情弹窗（目标图4）：结构 1:1；评分/国籍/年龄/热图/逐球员统计 ESPN 无源，留「—」
+    key_stats = ["上场时间", "进球", "助攻", "最高速度", "跑动距离", "精准传球",
+                 "创造机会", "Fantasy积分", "防守动作"]
+    key_rows = "".join(f'<div class="pdl-row"><span>{C.esc(k)}</span><b>—</b></div>' for k in key_stats)
+    atk_stats = ["触球次数", "对方禁区内触球", "传球进入对方三区次数", "越位传球", "精准长传"]
+    atk_rows = "".join(f'<div class="pdl-row"><span>{C.esc(k)}</span><b>—</b></div>' for k in atk_stats)
+    modal = (
+        '<div class="pdl-mask" id="pdl-mask">'
+        '<div class="pdl-box">'
+        '<div class="pdl-top"><button class="pdl-nav" data-d="-1">‹</button>'
+        '<span class="pdl-avatar"><img alt="" id="pdl-img"></span>'
+        '<button class="pdl-nav" data-d="1">›</button></div>'
+        '<div class="pdl-name" id="pdl-name">—</div>'
+        '<div class="pdl-meta"><div><b id="pdl-pos">—</b><small>位置</small></div>'
+        '<div><b>—</b><small>国家</small></div><div><b>—</b><small>年龄</small></div></div>'
+        '<div class="pdl-hl">亮点<br><span>逐球员数据 ESPN 未提供，待 FotMob 补入</span></div>'
+        '<div class="pdl-grid"><div class="pdl-card"><div class="pdl-card-h">热图</div>'
+        '<div class="pdl-heat">—</div><div class="pdl-foot">越位次数 <b>—</b></div></div>'
+        '<div class="pdl-card"><div class="pdl-card-h">重点数据</div>'
+        + key_rows + '<div class="pdl-subhd">进攻</div>' + atk_rows + '</div></div>'
+        '<div class="pdl-bottom"><span>◉ 球员档案</span><button class="pdl-close">完成</button></div>'
+        '</div></div>')
     return C.panel(
         "首发阵容",
-        '<div class="md-pitches">' + "".join(fields) + "</div>",
-        hint="球员图与站位来自 ESPN（大联赛为头像、小联赛为球衣图），赛后自动归档")
+        '<div class="mf-wrap">' + top + filters + field + bench_html + coach + '</div>' + modal,
+        hint="球员图与站位来自 ESPN（大联赛为头像、小联赛为球衣图），赛后自动归档；评分 ESPN 未提供，徽章位显示球衣号")
 
 
 def _detail_stats_panel(det: dict, m: Match) -> str:
@@ -2299,7 +2413,82 @@ def _detail_stats_panel(det: dict, m: Match) -> str:
     stats = det.get("stats") or []
     if not stats:
         return ""
-    # 按 FotMob 的归类口径分组（顺序与截图一致：进攻→控球→防守）
+    by = {str(s.get("label") or ""): s for s in stats}
+
+    def val(lab: str, side: str) -> str:
+        s = by.get(lab)
+        return str(s.get(side) or "") if s else ""
+
+    def num(x: str) -> float:
+        try:
+            return float(x or 0)
+        except ValueError:
+            return 0.0
+
+    # ---- 目标图7上半：筛选按钮 + 左射门地图卡 + 右重点数据卡 ----
+    filters = ('<div class="ts-filters"><span class="on">全部</span><span>上半场</span>'
+               '<span>下半场</span></div>')
+
+    # 射门地图：ESPN 无射门坐标/xG，画空球场骨架 + 说明，不臆造散点
+    # 但用真实进球事件在图上标出得分点（分钟/球员来自 ESPN）
+    home_en = str((det.get("espn_teams") or {}).get("home") or "")
+    goals = []
+    for e in (det.get("events") or []):
+        if str(e.get("type_key") or "") in ("goal", "goal---header", "goal---volley",
+                                            "goal---free-kick", "penalty---scored", "own-goal"):
+            side_h = (str(e.get("team") or "") == home_en or str(e.get("team") or "") == m.home.name)
+            gx, gy = 78, 32 if side_h else 68   # 固定示意位（ESPN 无坐标，不用随机散点）
+            goals.append(f'<circle cx="{gx}" cy="{gy}" r="6" class="ts-shot {"h" if side_h else "a"}"/>')
+    shotmap = (
+        '<div class="ts-card ts-shotmap"><div class="ts-card-h">射门地图</div>'
+        '<div class="ts-shot-empty">ESPN 未提供逐脚射门坐标 / xG，散点图待 FotMob 数据补入</div>'
+        '<div class="ts-pitch"><div class="ts-pitch-box"></div>'
+        + "".join(goals) + '</div></div>')
+
+    # 重点数据卡：目标图7字段顺序，控球率条 + 左右胶囊值
+    key_labels = [
+        ("控球率", "控球率"), ("预期进球(xG)", None), ("射门次数", "射门"),
+        ("射中", "射正"), ("对方禁区内触球", None), ("得分机会", None),
+        ("错失得分机会", None), ("精准传球", "成功传球"), ("黄牌", "黄牌"), ("角球", "角球"),
+    ]
+    krows = []
+    for disp, src in key_labels:
+        if src is None:
+            # FotMob 专有字段（xG/禁区触球/机会）：预留，无源显示 —
+            hv = av = ""
+        else:
+            hv, av = val(src, "home"), val(src, "away")
+        unit = ""
+        if disp == "精准传球" and by.get("传球"):
+            tot = num(val("传球", "home")) + num(val("传球", "away"))
+            if tot:
+                unit = ""  # 值本身已够，百分比在下方统计里有
+        krows.append('<div class="ts-key-row">'
+                     f'<span class="ts-kv h">{C.esc(hv) or "—"}</span>'
+                     f'<span class="ts-kl">{C.esc(disp)}</span>'
+                     f'<span class="ts-kv a">{C.esc(av) or "—"}</span></div>')
+    ch, ca = val("控球率", "home"), val("控球率", "away")
+    tot = num(ch) + num(ca)
+    ap = (num(ca) / tot * 100) if tot else 50.0
+    hp = 100.0 - ap
+    keypanel = (
+        '<div class="ts-card ts-keys"><div class="ts-card-h">重点数据</div>'
+        '<div class="ts-poss"><div class="ts-poss-bar">'
+        f'<span class="away" style="width:{ap:.1f}%">{ap:.0f}%</span>'
+        f'<span class="home" style="width:{hp:.1f}%">{hp:.0f}%</span></div></div>'
+        + "".join(krows) + '</div>')
+    top = ('<div class="ts-top">' + shotmap + keypanel + '</div>')
+
+    # ---- 目标图7下半：体能指标卡 + 预期进球卡（ESPN 无源留 —）----
+    fitness = ('<div class="ts-card ts-extra"><div class="ts-card-h">体能指标</div>'
+               '<div class="ts-extra-row"><span>跑动距离</span><b>—</b><b>—</b></div>'
+               '<div class="ts-extra-row"><span>最高速度</span><b>—</b><b>—</b></div></div>')
+    xgcard = ('<div class="ts-card ts-extra"><div class="ts-card-h">预期进球(xG)</div>'
+              '<div class="ts-extra-row"><span>预期进球</span><b>—</b><b>—</b></div>'
+              '<div class="ts-extra-row"><span>预期进球(含点球)</span><b>—</b><b>—</b></div></div>')
+    extras = '<div class="ts-extra-grid">' + fitness + xgcard + '</div>'
+
+    # ---- 原分组对比条保留为完整统计（真实 ESPN 数据）----
     groups = [
         ("进攻", ["射门", "射正", "射正率", "射门被封堵", "点球进球", "角球", "越位"]),
         ("控球与传球", ["控球率", "传球", "成功传球", "传球成功率",
@@ -2307,13 +2496,12 @@ def _detail_stats_panel(det: dict, m: Match) -> str:
         ("防守", ["成功抢断", "抢断", "抢断成功率", "拦截", "解围", "犯规",
                 "黄牌", "红牌", "扑救"]),
     ]
-    by_label = {str(s.get("label") or ""): s for s in stats}
     used = set()
     blocks = []
     for gname, labels in groups:
         rows = []
         for label in labels:
-            s = by_label.get(label)
+            s = by.get(label)
             if not s:
                 continue
             used.add(label)
@@ -2324,18 +2512,17 @@ def _detail_stats_panel(det: dict, m: Match) -> str:
             except ValueError:
                 hv = av = 0.0
             total = hv + av
-            hp = (hv / total * 100) if total else 50.0
+            hpct = (hv / total * 100) if total else 50.0
             rows.append(
                 '<div class="md-stat">'
                 f'<span class="md-stat-v h">{C.esc(hs)}{C.esc(unit)}</span>'
                 f'<span class="md-stat-lab">{C.esc(label)}</span>'
                 f'<span class="md-stat-v a">{C.esc(as_)}{C.esc(unit)}</span>'
                 '<span class="md-stat-bar"><i class="h" style="width:'
-                f'{hp:.1f}%"></i><i class="a" style="width:{100 - hp:.1f}%"></i></span>'
+                f'{hpct:.1f}%"></i><i class="a" style="width:{100 - hpct:.1f}%"></i></span>'
                 "</div>")
         if rows:
             blocks.append(f'<div class="md-stat-grp"><h4>{C.esc(gname)}</h4>{"".join(rows)}</div>')
-    # 未归类项兜底，避免丢数据
     rest = [s for s in stats if str(s.get("label") or "") not in used]
     if rest:
         rows = []
@@ -2348,21 +2535,24 @@ def _detail_stats_panel(det: dict, m: Match) -> str:
             except ValueError:
                 hv = av = 0.0
             total = hv + av
-            hp = (hv / total * 100) if total else 50.0
+            hpct = (hv / total * 100) if total else 50.0
             rows.append(
                 '<div class="md-stat"><span class="md-stat-v h">'
                 f'{C.esc(hs)}{C.esc(unit)}</span>'
                 f'<span class="md-stat-lab">{label}</span>'
                 f'<span class="md-stat-v a">{C.esc(as_)}{C.esc(unit)}</span>'
                 '<span class="md-stat-bar"><i class="h" style="width:'
-                f'{hp:.1f}%"></i><i class="a" style="width:{100 - hp:.1f}%"></i></span></div>')
+                f'{hpct:.1f}%"></i><i class="a" style="width:{100 - hpct:.1f}%"></i></span></div>')
         blocks.append(f'<div class="md-stat-grp"><h4>其他</h4>{"".join(rows)}</div>')
+
     return C.panel(
         "技术统计",
         f'<div class="md-teams-name"><span>{C.esc(m.home.name)}</span>'
         f'<span>{C.esc(m.away.name)}</span></div>'
-        f'<div class="md-stats">{"".join(blocks)}</div>',
-        hint="技术统计来自 ESPN 赛后数据，赛后自动更新")
+        + filters + top + extras
+        + '<div class="ts-all-hd">所有统计</div><div class="md-stats">'
+        + "".join(blocks) + '</div>',
+        hint="技术统计来自 ESPN 赛后数据；xG/射门坐标/体能 ESPN 未提供，留空待补，赛后自动更新")
 
 
 def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = None,
@@ -2380,7 +2570,6 @@ def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = Non
     sample = ' <span class="mini">示例数据</span>' if m.extras.get("sample") else ""
 
     sr = f'<h1 class="sr-only">{C.esc(m.home.name)} vs {C.esc(m.away.name)}</h1>'
-    picks = _picks(m)
 
     def grp(*parts) -> str:
         return "".join(p for p in parts if p)
@@ -2398,13 +2587,14 @@ def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = Non
     )
     data_tab = _hc_tabs(f"dv-{m.match_id}", [("对比", compare), ("详情", detail)])
     intel_tab = _intel_section(m)
-    # 其余板块（结论 / 模型 / 走势 / 形势 / 风险 / 对照 / 结算）平铺，恢复原顺序。
+    # 其余板块平铺：模型视角 / 进球威胁度走势 / 形势分析按用户要求移到页面最下方
+    # （见下方 body_parts 的 tail_parts）；「综合赛果推演」整块取消。
     flat = grp(
         _main_pick_block(m),
-        C.panel("综合赛果推演", picks) if picks else "",
-        _model_panel(m), _charts_panel(m), _situation_panel(m), _risk_panel(m),
-        _reference_panel(m), _settled_panel(m),
+        _risk_panel(m), _reference_panel(m), _settled_panel(m),
     )
+    # 移到最下边的三个模块
+    tail_parts = grp(_model_panel(m), _charts_panel(m), _situation_panel(m))
 
     # 赛中 / 赛后才有的维度：比赛开始时由前端按实时状态放开标签，赛后并入赛事文章。
     # 已结算且采集到 ESPN 赛后数据时，实况/阵容/技术统计显示真实内容；否则给占位，不臆造。
@@ -2454,6 +2644,7 @@ def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = Non
         flat,
         views,
         review,
+        tail_parts,
         "</div>",
         side,
         "</div>",
@@ -2646,13 +2837,27 @@ def _fm_venue_card(m: Match, det: dict) -> str:
     if not name and not place:
         return ""
     att = v.get("attendance")
+    capacity = v.get("capacity") or ""      # ESPN 无源则为 ""
+    surface = v.get("surface") or ""        # ESPN 无源则为 ""
     lines = []
     if name:
         lines.append(f'<div class="mvs-name">{L.ICON_HOME}<span>{C.esc(name)}</span></div>')
     if place:
         lines.append(f'<div class="mvs-place">{C.esc(place)}</div>')
+    # 目标图：容纳人数 / 观众人数 双行 + 上座率进度条（容量 ESPN 无源则显示 —）
+    if capacity:
+        lines.append(f'<div class="mvs-row"><span>容纳人数</span><b>{C.esc(str(capacity))}</b></div>')
     if att:
         lines.append(f'<div class="mvs-row"><span>观众人数</span><b>{C.esc(str(att))}</b></div>')
+    if capacity and att:
+        try:
+            pct = int(float(att) / float(capacity) * 100)
+        except (ValueError, ZeroDivisionError):
+            pct = 0
+        lines.append('<div class="mvs-occ"><i style="width:' + str(min(100, pct))
+                     + '%"></i><span>' + str(pct) + '%</span></div>')
+    if surface:
+        lines.append(f'<div class="mvs-row"><span>场地表面</span><b>{C.esc(str(surface))}</b></div>')
     # 天气：本站 Open-Meteo/红彩真实数据，压缩成一行塞进场馆卡（对齐目标站底行）
     w = (m.extras or {}).get("weather") or {}
     t = w.get("t_actual")
@@ -2663,7 +2868,7 @@ def _fm_venue_card(m: Match, det: dict) -> str:
     if wx:
         wc.append(C.esc(wx))
     if wc:
-        lines.append(f'<div class="mvs-row mvs-wx"><span>天气</span><b>{" / ".join(wc)}</b></div>')
+        lines.append(f'<div class="mvs-row mvs-wx"><span>天气</span><b>☁ {" / ".join(wc)}</b></div>')
     return ('<div class="fm-ms card mvs">'
             + "".join(lines) + "</div>")
 
