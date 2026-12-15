@@ -3829,6 +3829,36 @@ def page(
 <a class="back-top" id="back-top" href="#" aria-label="回顶部">{ICON_TOP}</a>
 {bottom_nav}
 <script>
+// 历史错误域名/旧路径兜底：此前部分标签页被保存成 jimbigbig.github.io，
+// 且旧版跳转拼出 /days/matches/<id>.html（正确为 /matches/<id>.html）。
+// 页面一旦加载就自动纠正，避免点开收藏链接落到 GitHub Pages 404。
+(function () {{
+  try {{
+    var host = location.hostname.toLowerCase();
+    var path = location.pathname;
+    var fixed = false;
+    if (host === "jimbigbig.github.io") {{ host = "jinbigbig.github.io"; fixed = true; }}
+    var m = path.match(/^(.*?\\/)?days\\/matches\\/([^/]+\\.html)$/);
+    if (m) {{ path = (m[1] || "/") + "matches/" + m[2]; fixed = true; }}
+    if (fixed) {{
+      location.replace(location.protocol + "//" + host + path + location.search + location.hash);
+      return;
+    }}
+    // 已加载的正常页面里若仍有旧链接，统一修正（含浏览器缓存的旧 HTML）。
+    document.addEventListener("click", function (e) {{
+      var a = e.target.closest("a[href]");
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("jimbigbig.github.io") >= 0) {{
+        a.setAttribute("href", href.replace(/jimbigbig\\.github\\.io/g, "jinbigbig.github.io"));
+      }}
+      var mm = href.match(/^(.*?\\/)?days\\/matches\\/([^/]+\\.html)$/);
+      if (mm) {{
+        a.setAttribute("href", (mm[1] || "/") + "matches/" + mm[2]);
+      }}
+    }}, true);
+  }} catch (e) {{}}
+}})();
 (function () {{
   var btn = document.getElementById("back-top");
   if (!btn) return;
