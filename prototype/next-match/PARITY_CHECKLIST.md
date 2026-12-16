@@ -299,6 +299,16 @@
 - **验证**：浏览器实测目标页 `.mm-chart` 渲染成功，`ticks=["0'","半场","全场"]`、`area=1`、`marks=0`、`data-mm-rendered=1`；截图与目标站形状逐点吻合（左橙深谷、中蓝峰、右蓝小峰+橙谷）。
 - **发布**：GH `90cca13b90`（main 源码 `34bc32f671`）；线上二段验证 CDN 刷新后 `reversed=False/monotone=4/mkg=False/ac=#e9622b` 全部生效。全程未碰 CF 原生通道。
 
+### 单场页 6 项差异逐条修复（2026-12-16 下午，用户逐条点名）
+基准证据：目标站 FotMob API `matchDetails?matchId=5803343` 缓存（`.tmp/fotmob_5803343.json`）+ 线上 CSS（`.tmp/fotmob_live.css`）+ 截图（`.tmp/target_sidebar.png`/`t2_pitch.png`/`t4_stats.png`）。逐条：
+1. **整体偏小**：`layout.py`+`legacy.css` 的 `body font-size 15px→16px`（目标站 16px），球场内球员头像 38→40px、名字 10→11px。
+2. **右栏场馆/裁判**：场馆名官方优先（`Stade Auguste-Bonal`，不再用 ESPN 简称 `Stade Bonal`）、城市分隔 `, `、容量/观众千分位、观众以 FotMob infoBox 为准（13502/67%，不再用 ESPN 过时 25200/125%）、新增体育场 SVG 图标 `ICON_STADIUM`；裁判卡去掉中文译名「勒塔伊·皮埃尔」和执法统计行，只留官方英文名 + 国旗 + 国家（对齐目标站）。Python `_fm_venue_card/_fm_ref_card` + Next `MatchSidebar.tsx`/`matchSidebar.ts` 同步。
+3. **轮次 16→15**：FotMob `general.leagueRoundName=15`、`infoBox.Tournament.round=15` 是权威（ESPN 给的 16 错）。改 `fotmob_details.json`/day/`fotmob_rounds.json`（法乙 9 场）+ 联赛卡渲染。
+4. **下方英文**：联赛卡名改用本站中文 `m.competition`（法乙，不再显示 Ligue 2）；「解析」insight 由 `_fm_insights_card` 用 `_insight_cn` 模板翻中文（新增球员类 2 条正则兜底），Next `insightCn()` 同源。
+5. **统计页内容**：`_detail_stats_panel` 下半「所有统计」从 ESPN 残缺分组改为 FotMob `all_stats` 7 组权威数据（Top/Shots/xG/Passes/Defence/Duels/Discipline），新增中英标签映射 `LABEL_CN`/`GROUP_CN`，build.py 注入的 `extras.fotmob` 含完整 all_stats。实测新 HTML 统计分组数=7、含「对抗成功/成功过人/门将扑救」等真实项。
+6. **阵容球场背景**：目标站是纯色 token `--color-pitch:#01935c` + 线条 `#0d9f68` 的完整足球场（含两侧禁区/球门区/点球点/中圈/中线），我们原来只有中圈+中线+白半透明线。改为内联 SVG 球场线（`data:image/svg+xml`，`#01935c` 底 + `#0d9f68` 线）+ 球场比例 2:1→1.6:1，顶栏 `#018054`/筛选条+球场 `#01935c` 连成一片。Python+Next CSS 同步。
+- 验证：构建前浏览器实测目标站 body 16px / h1 20px；构建后 HTML 逐条 grep 确认第15轮/13502/Pierre Retail 无中文/解析中文/7组统计；`build.py --strict` 红线 0。
+
 ## 说明
 - 首页/联赛/球队的结构差异是"tab 化 vs 平铺"的形态差异，用户已在早期确认采用 tab 化（FotMob 版型）。行数差异需确认是数据缺失还是展示维度不同。
 - 最终比对：7 页中 6 页 DOM 全字段完全一致；worldcup 唯一差异是旧站 15 张破图、Next 0 破图（刻意以占位替代，符合用户「无真实数据显示 —」原则）。

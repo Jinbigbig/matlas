@@ -2823,66 +2823,63 @@ def _detail_stats_panel(det: dict, m: Match) -> str:
               f'<div class="ts-extra-row"><span>预期进球(含点球)</span><b>{C.esc(xgc_h) or "—"}</b><b>{C.esc(xgc_a) or "—"}</b></div></div>')
     extras = '<div class="ts-extra-grid">' + fitness + xgcard + '</div>'
 
-    # ---- 原分组对比条保留为完整统计（真实 ESPN 数据）----
-    groups = [
-        ("进攻", ["射门", "射正", "射正率", "射门被封堵", "点球进球", "角球", "越位"]),
-        ("控球与传球", ["控球率", "传球", "成功传球", "传球成功率",
-                    "成功传中", "传中", "传中成功率", "成功长传", "长传", "长传成功率"]),
-        ("防守", ["成功抢断", "抢断", "抢断成功率", "拦截", "解围", "犯规",
-                "黄牌", "红牌", "扑救"]),
-    ]
-    used = set()
+    # ---- 所有统计：全部用 FotMob all_stats 7 组权威数据（真实逐项值）----
+    # 每组 first row 是分组标题（stats=[None,None]），跳过；其余逐项渲染双向对比条。
+    GROUP_CN = {
+        "Top stats": "重点数据", "Shots": "射门", "Expected goals (xG)": "预期进球(xG)",
+        "Passes": "传球", "Defence": "防守", "Duels": "对抗", "Discipline": "纪律",
+    }
+    LABEL_CN = {
+        "Ball possession": "控球率", "Expected goals (xG)": "预期进球(xG)",
+        "Total shots": "射门次数", "Shots on target": "射正", "Touches in opposition box": "对方禁区内触球",
+        "Big chances": "绝佳机会", "Big chances missed": "错失绝佳机会", "Accurate passes": "精准传球",
+        "Yellow cards": "黄牌", "Red cards": "红牌", "Corners": "角球",
+        "Shots off target": "射偏", "Blocked shots": "射门被封堵", "Hit woodwork": "击中门框",
+        "Shots inside box": "禁区内射门", "Shots outside box": "禁区外射门",
+        "xG open play": "运动战xG", "xG set play": "定位球xG", "xG non-penalty": "非点球xG",
+        "xG on target (xGOT)": "射正预期进球(xGOT)", "Passes": "传球", "Own half": "本方半场",
+        "Opposition half": "对方半场", "Accurate long balls": "精准长传", "Accurate crosses": "精准传中",
+        "Throws": "界外球", "Offsides": "越位", "Tackles": "抢断", "Interceptions": "拦截",
+        "Blocks": "封堵", "Clearances": "解围", "Keeper saves": "门将扑救",
+        "Duels won": "对抗成功", "Ground duels won": "地面对抗成功", "Aerial duels won": "空中对抗成功",
+        "Successful dribbles": "成功过人", "Fouls committed": "犯规",
+    }
+
+    def parse_pct(x: str) -> float:
+        """从 '206 (74%)' / '0.59' / 35 中取首位数值用于对比条宽度。"""
+        mnum = re.search(r"-?\d+(?:\.\d+)?", str(x or ""))
+        return float(mnum.group()) if mnum else 0.0
+
+    all_stats = fm.get("all_stats") or []
     blocks = []
-    for gname, labels in groups:
+    for g in all_stats:
+        gname = str(g.get("title") or "")
         rows = []
-        for label in labels:
-            s = by.get(label)
-            if not s:
-                continue
-            used.add(label)
-            hs, as_ = str(s.get("home") or ""), str(s.get("away") or "")
-            unit = str(s.get("unit") or "")
-            try:
-                hv, av = float(hs or 0), float(as_ or 0)
-            except ValueError:
-                hv = av = 0.0
+        for r in (g.get("rows") or []):
+            pair = r.get("stats") or [None, None]
+            if len(pair) < 2 or pair[0] is None and pair[1] is None:
+                continue  # 分组标题行
+            label_raw = str(r.get("title") or "")
+            label = LABEL_CN.get(label_raw, label_raw)
+            hs, as_ = str(pair[0]) if pair[0] is not None else "—", str(pair[1]) if pair[1] is not None else "—"
+            hv, av = parse_pct(pair[0]), parse_pct(pair[1])
             total = hv + av
             hpct = (hv / total * 100) if total else 50.0
             rows.append(
                 '<div class="md-stat">'
-                f'<span class="md-stat-v h">{C.esc(hs)}{C.esc(unit)}</span>'
+                f'<span class="md-stat-v h">{C.esc(hs)}</span>'
                 f'<span class="md-stat-lab">{C.esc(label)}</span>'
-                f'<span class="md-stat-v a">{C.esc(as_)}{C.esc(unit)}</span>'
+                f'<span class="md-stat-v a">{C.esc(as_)}</span>'
                 '<span class="md-stat-bar"><i class="h" style="width:'
                 f'{hpct:.1f}%"></i><i class="a" style="width:{100 - hpct:.1f}%"></i></span>'
                 "</div>")
         if rows:
-            blocks.append(f'<div class="md-stat-grp"><h4>{C.esc(gname)}</h4>{"".join(rows)}</div>')
-    rest = [s for s in stats if str(s.get("label") or "") not in used]
-    if rest:
-        rows = []
-        for s in rest:
-            label = C.esc(s.get("label") or "")
-            hs, as_ = str(s.get("home") or ""), str(s.get("away") or "")
-            unit = str(s.get("unit") or "")
-            try:
-                hv, av = float(hs or 0), float(as_ or 0)
-            except ValueError:
-                hv = av = 0.0
-            total = hv + av
-            hpct = (hv / total * 100) if total else 50.0
-            rows.append(
-                '<div class="md-stat"><span class="md-stat-v h">'
-                f'{C.esc(hs)}{C.esc(unit)}</span>'
-                f'<span class="md-stat-lab">{label}</span>'
-                f'<span class="md-stat-v a">{C.esc(as_)}{C.esc(unit)}</span>'
-                '<span class="md-stat-bar"><i class="h" style="width:'
-                f'{hpct:.1f}%"></i><i class="a" style="width:{100 - hpct:.1f}%"></i></span></div>')
-        blocks.append(f'<div class="md-stat-grp"><h4>其他</h4>{"".join(rows)}</div>')
+            cn = GROUP_CN.get(gname, gname)
+            blocks.append(f'<div class="md-stat-grp"><h4>{C.esc(cn)}</h4>{"".join(rows)}</div>')
 
     # 目标 FotMob：技术统计区无「统计」外层标题栏 + 灰色 hint，内容直接平铺。
     return C.card_bare(
-        f'<div class="md-teams-name"><span>{C.esc(m.home.name)}</span>'
+        '<div class="md-teams-name"><span>' + C.esc(m.home.name) + '</span>'
         f'<span>{C.esc(m.away.name)}</span></div>'
         + filters + ts_top + extras
         + '<div class="ts-all-hd">所有统计</div><div class="md-stats">'
@@ -3285,25 +3282,32 @@ def _fm_venue_card(m: Match, det: dict) -> str:
     for k in ("name", "city", "country", "capacity", "surface", "attendance"):
         if not v.get(k) and fv.get(k):
             v[k] = fv[k]
-    name = str(v.get("name") or getattr(m, "venue", "") or (m.extras or {}).get("venue") or "").strip()
-    city = str(v.get("city") or "").strip()
-    country = str(v.get("country") or "").strip()
-    place = " · ".join(x for x in (city, country) if x)
+    # 目标站 FotMob 场馆名以官方 infoBox 为准（m.venue 的 ESPN 简称如 "Stade Bonal" 不作为首选）
+    name = str(fv.get("name") or v.get("name") or "").strip()
+    city = str(fv.get("city") or v.get("city") or "").strip()
+    country = str(fv.get("country") or v.get("country") or "").strip()
+    place = ", ".join(x for x in (city, country) if x)
     if not name and not place:
         return ""
-    att = v.get("attendance")
-    capacity = v.get("capacity") or ""      # ESPN 无源则为 ""
-    surface = v.get("surface") or ""        # ESPN 无源则为 ""
+    # 目标站观众数以 FotMob 官方 infoBox 为准（ESPN match_details 的旧值 25200 可能是过时数据）
+    att = fv.get("attendance") or v.get("attendance")
+    capacity = fv.get("capacity") or v.get("capacity") or ""      # ESPN 无源则为 ""
+    surface = fv.get("surface") or v.get("surface") or ""        # ESPN 无源则为 ""
+    def _cn(n) -> str:
+        try:
+            return f"{int(n):,}"
+        except (ValueError, TypeError):
+            return str(n or "")
     lines = []
     if name:
-        lines.append(f'<div class="mvs-name">{L.ICON_HOME}<span>{C.esc(name)}</span></div>')
+        lines.append(f'<div class="mvs-name">{L.ICON_STADIUM}<span>{C.esc(name)}</span></div>')
     if place:
         lines.append(f'<div class="mvs-place">{C.esc(place)}</div>')
-    # 目标图：容纳人数 / 观众人数 双行 + 上座率进度条（容量 ESPN 无源则显示 —）
+    # 目标图：容纳人数 / 观众人数 双行（千分位）+ 上座率进度条
     if capacity:
-        lines.append(f'<div class="mvs-row"><span>容纳人数</span><b>{C.esc(str(capacity))}</b></div>')
+        lines.append(f'<div class="mvs-row"><span>容纳人数</span><b>{C.esc(_cn(capacity))}</b></div>')
     if att:
-        lines.append(f'<div class="mvs-row"><span>观众人数</span><b>{C.esc(str(att))}</b></div>')
+        lines.append(f'<div class="mvs-row"><span>观众人数</span><b>{C.esc(_cn(att))}</b></div>')
     if capacity and att:
         try:
             pct = int(float(att) / float(capacity) * 100)
@@ -3336,33 +3340,21 @@ def _fm_ref_card(m: Match, det: dict) -> str:
     fr = fm.get("referee") or {}
     v = det.get("venue") or {}
     en = str(fr.get("name") or v.get("referee_en") or "").strip()
-    r = (m.extras or {}).get("referee") or {}
-    cn = str(r.get("ref") or "").strip()
-    if not en and not cn:
+    # 目标站 FotMob 裁判卡只显示官方英文名 + 国旗 + 国家，无中文译名、无执法统计行。
+    shown = en
+    if not shown:
         return ""
-    shown = cn or en
     code = str(fr.get("country_code") or "").upper()
     country = str(fr.get("country") or "")
     flag = "" if not code else "".join(chr(0x1F1E6 + ord(ch) - 65) for ch in code if ch.isalpha())
     img = str(fr.get("img") or "")
     avatar = (f'<img src="{C.esc(img)}" alt="" loading="lazy" onerror="this.style.display=\'none\'">' if img
               else (shown[:1] or "裁"))
-    sub = " / ".join(x for x in (cn, en) if x and x != shown)
-    sub += ((" + " if sub else "") + flag + (" " + country if country else "")) if (flag or country) else ""
-    stats = []
-    for s in (fr.get("stats") or [])[:4]:
-        t = str(s.get("type") or "")
-        val = s.get("value")
-        if t in ("matches", "yellowCards", "redCards", "penalties", "fouls") and val is not None:
-            nm = {"matches": "场次", "yellowCards": "黄牌", "redCards": "红牌",
-                  "penalties": "点球", "fouls": "犯规"}.get(t, t)
-            stats.append(f'<span class="mref-stat">{C.esc(nm)} {C.esc(str(val))}</span>')
+    sub = " ".join(x for x in (flag, country) if x)
     return ('<div class="fm-ms card mref">'
-            '<div class="mref-hd">裁判</div>'
             '<div class="mref-row"><span class="mref-av">' + avatar + '</span>'
             f'<span class="mref-nm"><b>{C.esc(shown)}</b>'
             + (f'<small>{C.esc(sub)}</small>' if sub else "")
-            + (f'<span class="mref-stats">{"".join(stats)}</span>' if stats else "")
             + "</span></div></div>")
 
 
@@ -3416,7 +3408,8 @@ def _fm_league_card(m: Match, det: dict, pre: str) -> str:
         pass
     round_num = str(_det1.get("round") or fm.get("round") or m.round or "").strip()
     round_txt = (f"第{round_num}轮" if round_num.isdigit() else round_num)
-    league_name = str(_det1.get("league_name") or fm.get("league_name") or m.competition)
+    # 中文站：联赛名用本站中文赛事名（如「法乙」），不显示 FotMob 英文 "Ligue 2"。
+    league_name = str(m.competition) or str(_det1.get("league_name") or fm.get("league_name") or "")
     hd = ('<div class="mlg-hd">' + ic
           + f'<span><b>{C.esc(league_name)}</b>'
           + (f'<small>{C.esc(round_txt)}</small>' if round_txt else "") + "</span></div>")
@@ -3496,6 +3489,10 @@ def _insight_cn(it: dict, m: Match) -> str:
         (r"Have conceded (\d+) goals in their last (\d+) matches", r"近 \2 场丢 \1 球"),
         (r"Haven't conceded in their last (\d+) matches", r"近 \1 场零封"),
         (r"have not drawn any of their last (\d+) matches against each other", r"近 \1 次交锋无平局"),
+        (r"(.+?) is ranked (\d+) in saves per match in the competition \(([\d.]+)\)",
+         r"\1 场均扑救排名联赛第 \2（\3 次）"),
+        (r"(.+?) has created the most big chances for (.+?) \((\d+)\)",
+         r"\1 为\2创造绝佳机会最多（\3 次）"),
     ):
         s = re.sub(pat, rep, s, flags=re.I)
     return s
@@ -3509,8 +3506,8 @@ def _fm_insights_card(m: Match) -> str:
         return ""
     rows = []
     for it in items:
-        # 目标站展示 FotMob 原文（英文），保持与官方一致，不翻译
-        txt = str(it.get("text") or "").strip()
+        # 中文站：用 localizedTextId 模板把 FotMob insight 翻成中文（无模板时回退原文）。
+        txt = _insight_cn(it, m).strip()
         color = it.get("color") or ""
         dot = (f'<i class="mins-bar" style="background:{color}"></i>' if color else
                '<i class="mins-bar" style="background:var(--blue)"></i>')

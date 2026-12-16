@@ -132,17 +132,52 @@ function flagEmoji(code: string): string {
   return out;
 }
 
+// 与 Python pages.py::_insight_cn 同源：按 localizedTextId 模板把 FotMob insight 翻成中文。
+function insightCn(it: any): string {
+  const pv = (i: number): string => (Array.isArray(it?.values) && it.values.length > i) ? String(it.values[i]) : '—';
+  const tpl = str(it?.tpl);
+  const tmap: Record<string, string> = {
+    insights_goals_team: `近 ${pv(1)} 场打进 ${pv(0)} 球`,
+    insights_goalless_team: `近 ${pv(0)} 场未进球`,
+    insights_conceded_team: `近 ${pv(1)} 场丢 ${pv(0)} 球`,
+    insights_clean_sheets: `近 ${pv(0)} 场零封`,
+    h2h_no_draws_v2: `双方近 ${pv(2)} 次交锋没有平局`,
+    h2h_no_wins_away: `客队近 ${pv(1)} 次客场未尝胜绩`,
+    insights_unbeaten: `近 ${pv(1)} 场保持不败`,
+    insights_win_streak: `取得 ${pv(0)} 连胜`,
+    insights_losing_streak: `遭遇 ${pv(0)} 连败`,
+    insights_scoring_first: `近 ${pv(1)} 场有 ${pv(0)} 场率先破门`,
+    insights_most_goals: `近 ${pv(2)} 场场均进球 ${pv(0)}`,
+    h2h_undefeated: `近 ${pv(4)} 次交锋保持不败（${pv(3)}胜${pv(2)}平）`,
+  };
+  if (tmap[tpl]) return tmap[tpl];
+  let s = str(it?.text);
+  for (const [pat, rep] of [
+    [/Have scored (\d+) goals in their last (\d+) matches/i, '近 $2 场打进 $1 球'],
+    [/Haven't scored in their last (\d+) matches/i, '近 $1 场未进球'],
+    [/Have conceded (\d+) goals in their last (\d+) matches/i, '近 $2 场丢 $1 球'],
+    [/Haven't conceded in their last (\d+) matches/i, '近 $1 场零封'],
+    [/have not drawn any of their last (\d+) matches against each other/i, '近 $1 次交锋无平局'],
+    [/(.+?) is ranked (\d+) in saves per match in the competition \(([\d.]+)\)/i, '$1 场均扑救排名联赛第 $2（$3 次）'],
+    [/(.+?) has created the most big chances for (.+?) \((\d+)\)/i, '$1 为$2创造绝佳机会最多（$3 次）'],
+  ] as [RegExp, string][]) s = s.replace(pat, rep);
+  return s;
+}
+
 function buildVenue(detVenue: any, fmVenue: any, weather: any): SidebarVenue | null {
+  // 目标站 FotMob 场馆以官方 infoBox（fmVenue）为准，避免 ESPN 简称 "Stade Bonal"。
   const v: Record<string, any> = { ...(detVenue || {}) };
   for (const k of ['name', 'city', 'country', 'capacity', 'surface', 'attendance']) {
-    if (!v[k] && fmVenue?.[k]) v[k] = fmVenue[k];
+    if (fmVenue?.[k]) v[k] = fmVenue[k];
+    else if (!v[k] && (detVenue || {})[k]) v[k] = detVenue[k];
   }
-  const name = str(v.name);
-  const place = [str(v.city), str(v.country)].filter(Boolean).join(' · ');
+  const name = str(fmVenue?.name || v.name);
+  const place = [str(fmVenue?.city || v.city), str(fmVenue?.country || v.country)].filter(Boolean).join(', ');
   if (!name && !place) return null;
 
-  const capacity = str(v.capacity);
-  const attendance = str(v.attendance);
+  const comma = (x: any): string => (x === '' || x === null || x === undefined) ? '' : String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const capacity = comma(fmVenue?.capacity ?? v.capacity);
+  const attendance = comma(fmVenue?.attendance ?? v.attendance);
   let pct: number | null = null;
   if (capacity && attendance) {
     const c = Number(capacity), a = Number(attendance);
@@ -164,12 +199,12 @@ function buildVenue(detVenue: any, fmVenue: any, weather: any): SidebarVenue | n
 }
 
 function buildReferee(fm: any, det: any, extras: any): SidebarReferee | null {
+  // 目标站 FotMob 裁判卡只显示官方英文名 + 国旗 + 国家，无中文译名、无执法统计行。
   const fr = fm?.referee || {};
   const en = str(fr.name) || str(det?.venue?.referee_en);
-  const cn = str(extras?.referee?.ref);
-  if (!en && !cn) return null;
+  if (!en) return null;
 
-  const shown = cn || en;
+  const shown = en;
   const code = str(fr.country_code).toUpperCase();
   const country = str(fr.country);
   const flag = flagEmoji(code);
@@ -178,20 +213,8 @@ function buildReferee(fm: any, det: any, extras: any): SidebarReferee | null {
     ? `<img src="${img.replace(/"/g, '&quot;')}" alt="" loading="lazy" onerror="this.style.display='none'">`
     : (shown.slice(0, 1) || '裁');
 
-  let sub = [cn, en].filter((x) => x && x !== shown).join(' / ');
-  const tail = [flag, country].filter(Boolean).join(' ');
-  if (tail) sub += (sub ? ' + ' : '') + tail;
-
-  const nm: Record<string, string> = {
-    matches: '场次', yellowCards: '黄牌', redCards: '红牌',
-    penalties: '点球', fouls: '犯规',
-  };
-  const stats = (fr.stats || [])
-    .filter((s: any) => ['matches', 'yellowCards', 'redCards', 'penalties', 'fouls'].includes(str(s?.type)) && s?.value !== null && s?.value !== undefined)
-    .slice(0, 4)
-    .map((s: any) => ({ label: nm[s.type], value: str(s.value) }));
-
-  return { name: shown, sub, avatarHtml, stats };
+  const sub = [flag, country].filter(Boolean).join(' ');
+  return { name: shown, sub, avatarHtml, stats: [] };
 }
 
 function buildLeague(match: any, fm: any): SidebarLeague | null {
@@ -250,7 +273,8 @@ function buildLeague(match: any, fm: any): SidebarLeague | null {
   }
   // 与 Python _fm_league_card 一致：无已结束同轮/同联赛场次时整卡不渲染。
   if (!rows.length) return null;
-  return { name: str(fm?.league_name) || competition, round, crest, matches: rows };
+  // 中文站：联赛名用本站中文赛事名（如「法乙」），不显示 FotMob 英文 "Ligue 2"。
+  return { name: competition || str(fm?.league_name), round, crest, matches: rows };
 }
 
 export function getMatchSidebarData(id: string): SidebarData {
@@ -264,7 +288,7 @@ export function getMatchSidebarData(id: string): SidebarData {
   const det = (readJson('match_details.json') || {})[id] || {};
 
   const insights = (fm.insights || []).slice(0, 6).map((it: any) => ({
-    text: str(it?.text),
+    text: insightCn(it),
     color: str(it?.color) || 'var(--blue)',
   })).filter((x: any) => x.text);
 

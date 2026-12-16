@@ -7,10 +7,10 @@ import type { SidebarData } from '../lib/matchSidebar';
  * 纯展示组件，不依赖客户端脚本；构建期用 renderToStaticMarkup 输出，保证 SSR 1:1。
  */
 
-const HOME_ICON = (
+const STADIUM_ICON = (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M3 9.5 12 3l9 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20z" />
-    <path d="M9.5 21.5v-8h5v8" />
+    <path d="M18 3H6a2 2 0 0 0-2 2v6a4 4 0 0 0 3 3.87V20a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-5.13A4 4 0 0 0 20 11V5a2 2 0 0 0-2-2z" />
+    <path d="M8 21v-5M16 21v-5M8 8h.01M12 8h.01M16 8h.01" />
   </svg>
 );
 
@@ -19,7 +19,7 @@ export default function MatchSidebar({ base, venue, referee, league, insights }:
     <>
       {venue && (
         <div className="fm-ms card mvs">
-          {venue.name && <div className="mvs-name">{HOME_ICON}<span>{venue.name}</span></div>}
+          {venue.name && <div className="mvs-name">{STADIUM_ICON}<span>{venue.name}</span></div>}
           {venue.place && <div className="mvs-place">{venue.place}</div>}
           {venue.capacity && <div className="mvs-row"><span>容纳人数</span><b>{venue.capacity}</b></div>}
           {venue.attendance && <div className="mvs-row"><span>观众人数</span><b>{venue.attendance}</b></div>}
@@ -33,17 +33,11 @@ export default function MatchSidebar({ base, venue, referee, league, insights }:
 
       {referee && (
         <div className="fm-ms card mref">
-          <div className="mref-hd">裁判</div>
           <div className="mref-row">
             <span className="mref-av" dangerouslySetInnerHTML={{ __html: referee.avatarHtml }} />
             <span className="mref-nm">
               <b>{referee.name}</b>
               {referee.sub && <small>{referee.sub}</small>}
-              {referee.stats.length > 0 && (
-                <span className="mref-stats">
-                  {referee.stats.map((s, i) => <span className="mref-stat" key={i}>{s.label} {s.value}</span>)}
-                </span>
-              )}
             </span>
           </div>
         </div>
@@ -55,7 +49,7 @@ export default function MatchSidebar({ base, venue, referee, league, insights }:
             {league.crest && <img src={league.crest} alt="" loading="lazy" />}
             <span>
               <b>{league.name}</b>
-              {league.round && <small>{/^\d+$/.test(league.round) ? `轮次${league.round}` : league.round}</small>}
+              {league.round && <small>{/^\d+$/.test(league.round) ? `第${league.round}轮` : league.round}</small>}
             </span>
           </div>
           {league.matches.map((m) => (
