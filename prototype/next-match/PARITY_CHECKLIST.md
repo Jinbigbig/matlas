@@ -18,6 +18,9 @@
 1. `cd prototype/next-match && NEXT_DIST_DIR=.next-live-final [NEXT_BASE=matlas] npm run build`
    - GH 站必须带 `NEXT_BASE=matlas`（basePath，GH 部署在 /matlas/ 子路径）；CF 站不带（根路径）。
    - 注意 Git Bash 会把 `/matlas` 转成 Windows 路径，故传 `matlas`（无斜杠），配置里补。
+   - ⚠️ 2026-12-16 踩坑：手动 `npm run build`（因 npm PATH 问题绕过脚本）漏设 `NEXT_BASE=matlas`，
+     产出根路径版本（`/assets/style.css`），推到 GH 后全站 CSS/JS/队徽 404、页面变裸 HTML。
+     验证红线：构建后页面里 `style.css` 的 href 必须以 `/matlas/` 开头，否则禁止推送。
 2. `powershell -ExecutionPolicy Bypass -File sync_next.ps1`
    - 组装到 `.publish/matlas-site`（3536 页）。脚本每次先删 `_next/static` 再 robocopy，
      否则残留旧 chunk 导致 webpack 404 → 破图 + 实时失效（已踩坑）。
