@@ -3364,18 +3364,27 @@ def _fm_ref_card(m: Match, det: dict) -> str:
 
 
 def _fm_round_matches(m: Match) -> list[dict]:
-    """FotMob 同轮比分：从 data/fotmob_rounds.json 按 league_id + round 取。
-    该缓存由 _fetch_fotmob_details.py 随赛后采集更新，全部真实数据。"""
-    fm = _fm_data(m)
-    lid = str(fm.get("league_id") or "")
-    rnd = str(fm.get("round") or "").strip()
-    if not lid or not rnd:
-        return []
+    """同轮比分：从 data/fotmob_rounds.json 按 league_id + round 取，全部真实数据。
+    league_id/round 优先取本场 FotMob details（fotmob_details.json），再回退 extras。"""
     import json as _j
     from pathlib import Path as _P
-    p = _P(__file__).resolve().parents[2] / "data" / "fotmob_rounds.json"
+    root = _P(__file__).resolve().parents[2]
+    # 联赛/轮次来源：本场 details 文件（_fm_data 为空时的权威回退）
+    lid, rnd = "", ""
     try:
-        data = _j.loads(p.read_text(encoding="utf-8"))
+        det_all = _j.loads((root / "data" / "fotmob_details.json").read_text(encoding="utf-8"))
+        one = det_all.get(str(m.match_id)) or {}
+        lid = str(one.get("league_id") or "")
+        rnd = str(one.get("round") or "").strip()
+    except (OSError, ValueError):
+        pass
+    fm = _fm_data(m)
+    lid = lid or str(fm.get("league_id") or "")
+    rnd = rnd or str(fm.get("round") or "").strip()
+    if not lid or not rnd:
+        return []
+    try:
+        data = _j.loads((root / "data" / "fotmob_rounds.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
     rows = []
@@ -3393,8 +3402,18 @@ def _fm_league_card(m: Match, det: dict, pre: str) -> str:
     fm = _fm_data(m)
     crest = logos.league_crest_url(m.competition)
     ic = (f'<img src="{pre}{crest}" alt="" loading="lazy">' if crest else "")
-    round_txt = str(fm.get("round") or m.round or "").strip()
-    league_name = str(fm.get("league_name") or m.competition)
+    # 联赛名/轮次：details 权威（法乙=Ligue 2 / 第16轮），回退 extras、本站字段
+    import json as _j
+    from pathlib import Path as _P
+    _det1 = {}
+    try:
+        _det1 = (_j.loads((_P(__file__).resolve().parents[2] / "data" / "fotmob_details.json")
+                          .read_text(encoding="utf-8")).get(str(m.match_id)) or {})
+    except (OSError, ValueError):
+        pass
+    round_num = str(_det1.get("round") or fm.get("round") or m.round or "").strip()
+    round_txt = (f"第{round_num}轮" if round_num.isdigit() else round_num)
+    league_name = str(_det1.get("league_name") or fm.get("league_name") or m.competition)
     hd = ('<div class="mlg-hd">' + ic
           + f'<span><b>{C.esc(league_name)}</b>'
           + (f'<small>{C.esc(round_txt)}</small>' if round_txt else "") + "</span></div>")
@@ -3404,7 +3423,8 @@ def _fm_league_card(m: Match, det: dict, pre: str) -> str:
     if round_matches:
         for x in round_matches:
             home, away = str(x.get("home") or ""), str(x.get("away") or "")
-            ch, ca = logos.crest_url(x.get("home_name") or home), logos.crest_url(x.get("away_name") or away)
+            ch = str(x.get("home_crest") or "") or logos.crest_url(x.get("home_name") or home)
+            ca = str(x.get("away_crest") or "") or logos.crest_url(x.get("away_name") or away)
             gh = (f'<img src="{pre}{ch}" alt="" loading="lazy">' if ch else "")
             ga = (f'<img src="{pre}{ca}" alt="" loading="lazy">' if ca else "")
             score = str(x.get("score") or "")

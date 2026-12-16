@@ -55,7 +55,7 @@ export default function MatchSidebar({ base, venue, referee, league, insights }:
             {league.crest && <img src={league.crest} alt="" loading="lazy" />}
             <span>
               <b>{league.name}</b>
-              {league.round && <small>{league.round}</small>}
+              {league.round && <small>{/^\d+$/.test(league.round) ? `轮次${league.round}` : league.round}</small>}
             </span>
           </div>
           {league.matches.map((m) => (

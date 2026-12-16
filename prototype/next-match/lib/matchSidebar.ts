@@ -112,7 +112,9 @@ const teamCrest = (name: string): string => {
   const official = officialTeamCrest(name);
   if (official) return official;
   const file = crestMap()[name];
-  return file ? `${BASE}/assets/logo/teams/${file}` : '';
+  if (!file) return '';
+  // crest_full 已改为带前缀相对路径（fmteams/ 或 wy_ 文件，无球小策编号）。
+  return file.includes('/') ? `${BASE}/assets/logo/${file}` : `${BASE}/assets/logo/teams/${file}`;
 };
 
 const competitionCrest = (name: string): string => {
@@ -197,33 +199,56 @@ function buildLeague(match: any, fm: any): SidebarLeague | null {
   if (!competition) return null;
   const round = str(fm?.round) || str(match.round);
   const crest = competitionCrest(competition);
-  const day = str(match.day);
   const rows: SidebarLeagueMatch[] = [];
-  let dayMatches: any[] = [];
-  const daysDir = path.join(DATA_DIR, 'days');
-  if (day && fs.existsSync(path.join(daysDir, `${day}.json`))) {
-    try { dayMatches = JSON.parse(fs.readFileSync(path.join(daysDir, `${day}.json`), 'utf-8')).matches || []; } catch {}
+  // 优先同轮赛程缓存（fotmob_rounds.json，跨日期的第 N 轮全部场次，真实数据），
+  // 与 Python _fm_round_matches 同源；回退同日同联赛（旧口径）。
+  const lid = str(fm?.league_id);
+  const rounds = readJson('fotmob_rounds.json') || {};
+  let roundMatches: any[] = (rounds[lid]?.matches || []).filter(
+    (x: any) => str(x?.round) === round && x?.finished
+  );
+  if (roundMatches.length) {
+    for (const x of roundMatches) {
+      const score = str(x?.score);
+      const parts = score.split('-');
+      if (parts.length !== 2) continue;
+      const home = str(x?.home_name || x?.home);
+      const away = str(x?.away_name || x?.away);
+      const hc = str(x?.home_crest || '') || teamCrest(home);
+      const ac = str(x?.away_crest || '') || teamCrest(away);
+      rows.push({
+        mid: str(x?.id),
+        home, away,
+        homeScore: parts[0].trim(),
+        awayScore: parts[1].trim(),
+        homeCrest: hc.startsWith('/') ? hc : (hc ? `${BASE}/${hc.replace(/^\/+/, '')}` : ''),
+        awayCrest: ac.startsWith('/') ? ac : (ac ? `${BASE}/${ac.replace(/^\/+/, '')}` : ''),
+      });
+    }
+  } else {
+    const day = str(match.day);
+    const daysDir = path.join(DATA_DIR, 'days');
+    let dayMatches: any[] = [];
+    if (day && fs.existsSync(path.join(daysDir, `${day}.json`))) {
+      try { dayMatches = JSON.parse(fs.readFileSync(path.join(daysDir, `${day}.json`), 'utf-8')).matches || []; } catch {}
+    }
+    for (const x of dayMatches) {
+      if (x?.match_id === match.match_id || str(x?.competition) !== competition) continue;
+      const score = str(x?.result?.full_score);
+      if (!score) continue;
+      const parts = score.split('-');
+      if (parts.length !== 2) continue;
+      const home = str(x?.home?.name);
+      const away = str(x?.away?.name);
+      rows.push({
+        mid: str(x.match_id), home, away,
+        homeScore: parts[0].trim(), awayScore: parts[1].trim(),
+        homeCrest: teamCrest(home), awayCrest: teamCrest(away),
+      });
+      if (rows.length >= 6) break;
+    }
   }
-  for (const x of dayMatches) {
-    if (x?.match_id === match.match_id || str(x?.competition) !== competition) continue;
-    const score = str(x?.result?.full_score);
-    if (!score) continue;
-    const parts = score.split('-');
-    if (parts.length !== 2) continue;
-    const home = str(x?.home?.name);
-    const away = str(x?.away?.name);
-    rows.push({
-      mid: str(x.match_id),
-      home,
-      away,
-      homeScore: parts[0].trim(),
-      awayScore: parts[1].trim(),
-      homeCrest: teamCrest(home),
-      awayCrest: teamCrest(away),
-    });
-    if (rows.length >= 6) break;
-  }
-  // 与 Python _fm_league_card 一致：无已结束同联赛场次时整卡不渲染。
+  // 与 Python _fm_league_card 一致：无已结束同轮/同联赛场次时整卡不渲染。
   if (!rows.length) return null;
   return { name: str(fm?.league_name) || competition, round, crest, matches: rows };
 }

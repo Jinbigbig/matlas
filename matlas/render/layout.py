@@ -2922,7 +2922,7 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 }
 .md-live-col .md-sub-hd { margin: 0 0 12px; font-size: 14px; color: #222; font-weight: 700; text-align: center; }
 /* 比赛势头：连续波浪面积图，深蓝向下/橙向上，45' 竖虚线，图上事件图标 */
-.mm-chart { height: 248px; width: 100%; }
+.mm-chart { height: 200px; width: 100%; }
 .mm-chart .recharts-surface { display: block; }
 .mm-area { height: 132px; }
 .mm-area svg { width: 100%; height: 100%; display: block; overflow: visible; }
@@ -4129,7 +4129,9 @@ _CHART_JS = r"""
         cursor.redraw = function () { tick[1](tick[0] ? 0 : 1); };
         return el(R.AreaChart, {
           width: p.width, height: p.height, data: data,
-          margin: { top: 0, right: 8, bottom: 0, left: 8 }, tabIndex: -1,
+          // 对齐 FotMob 小图：容器 200 = graphHeight 80 + paddings(50+40) + xAxis 30。
+          // 用上下 margin 挤出绘图区，避免图形被纵向拉长。
+          margin: { top: 50, right: 15, bottom: 40, left: 15 }, tabIndex: -1,
           onMouseMove: function (e) {
             cursor.minute = (e && e.activeLabel != null) ? Number(e.activeLabel) : null;
             cursor.redraw();
