@@ -2912,7 +2912,11 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 /* FotMob 实况页 1:1（目标图2）：顶部一整张卡(左右两栏+卡底通栏)，事件另起一卡 */
 .md-live-card, .md-events-card { border: 1px solid var(--rule); border-radius: 12px;
   padding: 14px 18px; background: #fff; }
+/* 与目标 FotMob 一致：两块平级独立卡片，无统一外层标题框；
+   pane 内首块贴顶、块间 16px，避免多包一层造成整体显小/比例失真。 */
+.hc-pane.p2 > .md-live-card:first-child { margin-top: 1.25rem; }
 .md-live-card { margin-bottom: 16px; padding-bottom: 0; }
+.md-events-card { margin-bottom: 1.25rem; }
 .md-live-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
 .md-live-col { padding: 0 18px 12px; }
 .md-live-col + .md-live-col { border-left: 1px solid var(--rule); }
@@ -3109,6 +3113,15 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
   font-size: 13px; color: #555; font-weight: 600; }
 .mf-coach-side { color: #999; }
 @media (max-width: 720px) { .mf-field { aspect-ratio: 3 / 4; } .mf-bench { grid-template-columns: 1fr; } }
+/* 与目标 FotMob 一致：阵容/统计区不套「标题栏 + 灰色 hint」的外层框架。
+   panel-bare 去掉内边距与标题，保留边框圆角；原 mf-top/mf-filters 的 -18px 负
+   margin 是针对旧 panel 24px padding 的贴边写法，这里归零让其自然贴合卡片。 */
+.panel-bare { padding: 0 !important; overflow: hidden; }
+.panel-bare > h3, .panel-bare > .panel-hint { display: none; }
+.mf-bare .mf-top { margin: 0; border-radius: 10px 10px 0 0; }
+.mf-bare .mf-filters { margin: 0; }
+.mf-bare .mf-wrap > .mf-field { margin-left: 14px; margin-right: 14px; }
+.ts-bare { padding: 14px 18px 4px !important; }
 /* 球员详情弹窗（目标图4）：评分头像 + 位置/国家/年龄 + 亮点 + 热图/重点数据 */
 .mf-player, .mf-bench-row { cursor: pointer; }
 .pdl-mask { display: none; position: fixed; inset: 0; background: rgba(255,255,255,.55);

@@ -887,6 +887,19 @@ def panel(title: str, body: str, *, hint: str = "") -> str:
     )
 
 
+def card_bare(body: str, cls: str = "") -> str:
+    """无标题、无 hint、无内边距的裸卡片容器。
+
+    用于对齐 FotMob：阵容/技术统计等内容区块自带 header（如阵容的深绿横条），
+    外面不应再套一层带 <h3> 标题 + 灰色 hint 的白色 panel —— 那是多余的外部框架，
+    会让内容显得被框住、整体偏小。保留 .panel 容器以维持圆角/边框与 DOM 结构，
+    仅去掉标题行与内边距；内部元素的负 margin 贴边写法因此仍成立。
+    """
+    if not body:
+        return ""
+    return f'<section class="panel panel-bare {cls}">{body}</section>'
+
+
 def kv_rows(pairs: Sequence[tuple[str, str]]) -> str:
     rows = [[k, v] for k, v in pairs if v not in (None, "")]
     return table(["项目", "内容"], rows, cls="kv") if rows else ""

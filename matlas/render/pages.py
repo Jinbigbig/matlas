@@ -2379,9 +2379,12 @@ def _detail_timeline_panel(det: dict, m: Match) -> str:
            '<div class="md-live-col">' + _detail_key_stats(det, m) + '</div>'
            '</div><a class="kstat-all" href="#tabpane-' + str(m.match_id)
            + '-技术统计">所有统计</a></div>')
-    body = top + ('<div class="md-events-card"><div class="md-sub-hd md-events-hd">事件</div>'
-                  f'<ul class="md-timeline2">{"".join(rows)}</ul></div>')
-    return C.panel("比赛实况", body, hint=f"事件与统计来自 {src} 赛后数据，赛后自动更新")
+    # 目标 FotMob：势头+重点数据 与 事件 是两块平级独立卡片，没有「比赛实况」
+    # 统一外层标题框，也没有灰色 hint 行。这里直接返回两个顶层块，交给
+    # matchPanes.ts 拆成两个独立 PaneNode，避免多包一层框架让内容显小。
+    events_card = ('<div class="md-events-card"><div class="md-sub-hd md-events-hd">事件</div>'
+                   f'<ul class="md-timeline2">{"".join(rows)}</ul></div>')
+    return top + events_card
 
 
 # ESPN 位置缩写 → 球场分层（0 门将 / 1 后卫 / 2 中场 / 3 前锋）
@@ -2706,11 +2709,11 @@ def _detail_lineup_panel(det: dict, m: Match) -> str:
         '<div class="pdl-bottom"><span>◉ 球员档案</span><button class="pdl-close">完成</button></div>'
         '</div></div>')
 
-    src = "FotMob" if fm_lu.get("home", {}).get("starters") else "ESPN"
-    return C.panel(
-        "首发阵容",
+    # 目标 FotMob：阵容区无「首发阵容」外层标题栏 + 灰色 hint，球场深绿 header
+    # 直接平铺。用裸卡片容器去掉标题行与内边距，mf-top 的负 margin 才能正确贴边。
+    return C.card_bare(
         '<div class="mf-wrap">' + top + filters + field + bench_html + coach + '</div>' + modal,
-        hint=f"球员站位与评分来自 {src}，赛后自动归档；筛选按钮可切换徽章显示值")
+        cls="mf-bare")
 
 
 def _detail_stats_panel(det: dict, m: Match) -> str:
@@ -2877,14 +2880,14 @@ def _detail_stats_panel(det: dict, m: Match) -> str:
                 f'{hpct:.1f}%"></i><i class="a" style="width:{100 - hpct:.1f}%"></i></span></div>')
         blocks.append(f'<div class="md-stat-grp"><h4>其他</h4>{"".join(rows)}</div>')
 
-    return C.panel(
-        "统计",
+    # 目标 FotMob：技术统计区无「统计」外层标题栏 + 灰色 hint，内容直接平铺。
+    return C.card_bare(
         f'<div class="md-teams-name"><span>{C.esc(m.home.name)}</span>'
         f'<span>{C.esc(m.away.name)}</span></div>'
         + filters + ts_top + extras
         + '<div class="ts-all-hd">所有统计</div><div class="md-stats">'
         + "".join(blocks) + '</div>',
-        hint="技术统计来自 ESPN 赛后数据；xG/射门坐标/体能 ESPN 未提供，留空待补，赛后自动更新")
+        cls="ts-bare")
 
 
 def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = None,
