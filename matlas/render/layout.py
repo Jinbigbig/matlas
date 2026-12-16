@@ -2926,8 +2926,15 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 }
 .md-live-col .md-sub-hd { margin: 0 0 12px; font-size: 14px; color: #222; font-weight: 700; text-align: center; }
 /* 比赛势头：连续波浪面积图，深蓝向下/橙向上，45' 竖虚线，图上事件图标 */
-.mm-chart { height: 200px; width: 100%; }
+.mm-chart { height: 272px; width: 100%; }
+.mm-title { font-size: 16px !important; font-weight: 700 !important; color: #1a1a1a !important; margin: 0 0 8px !important; }
 .mm-chart .recharts-surface { display: block; }
+.md-live-col { position: relative; }
+.mm-event-tip { position: absolute; display: none; align-items: center; gap: 8px; padding: 6px 10px;
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.13);
+  z-index: 5; font-size: 12px; color: #222; line-height: 1.35; white-space: nowrap; }
+.mm-event-tip img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; background: #f2f2f2; }
+.mm-event-tip b { font-size: 12px; font-weight: 700; }
 .mm-area { height: 132px; }
 .mm-area svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .mm-base { stroke: #dfe3e8; stroke-width: 1; }
@@ -4098,25 +4105,26 @@ _CHART_JS = r"""
         if (v === 90 || v === 90.75) return '\u5168\u573a';      // 全场
         return v % 1 !== 0 ? Math.floor(v) + "+" + "'" : v + "'";
       };
-      // 事件图标：目标站 GoalSvg 足球 / 黄牌 / 红牌，eventIconSize 18
+      // 事件图标：目标站只标进球（含乌龙球），固定在绘图区顶部。
+      // 两个都是足球图标：乌龙球用红色足球，普通进球用黑色足球。
+      // 分钟/类型/比分/球员/头像全部来自真实事件 marks，不做硬编码。
       var MarkerGlyph = function (props) {
         var xa = props.xAxisMap, ya = props.yAxisMap;
         if (!xa || !ya) return null;
         var xk = Object.keys(xa)[0], yk = Object.keys(ya)[0];
         if (!xk || !yk) return null;
-        var xs = xa[xk].scale, ys = ya[yk].scale;
-        return el('g', { className: 'mm-marks' }, marks.map(function (mk) {
-          var px = xs(mk[0]), py = ys(0);
-          if (typeof px !== 'number' || typeof py !== 'number') return null;
-          var kind = mk[1], goal = kind === 'goal';
-          var bg = goal ? '#fff' : (kind === 'yellow' ? '#facc15' : '#dc2626');
-          var glyph = goal
-            ? el('path', { d: 'M-4 0a4 4 0 1 0 8 0 4 4 0 1 0-8 0M0-2.2l1.6 1.2-.6 2h-2l-.6-2z',
-                fill: '#333', transform: 'translate(0,0)' })
-            : el('rect', { x: -2.5, y: -2.5, width: 5, height: 5, rx: 1, fill: '#fff' });
-          return el('g', { key: 'mk' + mk[0] + kind },
-            el('circle', { cx: px, cy: py, r: 9, fill: bg, stroke: goal ? '#999' : bg, strokeWidth: 1.5 }),
-            el('g', { transform: 'translate(' + px + ',' + py + ')' }, glyph));
+        var xs = xa[xk].scale;
+        return el('g', { className: 'mm-marks' }, marks.filter(function (mk) {
+          return mk && (mk.kind === 'goal' || mk.kind === 'own');
+        }).map(function (mk) {
+          var px = xs(mk.m);
+          if (typeof px !== 'number') return null;
+          var own = mk.kind === 'own';
+          var col = own ? '#e03131' : '#2b2b2b';
+          var py = 16;
+          return el('g', { key: 'mk' + mk.m + mk.kind, transform: 'translate(' + px + ',' + py + ')' },
+            el('circle', { r: 8, fill: '#fff', stroke: col, strokeWidth: 2 }),
+            el('path', { d: 'M0-3.1l2.2 1.6-.8 2.6h-2.8l-.8-2.6z', fill: col }));
         }));
       };
       // 目标站交互：onMouseMove 记录 cursorMinute，ReferenceLine + 圆点十字线
@@ -4139,11 +4147,17 @@ _CHART_JS = r"""
       var Interactive = function (p) {
         var tick = window.React.useState(0);
         cursor.redraw = function () { tick[1](tick[0] ? 0 : 1); };
+        // 目标站交互：悬停时在 X 轴追加当前分钟刻度（如 59'），与十字线对齐。
+        var xticks = breakMinutes.slice();
+        if (cursor.minute != null) {
+          var cm = Math.round(cursor.minute);
+          if (!xticks.some(function (v) { return Math.abs(v - cm) < 0.6; })) xticks.push(cm);
+        }
         return el(R.AreaChart, {
           width: p.width, height: p.height, data: data,
-          // 对齐 FotMob 小图：容器 200 = graphHeight 80 + paddings(50+40) + xAxis 30。
-          // 用上下 margin 挤出绘图区，避免图形被纵向拉长。
-          margin: { top: 50, right: 15, bottom: 40, left: 15 }, tabIndex: -1,
+          // 对齐 FotMob 常规图：容器 272 = graphHeight 160 + paddings(28+54) + xAxis 30。
+          // 目标截图是这一档（图标更大、绘图区更高、X 轴贴近底部），不是 200px 小图档。
+          margin: { top: 28, right: 15, bottom: 24, left: 15 }, tabIndex: -1,
           onMouseMove: function (e) {
             cursor.minute = (e && e.activeLabel != null) ? Number(e.activeLabel) : null;
             cursor.redraw();
@@ -4162,8 +4176,8 @@ _CHART_JS = r"""
           el(R.ReferenceLine, { key: 'brk-ht', x: breakMinutes[1], stroke: '#9aa0a8',
             strokeWidth: 1.5, strokeDasharray: '3 3', ifOverflow: 'extendDomain' }),
           el(R.XAxis, { key: 'x', dataKey: 'minute', type: 'number', domain: [0, 90.75],
-            ticks: breakMinutes, tickFormatter: axisTick,
-            tickLine: false, axisLine: false, tick: { fontSize: 11, fill: '#9aa0a8' }, height: 30 }),
+            ticks: xticks, tickFormatter: axisTick, interval: 0,
+            tickLine: false, axisLine: false, tick: { fontSize: 12, fill: '#5f6368' }, height: 30 }),
           el(R.YAxis, { key: 'y', hide: true, domain: [-100, 100] }),
           el(R.Tooltip, { key: 'tip', content: function () { return null; },
             cursor: { stroke: 'transparent' }, wrapperStyle: { outline: 'none', pointerEvents: 'none' },
@@ -4173,7 +4187,8 @@ _CHART_JS = r"""
           el(R.Area, { key: 'm', type: 'monotone', dataKey: 'value', stroke: 'url(#splitColor)',
             fill: 'url(#splitColor)', fillOpacity: 0.9, activeDot: false,
             isAnimationActive: false, dot: false }),
-          // 目标站小图模式不渲染事件图标（截图为纯面积图），去掉黄牌圆点标记。
+          // 目标站进球/乌龙球图标固定在绘图区顶部
+          el(R.Customized, { key: 'marks', component: MarkerGlyph }),
           el(R.Customized, { key: 'cross', component: Crosshair })
         );
       };
@@ -4181,6 +4196,39 @@ _CHART_JS = r"""
       try {
         window.ReactDOM.createRoot(host).render(chart);
         host.setAttribute('data-mm-rendered', '1');
+        // 事件 tooltip：悬停到进球图标所在分钟，显示类型/比分/球员/头像。
+        var parent = host.parentNode;
+        var tip = parent.querySelector('.mm-event-tip');
+        if (!tip) { tip = document.createElement('div'); tip.className = 'mm-event-tip'; parent.appendChild(tip); }
+        var hideTip = function () { tip.style.display = 'none'; };
+        host.addEventListener('mouseleave', hideTip);
+        host.addEventListener('mousemove', function (ev) {
+          var rect = host.getBoundingClientRect();
+          if (!rect.width) return;
+          var rel = ev.clientX - rect.left;
+          var minute = Math.round(Math.max(0, Math.min(90.75, (rel - 15) / (rect.width - 30) * 90.75)));
+          var hit = null;
+          for (var i = 0; i < marks.length; i++) {
+            if (marks[i] && Math.abs(Number(marks[i].m) - minute) < 0.8) { hit = marks[i]; break; }
+          }
+          if (!hit) { hideTip(); return; }
+          tip.textContent = '';
+          if (hit.img) {
+            var im = document.createElement('img');
+            im.src = hit.img; im.alt = '';
+            im.onerror = function () { this.style.display = 'none'; };
+            tip.appendChild(im);
+          }
+          var box = document.createElement('div');
+          var b = document.createElement('b'); b.textContent = hit.title || '';
+          var nm = document.createElement('span'); nm.textContent = hit.player || '';
+          box.appendChild(b); box.appendChild(document.createElement('br')); box.appendChild(nm);
+          tip.appendChild(box);
+          var px = 15 + (rect.width - 30) * Number(hit.m) / 90.75;
+          tip.style.left = Math.max(4, Math.min(rect.width - 210, px - 90)) + 'px';
+          tip.style.top = '18px';
+          tip.style.display = 'flex';
+        });
       } catch (e) {}
     });
     });

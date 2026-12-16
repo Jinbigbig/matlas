@@ -2126,30 +2126,33 @@ def _detail_momentum(det: dict, m: Match) -> str:
             if v:
                 seq.append([float(i), v * 40.0])
 
-    # 事件图标：只保留 goal / 黄牌 / 红牌，按分钟与所属方定位到中线上方
+    # 事件图标与 tooltip 全部由真实进球事件驱动：分钟 / 类型 / 进球后比分 / 球员 / 头像。
+    # 目标站势头图只标进球（含乌龙球），不标黄/红牌。
     marks = []
     for e in (fm.get("events") or []):
         typ = str(e.get("type") or "")
         mm = re.search(r"(\d+)", str(e.get("minute") or ""))
-        if not mm:
+        if not mm or typ != "Goal":
             continue
         mi = min(90.0, float(mm.group(1)))
-        if typ == "Goal":
-            cls = "goal"
-        elif e.get("card") == "Yellow":
-            cls = "yellow"
-        elif e.get("card") in ("Red", "RedYellow"):
-            cls = "red"
-        else:
-            continue
-        marks.append([round(mi, 1), cls, bool(e.get("is_home"))])
+        own = bool(e.get("own_goal"))
+        sh, sa = e.get("new_home"), e.get("new_away")
+        if sh is None or sa is None:
+            sh, sa = e.get("home_score"), e.get("away_score")
+        marks.append({
+            "m": round(mi, 1),
+            "kind": "own" if own else "goal",
+            "title": ("乌龙球" if own else "进球") + f" ({C.esc(str(sh))} - {C.esc(str(sa))})",
+            "player": str(e.get("player") or ""),
+            "img": str(e.get("player_img") or ""),
+        })
 
     payload = {"data": seq, "marks": marks,
                "home": m.home.name, "away": m.away.name, "src": src,
                "hc": _team_color(fm, "home", "#1e3a6d"),
                "ac": _team_color(fm, "away", "#f59e0b")}
     return (
-        '<div class="md-sub-hd">比赛势头</div>'
+        '<div class="md-sub-hd mm-title">比赛势头</div>'
         '<div class="mm-chart" data-mm=\'' + C.esc(json.dumps(payload, ensure_ascii=False))
         + '\'></div>'
         '<div class="mm-legend"><span class="h">· ' + C.esc(m.home.name)

@@ -36,12 +36,13 @@ def sync():
     snap_keep = None
     live = PUB / "data" / "live"
     if live.exists():
-        snap_keep = Path(tempfile.mkdtemp(prefix="matlas-gh-snap-")) / "live"
+        # 临时目录必须与 .publish 同盘，否则 rename 会跨卷失败（迁移到 D 盘后踩坑）
+        snap_keep = Path(tempfile.mkdtemp(prefix="matlas-gh-snap-", dir=PUB.parent)) / "live"
         live.rename(snap_keep)
         print(f"[gh] 实时快照已移出保护: {snap_keep}")
 
     # 3) 移走旧页面产物（保留 .git 与受保护后的 data/live）
-    trash = Path(tempfile.mkdtemp(prefix="matlas-gh-trash-"))
+    trash = Path(tempfile.mkdtemp(prefix="matlas-gh-trash-", dir=PUB.parent))
     for item in PUB.iterdir():
         if item.name in (".git", "data", ".gitignore", "matlas-site"):
             continue

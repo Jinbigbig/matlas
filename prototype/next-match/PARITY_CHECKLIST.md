@@ -315,6 +315,24 @@
 - 修复：把 15:43 的 Next `static` 完整覆盖 `.publish/matlas-site/_next/static` → `deploy_gh.py sync` 重新组装 → 提交 `cf48a52c6e` 推送。全量校验 27,561 处 `_next/static` 引用 0 缺失；等 GH Pages 约 90 秒部署完成后，浏览器实测首页/单场页 0 报错，单场页 6 项修复全部仍在（第15轮/13502/场馆全名/裁判/7组统计/球场 `#01935c`）。
 - 防复发：`sync_next.ps1` 第 3 步改为「旧 static 移到 `%TEMP%`，再 robocopy 新 static」，并新增单场 chunk 存在性断言，错配时直接 throw 阻止发布。另注意 PowerShell 5.1 的 `.ps1` 必须保持 **UTF-8 BOM + CRLF**（Edit 工具改成 LF 后曾导致脚本注释被当命令回显）。
 
+### 比赛势头图逐项对齐（2026-12-16 晚，用户 6 点反馈）
+对照 `2026-12-14-004` 赫尔城 vs 热刺（目标站同场截图）：
+1. **大小高度**：目标站是常规图档（`graphHeight=160` + paddings 28/54 + xAxis 30，总高 272），不是此前采用的小图档（200）。`.mm-chart` 200→272px，AreaChart margin 改为 top 28 / bottom 24（实测轴刻度更贴近底部）。
+2. **进球图标**：`_detail_momentum` 的 marks 只保留 Goal（含 `own_goal`），原来误带黄牌且 JS 侧被整体关闭；重新启用 `MarkerGlyph`，按分钟固定在绘图区顶部。
+3. **乌龙球红色**：10' `own_goal:true` 渲染红色圆环，21' 普通进球渲染黑白足球；目标站图标语义一致。
+4. **交互时间**：hover 时 X 轴动态追加当前分钟刻度（如 `59'`），十字线与之对齐；设 `interval:0` 保证 `全场` 不被挤掉。
+5. **X 轴位置**：调整 margin 后刻度由 host 内 136px 下移到 224px（host 272px），贴近底部。
+6. **字体**：图表标题 `.mm-title` 16px/700，轴刻度 12px `#5f6368`（原 11px 浅灰）。
+
+本地临时站点实测：2 个事件图标（10' 红/21' 足球）、hover 显示 4 个刻度 `0' / 半场 / 全场 / 59'`、0 报错。
+
+### 势头图改为事件数据驱动 + 项目迁移 D 盘（2026-12-17 凌晨）
+- 用户指出：两个都是足球图标，悬停要显示对应进球人员信息；势头必须按真实事件/分钟数据渲染，数据对了图自然对。
+- 数据层：`data/fotmob_details.json` 的 10' 乌龙（Kinský，id 1341475）、21' 进球（McBurnie，id 509151）补 `player_id`/`player_img`（FotMob 官方头像 CDN 已验证 200）。`_detail_momentum` 的 marks 由数组改为对象：`{m,kind,title,player,img}`，title 含进球后比分（1-0 / 2-0），全部来自事件字段。
+- 渲染层：`MarkerGlyph` 两个图标都画足球，乌龙用红色；新增 `.mm-event-tip`，悬停到事件分钟显示头像 + 类型/比分 + 球员名（文本节点创建，避免注入）；动态 X 轴刻度追加悬停分钟。实测 hover 10' 得到「乌龙球 (1 - 0) / Antonín Kinský」+ 头像。
+- 迁移：项目从 `C:\Users\Jin\matlas` 整体迁到 `D:\matlas`；原 C 路径建 junction 指向 D，旧任务/自动化/实时数据沿原路径照常工作。`sync_next.ps1` 根目录改为 `D:\matlas`；`deploy_gh.py` 的临时快照目录改到 `PUB.parent`（同盘，否则跨卷 rename 失败）。
+- 发布：GH `afd8b5d94c`；构建 `build.py --strict` 红线 0、Next `NEXT_EXIT=0`、CSS `/matlas/` 前缀正确、静态引用 27,561 处 0 缺失。
+
 ## 说明
 - 首页/联赛/球队的结构差异是"tab 化 vs 平铺"的形态差异，用户已在早期确认采用 tab 化（FotMob 版型）。行数差异需确认是数据缺失还是展示维度不同。
 - 最终比对：7 页中 6 页 DOM 全字段完全一致；worldcup 唯一差异是旧站 15 张破图、Next 0 破图（刻意以占位替代，符合用户「无真实数据显示 —」原则）。

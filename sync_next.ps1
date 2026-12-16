@@ -1,5 +1,5 @@
 ﻿$ErrorActionPreference = 'Stop'
-$ROOT = 'C:\Users\Jin\matlas'
+$ROOT = 'D:\matlas'
 $APP  = "$ROOT\prototype\next-match\.next-live-final\server\app"
 $PUB  = "$ROOT\.publish\matlas-site"
 $SITE = "$ROOT\_site"
