@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matlas</title>
+</head>
+<body style="margin:0">
+<script>
+(function () {
+  var p = location.pathname;
+  // 旧版复数路径 /matches/ID(.html) -> 新版 /match/ID，保留站点前缀与查询串。
+  var m = p.match(/^(.*?\/)?matches\/([^/?#]+?)(?:\.html)?\/?$/i);
+  if (m) {
+    var base = m[1] || '/';
+    location.replace(base + 'match/' + m[2] + location.search + location.hash);
+    return;
+  }
+  // 其余 404 静默回首页，不留空白描述页。
+  location.replace((location.pathname.indexOf('/matlas') === 0 ? '/matlas' : '') + '/');
+})();
+</script>
+</body>
+</html>
