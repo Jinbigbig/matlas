@@ -4076,11 +4076,15 @@ _CHART_JS = r"""
       var vals = data.map(function (d) { return d.value; }).filter(function (v) { return typeof v === 'number'; });
       var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
       var split = (mx - mn) ? mx / (mx - mn) : 0.5;
-      // 目标站 tick：0' / HT / FT，补时 45'+
-      var breakMinutes = [0, 45, 90.75];
+      // 目标站 X 轴刻度（对照 FotMob chunk 13202 z()/U()）：[0, 45.5|45, 90.75]
+      // 文案用中文「半场」「全场」（目标站 t("halftime_short")/t("fulltime_short")），
+      // 轴从左到右为 0' → 半场 → 全场，不再反转。
+      var hasHalftimePlus = data.some(function (d) { return d.minute === 45.5; });
+      var breakMinutes = [0, hasHalftimePlus ? 45.5 : 45, 90.75];
       var axisTick = function (v) {
-        if (v === 45) return 'HT'; if (v === 90.75) return 'FT';
-        return v % 1 !== 0 ? Math.floor(v) + "''" : v + "'";
+        if (v === 45 || v === 45.5) return '\u534a\u573a';       // 半场
+        if (v === 90 || v === 90.75) return '\u5168\u573a';      // 全场
+        return v % 1 !== 0 ? Math.floor(v) + "+" + "'" : v + "'";
       };
       // 事件图标：目标站 GoalSvg 足球 / 黄牌 / 红牌，eventIconSize 18
       var MarkerGlyph = function (props) {
@@ -4140,18 +4144,22 @@ _CHART_JS = r"""
               el('stop', { offset: split, stopColor: HC, stopOpacity: 1 }),
               el('stop', { offset: split, stopColor: AC, stopOpacity: 1 }))),
           el(R.CartesianGrid, { key: 'g', vertical: false, stroke: '#e5e7eb', strokeDasharray: '3 5' }),
+          // 目标站 ee 组件：在 z(data).slice(1,-1)（半场/全场）画粗虚线竖线
+          el(R.ReferenceLine, { key: 'brk-ht', x: breakMinutes[1], stroke: '#9aa0a8',
+            strokeWidth: 1.5, strokeDasharray: '3 3', ifOverflow: 'extendDomain' }),
           el(R.XAxis, { key: 'x', dataKey: 'minute', type: 'number', domain: [0, 90.75],
-            ticks: breakMinutes, tickFormatter: axisTick, reversed: true,
+            ticks: breakMinutes, tickFormatter: axisTick,
             tickLine: false, axisLine: false, tick: { fontSize: 11, fill: '#9aa0a8' }, height: 30 }),
           el(R.YAxis, { key: 'y', hide: true, domain: [-100, 100] }),
           el(R.Tooltip, { key: 'tip', content: function () { return null; },
             cursor: { stroke: 'transparent' }, wrapperStyle: { outline: 'none', pointerEvents: 'none' },
             isAnimationActive: false }),
           el(R.ReferenceLine, { key: 'r0', y: 0, stroke: '#e3e3e3', strokeWidth: 1 }),
-          el(R.Area, { key: 'm', type: 'linear', dataKey: 'value', stroke: 'url(#splitColor)',
+          // 目标站 curveType 默认 Bezier，用 monotone 做平滑近似（原 linear 尖角为差异点）
+          el(R.Area, { key: 'm', type: 'monotone', dataKey: 'value', stroke: 'url(#splitColor)',
             fill: 'url(#splitColor)', fillOpacity: 0.9, activeDot: false,
             isAnimationActive: false, dot: false }),
-          el(R.Customized, { key: 'mkg', component: MarkerGlyph }),
+          // 目标站小图模式不渲染事件图标（截图为纯面积图），去掉黄牌圆点标记。
           el(R.Customized, { key: 'cross', component: Crosshair })
         );
       };
