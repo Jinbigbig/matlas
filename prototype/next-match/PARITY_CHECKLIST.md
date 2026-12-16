@@ -160,7 +160,12 @@
 - **旧比赛路径静默跳转**：`public/404.html` 去掉"该地址为旧版…返回首页"描述文字与空页，改纯静默 `location.replace` + 非 matches 的 404 兜底回首页。线上实测 `/matches/ID`→`/match/ID/`、无描述页。
 - **实时赛果未显示（周二001）**：多个叠加根因——①  header 比分号无 `data-live="score"`，实时脚本找不到容器；② `layout.py` 脚本更新分支里 `var mid=sc.parentNode` 因 var 提升覆盖了外层比赛 ID（致 `if(!m)return`）→改名 `scoreMid`；③ React hydration 的 `replaceChildren` 擦掉脚本首次注入 → HeaderSlot 接管后在 hydration 窗口多次（0/600/1800/3500ms）重跑 `__livePollSingle`。`pages.py`+`MatchHero` 比分号加 data-live=score。线上连续采样 VS,VS,VS,0-1,0-1,0-1,0-1,0-1（hydration 后稳定，无回退闪烁）。
 - 发布：gh-pages `e4f11bcca1`→`a42fba48a6`（稳定版）；main `12772cb`→`51975024a6`；两分支 0 分歧。
-- **未修（诚实记录）**：① 联赛/球队队徽映射——`logos.py::LEAGUE_CREST`（qiuxiaoce 老 ID）与 `_FM_LEAGUE_ID`（FotMob 官方 ID）两套冲突，且部分本地 png 内容与 FotMob 官方 CDN 不符（如本地 61=法甲、官方 61=葡超）；需以 FotMob 官方逐图核对重建。② 周一002"比赛势头"——fotmob_details 有逐分钟 momentum（93 点），但渲染层 `Match.momentum` 用本站自算近 8 场进球走势（依赖历史样本），样本不足则空；需把 FotMob 真实 momentum 转成 home/away 两列（不能直接臆造换算）。③ 右侧栏完整性——需逐项对照 FotMob 补齐。
+- **队徽映射重建（已修）**：`logos.py::LEAGUE_CREST` + `data/league_crest_map.json` 统一为 FotMob 官方 leagueId（法乙 110/法甲 53/葡超 61/英超 47/西甲 87…）；新增 `data/fotmob_team_ids.json`（486 中文队名→官方 teamId，466 图在库），Python 与 Next 消费层统一"官方 teamId 优先、旧 crest_full 回退"。GH/CF 两站线上验证 `leagues/110.png` 生效、旧 `62.png` 归零。
+- **周一002 比赛势头（已修）**：真实 momentum 数据本就完整（`fotmob_details` 逐分钟 93 点），根因是迁移桥两处——① `_CHART_JS` 的 vendor 相对路径 `../assets/vendor/` 在 Next 子路由 `/matlas/match/ID/` 下 404，Recharts 从未加载；② `PaneSlot` hydration 的 `replaceChildren` 抹掉脚本首轮注入的容器。修法：`legacy.ts::absScript` 增加 `var PREFIX` 绝对路径改写；`_CHART_JS` 重构成幂等全局函数 `window.__renderMomentumCharts()`（每次重抓容器、`data-mm-rendered` 防重复、隐藏 tab 尺寸为 0 时跳过、监听 radio change 切到实况时重试）；`PaneSlot` 接管后 rAF 主动调用一次。浏览器实测切到实况 tab 后 `recharts-curve`=2、`recharts-layer`=9。
+- **右侧栏完整性（结构已对齐，受数据覆盖约束）**：React `MatchSidebar` 与 Python `_fm_match_side` 四类卡（场馆/裁判/同轮比分/解析）逐项一致、SSR 与 hydrate DOM 逐字节相同。全站卡片数分布 0/1/2/3/4 = 200/541/324/172/58，缺口来自数据源覆盖（FotMob 详情仅 111 场、同轮比分需同日同联赛已赛场次），非渲染 bug；不臆造，按真实数据渲染。
+- **发布通道更新（用户 2026-12-16 明确）**：禁止再用 **Cloudflare Pages 原生通道**（`wrangler pages deploy` / sites deploy）上线——其 1000 文件上限会阻碍实时数据。任何上线动作必须先经用户明确允许。
+- **联赛徽章图片错配（已修）**：映射 ID 虽已是官方口径，但本地 `competitions/leagues/{id}.png` 图片内容仍是旧赛事（61=法甲图却当葡超、42=EFL图却当欧冠、48=联赛杯图却当英冠、113=瑞超图却当澳超、140=西甲版本图却当西乙）。按官方 `leaguelogo/{id}.png` 逐张下载覆盖；芬超 244 官方 CDN 无图保留旧图。全量核验 43 个被引用联赛徽章与官方内容一致。
+- **彻底移除球小策队徽编号（已修，用户确认"官方ID优先+官方CDN补齐"）**：① `fotmob_team_ids.json` 从 486 扩到 **756 队**（改进积分榜联赛别名对齐 + 修研究稿错误：里莫 Remo→Rio Ave 7841、布拉迪斯→Braga 10264），756 张官方图全部落盘（新增补下载 16 张）；② `logos.crest_url()` 改为「FotMob 官方 teamId → 网易红彩 crest_map → 占位」，删掉球小策 `TEAM_CREST` 取数层；`import_data.py` 停用球小策队徽下载与 `_crest_path`；`crest_map._static_hit` 改查官方 ID 表；③ `crest_full.json` 改为导出完整带前缀相对路径（`fmteams/` 官方 / `wy_` 网易），757 队 0 断链、0 球小策编号，Next `data.ts`/`matchHeader.ts`/`matchSidebar.ts` 同步路径拼接；④ 真实赛程数据源 `matlas/source/qiuxiaoce.py` 按"数据不变"硬约束保留。**以上均为本地源码/数据改动，未上线。**
 
 ## 目标与执行策略（2026-12-15 19:16 用户最终确认，最高优先级）
 
@@ -253,7 +258,30 @@
 - **球队队徽**：新增 `scripts/collectors/_build_fotmob_crest_map.py`，只使用仓库已落盘的真实 FotMob 数据（积分榜官方 teamId、单场中英对齐、既有研究稿 ID）+ 明确的人工校正，生成 `data/fotmob_team_ids.json`：486 个中文队名拿到官方 teamId，其中 466 个官方图片已在库。Python `logos.crest_url()`、Next `lib/data.ts` / `matchHeader.ts` / `matchSidebar.ts` 全部改为「官方 teamId 优先、旧映射仅回退」。
 - **验证**：`python build.py --strict` 红线 0 违规；Next.js 3543 页生产构建通过；法乙页本地/线上均为 `leagues/110.png` × 3、`leagues/62.png` × 0、`fmteams/9853.png`（圣埃蒂安）× 12。法甲/葡超/英超/西甲同样无旧 ID 残留。
 - **发布**：GH `6fceec283d`（gh-pages 已同步，Last-Modified 已越过提交时间，线上已生效）；CF Pages `matlas` 项目已用无 basePath 的 Next.js 产物重新部署，`/_next/static` 存在、`/api/live` 返回 200，法乙页官方徽章生效。
-- **已知非阻断问题**：WorkBuddy 分享链接通道上传产物返回 413（文件数过多），本次未通过那条通道发布；站点本身已通过 Cloudflare Pages 原生通道上线，不影响 `www.matlas.top`。
+- **已知非阻断问题**：WorkBuddy 分享链接通道上传产物返回 413（文件数过多），本次未通过那条通道发布。注意：用户已明令**禁止使用 Cloudflare Pages 原生通道上线**（每日 1000 文件上限会阻碍实时数据），后续任何上线须经用户明确允许。
+
+### 球小策链路彻底清零（2026-12-16 续）
+- 用户质问「真实数据不是网易的吗，怎么还用球小策」——复核确认：队徽取数**生效链路**早已是 FotMob 官方 + 网易 crest_map，`crest_url()`/`_static_hit()`/`import_data` 三处均已无球小策；但 `import_data.py` 仍残留一整批**无任何调用**的球小策队徽下载死代码，造成误解。
+- 本次物理删除 `import_data.py` 中的 `CREST_DIR`/`CREST_BASE`/`CREST_EN2CN`/`CREST_NAME_ALIAS`/`_crest_cn`/`_download_crest`/`sync_team_crests`/`_fixture_crest_index`/`_crest_path`，以及 `convert_match(crest_idx=...)` 参数链路与 `urllib.request`/`ThreadPoolExecutor` 多余导入。
+- 验证：`python -m py_compile import_data.py` 通过；`python import_data.py --dry-run` 正常（97 交易日 / 1281 场）；`python build.py --strict` 红线 0 违规；`_site` 全量 HTML 中 `assets/logo/teams/<纯数字>.png` 命中 **0**；重建 `crest_full.json` = 756 官方 + 1 网易、0 球小策编号、0 断链；Next.js 原型运行时代码球小策残留 **0**。
+- 说明：`assets/logo/teams/` 下 2553 张历史球小策编号素材文件保留但**已无任何链路引用**（删除属数据清理、风险更高），符合「不再使用」要求。`matlas/source/qiuxiaoce.py` 赛程源按「数据不变」硬约束保留。
+
+### GH 站上线（2026-12-16 完成，用户澄清「禁止的是 CF 原生通道，不是不上线」）
+- 通道：GitHub Pages（`jinbigbig.github.io/matlas`），走 `deploy_next.py sync`（Next 预渲染→静态 `matlas-site`）→ `deploy_gh.py sync`（组装进 gh-pages 工作树，自动保护 `data/live` 实时快照）→ `git push origin gh-pages`。**全程未碰 CF 原生通道（`wrangler pages deploy`）**；CF 站本就未上线，保持不动。
+- 构建：`NEXT_DIST_DIR=.next-live-final NEXT_BASE=matlas npm run build` 成功（3543 页 / 0 错误），HTML 资源前缀 `/matlas/` 正确；`python build.py --strict` 红线 0 违规。
+- 校验：HTML 引用 webpack `84ef8b056e6b6323` / CSS `d8e54d130b57b0e3` 与实际文件一致（无 404）；葡超 `leagues/61.png` 在库；单场页走 `fmteams/` 官方队徽。
+- 提交：`bf5f5ea442`（推送 dad3637a36..bf5f5ea442）。线上验证：首页/单场/联赛页/新 JS chunk/葡超徽章**全部 200**，线上 HTML 已引用新 chunk、队徽官方路径生效。工作树干净（0 未提交）。
+
+### 日期/比赛链接 404 通病根治（2026-12-16 完成，用户反馈「切昨天再切今天 404、/matches/<id> 404」）
+- **根因 1（日期 404）**：`app/days/[date]/page.tsx` 等的 `generateStaticParams()` 用**硬编码日期数组**，只到 2026-12-15，新增 12-16 交易日漏加 → 归档页未生成 → `/days/2026-12-16/` 404。同类硬编码还有 leagues/preview/review/news/standings/team（standings 数组甚至 GBK 乱码）。
+- **根因 2（matches 404）**：迁移桥 `rewriteLinks` 的 else-if 链里 `../matches/x.html` 先走 `../` 分支变成 `/matches/x.html`，跳过 matches→match 映射，产出 `/matlas/matches/<id>`（复数）错误链接，全站 15624 处。
+- **根因 3（日期跳转失效）**：Python 站内联 JS `fmJumpToDate` 用相对 `days/<date>.html` + `data-pre`，迁移桥产出的是无 `.html` 的 clean URL，口径不一致导致跳到不存在的路径。
+- **修复**：
+  1. `legacy.ts` 新增 `legacyParamValues(dir)`，从 `_site/<dir>/*.html` 动态枚举；7 个路由的 `generateStaticParams` 全部改为动态，新增数据自动包含，根除「漏一个就 404」。
+  2. `rewriteLinks` 先把 `../`/`./` 归一到根相对，再统一做 `/matches/`→`/match/` 映射。
+  3. `absScript` 注入 `window.__SITE_BASE__`（GH=`/matlas`），`fmJumpToDate` 据此用 clean URL（/matlas/days/<date>/）；箭头正则兼容有无 `.html`。
+- **验证**：`build.py --strict` 红线 0；`tsc --noEmit` 通过；Next 构建 3550 页 0 错误；产物 matches 错误链接 **0**、12-16 归档页已生成。线上实测：`/days/2026-12-16/`、`/days/2026-12-15/`、`/match/2026-12-13-001/` 全 **200**；浏览器实测「首页→切昨天→切今天」原地切换成功、URL 正确、无 fetch 404。
+- 发布：gh-pages 提交 `3fa7700fe7`（未走 CF 原生通道）。
 
 ## 说明
 - 首页/联赛/球队的结构差异是"tab 化 vs 平铺"的形态差异，用户已在早期确认采用 tab 化（FotMob 版型）。行数差异需确认是数据缺失还是展示维度不同。

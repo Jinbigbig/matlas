@@ -4023,12 +4023,11 @@ function fmcalPaint() {
 # __PREFIX__ 由 page() 替换为相对路径前缀；vendor 由 SW 缓存，不重复加载。
 _CHART_JS = r"""
 (function () {
-  var hosts = [].slice.call(document.querySelectorAll('.mm-chart'));
-  if (!hosts.length) return;
   var PREFIX = '__PREFIX__';
   var V = PREFIX + 'assets/vendor/';
   var files = ['react.production.min.js', 'prop-types.min.js',
                'react-dom.production.min.js', 'Recharts.js'];
+  var loading = false, pending = [];
   function loadScript(src, done) {
     var s = document.createElement('script');
     s.src = src; s.async = false;
@@ -4039,11 +4038,29 @@ _CHART_JS = r"""
     if (i >= files.length) { cb(); return; }
     loadScript(V + files[i], function () { loadAll(i + 1, cb); });
   }
-  function ready() {
-    if (!window.React || !window.ReactDOM || !window.Recharts) return;
-    var React = window.React, R = window.Recharts, el = React.createElement;
-    hosts.forEach(function (host) {
-      var raw;
+  function withVendor(cb) {
+    if (window.React && window.ReactDOM && window.Recharts) { cb(); return; }
+    pending.push(cb);
+    if (!loading) {
+      loading = true;
+      loadAll(0, function () {
+        var q = pending.slice(); pending = [];
+        q.forEach(function (f) { f(); });
+      });
+    }
+  }
+  // 幂等渲染入口：Next.js 迁移桥 hydration 后再次调用，渲染 React 接管后重新注入的容器。
+  window.__renderMomentumCharts = function () {
+    withVendor(function () {
+      var hosts = [].slice.call(document.querySelectorAll('.mm-chart'));
+      if (!hosts.length) return;
+      var React = window.React, R = window.Recharts, el = React.createElement;
+      hosts.forEach(function (host) {
+        if (host.getAttribute('data-mm-rendered') === '1') return;
+        // 容器在隐藏 tab 内时宽度为 0，ResponsiveContainer 无法计算宽高会画出空图。
+        // 此时不渲染也不打标记，留待用户切到实况 tab（容器可见）后重试。
+        if (host.getBoundingClientRect().width <= 0) return;
+        var raw;
       try { raw = JSON.parse(host.getAttribute('data-mm') || '{}'); }
       catch (e) { return; }
       // 目标站真实算法：数据前后补 0 点，缺失补 null 至 90 分钟
@@ -4141,11 +4158,18 @@ _CHART_JS = r"""
       var chart = el(R.ResponsiveContainer, { width: '100%', height: '100%' }, el(Interactive));
       try {
         window.ReactDOM.createRoot(host).render(chart);
+        host.setAttribute('data-mm-rendered', '1');
       } catch (e) {}
     });
-  }
-  if (window.React && window.ReactDOM && window.Recharts) { ready(); }
-  else { loadAll(0, ready); }
+    });
+  };
+  // 一级 tab 是纯 CSS radio 切换：切到实况 pane 时容器由隐藏变可见，
+  // 主动重试渲染（此时 getBoundingClientRect().width > 0，图表才会真正画出）。
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'INPUT' && t.type === 'radio') window.__renderMomentumCharts();
+  });
+  window.__renderMomentumCharts();
 })();
 """
 
@@ -4413,7 +4437,19 @@ function snapDate(arr, v) {{
 // .fm-home 整块替换当前页的同名容器，再用 replaceState 更新地址栏（title 不动）。
 // 这样选日期后仍是同一个标签页，符合「标签页不要跟着变」。
 function fmJumpToDate(dateStr, pre, fromChange) {{
-  var url = pre + "days/" + dateStr + ".html";
+  // 用 location.pathname 判断站点形态（此 script 块内没有 ROOT 变量）：
+  // GH Pages 挂在 /matlas/ 子路径下，页面是 clean URL（无 .html），归档页形如
+  // /matlas/days/<date>/；Python 源站 / CF 站则是 /days/<date>.html。
+  // 两种形态分别拼 URL，同一份脚本在两站都能原地切日，不再落到 404。
+  var url;
+  // Next 迁移桥注入 window.__SITE_BASE__（GH="/matlas"，CF/根部署=""），
+  // 用它判断是否为 clean URL 部署：有值时用无 .html 的目录式 URL，否则用 .html。
+  var nb = window.__SITE_BASE__;
+  if (typeof nb === "string") {{
+    url = nb + "/days/" + dateStr + "/";
+  }} else {{
+    url = (pre || "") + "days/" + dateStr + ".html";
+  }}
   var cur = document.querySelector(".fm-home");
   fetch(url, {{ cache: "no-store" }}).then(function (r) {{ return r.ok ? r.text() : null; }})
     .then(function (html) {{
@@ -4437,7 +4473,7 @@ function fmJumpToDate(dateStr, pre, fromChange) {{
 document.addEventListener("click", function (e) {{
   var a = e.target.closest(".fm-arrow, .v4-day-arrow");
   if (!a || !a.getAttribute("href")) return;
-  var m = a.getAttribute("href").match(/days\\/(\\d{{4}}-\\d{{2}}-\\d{{2}})\\.html/);
+  var m = a.getAttribute("href").match(/days\\/(\\d{{4}}-\\d{{2}}-\\d{{2}})(?:\\.html)?/);
   if (!m) return;
   e.preventDefault();
   var pre = a.getAttribute("href").indexOf("../") === 0 ? "../" : "";

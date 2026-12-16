@@ -17,6 +17,27 @@ const ROOT = path.resolve(process.cwd(), '../..');
 const SITE = path.join(ROOT, '_site');
 
 /**
+ * 动态列出某类归档页的路由参数，直接读 _site 下已渲染好的 .html 文件名。
+ * 与 legacyRoute 同源：凡 Python 构建生成了源页的，这里一定会生成对应静态路由。
+ * 这样新增交易日/场次/球队时无需手改硬编码数组，从根上消除「漏一个就 404」的通病。
+ *
+ * @param dir   _site 下的目录名，如 'days' / 'review' / 'teams'
+ * @returns     去掉 .html 后缀的文件名数组（已排除 index）；目录不存在时返回 []
+ */
+export function legacyParamValues(dir: string): string[] {
+  const full = path.join(SITE, dir);
+  if (!fs.existsSync(full)) return [];
+  try {
+    return fs.readdirSync(full)
+      .filter((f) => f.endsWith('.html') && f !== 'index.html')
+      .map((f) => f.slice(0, -'.html'.length))
+      .sort();
+  } catch {
+    return [];
+  }
+}
+
+/**
  * 站点部署前缀：GH Pages 在 /matlas/ 子路径下，CF 站在根路径。
  * 迁移桥写出的资源/接口绝对路径必须带此前缀，配合 next.config 的 basePath。
  */
@@ -79,14 +100,16 @@ function markTopPanes(body: string): string {
 function rewriteLinks(html: string): string {
   return html.replace(/(\b(?:href|data-goto)=")([^"]*?)\.html"/g, (_m, pre: string, url: string) => {
     let u = url;
-    // abs() 已把 ../ 写成 BASE/ 前缀；先剥掉再统一映射，避免 /matlas/matches/... 漏改。
+    // 剥掉重复的 BASE 前缀（absUrls 可能已加，data-goto 则没有，统一在此处理）。
     if (BASE && (u === BASE || u.startsWith(BASE + '/'))) u = u.slice(BASE.length) || '/';
-    if (/^matches\//.test(u)) u = '/match/' + u.slice('matches/'.length);
-    else if (/^\/matches\//.test(u)) u = '/match/' + u.slice('/matches/'.length);
-    else if (/^\/?index$/.test(u)) u = '/'; // 返回赛事首页：index.html -> 站点根
-    else if (/^\.\.\//.test(u)) u = '/' + u.replace(/^\.\.\//, '');
-    else if (/^\.\//.test(u)) u = u.slice(1);
+    // 先把 ../ / ./ 归一到根相对路径，再做 matches→match 映射。
+    // 关键：data-goto 不经 absUrls，值仍是 ../matches/x.html；若先走 ../ 分支会在
+    // else-if 链里跳过 matches 映射，产生 /matlas/matches/... 这种 404 链接。
+    if (/^\.\.\//.test(u)) u = '/' + u.replace(/^\.\.\//, '');
+    else if (/^\.\//.test(u)) u = '/' + u.slice(2);
     else if (!/^\//.test(u)) u = '/' + u;
+    if (/^\/matches\//.test(u)) u = '/match/' + u.slice('/matches/'.length);
+    else if (/^\/?index$/.test(u)) u = '/'; // 返回赛事首页：index.html -> 站点根
     return pre + BASE + u + '"';
   });
 }
@@ -187,8 +210,18 @@ export function legacyPage(rel: string, options: { markSidebar?: boolean; markHe
     body = markTopPanes(body);
   }
 
-  // 内联脚本里的 ROOT 同样改成站点根，保证脚本内 fetch('data/live/...') 命中部署根
-  const absScript = (s: string) => s.replace(/var ROOT = "\.\.\/"/g, `var ROOT = "${BASE}/"`);
+  // 内联脚本里的 ROOT / PREFIX 同样改成站点根：
+  // - ROOT 保证 fetch('data/live/...') 命中部署根
+  // - PREFIX 保证势头图 vendor 脚本在 Next 子路径路由（/matlas/match/ID/）下能正确加载
+  const absScript = (s: string) => s
+    // 无论原值是 "" / "../" / "../../"，统一改成站点部署根（GH=/matlas/，CF=/）。
+    .replace(/var ROOT = "[^"]*"/g, `var ROOT = "${BASE}/"`)
+    .replace(/var PREFIX = '[^']*'/g, `var PREFIX = '${BASE}/'`)
+    // 注入站点部署前缀全局变量，供日期跳转等逻辑无歧义判断 clean URL 口径。
+    .replace(
+      /function fmJumpToDate\(dateStr, pre, fromChange\) \{/g,
+      `window.__SITE_BASE__ = ${JSON.stringify(BASE)};\nfunction fmJumpToDate(dateStr, pre, fromChange) {`,
+    );
   return {
     body,
     scripts: scripts.map(absScript),
