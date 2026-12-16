@@ -309,6 +309,12 @@
 6. **阵容球场背景**：目标站是纯色 token `--color-pitch:#01935c` + 线条 `#0d9f68` 的完整足球场（含两侧禁区/球门区/点球点/中圈/中线），我们原来只有中圈+中线+白半透明线。改为内联 SVG 球场线（`data:image/svg+xml`，`#01935c` 底 + `#0d9f68` 线）+ 球场比例 2:1→1.6:1，顶栏 `#018054`/筛选条+球场 `#01935c` 连成一片。Python+Next CSS 同步。
 - 验证：构建前浏览器实测目标站 body 16px / h1 20px；构建后 HTML 逐条 grep 确认第15轮/13502/Pierre Retail 无中文/解析中文/7组统计；`build.py --strict` 红线 0。
 
+### 发布后客户端白屏事故（2026-12-16 16:27，用户截图）
+- 现象：`https://jinbigbig.github.io/matlas/match/2026-12-14-003/` 白屏，提示 `Application error: a client-side exception has occurred`。
+- 控制台根因：`ChunkLoadError` → 页面引用 `page-ef8ae56cbaa9cf13.js` 返回 404 → React #423。`sync_next.ps1` 第 3 步的 `Remove-Item -Recurse -Force` 清 `_next/static` 被安全删除机制拦截后脚本中断：HTML 已更新为 15:43 新构建，static 却停留在 14:33 旧 chunk（`page-f90a0e72556bfe30.js`）。本地校验 62 处 chunk 文件名错配。
+- 修复：把 15:43 的 Next `static` 完整覆盖 `.publish/matlas-site/_next/static` → `deploy_gh.py sync` 重新组装 → 提交 `cf48a52c6e` 推送。全量校验 27,561 处 `_next/static` 引用 0 缺失；等 GH Pages 约 90 秒部署完成后，浏览器实测首页/单场页 0 报错，单场页 6 项修复全部仍在（第15轮/13502/场馆全名/裁判/7组统计/球场 `#01935c`）。
+- 防复发：`sync_next.ps1` 第 3 步改为「旧 static 移到 `%TEMP%`，再 robocopy 新 static」，并新增单场 chunk 存在性断言，错配时直接 throw 阻止发布。另注意 PowerShell 5.1 的 `.ps1` 必须保持 **UTF-8 BOM + CRLF**（Edit 工具改成 LF 后曾导致脚本注释被当命令回显）。
+
 ## 说明
 - 首页/联赛/球队的结构差异是"tab 化 vs 平铺"的形态差异，用户已在早期确认采用 tab 化（FotMob 版型）。行数差异需确认是数据缺失还是展示维度不同。
 - 最终比对：7 页中 6 页 DOM 全字段完全一致；worldcup 唯一差异是旧站 15 张破图、Next 0 破图（刻意以占位替代，符合用户「无真实数据显示 —」原则）。

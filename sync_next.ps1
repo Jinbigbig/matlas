@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $ROOT = 'C:\Users\Jin\matlas'
 $APP  = "$ROOT\prototype\next-match\.next-live-final\server\app"
 $PUB  = "$ROOT\.publish\matlas-site"
@@ -34,10 +34,21 @@ Get-ChildItem -LiteralPath $APP -Recurse -Filter '*.html' -File | ForEach-Object
 Write-Output "       $n 页"
 
 Write-Output "[3/5] _next/static"
-# 必须先删目标再复制：robocopy 默认不删目标里的旧 chunk，会残留上次构建的文件导致 404
+# 必须先移走目标再复制：robocopy 默认不删目标里的旧 chunk，残留会导致 HTML 新/旧 chunk 错配 → webpack 404 → React #423 白屏。
+# 2026-12-16 踩坑：原用 Remove-Item -Recurse -Force 清目录，被安全删除机制拦截后脚本中断，
+# HTML 已更新但 static 仍是上一版，整站客户端 404。改为移出到系统临时目录（不删除），保证脚本继续。
 $nextStatic = "$PUB\_next\static"
-if (Test-Path -LiteralPath $nextStatic) { Remove-Item -LiteralPath $nextStatic -Recurse -Force }
+if (Test-Path -LiteralPath $nextStatic) {
+  $stale = Join-Path $env:TEMP ("matlas-static-stale-" + (Get-Date -Format yyyyMMdd-HHmmss))
+  Move-Item -LiteralPath $nextStatic -Destination $stale
+  Write-Output "       旧 static 已移出: $stale"
+}
 robocopy "$ROOT\prototype\next-match\.next-live-final\static" "$nextStatic" /E /NFL /NDL /NJH /NJS /NP | Out-Null
+# 红线：至少确认单场页 chunk 已同步，否则禁止继续发布
+$srcMatchChunk = Get-ChildItem -LiteralPath "$ROOT\prototype\next-match\.next-live-final\static\chunks\app\match\[id]" -Filter 'page-*.js' -File | Select-Object -First 1
+if ($srcMatchChunk -and -not (Test-Path -LiteralPath (Join-Path $nextStatic "chunks\app\match\[id]\$($srcMatchChunk.Name)"))) {
+  throw "static 同步失败：缺少 $($srcMatchChunk.Name)，已阻止发布"
+}
 
 Write-Output "[4/5] assets（队徽/字体/style.css）"
 robocopy "$SITE\assets" "$PUB\assets" /E /NFL /NDL /NJH /NJS /NP | Out-Null
