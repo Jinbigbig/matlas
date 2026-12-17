@@ -401,3 +401,22 @@
   5. **站点外壳**：页面顶部 0–202px 为 Matlas 旧站 header（目标站为 FotMob 导航），属既有外壳保留，不在单场组件范围。
 - **构建/部署（GH，按口径默认只 GH，CF 不动）**：`NEXT_BASE=matlas NEXT_DIST_DIR=.next-live-final npm run build` 3550 页成功 → `sync_next.ps1`（3550 页、单场 chunk 断言通过）→ `deploy_gh.py sync`（实时快照保护生效）→ gh-pages `63b5d9191d`；main 源码对应 `beeed82350`（含新增 `app/fm-match.css`、`components/fm/`、`lib/fmMatch.ts`、`public/sw.js` 及 `d3-shape` 依赖声明）。生产构建本地验证：有明细场 200 且含 `.fmx` 全套组件/0 破图/live 脚本保留；无明细场 2026-12-01-004 走 legacy 200；`tsc --noEmit` 通过。
 - **线上复测（GH Pages `https://jinbigbig.github.io/matlas/match/2026-12-14-002/`）**：200、`.fmx` 组件树已生效、0 破图、页高 5004 与本地一致；同口径截图对比 view **5.58%** / full **3.70%**（与本地构建 5.51% / 3.61% 基本一致，细微差为动态内容等待时间所致）。
+
+### Step 3 修复 — 黑线 / 标签独立页面 / 中文化 / 技术统计页（2026-12-17）
+- **Events 上方全宽黑线根因**：`.fmx-tab` 缺少 `position: relative`，激活态下划线 `.fmx-tab.active::after`（`position:absolute; left:0; right:0; height:3px; background:#222`）相对初始包含块定位，在视口高度 y≈1000 处横跨整页（左右两栏都被划过）。修复：`.fmx-tab` 增加 `position: relative`，下划线回到标签自身底部；本地 DOM 扫描已无宽>1300 的细色块。
+- **一级标签改为独立页面（不再页内跳转/滚动）**：目标站 数据/实况/阵容/积分榜/技术统计/对决 是独立页面；新增 `app/match/[id]/[tab]/page.tsx`（`dynamicParams=false`，仅对有 fotmob_details 的 111 场生成），路由：
+  - `/match/<id>` 数据（原有 facts 长页，保持所有卡片）
+  - `/match/<id>/commentary` 实况（事件时间线；缺文字直播数据时只显示事件，不造流）
+  - `/match/<id>/lineup` 阵容（球场首发 + 教练 + 全部替补）
+  - `/match/<id>/table` 积分榜（`fotmob_leagues.json` 联赛总榜；数据无主客/近5场/赛程难度分项，未造筛选）
+  - `/match/<id>/stats` 技术统计（新 `components/fm/FmStatsPanel.tsx`）
+  - `/match/<id>/h2h` 对决（`results_data.json` 历史交手汇总+列表；无历史交手时显空态）
+  - `FmShell` 改为 `<a role="tab">` 链接，激活态按路由；「所有统计」按钮改 `<a href=…/stats>`；hero 进球链接改为 `${BASE}/match/<id>#event-<min>`，从其他标签页可回到数据页定位。
+- **中文化（对齐 FotMob zh-Hans 页面用语，非自行翻译）**：新增 `lib/fmZh.ts` 指标/分组/场地/射门状况词典；数据层 `lib/fmMatch.ts` 输出中文日期（`12月14日周一`）、轮次（`第15轮`）、状态（`全场`/`未开始`）、事件副文案（`X的助攻`/`乌龙球`/`犯规`）、补时（`+N 分钟补时`）、半场/全场行（`半场 1 - 0`/`全场 1 - 2`）、球员位置（守门员/后卫/中场球员/前锋）、场地表面（天然草皮/人造草坪）、Top stats 与 all_stats 分组/行名、Next match 中文日期；组件内全部静态 UI（标签、比赛/关注、比赛势头/半场/全场、重点数据/控球率/所有统计、事件、转会价值/年龄/国家/技术统计、教练/替补球员/替补席…、球队状态、下一场比赛、新闻、关于比赛/展开、容纳人数/观众人数/场地表面/天气/裁判/解析/谁将获胜？/玩 Matlas Predict、积分榜表头、球员数据分页等）已替换为 zh-Hans。`Match review` 标题与 `关于比赛` 正文保持英文（与目标 zh-Hans 页面一致，目标该区块带 lang="en"）。动态洞察/新闻正文仍为本地数据源语言（目标 zh 站为机器翻译，本地 `fotmob_details.json` 仅有英文 insights，未臆造）。
+- **技术统计页复刻（`/stats`）**：
+  - 筛选（全部/上半场/下半场）、射门地图（viewBox 105×68，主队按目标规则镜像 x=105-x、点击射门点切换、上一球/下一球、球员头像+姓名、射门详情[射门类型/状况/比分/xG/xGOT]、球场/禁区/中圈线稿、进球/射正/射偏/选中点标记）。
+  - 重点数据：控球条（队色分段）+ Top stats 9 行（排除重复控球行）；领先方胶囊按目标语义（射门/控球/xG 等取高，错失机会/黄红牌/犯规/越位取低）并使用队色。
+  - 双列分组统计（预期进球(xG)↔射门、传球↔防守、犯规↔对抗、体能指标），行内领先方胶囊与 xG 说明行；空值行过滤。
+  - 球员数据卡（独立卡片）：重点数据/进攻/传球/防守/对抗/守门 6 个分页，球员头像/姓名/评分胶囊（★最佳）/上场时间及各分页指标；数据来自 `player_stats` 的 Top stats/Attack/Defense/Duels/Goalkeeping 分组。
+  - 客观缺数据（不臆造/显示占位或不渲染）：`shots` 无 xGOT/射门类型/惯用脚（xGOT/类型显示 `-`）；无进攻区域(zone) 数据；积分榜无主客场/最近5场/赛程难度；多数场次无历史交锋；无文字直播与伤病停赛名单。
+- **构建/部署（GH，按口径只 GH，CF 不动）**：`next build` 4105 页（3550 + 111×5 标签页）成功 → `sync_next.ps1` 4105 页 → `deploy_gh.py sync`（实时快照保护生效）→ gh-pages `d0e9639a67`；`tsc --noEmit` 通过。

@@ -1,6 +1,7 @@
 import { line, curveCatmullRom } from 'd3-shape';
 import type { FmMatchData, FmPlayer, FmEventRow } from '../../lib/fmMatch';
 import { BASE } from '../../lib/fmMatch';
+import { fmTabHref } from './FmShell';
 
 /* ---------------- 公共小图标 ---------------- */
 const IconChevron = ({ dir = 'down' }: { dir?: 'down' | 'right' }) => (
@@ -105,7 +106,7 @@ function MomentumChart({ d }: { d: FmMatchData }) {
   const tickStyle = { fontSize: 14, fontWeight: 700, fill: '#222', paintOrder: 'stroke' as const, stroke: '#fff', strokeWidth: 5, strokeLinejoin: 'round' as const };
   return (
     <div className="fmx-momentum-chart">
-      <svg viewBox={`0 0 ${MOM_W} ${MOM_H}`} width="100%" height={MOM_H} preserveAspectRatio="none" role="img" aria-label="Momentum">
+      <svg viewBox={`0 0 ${MOM_W} ${MOM_H}`} width="100%" height={MOM_H} preserveAspectRatio="none" role="img" aria-label="比赛势头">
         <defs>
           <clipPath id={`${gid}-clip`}>
             <rect x={MOM_PADX} y="0" width={MOM_PLOT_W} height={MOM_H - MOM_XA} />
@@ -122,8 +123,8 @@ function MomentumChart({ d }: { d: FmMatchData }) {
         </g>
         <line x1={MOM_PADX} y1={MOM_H - MOM_XA} x2={MOM_PADX + MOM_PLOT_W} y2={MOM_H - MOM_XA} stroke="#e8e8e8" strokeWidth="3" strokeDasharray="0.0001 9.54" strokeLinecap="round" />
         <text x={MOM_PADX} y="222" textAnchor="middle" {...tickStyle}>0&apos;</text>
-        <text x={htX} y="222" textAnchor="middle" {...tickStyle}>HT</text>
-        <text x={MOM_PADX + MOM_PLOT_W} y="222" textAnchor="middle" {...tickStyle}>FT</text>
+        <text x={htX} y="222" textAnchor="middle" {...tickStyle}>半场</text>
+        <text x={MOM_PADX + MOM_PLOT_W} y="222" textAnchor="middle" {...tickStyle}>全场</text>
         {goals.map((g) => (
           <g key={g.key} transform={`translate(${g.x},${g.y})`}>
             <circle cx="9" cy="9" r="9" fill="#fff" />
@@ -156,15 +157,15 @@ export function FmMomentumStatsCard({ d }: { d: FmMatchData }) {
     <section className="fmx-card fmx-mom-card">
       <div className="fmx-mom-grid">
         <section className="fmx-momentum">
-          <div className="fmx-title-row"><h2 className="fmx-title">Momentum</h2></div>
+          <div className="fmx-title-row"><h2 className="fmx-title">比赛势头</h2></div>
           <MomentumChart d={d} />
         </section>
         <div className="fmx-topstats">
           <div className="fmx-stat-group">
-            <div className="fmx-title-row"><h2 className="fmx-title">Top stats</h2></div>
+            <div className="fmx-title-row"><h2 className="fmx-title">重点数据</h2></div>
             <ul className="fmx-stat-list">
               <li className="fmx-poss-row">
-                <span className="fmx-stat-title">Ball possession</span>
+                <span className="fmx-stat-title">控球率</span>
                 <div className="fmx-poss-bar">
                   <div className="fmx-poss-seg home" style={{ width: `${hw}%`, background: d.home.color }}>
                     <span>{ph}%</span>
@@ -192,31 +193,7 @@ export function FmMomentumStatsCard({ d }: { d: FmMatchData }) {
           </div>
         </div>
       </div>
-      <button type="button" className="fmx-all-stats-btn">All stats <IconChevron dir="right" /></button>
-    </section>
-  );
-}
-
-export function FmAllStatsPanel({ d }: { d: FmMatchData }) {
-  return (
-    <section className="fmx-card fmx-allstats">
-      <div className="fmx-title-row"><h2 className="fmx-title">Stats</h2></div>
-      <div className="fmx-allstats-body">
-        {d.allStats.map((g, gi) => (
-          <div className="fmx-allstats-group" key={gi}>
-            <h3>{g.title}</h3>
-            <ul>
-              {g.rows.map((r, i) => (
-                <li key={i}>
-                  <span className="v">{r.stats[0]}</span>
-                  <span className="t">{r.title}</span>
-                  <span className="v">{r.stats[1]}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <a className="fmx-all-stats-btn" href={fmTabHref(d.id, 'stats')}>所有统计 <IconChevron dir="right" /></a>
     </section>
   );
 }
@@ -254,7 +231,7 @@ export function FmEventsCard({ d }: { d: FmMatchData }) {
     <section className="fmx-card fmx-events">
       <div className="fmx-events-wrap">
         <div className="fmx-events-inner">
-          <div className="fmx-title-row"><h2 className="fmx-title">Events</h2></div>
+          <div className="fmx-title-row"><h2 className="fmx-title">事件</h2></div>
           {d.events.map((ev, i) => {
             if (ev.kind === 'half' || ev.kind === 'fulltime' || ev.kind === 'added') {
               return (
@@ -448,7 +425,7 @@ function BenchRow({ p }: { p: FmPlayer }) {
   );
 }
 
-export function FmLineupCard({ d }: { d: FmMatchData }) {
+export function FmLineupCard({ d, full = false }: { d: FmMatchData; full?: boolean }) {
   const lu = d.lineup;
   if (!lu) return null;
   const homeStarters = lu.home.starters;
@@ -476,10 +453,10 @@ export function FmLineupCard({ d }: { d: FmMatchData }) {
           </div>
         </header>
         <div className="fmx-lu-filters">
-          <button type="button" className="fmx-lu-chip">Transfer value</button>
-          <button type="button" className="fmx-lu-chip">Age</button>
-          <button type="button" className="fmx-lu-chip">Country</button>
-          <button type="button" className="fmx-lu-chip">Stats <IconChevron /></button>
+          <button type="button" className="fmx-lu-chip">转会价值</button>
+          <button type="button" className="fmx-lu-chip">年龄</button>
+          <button type="button" className="fmx-lu-chip">国家</button>
+          <button type="button" className="fmx-lu-chip">技术统计 <IconChevron /></button>
         </div>
       </div>
       <section className="fmx-pitch">
@@ -508,22 +485,24 @@ export function FmLineupCard({ d }: { d: FmMatchData }) {
           <span className="fmx-coach-avatar">{lu.home.coach.slice(0, 1)}</span>
           <span className="fmx-coach-name">{lu.home.coach}</span>
         </div>
-        <span className="fmx-coach-label">Coach</span>
+        <span className="fmx-coach-label">教练</span>
         <div className="fmx-coach away">
           <span className="fmx-coach-name">{lu.away.coach}</span>
           <span className="fmx-coach-avatar">{lu.away.coach.slice(0, 1)}</span>
         </div>
       </div>
-      <div className="fmx-title-row fmx-sub-title"><h2 className="fmx-title">Substitutes</h2></div>
+      <div className="fmx-title-row fmx-sub-title"><h2 className="fmx-title">替补球员</h2></div>
       <section className="fmx-benches">
         <ul className="fmx-bench-col">
-          {lu.home.subs.slice(0, 5).map((p, i) => <BenchRow key={p.id || i} p={p} />)}
+          {lu.home.subs.slice(0, full ? 30 : 5).map((p, i) => <BenchRow key={p.id || i} p={p} />)}
         </ul>
         <ul className="fmx-bench-col">
-          {lu.away.subs.slice(0, 5).map((p, i) => <BenchRow key={p.id || i} p={p} />)}
+          {lu.away.subs.slice(0, full ? 30 : 5).map((p, i) => <BenchRow key={p.id || i} p={p} />)}
         </ul>
       </section>
-      <button type="button" className="fmx-lu-expand">Bench / Injured and suspended players <IconChevron /></button>
+      {!full && (
+        <button type="button" className="fmx-lu-expand">替补席 / 受伤及禁赛球员 <IconChevron /></button>
+      )}
     </section>
   );
 }
@@ -535,7 +514,7 @@ export function FmTeamFormCard({ d }: { d: FmMatchData }) {
   const cls = (r: string) => (r === 'W' ? 'win' : r === 'L' ? 'loss' : 'draw');
   return (
     <section className="fmx-card fmx-teamform">
-      <div className="fmx-title-row"><h2 className="fmx-title">Team form</h2></div>
+      <div className="fmx-title-row"><h2 className="fmx-title">球队状态</h2></div>
       <div className="fmx-teamform-grid">
         <ul className="fmx-form-list">
           {tf.home.map((r, i) => (
@@ -570,7 +549,7 @@ export function FmNextMatchCard({ d }: { d: FmMatchData }) {
   if (!cols || !cols.length) return null;
   return (
     <section className="fmx-card fmx-nextmatch">
-      <div className="fmx-title-row"><h2 className="fmx-title">Next match</h2></div>
+      <div className="fmx-title-row"><h2 className="fmx-title">下一场比赛</h2></div>
       <div className="fmx-next-grid">
         {cols.map((c, i) => (
           <div className="fmx-next-col" key={i}>
@@ -605,7 +584,7 @@ export function FmNewsCard({ d }: { d: FmMatchData }) {
   if (!d.news.length) return null;
   return (
     <section className="fmx-card fmx-news">
-      <div className="fmx-title-row"><h2 className="fmx-title">News</h2></div>
+      <div className="fmx-title-row"><h2 className="fmx-title">新闻</h2></div>
       <div className="fmx-news-grid">
         {d.news.map((n, i) => (
           <a className="fmx-news-row" href={n.href} key={i}>
@@ -673,7 +652,7 @@ export function FmAboutCard({ d }: { d: FmMatchData }) {
   };
   return (
     <section className="fmx-card fmx-about">
-      <div className="fmx-title-row"><h2 className="fmx-title">About the match</h2></div>
+      <div className="fmx-title-row"><h2 className="fmx-title">关于比赛</h2></div>
       <div className="fmx-about-clip">
         <div className="fmx-about-body">
           <p>{renderLinks(intro)}</p>
@@ -686,7 +665,7 @@ export function FmAboutCard({ d }: { d: FmMatchData }) {
         </div>
       </div>
       <div className="fmx-about-btn-wrap">
-        <button type="button" className="fmx-about-btn">Expand</button>
+        <button type="button" className="fmx-about-btn">展开</button>
       </div>
     </section>
   );

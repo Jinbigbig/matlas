@@ -19,10 +19,10 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
               <span className="fmx-venue-icon"><IconPeople /></span>
               <div className="fmx-venue-rows">
                 {d.capacity > 0 && (
-                  <div className="fmx-venue-line"><span>Capacity</span><b>{d.capacity.toLocaleString('en-US')}</b></div>
+                  <div className="fmx-venue-line"><span>容纳人数</span><b>{d.capacity.toLocaleString('en-US')}</b></div>
                 )}
                 {d.attendance > 0 && (
-                  <div className="fmx-venue-line"><span>Attendance</span><b>{d.attendance.toLocaleString('en-US')}</b></div>
+                  <div className="fmx-venue-line"><span>观众人数</span><b>{d.attendance.toLocaleString('en-US')}</b></div>
                 )}
                 {d.attendancePct > 0 && (
                   <div className="fmx-att-track">
@@ -34,7 +34,7 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
                 {d.surface && (
                   <div className="fmx-venue-line surface">
                     <span className="fmx-venue-icon"><IconSurface /></span>
-                    <span className="fmx-venue-label">Surface</span>
+                    <span className="fmx-venue-label">场地表面</span>
                     <b>{d.surface}</b>
                   </div>
                 )}
@@ -44,7 +44,7 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
               <div className="fmx-weather">
                 <div className="fmx-weather-label">
                   <span className="fmx-venue-icon"><IconTemp /></span>
-                  <span>Weather conditions</span>
+                  <span>天气</span>
                 </div>
                 <div className="fmx-weather-val">
                   <b>{d.weatherTemp}</b>
@@ -62,7 +62,7 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
       {d.referee && (
         <section className="fmx-card fmx-side-card fmx-referee">
           <div className="fmx-ref-inner">
-            <h2>Referee</h2>
+            <h2>裁判</h2>
             <div className="fmx-ref-row">
               <span className="fmx-ref-avatar">
                 {d.referee.img ? <img src={d.referee.img} alt="" width={36} height={36} /> : d.referee.name.slice(0, 1)}
@@ -107,7 +107,7 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
                     <span>{parts[0] ?? ''}</span>
                     <span>{parts[1] ?? ''}</span>
                   </div>
-                  <div className="fmx-fixture-state">{f.finished ? 'FT' : ''}</div>
+                  <div className="fmx-fixture-state">{f.finished ? '全场' : ''}</div>
                 </li>
               );
             })}
@@ -118,7 +118,7 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
       {/* 数据洞察 Insights */}
       {d.insights.length > 0 && (
         <section className="fmx-card fmx-side-card fmx-insights">
-          <div className="fmx-title-row"><h2 className="fmx-title">Insights</h2></div>
+          <div className="fmx-title-row"><h2 className="fmx-title">解析</h2></div>
           <ul className="fmx-insights-list">
             {d.insights.map((ins, i) => (
               <li className="fmx-insight-row" key={i}>
@@ -141,7 +141,7 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
       {/* 谁会赢 Poll */}
       {d.poll && (
         <section className="fmx-card fmx-side-card fmx-poll">
-          <div className="fmx-title-row"><h2 className="fmx-title">Who will win?</h2></div>
+          <div className="fmx-title-row"><h2 className="fmx-title">谁将获胜？</h2></div>
           <div className="fmx-poll-grid">
             <div className="fmx-poll-col home">
               <span className="fmx-poll-circle">
@@ -163,7 +163,7 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
           <div className="fmx-poll-votes">模型概率</div>
           <a className="fmx-poll-btn" href={`${d.id ? '' : ''}#model`}>
             <span className="fmx-poll-btn-icon">M</span>
-            <span>Matlas Predict</span>
+            <span>玩 Matlas Predict</span>
           </a>
         </section>
       )}

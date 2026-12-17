@@ -40,7 +40,7 @@ export default function FmHero({ d }: { d: FmMatchData }) {
         <div className="fmx-hero-left">
           <a className="fmx-back" href={`${BASE}/`} aria-label="返回赛事首页">
             <span className="fmx-back-circle"><IconBack /></span>
-            <span className="fmx-back-text">Matches</span>
+            <span className="fmx-back-text">比赛</span>
           </a>
         </div>
         <div className="fmx-hero-league">
@@ -50,7 +50,7 @@ export default function FmHero({ d }: { d: FmMatchData }) {
           </a>
         </div>
         <div className="fmx-hero-right">
-          <button type="button" className="fmx-follow" data-fav-id={d.id}>Follow</button>
+          <button type="button" className="fmx-follow" data-fav-id={d.id}>关注</button>
         </div>
       </div>
 
@@ -86,15 +86,15 @@ export default function FmHero({ d }: { d: FmMatchData }) {
 
       {(d.scorers.home.length > 0 || d.scorers.away.length > 0) && (
         <div className="fmx-hero-events">
-          <span className="sr-only">Goals</span>
+          <span className="sr-only">进球</span>
           <div className="fmx-hero-events-inner">
             <ul className="fmx-scorers home">
               {d.scorers.home.map((s, i) => (
                 <li key={i}>
-                  <a href={`#event-${s.minute.replace(/\D/g, '')}`} className="fm-goal-link" data-goal-min={s.minute.replace(/\D/g, '')}>
+                  <a href={`${BASE}/match/${encodeURIComponent(d.id)}#event-${s.minute.replace(/\D/g, '')}`} className="fm-goal-link" data-goal-min={s.minute.replace(/\D/g, '')}>
                     <span className="fmx-scorer-name">{s.name}</span>
                     <span className="fmx-scorer-time">{s.minute}</span>
-                    {s.own && <span className="fmx-scorer-suffix">&nbsp;(OG)</span>}
+                    {s.own && <span className="fmx-scorer-suffix">&nbsp;(乌龙球)</span>}
                   </a>
                 </li>
               ))}
@@ -109,10 +109,10 @@ export default function FmHero({ d }: { d: FmMatchData }) {
             <ul className="fmx-scorers away">
               {d.scorers.away.map((s, i) => (
                 <li key={i}>
-                  <a href={`#event-${s.minute.replace(/\D/g, '')}`} className="fm-goal-link" data-goal-min={s.minute.replace(/\D/g, '')}>
+                  <a href={`${BASE}/match/${encodeURIComponent(d.id)}#event-${s.minute.replace(/\D/g, '')}`} className="fm-goal-link" data-goal-min={s.minute.replace(/\D/g, '')}>
                     <span className="fmx-scorer-name">{s.name}</span>
                     <span className="fmx-scorer-time">{s.minute}</span>
-                    {s.own && <span className="fmx-scorer-suffix">&nbsp;(OG)</span>}
+                    {s.own && <span className="fmx-scorer-suffix">&nbsp;(乌龙球)</span>}
                   </a>
                 </li>
               ))}

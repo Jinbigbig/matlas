@@ -1,30 +1,32 @@
-'use client';
+import type { ReactNode } from 'react';
+import { BASE } from '../../lib/fmMatch';
 
-import { useState, type ReactNode } from 'react';
+export type FmTabKey = 'facts' | 'commentary' | 'lineup' | 'table' | 'stats' | 'h2h';
 
-const TABS: { key: string; label: string }[] = [
-  { key: 'facts', label: 'Facts' },
-  { key: 'commentary', label: 'Commentary' },
-  { key: 'lineup', label: 'Lineup' },
-  { key: 'table', label: 'Table' },
-  { key: 'stats', label: 'Stats' },
-  { key: 'h2h', label: 'Head-to-Head' },
+export const FM_TABS: { key: FmTabKey; label: string; route: string }[] = [
+  { key: 'facts', label: '数据', route: '' },
+  { key: 'commentary', label: '实况', route: 'commentary' },
+  { key: 'lineup', label: '阵容', route: 'lineup' },
+  { key: 'table', label: '积分榜', route: 'table' },
+  { key: 'stats', label: '技术统计', route: 'stats' },
+  { key: 'h2h', label: '对决', route: 'h2h' },
 ];
 
+export function fmTabHref(id: string, tab: FmTabKey): string {
+  const t = FM_TABS.find((x) => x.key === tab);
+  const base = `${BASE}/match/${encodeURIComponent(id)}`;
+  return t && t.route ? `${base}/${t.route}` : base;
+}
+
 export default function FmShell({
-  hero, facts, statsPanel, right,
-}: { hero: ReactNode; facts: ReactNode; statsPanel: ReactNode; right: ReactNode }) {
-  const [tab, setTab] = useState('facts');
-
-  const onTab = (key: string) => {
-    setTab(key);
-    if (typeof document !== 'undefined') {
-      if (key === 'lineup') document.querySelector('.fmx-lineup')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      else if (key === 'commentary') document.querySelector('.fmx-events')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      else if (key === 'table') document.querySelector('.fmx-fixtures-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
+  id, activeTab, hero, content, right,
+}: {
+  id: string;
+  activeTab: FmTabKey;
+  hero: ReactNode;
+  content: ReactNode;
+  right: ReactNode;
+}) {
   return (
     <div className="fmx">
       <div className="fmx-topbanner" aria-hidden="true" />
@@ -32,22 +34,20 @@ export default function FmShell({
         <div className="fmx-left">
           <section className="fmx-card fmx-header-card">
             {hero}
-            <div className="fmx-tabs" role="tablist" aria-label="Match sections">
-              {TABS.map((t) => (
-                <button
+            <nav className="fmx-tabs" role="tablist" aria-label="比赛栏目">
+              {FM_TABS.map((t) => (
+                <a
                   key={t.key}
-                  type="button"
+                  href={fmTabHref(id, t.key)}
                   role="tab"
                   id={`match-facts-tab-${t.key}`}
-                  aria-selected={tab === t.key}
-                  tabIndex={tab === t.key ? 0 : -1}
-                  className={`fmx-tab${tab === t.key ? ' active' : ''}`}
-                  onClick={() => onTab(t.key)}
-                >{t.label}</button>
+                  aria-selected={activeTab === t.key}
+                  className={`fmx-tab${activeTab === t.key ? ' active' : ''}`}
+                >{t.label}</a>
               ))}
-            </div>
+            </nav>
           </section>
-          {tab === 'stats' ? statsPanel : facts}
+          {content}
         </div>
         <aside className="fmx-right">{right}</aside>
       </div>
