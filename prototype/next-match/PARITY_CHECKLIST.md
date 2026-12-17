@@ -380,3 +380,23 @@
   4. 卡片：`.card / .card-match / .md-live-card / .md-events-card` 圆角 16px、去边框去阴影（对齐目标 `border-radius:16px; shadow:none`）。
 - **线上验证（GH `a17940d8f6`，main `ecbe946d60`）**：`visual/golden.mjs` 生产实测全部 token 项 ✓（body 字体/字号/行高/前景/背景、内容栅格 1280、列 960px 300px gap16、左边距 80px）；浏览器 0 console error / 0 4xx；`bodyFont=14px`。viewport diff 8.28% / full 15.27% —— 像素差仍由结构差异（目标多出 Highlights/Match review 等模块、我方页面短 1.6k px）主导，留给 step 3 组件级重写收敛。
 - **踩坑**：`next build` 清理旧 dist 时触发 safe-delete 批量上限（50 文件），需先用 .NET 删 `.next-live-final` 再 build；本机 8123 被旧进程占用，本地预览改用 8125 + `.tmp/preview/matlas` junction。CF 站本次未部署（按口径默认只部署 GH）。
+
+### Step 3 — 单场页按 FotMob DOM 组件树重写（2026-12-17）
+- **范围**：有 `fotmob_details.json` 明细的场次（111 场）由 `app/match/[id]/page.tsx` 直接渲染 `<FmMatchPage>` 新组件树（`components/fm/FmHero|FmCards|FmSidebar|FmShell|FmMatchPage` + `app/fm-match.css`），仅保留旧站 `<main>` 外壳与脚本；无明细场次继续走阶段 2 legacy + Slot（回归验证 2026-12-01-004 200、无 fmx 组件、旧站 DOM 与脚本保留）。
+- **组件结构对齐**：
+  - Hero：顶栏 64 / 信息行 48 / 比分 96（`1fr 140px 1fr` gap24、队徽 40、队名 24、比分 30/500、状态 16/500 `#717171`）+ 进球行（主队右对齐 / 客队左对齐、`(OG)` 乌龙、12px 足球图标）+ Tabs 64（gap40 padding 0 32、激活态 `::after` 3px `#222`）。
+  - Match review：88×88 图 + 16/500 标题 + 15/20 两行截断摘要。
+  - Momentum：按目标源码复刻 — d3-shape `curveCatmullRom.alpha(0.5)`（与目标 path 前缀逐字符一致）、`MOM_PADX=463/32`、零线 y=96、每单位 0.68px、`splitColor` 线性渐变（主/客色与 0.9 透明度）、`#e8e8e8` sw3 虚线半场/底线、14px/700 白描边刻度 `0'/HT/FT`、18×18 进球图标（主队顶部 / 客队底部、乌龙红 `#e55e5b`）；SVG 高 248。
+  - Top stats：控球行 96（标题 40 + 10 + 条 36 + 10），下方固定 3 行（xG / Total shots / Touches in opposition box）各 48；领先方胶囊底色用队色；All stats 按钮 64。
+  - Events：内宽 638（padding 0 160）、行高 56、时间圆 40 `#eaeaea` 14/700；换人行改为目标样式（上场球员绿色 / 下场球员红色，无 「Substitution:」/「On.」/「Off.」 前后缀）；进球行用球员全名。
+  - Lineup：绿色头 `#0d9f68`（评分徽章 + 28 队徽 + 14 队名 + 14/500 阵型，gap24）、筛选行 64（按钮 h32 r16 bg `#01935c`）、球场 550 bg `#01935c` + 双侧禁区 SVG 线 + 中圈 150/6 + 中线 6 `#0d9f68`；球员槽位 92×25% 居中（头像 44 圆内 92% 图、评分 `left:27 bottom:34`、换人时间+徽章 `bottom:34 right:32`、黄牌 `bottom:13 right:36`、进球/助攻 `bottom:-8 left/right:32`、名字 margin-top 12 h32、球衣号前置）；评分配色 `<7 #f08022 / 7–7.9 #33c771 / ≥8 #14a0ff`；教练行 64、Substitutes 64、替补两列 5×60（头像32 + 评分 + 球衣号 + 名字/位置 + 换人时间）、展开按钮 64。
+  - Team form / Next match / News / About：列宽/行高/图片尺寸（Team form 行 60 胶囊 56×26 文字 16；Next 列 2 等分 league 深色 + 20 图标、日期改 14/400 `#717171`；News 行 `1fr 112px` gap16、图 112×97、标题 15/500 lh18、meta 12；About 正文 15/26.25 `#000`、绿色内链 `#00985f`、2 条产品能力 bullet、160 渐隐裁切 + 39px 绿色 Expand、总高 281）。
+  - 数据层：`lib/fmMatch.ts` 增加球员头像（FotMob CDN）/进球/助攻/黄红牌标记、英文队名映射（ESPN+days 配对）、轮次由 `home.played` 推导、乌龙球归属受益方、Top stats 固定键、替补位置空值不再误标 Goalkeeper。
+- **像素金标准（样板 2026-12-14-002，1440×1000 DPR1 冻结）**：相对 step 2 基线 **view 8.28%→5.51%，full 15.27%→3.61%**（按公共高度 5004 vs 5702 对比；我方页面高度 5004，目标多出 Official highlights 卡等）。分带：hero/header 区 250–500 11.4%、news 区 4250–4500 11.79% 为主要剩余项；events 1.4–1.8%、topstats/momentum 1–2.4%、lineup 2.1–3.0%。
+- **剩余客观差异（数据/环境限制，已在报告记录）**：
+  1. **Official highlights 卡缺失**：`fotmob_details.json` 无 highlights/YouTube 数据，按「缺数据不渲染」不臆造；导致右栏整列较目标上移 264px（view 250–500 区最大单一差异源，右栏 fixtures+insights 区 14.3%）。
+  2. **数据条数差异**：同轮意甲赛程本地数据 7 场 vs 目标 10 场；insights 本地 6 条 vs 目标 8 条；News/Match review 内容与图片来源不同（本地 news.json 中文源 vs 目标英文源，news 区 19.7%）；替补球员位置本地无数据（ESPN `SUB`）故留空。
+  3. **kickoff 时间缺失**：`days` 中 `kickoff=""`、`match_times.json` 空，目标 About「19:45 UTC」与 hero「Tue, December 15, 3:45 AM」无法还原（不臆造），仅显示日期。
+  4. **字体**：目标站 walsheim 字体未随站分发，回退系统无衬线导致字重/字宽略有差异（全站文本抗锯齿差）。
+  5. **站点外壳**：页面顶部 0–202px 为 Matlas 旧站 header（目标站为 FotMob 导航），属既有外壳保留，不在单场组件范围。
+- **构建/部署（GH，按口径默认只 GH，CF 不动）**：`NEXT_BASE=matlas NEXT_DIST_DIR=.next-live-final npm run build` 3550 页成功 → `sync_next.ps1`（3550 页、单场 chunk 断言通过）→ `deploy_gh.py sync`（实时快照保护生效）→ gh-pages `63b5d9191d`。生产构建本地验证：有明细场 200 且含 `.fmx` 全套组件/0 破图/live 脚本保留；无明细场 2026-12-01-004 走 legacy 200；`tsc --noEmit` 通过；显式补充 `d3-shape`/`@types/d3-shape` 依赖声明。

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './fm-match.css';
 
 export const metadata: Metadata = {
   title: 'Matlas · 足球赛事量化图谱',

@@ -9,6 +9,8 @@ import IntelSlot from '../../../components/IntelSlot';
 import PaneSlot from '../../../components/PaneSlot';
 import { getMatchIntel } from '../../../lib/matchIntel';
 import { getMatchPanes } from '../../../lib/matchPanes';
+import { getFmMatchData } from '../../../lib/fmMatch';
+import FmMatchPage from '../../../components/fm/FmMatchPage';
 
 export const dynamic = 'force-static';
 
@@ -47,7 +49,34 @@ export function generateStaticParams() {
  * 数据方式不变：实时脚本仍轮询 data/live + /api/live。
  */
 export default function MatchPage({ params }: { params: { id: string } }) {
-  // 阶段 2：SSR 保留旧站顶部比赛卡、右栏与情报块 DOM，hydration 后由 React 组件接管同一容器。
+  // 阶段 3：有 fotmob_details 的场次走 FotMob DOM 组件树（960+300 两列），
+  // SSR 直接输出新组件，仅复用旧站 header/footer 外壳与实时脚本。
+  const fmData = getFmMatchData(params.id);
+  if (fmData) {
+    const raw = legacyPage(`matches/${params.id}.html`);
+    if (raw) {
+      const body = raw.body;
+      const mainStart = body.search(/<main\b[^>]*>/);
+      const mainOpenEnd = mainStart >= 0 ? body.indexOf('>', mainStart) + 1 : -1;
+      const mainClose = body.lastIndexOf('</main>');
+      if (mainStart >= 0 && mainOpenEnd > 0 && mainClose > mainOpenEnd) {
+        const before = body.slice(0, mainStart);
+        const after = body.slice(mainClose + '</main>'.length);
+        return (
+          <>
+            <div dangerouslySetInnerHTML={{ __html: before }} />
+            <main className="wrap fmx-main"><FmMatchPage data={fmData} /></main>
+            <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: after }} />
+            {raw.scripts.map((code, i) => (
+              <script key={i} dangerouslySetInnerHTML={{ __html: code }} />
+            ))}
+          </>
+        );
+      }
+    }
+  }
+
+  // 阶段 2 兜底：无明细数据的场次仍保留旧站整页 DOM + React 接管（实时/情报等功能不变）。
   const page = legacyPage(`matches/${params.id}.html`, {
     markSidebar: true, markHeader: true, markIntel: true, markPanes: true,
   });

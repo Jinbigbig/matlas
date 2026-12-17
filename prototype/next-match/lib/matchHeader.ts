@@ -139,7 +139,8 @@ function crestImgHtml(name: string): string {
   }
   const file = crestMap()[name];
   if (file) {
-    const src = `${BASE}/assets/logo/teams/${file}`;
+    // crest_full 已改为带前缀相对路径（fmteams/ 或 wy_ 文件，无球小策编号）。
+    const src = file.includes('/') ? `${BASE}/assets/logo/${file}` : `${BASE}/assets/logo/teams/${file}`;
     return `<img class="crest" src="${escAttr(src)}" alt="${escAttr(name)}队徽" loading="lazy" width="48" height="48">`;
   }
   const initial = (name || '?').trim().slice(0, 1) || '?';

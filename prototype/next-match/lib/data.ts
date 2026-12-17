@@ -9,6 +9,9 @@ import path from 'path';
 
 const DATA_DIR = path.resolve(process.cwd(), '../..', 'data');
 
+/** 站点部署前缀：GH 在 /matlas/ 子路径，CF 在根路径；与 legacy.ts 同源。 */
+export const BASE = process.env.NEXT_BASE ? '/' + process.env.NEXT_BASE.replace(/^\/+|\/+$/g, '') : '';
+
 function readJson<T = any>(rel: string, fallback: T): T {
   try {
     const p = path.join(DATA_DIR, rel);
@@ -142,21 +145,24 @@ function fmTeamCrestFile(name: string): string {
   return roots.some((p) => fs.existsSync(p)) ? file : '';
 }
 
-/** 队徽/旗帜 URL（FotMob 官方 teamId 优先，旧站映射仅回退） */
+/** 队徽/旗帜 URL（FotMob 官方 teamId 优先，网易红彩补图兜底；无球小策编号） */
 export function crestUrl(name: string): string {
   const fm = fmTeamCrestFile(name);
-  if (fm) return `/assets/logo/fmteams/${fm}`;
-  // 回退到 pipeline 导出的旧映射（logos.crest_url 同源），再回退历史 crest_map。
+  if (fm) return `${BASE}/assets/logo/fmteams/${fm}`;
+  // crest_full 导出的是带前缀的相对路径（fmteams/xxx.png 或 wy_ 文件），网易 crest_map 同理。
+  // 值本身已是 assets/logo/ 下的相对路径，直接拼接，不再硬编码 teams/ 球小策目录。
   const full = getNextData<Record<string, string>>('crest_full', {});
-  const f = full[name] || readJson<Record<string, any>>('crest_map.json', {})[name]?.file;
-  return f ? `/assets/logo/teams/${f}` : '';
+  const raw = full[name] || readJson<Record<string, any>>('crest_map.json', {})[name]?.file;
+  if (!raw) return '';
+  if (raw.includes('/')) return `${BASE}/assets/logo/${raw}`;
+  return `${BASE}/assets/logo/teams/${raw}`;
 }
 
 export function leagueCrestUrl(name: string): string {
   // 与旧站 logos.LEAGUE_CREST 同源（已导出为 data/league_crest_map.json）
   const map = readJson<Record<string, string>>('league_crest_map.json', {});
   const rel = map[name];
-  return rel ? `/assets/logo/competitions/${rel}.png` : '';
+  return rel ? `${BASE}/assets/logo/competitions/${rel}.png` : '';
 }
 
 /**

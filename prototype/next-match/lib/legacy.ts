@@ -216,6 +216,8 @@ export function legacyPage(rel: string, options: { markSidebar?: boolean; markHe
   const absScript = (s: string) => s
     // 无论原值是 "" / "../" / "../../"，统一改成站点部署根（GH=/matlas/，CF=/）。
     .replace(/var ROOT = "[^"]*"/g, `var ROOT = "${BASE}/"`)
+    // Service Worker 注册路径：旧页 ../sw.js 在 Next 子路由下会落到 /match/sw.js 404，统一改站点根
+    .replace(/register\("\.\.\/sw\.js"\)/g, `register("${BASE}/sw.js")`)
     .replace(/var PREFIX = '[^']*'/g, `var PREFIX = '${BASE}/'`)
     // 注入站点部署前缀全局变量，供日期跳转等逻辑无歧义判断 clean URL 口径。
     .replace(

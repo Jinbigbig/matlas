@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getAllMatches, leagueCrestUrl } from '../lib/data';
+import { getAllMatches, leagueCrestUrl, BASE } from '../lib/data';
 import './league.css';
 
 const TABS = ['概览', '积分榜', '赛程', '数据', '转会', '赛季'];
@@ -34,7 +34,7 @@ function StandingTable({ rows, overview = false }: { rows: any[]; overview?: boo
           <tr key={i}>
             <td className="lg6-rk">{val(r.pos ?? i + 1)}</td>
             <td className="lg6-team">
-              {r.id ? <img className="lg6-crest" src={`/assets/logo/fmteams/${r.id}.png`} alt="" loading="lazy" /> : null}
+              {r.id ? <img className="lg6-crest" src={`${BASE}/assets/logo/fmteams/${r.id}.png`} alt="" loading="lazy" /> : null}
               <span>{val(r.name || r.short)}</span>
             </td>
             <td>{val(r.played)}</td><td>{val(r.wins)}</td><td>{val(r.draws)}</td><td>{val(r.losses)}</td>

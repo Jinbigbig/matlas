@@ -30,6 +30,18 @@ export default function PaneSlot({ panes }: { panes: MatchPane[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // p2 实况 pane 内的比赛势头图由旧站内联脚本（_CHART_JS）异步加载 recharts 渲染。
+  // React 接管 replaceChildren 后，脚本首轮抓到的旧容器已被丢弃，重新注入的 .mm-chart
+  // 容器不会再被渲染。这里在 portal 挂载后主动再跑一次幂等渲染入口，补画新容器。
+  useEffect(() => {
+    if (!hosts.length) return;
+    const raf = requestAnimationFrame(() => {
+      const fn = (window as unknown as { __renderMomentumCharts?: () => void }).__renderMomentumCharts;
+      if (typeof fn === 'function') fn();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [hosts]);
+
   if (!hosts.length) return null;
   return (
     <>
