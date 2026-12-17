@@ -25,8 +25,6 @@ import datetime as dt
 import json
 import re
 import sys
-import urllib.request
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from matlas.config import write_text_safe
@@ -52,9 +50,6 @@ HKJC_JSON = DATA / "hkjc.json"
 INJURIES_EXTRA_JSON = DATA / "injuries_extra.json"
 # 盘口时序：同一场多次快照才画得出来
 ODDS_TICKS_JSON = DATA / "odds_ticks.json"
-# 赛程里带的主客队队徽编号，离线到站内的 assets/logo/teams/<id>.png
-CREST_DIR = ROOT / "assets" / "logo" / "teams"
-CREST_BASE = "https://www.qiuxiaoce.com/wp-content/logo/teams"
 WEATHER_JSON = DATA / "weather.json"
 REFEREE_JSON = DATA / "referee.json"
 # 网易红彩「数据」tab（采集器产出）：统计/风格/裁判/天气/盘路/交锋/进球时段/赛前分析/伤停
@@ -98,32 +93,6 @@ TEAM_ALIAS = {
     "基多体大": "基多大学", "帕梅拉斯": "帕尔梅拉斯", "弗鲁米嫩": "弗鲁米嫩塞",
     "德尔瓦耶独立": "山谷独立", "普拉滕斯": "普拉滕塞", "拉普大学": "大学生",
 }
-
-# 赛程源（qiuxiaoce）部分国家队写英文，matlas 场次写中文简称；按场次匹配队徽前先归一。
-# 只收译名确定的国家队，俱乐部/青年队不在此列（它们本来中英同名或不在站点展示）。
-CREST_EN2CN = {
-    "Bahrain": "巴林", "Syria": "叙利亚", "Kuwait": "科威特", "Yemen": "也门",
-    "Vietnam": "越南", "India": "印度", "Jordan": "约旦", "Lebanon": "黎巴嫩",
-    "Palestine": "巴勒斯坦", "Oman": "阿曼", "Iraq": "伊拉克", "Iran": "伊朗",
-    "Qatar": "卡塔尔", "United Arab Emirates": "阿联酋", "Saudi Arabia": "沙特",
-    "Uzbekistan": "乌兹别克斯坦", "Kyrgyzstan": "吉尔吉斯斯坦",
-    "Kazakhstan": "哈萨克斯坦", "Azerbaijan": "阿塞拜疆",
-    "Indonesia": "印尼", "Thailand": "泰国", "Singapore": "新加坡",
-    "China PR": "中国", "Korea Republic": "韩国", "Korea DPR": "朝鲜", "Japan": "日本",
-    "Australia": "澳大利亚", "New Zealand": "新西兰",
-}
-
-# 赛程源与竞彩快照对同一队的写法差异（如泰超 BG 前缀），按队徽匹配前归一。
-CREST_NAME_ALIAS = {
-    "BG巴吞联": "巴吞联",
-}
-
-
-def _crest_cn(name: str) -> str:
-    """赛程源英文/异名队名 → matlas 中文简称；不在表内的原样返回。"""
-    name = CREST_EN2CN.get(name, name)
-    return CREST_NAME_ALIAS.get(name, name)
-
 
 # 联赛名归一：与 matlas 既有叫法/队徽映射（logos.LEAGUE_CREST）对齐。
 LEAGUE_ALIAS = {
@@ -843,8 +812,7 @@ def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
                   times_idx: dict | None = None,
                   times_days: set | None = None,
                   env: dict | None = None,
-                  h2h_idx: dict | None = None,
-                  crest_idx: dict | None = None) -> dict:
+                  h2h_idx: dict | None = None) -> dict:
     standings = standings or {}
     code = str(m.get("id", "")).strip()
     num = re.search(r"(\d+)$", code)
@@ -1242,10 +1210,10 @@ def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
         extras.get("intel") or [],
         (home, away, TEAM_ALIAS.get(home, ""), TEAM_ALIAS.get(away, "")),
     ) or _one_line_pick(confidence, extras, top_dir)
-    crest_h, crest_a = _crest_path(crest_idx or {}, date, home, away)
-    # 赛程源没带编号的场次（竞彩未开售、小联赛、杯赛），走自动补图落下的持久映射
-    crest_h = crest_h or crest_map.path_for(home)
-    crest_a = crest_a or crest_map.path_for(away)
+    # 2026-12-16：移除球小策编号路径（_crest_path）；渲染层 crest_url 以
+    # FotMob 官方 teamId 优先、网易红彩补图兜底实时计算，这里只落网易兜底。
+    crest_h = crest_map.path_for(home)
+    crest_a = crest_map.path_for(away)
     if crest_h:
         out["home"]["logo"] = crest_h
     if crest_a:
@@ -1448,111 +1416,6 @@ def _carry_over_selling_matches(path: Path, date: str, matches: list[dict]) -> l
     return sorted(matches + add, key=_order)
 
 
-def _download_crest(tid: str) -> bool:
-    """单张队徽；只新建不覆盖，避免触发覆盖写拦截。"""
-    dest = CREST_DIR / f"{tid}.png"
-    if dest.exists():
-        return True
-    req = urllib.request.Request(
-        f"{CREST_BASE}/{tid}.png",
-        headers={"User-Agent": "Mozilla/5.0",
-                 "Referer": "https://www.qiuxiaoce.com/"},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=12) as r:
-            blob = r.read()
-        # 上游队徽库混用 PNG / GIF / JPEG（扩展名都叫 .png），按魔数收
-        image = (blob[:4] == b"\x89PNG" or blob[:3] == b"GIF"
-                 or blob[:2] == b"\xff\xd8")
-        if not image or len(blob) < 100:
-            return False
-        dest.write_bytes(blob)
-        return True
-    except Exception:
-        return False
-
-
-def sync_team_crests(fx_text: str) -> None:
-    """赛程里出现的队徽编号，缺的离线到 assets/logo/teams/。
-
-    定时任务每天跑一次增量；源站不可达或单张失败都只跳过，不阻断导入与发布。
-    """
-    try:
-        payload = json.loads(fx_text)
-    except Exception:
-        return
-    ids = {str(r[k]) for rows in (payload.get("days") or {}).values()
-           for r in rows for k in ("hid", "aid") if r.get(k)}
-    ids = {i for i in ids if i.isdigit()}
-    if not ids:
-        return
-    CREST_DIR.mkdir(parents=True, exist_ok=True)
-    missing = sorted(i for i in ids if not (CREST_DIR / f"{i}.png").exists())
-    if not missing:
-        print(f"[crest] 队徽素材齐全（{len(ids)} 个编号）")
-        return
-    # 先探几张：个别编号上游本就 404，不能因为恰好排第一就整轮跳过；
-    # 连续几张都失败才判定源站不可达，避免定时任务卡进几百次超时。
-    probe = missing[:5]
-    ok = sum(1 for t in probe if _download_crest(t))
-    fail = len(probe) - ok
-    if ok == 0:
-        print(f"[crest] 队徽源探测失败，本轮跳过（缺 {len(missing)} 张）")
-        return
-    rest = missing[len(probe):]
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        futs = [pool.submit(_download_crest, t) for t in rest]
-        for f in as_completed(futs):
-            if f.result():
-                ok += 1
-            else:
-                fail += 1
-    print(f"[crest] 队徽 {len(ids)} 个编号 / 新下载 {ok} / 失败 {fail}")
-
-
-def _fixture_crest_index(fx_text: str) -> dict:
-    """赛程源里的主客队队徽编号：按场次与单队名两套索引。"""
-    pair: dict[tuple[str, str, str], tuple[str, str]] = {}
-    names: dict[str, str] = {}
-    conflicts: set[str] = set()
-    try:
-        payload = json.loads(fx_text)
-    except (ValueError, TypeError):
-        return {"pair": pair, "names": names}
-    for day, rows in (payload.get("days") or {}).items():
-        for r in rows:
-            h = _crest_cn(str(r.get("home") or "").strip())
-            a = _crest_cn(str(r.get("away") or "").strip())
-            hid = str(r.get("hid") or "").strip()
-            aid = str(r.get("aid") or "").strip()
-            if h and a:
-                pair.setdefault((day, h, a), (hid, aid))
-            for nm, tid in ((h, hid), (a, aid)):
-                if not nm or not tid.isdigit():
-                    continue
-                if nm in names and names[nm] != tid:
-                    conflicts.add(nm)
-                else:
-                    names.setdefault(nm, tid)
-    for nm in conflicts:
-        names.pop(nm, None)
-    return {"pair": pair, "names": names}
-
-
-def _crest_path(crest_idx: dict, date: str, home: str, away: str) -> tuple[str, str]:
-    """站内竞彩行的队徽路径：先按场次匹配赛程源，再按单队名兜底。"""
-    home, away = _crest_cn(home), _crest_cn(away)
-    pair = (crest_idx.get("pair") or {}).get((date, home, away), ("", ""))
-    names = crest_idx.get("names") or {}
-    ids = (pair[0] or names.get(home, ""), pair[1] or names.get(away, ""))
-    out = []
-    for tid in ids:
-        tid = str(tid or "").strip()
-        out.append(f"assets/logo/teams/{tid}.png"
-                   if tid.isdigit() and (CREST_DIR / f"{tid}.png").exists() else "")
-    return out[0], out[1]
-
-
 def main() -> None:
     dry = "--dry-run" in sys.argv
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -1564,9 +1427,8 @@ def main() -> None:
     history = _history_pool()
     fx_path = DATA / "fixtures.json"
     fx_text = fx_path.read_text(encoding="utf-8") if fx_path.exists() else ""
-    crest_idx = _fixture_crest_index(fx_text)
-    if fx_text and not dry:
-        sync_team_crests(fx_text)
+    # 2026-12-16：队徽统一走 FotMob 官方 teamId + 网易红彩补图（crest_map），
+    # 不再从球小策下载编号队徽。
     n_days = n_matches = n_results = 0
     for snap in sorted(PRED_DIR.glob("*.json")):
         if len(snap.stem) != 10:
@@ -1581,8 +1443,7 @@ def main() -> None:
                                standings=standings,
                                odds_idx=odds_idx,
                                times_idx=times_idx, times_days=times_days,
-                               env=env, h2h_idx=h2h_idx,
-                               crest_idx=crest_idx)
+                               env=env, h2h_idx=h2h_idx)
             if not cm["match_id"] or cm["match_id"] in seen:
                 cm["match_id"] = f"{date}-{i + 1:03d}"
             seen.add(cm["match_id"])

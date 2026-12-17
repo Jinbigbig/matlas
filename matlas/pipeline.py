@@ -514,7 +514,9 @@ def _export_next_data(cfg: Config, *, ordered, hist, board, boards,
         for _n in _names:
             _u = _logos.crest_url(_n)
             if _u:
-                _crest_full[_n] = _u.rsplit("/", 1)[-1]
+                # 保留完整相对路径（fmteams/<id>.png 官方 / teams/wy_*.png 网易），
+                # 消费层直接拼 assets/logo/，避免把官方 ID 误拼到球小策 teams 目录。
+                _crest_full[_n] = _u.split("assets/logo/", 1)[-1] if "assets/logo/" in _u else _u
         dump("crest_full", _crest_full)
     except Exception as _crest_err:  # noqa: BLE001
         print(f"[!] 队徽映射导出跳过：{_crest_err}")

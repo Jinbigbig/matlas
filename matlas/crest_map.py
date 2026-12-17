@@ -1,8 +1,7 @@
-"""队名 → 队徽素材的自动补图与持久映射。
+"""队名 → 队徽素材的自动补图与持久映射（来源：网易红彩 / 备用联赛库）。
 
-素材与静态编号表共用 `assets/logo/teams/`：
-静态表（`logos.TEAM_CREST`）给的是球小策编号（`<id>.png`），本模块补的用
-网易命名（`wy_<nanoTeamCode>.png`）与备用联赛库命名（`tsdb_<id>.png`）。
+素材落在 `assets/logo/teams/`，本模块用网易命名（`wy_<nanoTeamCode>.png`）
+与备用联赛库命名（`tsdb_<id>.png`）；旧球小策静态编号表已不参与取数。
 
 映射落在 `data/crest_map.json` 随仓库走：补一次，之后每次构建直接命中。
 本轮补不到图的队记进 `data/crest_pending.json`，下一轮采集自动重试，
@@ -145,12 +144,16 @@ def add(name: str, icon: str = "", en: str = "", src: str = "wy") -> bool:
 
 
 def _static_hit(name: str) -> bool:
-    """静态编号表已覆盖的队名不必再补（避免同一支队存两份素材）。"""
+    """官方 teamId 表已覆盖的队名不必再补（避免同一支队存两份素材）。
+
+    2026-12-16：原先查球小策 TEAM_CREST，现改为查 FotMob 官方 ID 表——
+    官方图由 crest_url 实时取，已覆盖的队无需网易补图。
+    """
     try:
-        from .logos import TEAM_CREST
+        from .logos import _fm_team_ids
+        return bool(_fm_team_ids().get((name or "").strip()))
     except Exception:  # noqa: BLE001 - 导入期循环保护
         return False
-    return bool(TEAM_CREST.get((name or "").strip()))
 
 
 def alias(name: str) -> str:

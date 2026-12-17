@@ -87,6 +87,8 @@ MANUAL_EN = {
     "布拉加": "Braga", "吉马良斯": "Vitória de Guimarães",
     "葡国民": "Nacional", "里斯本": "Sporting CP",
     "波尔图": "FC Porto", "本菲卡": "Benfica",
+    # 葡超语境：里莫=Rio Ave（不是巴甲 Remo）、布拉迪斯=Braga（同名歧义按本赛事主流定性）
+    "里莫": "Rio Ave",
     "博洛尼亚": "Bologna", "那不勒斯": "Napoli",
     "国际米兰": "Inter", "AC米兰": "Milan",
     "尤文图斯": "Juventus", "罗马": "Roma", "拉齐奥": "Lazio",
@@ -112,7 +114,8 @@ MANUAL_EN = {
 OVERRIDE = {
     "维多利亚": "7733",       # 巴甲 Vitória，不是吉马良斯
     "斯达": "6414",           # 站内中文名对应 Telstar（match-detail 实证）
-    "布拉迪斯": "6019",       # Slovan Bratislava
+    "布拉迪斯": "10264",      # 葡超语境=Braga(10264)；欧冠同名 Slovan Bratislava(6019) 属另一赛事
+    "里莫": "7841",           # 葡超 Rio Ave(7841)；研究稿误认巴甲 Remo(1626)
     "塞维利亚": "8302",       # 官方 Sevilla，不是同进失球的 Real Betis
     "皇家贝蒂斯": "8603",
     "吉马良斯": "7844",
@@ -222,12 +225,22 @@ def main() -> int:
             vote(zh, fid, 3, "search-id")
 
     # 4) 中文/英文积分榜按联赛、进失球和积分对齐；同分时再要求名次一致。
+    # 联赛名两份数据源不完全一致（日乙↔日职乙、韩职↔韩K联等），需别名映射；
+    # 站内积分榜可能分多个小组，逐组对齐，不只看 Regular Season。
+    league_alias = {
+        "日乙": "日职乙", "日职": "日职联", "韩职": "韩K联",
+        "美职": "美职联", "沙职": "沙特联", "俱世界杯": "世界杯",
+    }
     for league, value in standings.items():
-        fm_rows = (leagues.get(league, {}).get("table") or {}).get("tables", {}).get("all", []) or []
-        cn_rows = value.get("Regular Season") or []
-        if not cn_rows:
-            cn_rows = [row for row in value.get("", []) if cjk(row.get("name"))]
-        for cn in cn_rows:
+        official_name = league_alias.get(league, league)
+        fm_rows = (leagues.get(official_name, {}).get("table") or {}).get("tables", {}).get("all", []) or []
+        if not fm_rows:
+            continue
+        all_cn = []
+        for grp_rows in value.values():
+            if isinstance(grp_rows, list):
+                all_cn.extend(grp_rows)
+        for cn in all_cn:
             GF = (cn.get("gf"), cn.get("ga"), cn.get("pts"))
             if any(v is None for v in GF):
                 continue

@@ -1,9 +1,10 @@
-"""队名 → 队徽编号映射（数据源：球小策公开队徽库）。
+"""队名 → 队徽取数（2026-12-16 起：FotMob 官方 teamId 优先，网易红彩补图兜底）。
 
-队徽文件落在 `assets/logo/teams/<id>.png`，由构建脚本复制进 `_site/assets/`。
+正式队徽由 `crest_url()` 按官方 ID（assets/logo/fmteams/<id>.png）与网易补图
+（crest_map，`assets/logo/teams/wy_*.png`）实时计算，不再使用球小策编号。
 
-**为什么是编号而不是 URL**：编号稳定、可离线、可 diff；URL 一变全站图全裂。
-键同时收录了竞彩短名与规范全名，所以 `曼联` 与 `曼彻斯特联` 都能命中。
+下方 `TEAM_CREST` 是历史球小策静态编号表，仅为兼容旧 import 保留，
+已不参与任何渲染取数；后续会整体移除。
 """
 
 from __future__ import annotations
@@ -808,22 +809,20 @@ def crest_by_id(tid) -> str:
 
 
 def crest_url(name: str) -> str:
-    """队名 → 队徽站点相对路径（assets/logo/teams/{id}.png）。
+    """队名 → 队徽站点相对路径。
 
-    不拼域名：页面分布在 /、/days/、/matches/ 不同深度，绝对地址在本地
-    预览必 404；相对路径由渲染层按页深补 ../ 前缀，本地与线上同构。
-    静态编号表没有的队，走自动补图落下的持久映射；都没有返回空串
-    （调用方退化为首字占位圆）。
+    取数优先级（2026-12-16 起彻底移除球小策编号）：
+      1. FotMob 官方 teamId → assets/logo/fmteams/<id>.png（真实官方数据）
+      2. 网易红彩采集时落盘的队徽 → crest_map（wy_/tsdb_ 命名，真实赛程同源）
+      3. 都没有 → 空串（渲染层退化为首字占位圆，不臆造）
+
+    旧球小策静态编号表 TEAM_CREST 不再参与渲染取数（仅保留兼容历史 import，
+    待后续清理）；assets/logo/teams/<球小策编号>.png 不再作为队徽来源。
     """
     key = (name or "").strip()
-    # FotMob 官方 teamId 优先，和单场页 header 的官方队徽完全同源；
-    # 官方素材没落盘时再退到球小策编号，避免把错徽章写成“官方”。
     fm = _fm_crest_url(key)
     if fm:
         return fm
-    tid = TEAM_CREST.get(key)
-    if tid:
-        return f"assets/logo/teams/{tid}.png"
     return crest_map.path_for(key)
 
 

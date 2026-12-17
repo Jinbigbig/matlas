@@ -2151,12 +2151,18 @@ def _detail_momentum(det: dict, m: Match) -> str:
                "home": m.home.name, "away": m.away.name, "src": src,
                "hc": _team_color(fm, "home", "#1e3a6d"),
                "ac": _team_color(fm, "away", "#f59e0b")}
+    # 图例色块与面积同源：用真实队色 hc/ac（向上=主队色 / 向下=客队色），
+    # 不再写死“主=深蓝/客=橙”，避免如赫尔城(橙) vs 热刺(深蓝) 这类场次图例标反。
+    hc = C.esc(str(payload["hc"]))
+    ac = C.esc(str(payload["ac"]))
     return (
         '<div class="md-sub-hd mm-title">比赛势头</div>'
         '<div class="mm-chart" data-mm=\'' + C.esc(json.dumps(payload, ensure_ascii=False))
         + '\'></div>'
-        '<div class="mm-legend"><span class="h">· ' + C.esc(m.home.name)
-        + '</span><span class="a">· ' + C.esc(m.away.name) + '</span></div>')
+        f'<div class="mm-legend">'
+        f'<span class="h" style="--mm-c:{hc}">· {C.esc(m.home.name)}</span>'
+        f'<span class="a" style="--mm-c:{ac}">· {C.esc(m.away.name)}</span>'
+        f'</div>')
 
 
 # 目标站事件图标 SVG（取自 FotMob 前端 DOM，代码级一致）

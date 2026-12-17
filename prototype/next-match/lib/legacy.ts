@@ -96,8 +96,21 @@ function markTopPanes(body: string): string {
   return body;
 }
 
-/** 旧站内部 .html 链接 → Next.js 路由路径，保证迁移后站内跳转仍可用 */
-function rewriteLinks(html: string): string {
+/** 把源页相对路径（如 preview/index.html、days/2026-12-17.html）解析成所在目录。 */
+function pageDirOf(rel: string): string {
+  const norm = rel.replace(/\\/g, '/');
+  const dir = norm.includes('/') ? norm.slice(0, norm.lastIndexOf('/')) : '';
+  return dir.replace(/^\/+|\/+$/g, '');
+}
+
+/**
+ * 旧站内部 .html 链接 → Next.js 路由路径，保证迁移后站内跳转仍可用。
+ * pageDir 为当前源页所在目录：列表页（如 preview/index.html）里的
+ * href="2026-12-16.html" 是相对本目录的，必须还原为 /preview/2026-12-16，
+ * 否则会被错误解析成站点根 /2026-12-16。
+ */
+function rewriteLinks(html: string, pageDir = ''): string {
+  const dir = pageDir ? pageDir.replace(/^\/+|\/+$/g, '') + '/' : '';
   return html.replace(/(\b(?:href|data-goto)=")([^"]*?)\.html"/g, (_m, pre: string, url: string) => {
     let u = url;
     // 剥掉重复的 BASE 前缀（absUrls 可能已加，data-goto 则没有，统一在此处理）。
@@ -107,7 +120,7 @@ function rewriteLinks(html: string): string {
     // else-if 链里跳过 matches 映射，产生 /matlas/matches/... 这种 404 链接。
     if (/^\.\.\//.test(u)) u = '/' + u.replace(/^\.\.\//, '');
     else if (/^\.\//.test(u)) u = '/' + u.slice(2);
-    else if (!/^\//.test(u)) u = '/' + u;
+    else if (!/^\//.test(u)) u = '/' + dir + u;
     if (/^\/matches\//.test(u)) u = '/match/' + u.slice('/matches/'.length);
     else if (/^\/?index$/.test(u)) u = '/'; // 返回赛事首页：index.html -> 站点根
     return pre + BASE + u + '"';
@@ -166,13 +179,19 @@ function prefixHref(html: string): string {
  * 会解析成 /matlas/features/preview/ → 404。统一补成站点根（含 BASE），
  * 与旧站根目录部署语义一致；跳过已带协议/锚点/根路径及内联脚本拼接串。
  */
-function prefixRelativeHref(html: string): string {
+function prefixRelativeHref(html: string, pageDir = ''): string {
+  const dir = pageDir ? pageDir.replace(/^\/+|\/+$/g, '') + '/' : '';
   return html.replace(/\bhref="([^"]*)"/g, (m, url: string) => {
     if (!url) return m;
     if (/^(\/|#|https?:|mailto:|javascript:|data:)/i.test(url)) return m;
     if (/['"+{}]|^\.\.?\//.test(url)) return m;
-    return `href="${BASE}/${url}"`;
+    return `href="${BASE}/${dir}${url}"`;
   });
+}
+
+/** 按源页所在目录做链接改写（legacyPage 使用；子目录页的相对链接才不会被丢层）。 */
+function rewriteLegacyFragmentFor(html: string, pageDir: string): string {
+  return prefixHref(prefixRelativeHref(rewriteLinks(absUrls(html), pageDir), pageDir));
 }
 
 /**
@@ -180,7 +199,7 @@ function prefixRelativeHref(html: string): string {
  * 供 MatchIntel 等组件的数据层复用，保证接管后 DOM 与 SSR 逐字节一致。
  */
 export function rewriteLegacyFragment(html: string): string {
-  return prefixHref(prefixRelativeHref(rewriteLinks(absUrls(html))));
+  return rewriteLegacyFragmentFor(html, '');
 }
 
 export function legacyPage(rel: string, options: { markSidebar?: boolean; markHeader?: boolean; markIntel?: boolean; markPanes?: boolean } = {}): LegacyPage | null {
@@ -206,7 +225,8 @@ export function legacyPage(rel: string, options: { markSidebar?: boolean; markHe
   });
 
   // 相对资源前缀统一改成站点根绝对路径（见 rewriteLegacyFragment 注释）。
-  body = rewriteLegacyFragment(body);
+  // 传入源页目录：preview/index.html 等子目录列表页里的相对 .html 链接按本目录解析。
+  body = rewriteLegacyFragmentFor(body, pageDirOf(rel));
   // 阶段 2：给右栏 aside 打标记；保留 SSR 旧 DOM，客户端由 React 组件接管。
   if (options.markSidebar) {
     body = body.replace(SIDEBAR_OPEN_RE, (_m, attrs: string) => `<aside${attrs} data-sidebar-slot="1">`);

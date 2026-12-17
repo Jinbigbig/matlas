@@ -446,3 +446,9 @@
 - **构建/部署（GH，按口径默认只 GH，CF 不动）**：`NEXT_BASE=matlas NEXT_DIST_DIR=.next-live-final npx next build` 4107 页成功 → `sync_next.ps1` 4105 页 → `deploy_gh.py sync` → gh-pages `dceb882d04`（前一次 `09643a6913`）；`tsc --noEmit` 通过。
 - **线上复测（GH Pages，1440×1000）**：单场页 200、0 pageerror；弹层热图 SVG 1 个 + circles 75、射门点 4 个（3 球点 + 选中红圈）、射门信息「右脚 / 常规射门 / 射偏」、右列分组 `重点数据/进攻/防守/对抗`；阵容页「替补球员 / 替补席 / 受伤及禁赛球员」三段与 3 条伤停副文案正确；features 前瞻链接 `/matlas/preview/` 200。
 - **已知客观缺数据（不臆造）**：10 场热图接口失败（弹层空态）；poll 无票数仅模型概率；伤停头像部分为默认占位；目标站 insights 为机器翻译中文而本地仅英文原文。
+
+### Step 6 — 赛事前瞻列表链接、今日报告缺失、头部底线（2026-12-17）
+- **列表链接丢目录**：`lib/legacy.ts` 的 `.html` 相对链接改写原先不区分源页目录，`preview/index.html` 内 `href="2026-12-16.html"` 被改到根 `/2026-12-16`（错开赛事页并 404）。`rewriteLinks/prefixRelativeHref` 增加 `pageDir`（由源页 rel 推导），子目录页相对链接还原为 `/preview/<date>`、`/days/<date>` 等同目录路由；同时把 `days / preview / review / news` 的 `generateStaticParams` 改为 `legacyParamValues(dir)` 动态读取 `_site`，新日期/新报告无需手改数组。
+- **今日（2026-12-17）报告缺失**：根因是当日 0 点时 `data/pred/2026-12-17.json` 为空（容器内 `python -m matlas.engine.run` 报 `ModuleNotFoundError: matlas`，引擎未出报），`import_data.py` 于是生成 0 场 `days`、无报告页。修复：`cloud_collector.py` 子进程统一注入 `PYTHONPATH=<仓库根>`；并本地重跑引擎生成 8 场欧协联预测快照 → `import_data.py` → `build.py --strict`。线上列表显示 `2026-12-17 / 周四 / 共 8 场 / 欧协联`（98 天报告），`/matlas/preview/2026-12-17/` 正常打开；`/matlas/days/2026-12-17/` 也返回 200。
+- **头部底线**：截图红框的导航下横线来自 `app/globals.css`（及 `home.css`）`.site{border-bottom:1px solid #e8e8e8}` 叠加；去掉该边线，保留旧站 `header.site` 原有的 1px 4% 阴影，线上计算样式 `border-bottom: 0px`。
+- **发布**：GH Pages 最新提交 `9f74a00025`（`/matlas/preview/` 三链接确认 `/matlas/preview/2026-12-17` 等，点击进今日报告，0 pageerror）。

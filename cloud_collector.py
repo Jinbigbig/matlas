@@ -109,6 +109,17 @@ def log(msg: str) -> None:
         pass
 
 
+
+def child_env() -> dict:
+    """子进程环境：显式把仓库根加入 PYTHONPATH，避免容器内 -m matlas.* 找不到包
+    （2026-12-17 实测容器里 python -m matlas.engine.run / fetch_squads 均
+    ModuleNotFoundError: No module named 'matlas'，导致当日预测/报告一直为空）。"""
+    env = child_env()
+    pp = env.get("PYTHONPATH")
+    root = str(ROOT)
+    env["PYTHONPATH"] = root + (os.pathsep + pp if pp else "")
+    return env
+
 def run_task(label: str, script: str) -> None:
     # 大部分脚本在 scripts/collectors/；少数（赛果落库）在仓库根目录。
     name = "make_today_context.py" if script == "_context" else script
@@ -119,7 +130,7 @@ def run_task(label: str, script: str) -> None:
         log(f"跳过 {label}：脚本不存在 {path}")
         return
     t0 = time.time()
-    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    env = child_env()
     try:
         p = subprocess.run(
             [str(PY), str(path)], cwd=str(ROOT), timeout=TIMEOUT,
@@ -193,7 +204,7 @@ def _bash() -> str:
 
 def run_version() -> None:
     """数据版本任务：引擎 → 导入 → 评分注入 → 构建发布。只在有数据变化时被调用。"""
-    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    env = child_env()
     steps = [
         ("引擎", [str(PY), "-m", "matlas.engine.run"]),
         ("导入", [str(PY), "import_data.py"]),
@@ -251,7 +262,7 @@ def maybe_fetch_squads() -> None:
     except OSError:
         pass
     t0 = time.time()
-    env = dict(os.environ, PYTHONIOENCODING="utf-8")
+    env = child_env()
     try:
         p = subprocess.run(
             [str(PY), "-m", "matlas.fetch_squads"], cwd=str(ROOT), timeout=3600,
