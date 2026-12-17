@@ -229,7 +229,7 @@
 .fmx-lu-team h2 { font-size: 14px; font-weight: 400; line-height: 14px; color: #fff; white-space: nowrap; }
 .fmx-lu-rating { min-width: 28px; height: 18px; padding: 0 6px; border-radius: 12px; color: #fff; font-size: 12px; font-weight: 500; line-height: 14px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
 .fmx-lu-formation { font-size: 14px; font-weight: 500; line-height: 18px; white-space: nowrap; color: #fff; }
-.fmx-lu-filters { height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 16px; overflow: hidden; }
+.fmx-lu-filters { position: relative; z-index: 20; height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 16px; overflow: visible; }
 .fmx-lu-chip { height: 32px; padding: 0 20px; border-radius: 16px; border: 0; background: #01935c; color: #fff; font-size: 14px; font-weight: 500; line-height: 14px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .fmx-pitch { position: relative; height: 550px; background: #01935c; display: flex; overflow: hidden; }
 .fmx-pitch-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: #0d9f68; z-index: 1; }
@@ -543,3 +543,144 @@
   .fmx-hero-scoregrid { grid-template-columns: minmax(0, 1fr) 100px minmax(0, 1fr); column-gap: 12px; }
   .fmx-team-name-text { font-size: 18px; line-height: 20px; }
 }
+
+/* ================= 交互与图标修正（对齐目标站） ================= */
+/* 标签按钮化：客户端同页切换，不再整页刷新 */
+.fmx-tab { font-family: inherit; }
+.fmx-tab:focus-visible { outline: 2px solid #222; outline-offset: 4px; border-radius: 4px; }
+
+/* 事件列表图标（目标站 20×20 圆框/26×26 换人图标） */
+.fmx-ev-ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+.fmx-ev-ic svg { display: block; width: 20px; height: 20px; }
+.fmx-ev-ic-sub svg { width: 26px; height: 26px; }
+
+/* 阵容球场：场地线/中圈放底层，球员与角标在上层；球员可点击 */
+.fmx-pitch-goal, .fmx-pitch-mid, .fmx-pitch-mid::after { z-index: 0; }
+.fmx-pitch-half { z-index: 2; }
+.fmx-pitch-player { pointer-events: auto; }
+.fmx-pitch-player-link {
+  position: relative; z-index: 2; border: 0; background: transparent; padding: 27px 0 0;
+  font: inherit; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+}
+.fmx-pitch-player-link:hover .fmx-shirt { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75); }
+.fmx-pitch-head { position: relative; z-index: 1; }
+.fmx-pitch-name { position: relative; z-index: 3; }
+.fmx-pitch-rating { z-index: 4; }
+.fmx-pitch-info-pill {
+  position: absolute; z-index: 6; left: 50%; top: -19px; transform: translateX(-50%);
+  height: 18px; padding: 0 6px; border-radius: 9px; background: #fff; color: #222;
+  font-size: 11px; font-weight: 500; line-height: 18px; white-space: nowrap; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+.fmx-pitch-flag {
+  position: absolute; z-index: 6; right: -4px; bottom: -2px; width: 16px; height: 16px; border-radius: 50%;
+  overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #fff, 0 1px 2px rgba(0, 0, 0, 0.25);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.fmx-pitch-flag img { width: 16px; height: 16px; object-fit: cover; border-radius: 50%; display: block; }
+.fmx-pitch-flag.fallback { font-size: 6px; font-weight: 700; color: #222; line-height: 16px; text-align: center; }
+.fmx-pitch-card { z-index: 5; }
+.fmx-pitch-sub { z-index: 5; }
+.fmx-pitch-badge { top: 28px; bottom: auto; z-index: 5; }
+.fmx-pitch-badge.left { right: 32px; }
+.fmx-pitch-badge.right { left: 32px; }
+.fmx-pbadge { width: 20px; height: 20px; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.fmx-pbadge svg { width: 20px; height: 20px; display: block; }
+.fmx-pitch-sub .fmx-pbadge, .fmx-pitch-card .fmx-pbadge { width: 16px; height: 16px; }
+.fmx-pitch-sub .fmx-pbadge svg, .fmx-pitch-card .fmx-pbadge svg { width: 16px; height: 16px; }
+
+/* 阵容筛选按钮 + 技术统计下拉 */
+.fmx-lu-chip { cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+.fmx-lu-chip:hover { background: #048a5b; }
+.fmx-lu-chip.active { background: #eaf7f1; color: #017a4f; }
+.fmx-lu-chip-stat { gap: 6px; }
+.fmx-lu-chip-stat.active { background: #eaf7f1; color: #017a4f; }
+.fmx-lu-chip-stat svg { display: block; }
+.fmx-lu-statfilter { position: relative; }
+.fmx-lu-menu {
+  position: absolute; z-index: 30; top: 38px; left: 0; min-width: 168px; max-height: 320px; overflow: auto;
+  margin: 0; padding: 6px; list-style: none; background: #fff; border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+.fmx-lu-menu-item {
+  display: flex; align-items: center; width: 100%; height: 34px; padding: 0 12px; border: 0; border-radius: 8px;
+  background: transparent; color: #222; font: inherit; font-size: 14px; text-align: left; cursor: pointer; white-space: nowrap;
+}
+.fmx-lu-menu-item:hover { background: #f2f2f2; }
+.fmx-lu-menu-item.active { background: #eaf7f1; color: #017a4f; font-weight: 500; }
+
+/* 替补席按钮化 */
+.fmx-bench-btn {
+  width: 100%; height: 60px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; text-align: left;
+}
+.fmx-bench-btn:hover .fmx-bench-name { color: #017a4f; }
+.fmx-bench-flag { width: 15px; height: 15px; border-radius: 50%; overflow: hidden; flex: none; margin-left: -10px; box-shadow: 0 0 0 1px #e5e5e5; }
+.fmx-bench-flag img { width: 15px; height: 15px; object-fit: cover; display: block; }
+.fmx-bench-pill { min-width: 28px; height: 18px; padding: 0 6px; border-radius: 9px; background: #eef2f0; color: #222; font-size: 11px; font-weight: 500; line-height: 18px; display: inline-flex; align-items: center; justify-content: center; flex: none; white-space: nowrap; }
+.fmx-bench-sub .fmx-pbadge { width: 16px; height: 16px; }
+.fmx-bench-sub .fmx-pbadge svg { width: 16px; height: 16px; }
+
+/* 射门地图：目标站球门示意图 + 可点击球员 */
+.fmx-shot-player { border: 0; background: transparent; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.fmx-shot-player:hover .fmx-shot-player-name { color: #017a4f; }
+.fmx-shot-goal { position: relative; width: 90px; height: 31px; }
+.fmx-shot-goal .fmx-shot-net { display: block; width: 90px; height: 30px; }
+.fmx-shot-goal-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; line-height: 0; }
+.fmx-shot-goal-dot .fmx-shot-goal-ic { width: 12px; height: 12px; display: block; }
+.fmx-pt-row { cursor: pointer; }
+.fmx-pt-row:hover { background: #fafafa; }
+.fmx-pt-player { border: 0; background: transparent; padding: 0; font: inherit; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; text-align: left; }
+.fmx-pt-player:hover .fmx-pt-name { color: #017a4f; }
+
+/* 球员详情弹层（对齐目标站：遮罩 + 居中卡片 + 顶部信息 + 双列数据 + 底部按钮） */
+.fmx-pm-overlay {
+  position: fixed; inset: 0; z-index: 3000; background: rgba(0, 0, 0, 0.65);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.fmx-pm-panel {
+  position: relative; width: 576px; max-width: 94vw; max-height: 88vh; background: #fff; border-radius: 16px;
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+.fmx-pm-head { position: relative; padding: 26px 56px 16px; text-align: center; background: linear-gradient(180deg, #f3f7f5 0%, #fff 100%); flex: none; }
+.fmx-pm-nav { position: absolute; top: 16px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: #f0f0f0; color: #222; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.fmx-pm-nav.prev { left: 18px; }
+.fmx-pm-nav.next { right: 18px; }
+.fmx-pm-nav:hover:not(:disabled) { background: #e4e4e4; }
+.fmx-pm-nav:disabled { opacity: 0.35; cursor: default; }
+.fmx-pm-avatar-wrap { position: relative; width: 56px; height: 56px; margin: 0 auto; }
+.fmx-pm-avatar { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: #ededed; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 600; color: #717171; }
+.fmx-pm-avatar img { width: 56px; height: 56px; object-fit: cover; object-position: top center; display: block; }
+.fmx-pm-rating { position: absolute; top: -4px; right: -14px; min-width: 28px; height: 18px; padding: 0 5px; border-radius: 9px; color: #fff; font-size: 12px; font-weight: 600; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px #fff; }
+.fmx-pm-name { margin: 10px 0 0; font-size: 16px; font-weight: 500; line-height: 20px; color: #222; }
+.fmx-pm-meta { display: flex; justify-content: center; gap: 44px; margin-top: 14px; }
+.fmx-pm-meta > div { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; }
+.fmx-pm-meta b { font-size: 14px; font-weight: 500; line-height: 16px; color: #222; }
+.fmx-pm-meta span { font-size: 12px; line-height: 14px; color: #717171; }
+.fmx-pm-country { display: inline-flex; align-items: center; gap: 5px; }
+.fmx-pm-country img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; display: block; }
+.fmx-pm-body { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 14px 24px 10px; overflow: auto; flex: 1; }
+.fmx-pm-col { min-width: 0; }
+.fmx-pm-sec-title { font-size: 14px; font-weight: 500; line-height: 18px; color: #222; margin-bottom: 8px; }
+.fmx-pm-touches { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.fmx-pm-touches .fmx-pm-sec-title { margin: 0; }
+.fmx-pm-touches b { font-size: 14px; font-weight: 500; color: #222; }
+.fmx-pm-goal { position: relative; width: 100%; max-width: 220px; height: 76px; margin: 2px auto 8px; }
+.fmx-pm-goal .fmx-pm-net { width: 100%; height: 100%; display: block; }
+.fmx-pm-goal-dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 2px solid #e10032; background: #fff; box-sizing: border-box; }
+.fmx-pm-goal-dot.goal { background: #e10032; }
+.fmx-pm-shots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.fmx-pm-shots li { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: #222; }
+.fmx-pm-shot-min { width: 30px; color: #717171; }
+.fmx-pm-shot-xg { margin-left: auto; color: #717171; }
+.fmx-pm-empty { padding: 18px 0; font-size: 13px; color: #717171; }
+.fmx-pm-stats { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.fmx-pm-stats li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 26px; padding: 4px 0; font-size: 13px; line-height: 16px; }
+.fmx-pm-stats li span { color: #222; }
+.fmx-pm-stats li b { color: #222; font-weight: 500; text-align: right; white-space: nowrap; }
+.fmx-pm-foot { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 24px; border-top: 1px solid #f0f0f0; flex: none; }
+.fmx-pm-profile { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #222; }
+.fmx-pm-profile:hover { color: #017a4f; }
+.fmx-pm-info { width: 16px; height: 16px; border-radius: 50%; background: #222; color: #fff; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center; font-style: normal; }
+.fmx-pm-done { height: 32px; padding: 0 4px; border: 0; background: transparent; color: #00985f; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.fmx-pm-done:hover { color: #007a4c; }

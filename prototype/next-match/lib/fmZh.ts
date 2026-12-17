@@ -118,14 +118,14 @@ export const PLAYER_STAT_ZH: Record<string, string> = {
   'Passes into final third': '传入前场三区',
   'Accurate crosses': '精准传中',
   'Accurate long balls': '精准长传',
-  Touches: '触球',
+  Touches: '触球次数',
   'Touches in opposition box': '对方禁区内触球',
   Dispossessed: '失去球权',
   Tackles: '抢断',
   Interceptions: '拦截',
   Blocks: '阻挡',
   Clearances: '解围',
-  Recoveries: '夺回球权',
+  Recoveries: '抢回球权',
   'Dribbled past': '被过',
   'Clearance off the line': '门线解围',
   'Ground duels won': '地面对抗成功',
@@ -136,15 +136,15 @@ export const PLAYER_STAT_ZH: Record<string, string> = {
   'Duels lost': '对抗失败',
   'Successful dribbles': '盘带成功',
   Saves: '扑救',
-  'Goals conceded': '失球',
-  'xGOT faced': '面对xGOT',
+  'Goals conceded': '失球数',
+  'xGOT faced': '面对射正预期进球',
   'Goals prevented': '阻止进球',
   'Diving save': '飞身扑救',
-  'Saves inside box': '禁区内扑救',
-  'Acted as sweeper': '出击解围',
-  Punches: '拳击球',
+  'Saves inside box': '禁区救球',
+  'Acted as sweeper': '清道夫门将',
+  Punches: '拳击解围',
   Throws: '掷球',
-  'High claim': '高接球',
+  'High claim': '接住高球',
   'Errors led to shot': '导致射门的失误',
   'Error led to goal': '导致失球的失误',
   'Headed clearance': '头球解围',
@@ -171,4 +171,11 @@ export const PLAYER_STAT_ZH: Record<string, string> = {
 };
 export function zhPlayerStat(t: string): string {
   return PLAYER_STAT_ZH[t] || t;
+}
+
+/** 身价显示：对齐目标站（≥1亿显示 x.xx亿，否则按 10 万进位取整，如 €960万 / €3.17亿）。 */
+export function fmtMarketValue(v: number | null | undefined): string {
+  if (!v || !Number.isFinite(v) || v <= 0) return '';
+  if (v >= 1e8) return `€${(v / 1e8).toFixed(2)}亿`;
+  return `€${Math.round(v / 1e5) * 10}万`;
 }

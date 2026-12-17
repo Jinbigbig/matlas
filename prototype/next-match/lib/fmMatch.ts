@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { zhGroup, zhStatTitle, zhSurface } from './fmZh';
+import { BASE } from './fmBase';
 
 /**
  * 阶段 3：单场页 FotMob DOM 组件数据层（只读 data/*.json，不臆造）。
@@ -12,9 +13,7 @@ import { zhGroup, zhStatTitle, zhSurface } from './fmZh';
 const ROOT = path.resolve(process.cwd(), '../..');
 const DATA_DIR = path.join(ROOT, 'data');
 
-export const BASE = process.env.NEXT_BASE
-  ? '/' + process.env.NEXT_BASE.replace(/^\/+|\/+$/g, '')
-  : '';
+export { BASE };
 
 const jsonCache = new Map<string, any>();
 function readJson(rel: string): any {
@@ -92,6 +91,38 @@ function leagueCrest(competition: string): string {
   return '';
 }
 
+/** 球员国籍 → 本地国旗 PNG（与旧站 assets/logo/flags 同一套代码，缺图返回空串）。 */
+const FLAG_CODES: Record<string, string> = {
+  Albania: 'al', Algeria: 'dz', Argentina: 'ar', Australia: 'au', Austria: 'at',
+  Belgium: 'be', 'Bosnia and Herzegovina': 'ba', Brazil: 'br', Bulgaria: 'bg',
+  Cameroon: 'cm', Canada: 'ca', Chile: 'cl', China: 'cn', 'China PR': 'cn',
+  Colombia: 'co', Croatia: 'hr', Czechia: 'cz', 'Czech Republic': 'cz',
+  Denmark: 'dk', Ecuador: 'ec', Egypt: 'eg', England: 'gb-eng',
+  Finland: 'fi', France: 'fr', Georgia: 'ge', Germany: 'de', Ghana: 'gh',
+  Greece: 'gr', Hungary: 'hu', Iceland: 'is', India: 'in', Indonesia: 'id',
+  Iran: 'ir', Iraq: 'iq', Ireland: 'ie', 'Republic of Ireland': 'ie',
+  Israel: 'il', Italy: 'it', 'Ivory Coast': 'ci', "Côte d'Ivoire": 'ci',
+  Jamaica: 'jm', Japan: 'jp', 'Korea Republic': 'kr', 'South Korea': 'kr',
+  Kosovo: 'xk', Mexico: 'mx', Morocco: 'ma', Netherlands: 'nl',
+  'New Zealand': 'nz', Nigeria: 'ng', 'North Macedonia': 'mk', Norway: 'no',
+  Paraguay: 'py', Peru: 'pe', Poland: 'pl', Portugal: 'pt', Qatar: 'qa',
+  Romania: 'ro', Russia: 'ru', 'Saudi Arabia': 'sa', Scotland: 'gb-sct',
+  Senegal: 'sn', Serbia: 'rs', Singapore: 'sg', Slovakia: 'sk', Slovenia: 'si',
+  'South Africa': 'za', Spain: 'es', Sweden: 'se', Switzerland: 'ch',
+  Thailand: 'th', 'Trinidad and Tobago': 'tt', Tunisia: 'tn', Turkiye: 'tr',
+  'Türkiye': 'tr', USA: 'us', 'United States': 'us', Ukraine: 'ua',
+  Uruguay: 'uy', Uzbekistan: 'uz', Venezuela: 've', Vietnam: 'vn', Wales: 'gb-wls',
+};
+function flagFor(country: string): string {
+  const code = FLAG_CODES[country];
+  if (!code) return '';
+  const rel = `assets/logo/flags/${code}.png`;
+  if ([path.join(ROOT, rel), path.join(process.cwd(), 'public', rel)].some((p) => fs.existsSync(p))) {
+    return `${BASE}/${rel}`;
+  }
+  return '';
+}
+
 function weekZh(dt: Date): string {
   return ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][dt.getDay()] || '';
 }
@@ -119,7 +150,8 @@ function fmtNumber(n: any): string {
 export type FmPlayer = {
   id: string; name: string; short: string; shirt: string; rating: string;
   seasonRating: string; position: string; subIn: number | null; subOff: number | null;
-  country: string; age: number | null; x: number | null; y: number | null;
+  country: string; countryFlag: string; age: number | null; marketValue: number | null;
+  x: number | null; y: number | null;
   img: string;
   goal: boolean; assist: boolean; yellow: boolean; red: boolean;
 };
@@ -287,7 +319,9 @@ function mapPlayers(players: any[], subOffMap: Map<string, number>, rawEvents: a
       subIn: p.sub_in !== null && p.sub_in !== undefined ? Number(p.sub_in) : null,
       subOff: subOffMap.get(name) ?? null,
       country: str(p.country),
+      countryFlag: flagFor(str(p.country)),
       age: Number.isFinite(Number(p.age)) ? Number(p.age) : null,
+      marketValue: Number.isFinite(Number(p.market_value)) && Number(p.market_value) > 0 ? Number(p.market_value) : null,
       x: p.x !== null && p.x !== undefined && Number.isFinite(Number(p.x)) ? Number(p.x) : null,
       y: p.y !== null && p.y !== undefined && Number.isFinite(Number(p.y)) ? Number(p.y) : null,
       img: /^\d+$/.test(str(p.id)) ? `https://images.fotmob.com/image_resources/playerimages/${str(p.id)}.png` : '',
@@ -658,6 +692,7 @@ export function getFmMatchData(id: string): FmMatchData | null {
     const tid = str(s.team_id);
     const isHome = tid === homeTeamId;
     const xgNum = Number(s.xg);
+    const own = !!s.is_own_goal;
     return {
       x: Number(s.x) || 0,
       y: Number(s.y) || 0,
@@ -666,8 +701,11 @@ export function getFmMatchData(id: string): FmMatchData | null {
       xg: Number.isFinite(xgNum) && xgNum > 0 ? xgNum.toFixed(2) : '-',
       onTarget: !!s.on_target,
       isGoal: !!s.is_goal,
-      isOwnGoal: !!s.is_own_goal,
-      teamColor: str(s.team_color) || (isHome ? homeColorForShot : awayColorForShot),
+      isOwnGoal: own,
+      // 乌龙球按受益方球队着色（目标站射门地图/球门示意均如此），其余按射门方球队色。
+      teamColor: own
+        ? (isHome ? awayColorForShot : homeColorForShot)
+        : (str(s.team_color) || (isHome ? homeColorForShot : awayColorForShot)),
       side: isHome ? 'home' : 'away',
       situation: str(s.situation),
     };

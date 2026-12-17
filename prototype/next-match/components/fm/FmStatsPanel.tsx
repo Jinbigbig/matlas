@@ -3,6 +3,8 @@
 import { useMemo, useState } from 'react';
 import type { FmMatchData, FmPlayerStat, FmPlayerStatRow, FmShot } from '../../lib/fmMatch';
 import { zhPlayerStat, zhSituation } from '../../lib/fmZh';
+import { GoalNetSvg, IconEventGoal } from './FmIcons';
+import FmPlayerModal, { buildModalPlayerByName } from './FmPlayerModal';
 
 function ratingBg(r: string): string {
   const n = parseFloat(r);
@@ -46,7 +48,7 @@ function ShotPlayerIcon({ d, shot }: { d: FmMatchData; shot: FmShot }) {
   );
 }
 
-function Shotmap({ d, shots }: { d: FmMatchData; shots: FmShot[] }) {
+function Shotmap({ d, shots, onPlayerClick }: { d: FmMatchData; shots: FmShot[]; onPlayerClick: (name: string) => void }) {
   const defaultIdx = (list: FmShot[]) => {
     for (let i = list.length - 1; i >= 0; i--) {
       if (list[i].isGoal || list[i].isOwnGoal) return i;
@@ -77,10 +79,10 @@ function Shotmap({ d, shots }: { d: FmMatchData; shots: FmShot[] }) {
       <div className="fmx-stats-title">射门地图</div>
       <div className="fmx-shot-info">
         <div className="fmx-shot-player-row">
-          <div className="fmx-shot-player">
+          <button type="button" className="fmx-shot-player" onClick={() => onPlayerClick(shot.player)} aria-label={`查看 ${shot.player} 详情`}>
             <ShotPlayerIcon d={d} shot={shot} />
             <span className="fmx-shot-player-name" title={shot.player}>{lastWord(shot.player)}</span>
-          </div>
+          </button>
           <div className="fmx-shot-browse">
             <button type="button" className="fmx-shot-nav" aria-label="之前" onClick={() => step(-1)}>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
@@ -98,13 +100,18 @@ function Shotmap({ d, shots }: { d: FmMatchData; shots: FmShot[] }) {
             <div><dt>比分</dt><dd>{scoreText}</dd></div>
           </dl>
           <div className="fmx-shot-xg">
-            <svg className="fmx-shot-goal" viewBox="0 0 92 42" width="92" height="42" aria-hidden="true">
-              <rect x="1" y="1" width="90" height="40" rx="1" fill="#fff" stroke="#222" strokeWidth="1.2" />
-              <path d="M1 9h90M1 17h90M1 25h90M1 33h90M12 1v40M24 1v40M36 1v40M48 1v40M60 1v40M72 1v40M84 1v40" stroke="#bdbdbd" strokeWidth="0.8" />
-              <rect x="1" y="1" width="90" height="40" rx="1" fill="none" stroke="#222" strokeWidth="1.2" />
-              <circle cx="46" cy="21" r="4.6" fill="#fff" stroke="#e10032" strokeWidth="1.2" />
-              <circle cx="46" cy="21" r="1.6" fill="#e10032" />
-            </svg>
+            <div className="fmx-shot-goal">
+              <GoalNetSvg className="fmx-shot-net" />
+              {(() => {
+                const gx = 33 + Math.max(-1, Math.min(1, (shot.y - 34) / 12)) * 22;
+                const gy = 12.5;
+                return (
+                  <span className="fmx-shot-goal-dot" style={{ left: `${(gx / 90) * 100}%`, top: `${(gy / 30) * 100}%` }} aria-hidden="true">
+                    <IconEventGoal color={shot.isOwnGoal ? '#e10032' : (shot.teamColor || '#222')} className="fmx-shot-goal-ic" />
+                  </span>
+                );
+              })()}
+            </div>
             <div className="fmx-shot-xg-vals">
               <div><b>{shot.xg}</b><span>xG</span></div>
               <div><b>-</b><span>xGOT</span></div>
@@ -133,8 +140,9 @@ function Shotmap({ d, shots }: { d: FmMatchData; shots: FmShot[] }) {
             if (s.isGoal) {
               return (
                 <g key={i} style={{ cursor: 'pointer' }} onClick={() => setSelIdx(i)}>
-                  <circle cx={cx} cy={cy} r="1.9" fill="#fff" stroke={color} strokeWidth="0.45" />
-                  <path d={`M${cx - 0.8} ${cy - 0.9}l1.5 0.9-0.5 1.4h-1.9l-0.6-1.4z`} fill={color} />
+                  <g transform={`translate(${cx - 2.1},${cy - 2.1}) scale(0.21)`}>
+                    <IconEventGoal color={color} />
+                  </g>
                 </g>
               );
             }
@@ -158,17 +166,19 @@ function Shotmap({ d, shots }: { d: FmMatchData; shots: FmShot[] }) {
             const cy = shot.y;
             const color = shot.teamColor || '#e10032';
             return (
-              <g className="fmx-shot-selected">
+              <g className="fmx-shot-selected" style={{ cursor: 'pointer' }} onClick={() => onPlayerClick(shot.player)}>
                 {shot.isGoal ? (
-                  <>
-                    <circle cx={cx} cy={cy} r="1.9" fill="#fff" stroke={color} strokeWidth="0.45" />
-                    <path d={`M${cx - 0.8} ${cy - 0.9}l1.5 0.9-0.5 1.4h-1.9l-0.6-1.4z`} fill={color} />
-                  </>
+                  <g transform={`translate(${cx - 2.5},${cy - 2.5}) scale(0.25)`}>
+                    <IconEventGoal color={color} />
+                  </g>
                 ) : (
-                  <circle cx={cx} cy={cy} r="1.3" fill={shot.onTarget ? color : '#fff'} stroke={color} strokeWidth="0.5" />
+                  <>
+                    <circle cx={cx} cy={cy} r="1.7" fill="#fff" stroke={color} strokeWidth="0.5" />
+                    <circle cx={cx} cy={cy} r="0.9" fill={color} />
+                  </>
                 )}
-                <circle cx={cx} cy={cy} r="2.6" fill="none" stroke="#e10032" strokeWidth="0.45" />
-                <line x1={cx + 2.4} y1={cy - 0.5} x2={Math.min(104, cx + 5.5)} y2={cy - 1.6} stroke="#e10032" strokeWidth="0.45" strokeLinecap="round" />
+                <circle cx={cx} cy={cy} r="2.7" fill="none" stroke="#e10032" strokeWidth="0.45" />
+                <line x1={cx + 2.5} y1={cy - 0.5} x2={Math.min(104, cx + 5.6)} y2={cy - 1.6} stroke="#e10032" strokeWidth="0.45" strokeLinecap="round" />
               </g>
             );
           })()}
@@ -291,7 +301,7 @@ function fmtPlayerVal(row: FmPlayerStatRow | undefined, mode?: PCol['mode']): st
   return String(v);
 }
 
-function PlayerTable({ players }: { players: FmPlayerStat[] }) {
+function PlayerTable({ players, onPlayerClick }: { players: FmPlayerStat[]; onPlayerClick: (name: string) => void }) {
   const [tab, setTab] = useState('top');
   const conf = PLAYER_TABS.find((t) => t.key === tab) || PLAYER_TABS[0];
   const rows = players.map((p) => {
@@ -329,12 +339,14 @@ function PlayerTable({ players }: { players: FmPlayerStat[] }) {
           </thead>
           <tbody>
             {rows.map(({ p, map, rating, ratingNum }) => (
-              <tr key={p.id}>
+              <tr key={p.id} className="fmx-pt-row" onClick={() => onPlayerClick(p.name)}>
                 <td className="player">
-                  <span className="fmx-pt-avatar">
-                    {p.img ? <img src={p.img} alt="" width={32} height={32} loading="lazy" /> : <span>{p.name.slice(0, 1)}</span>}
-                  </span>
-                  <span className="fmx-pt-name">{p.name}</span>
+                  <button type="button" className="fmx-pt-player" onClick={(e) => { e.stopPropagation(); onPlayerClick(p.name); }} aria-label={`查看 ${p.name} 详情`}>
+                    <span className="fmx-pt-avatar">
+                      {p.img ? <img src={p.img} alt="" width={32} height={32} loading="lazy" /> : <span>{p.name.slice(0, 1)}</span>}
+                    </span>
+                    <span className="fmx-pt-name">{p.name}</span>
+                  </button>
                 </td>
                 <td>
                   {rating ? (
@@ -356,8 +368,23 @@ function PlayerTable({ players }: { players: FmPlayerStat[] }) {
   );
 }
 
+function modalNeighbors(d: FmMatchData, name: string): { prev?: string; next?: string } {
+  if (!d.lineup) return {};
+  const all = [...d.lineup.home.starters, ...d.lineup.away.starters, ...d.lineup.home.subs, ...d.lineup.away.subs];
+  const norm = (x: string) => (x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]/g, ' ').trim();
+  const n = norm(name);
+  const last = n.split(' ').pop() || '';
+  const idx = all.findIndex((p) => norm(p.name) === n || (last.length > 2 && norm(p.name).split(' ').pop() === last));
+  if (idx < 0) return {};
+  return {
+    prev: all[(idx - 1 + all.length) % all.length]?.name,
+    next: all[(idx + 1) % all.length]?.name,
+  };
+}
+
 export default function FmStatsPanel({ d }: { d: FmMatchData }) {
   const [filter, setFilter] = useState<'all' | 'first' | 'second'>('all');
+  const [modalName, setModalName] = useState<string | null>(null);
   const { home, away } = d;
 
   const filteredShots = useMemo(() => {
@@ -400,7 +427,7 @@ export default function FmStatsPanel({ d }: { d: FmMatchData }) {
           ))}
         </div>
         <div className={`fmx-stats-top${filteredShots.length ? '' : ' no-shot'}`}>
-          {d.shots.length > 0 && <Shotmap key={filter} d={d} shots={filteredShots} />}
+          {d.shots.length > 0 && <Shotmap key={filter} d={d} shots={filteredShots} onPlayerClick={setModalName} />}
           <div className="fmx-stats-key">
             <div className="fmx-stats-title">重点数据</div>
             <div className="fmx-stats-poss-title">控球率</div>
@@ -456,9 +483,24 @@ export default function FmStatsPanel({ d }: { d: FmMatchData }) {
       </section>
       {d.playerStats.length > 0 && (
         <section className="fmx-card fmx-players-card">
-          <PlayerTable players={d.playerStats} />
+          <PlayerTable players={d.playerStats} onPlayerClick={setModalName} />
         </section>
       )}
+      {modalName && (() => {
+        const mp = buildModalPlayerByName(d, modalName);
+        if (!mp) return null;
+        const nb = modalNeighbors(d, modalName);
+        const prevMp = nb.prev ? buildModalPlayerByName(d, nb.prev) : null;
+        const nextMp = nb.next ? buildModalPlayerByName(d, nb.next) : null;
+        return (
+          <FmPlayerModal
+            player={mp}
+            onClose={() => setModalName(null)}
+            onPrev={prevMp ? () => setModalName(nb.prev!) : undefined}
+            onNext={nextMp ? () => setModalName(nb.next!) : undefined}
+          />
+        );
+      })()}
     </>
   );
 }

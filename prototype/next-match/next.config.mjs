@@ -5,6 +5,8 @@ const nextConfig = {
   // GH Pages 部署在 /matlas/ 子路径；CF 站点在根路径，构建时不传 NEXT_BASE。
   // 传 'matlas'（Git Bash 会把 '/matlas' 误转成 Windows 路径），这里补前导斜杠。
   basePath: process.env.NEXT_BASE ? '/' + process.env.NEXT_BASE.replace(/^\/+/, '') : '',
+  // 让客户端组件也能拿到同一 basePath（避免 hydration 不一致）
+  env: { NEXT_BASE: process.env.NEXT_BASE || '' },
   reactStrictMode: true,
   compiler: {
     // 关键：让 emotion 生成 css-<hash>-<Label> 类名，对齐目标站

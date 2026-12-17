@@ -420,3 +420,13 @@
   - 球员数据卡（独立卡片）：重点数据/进攻/传球/防守/对抗/守门 6 个分页，球员头像/姓名/评分胶囊（★最佳）/上场时间及各分页指标；数据来自 `player_stats` 的 Top stats/Attack/Defense/Duels/Goalkeeping 分组。
   - 客观缺数据（不臆造/显示占位或不渲染）：`shots` 无 xGOT/射门类型/惯用脚（xGOT/类型显示 `-`）；无进攻区域(zone) 数据；积分榜无主客场/最近5场/赛程难度；多数场次无历史交锋；无文字直播与伤病停赛名单。
 - **构建/部署（GH，按口径只 GH，CF 不动）**：`next build` 4105 页（3550 + 111×5 标签页）成功 → `sync_next.ps1` 4105 页 → `deploy_gh.py sync`（实时快照保护生效）→ gh-pages `d0e9639a67`；`tsc --noEmit` 通过。
+
+### Step 4 修复 — 图标 / 层级 / 标签同页切换 / 筛选与球员弹层 / 乌龙球颜色（2026-12-15）
+- **图标对齐目标站（DOM 原样搬取）**：新增 `components/fm/FmIcons.tsx`，路径直接取自目标站渲染 DOM（`IconEventCard` 20×20 圆框，黄牌 `#f6c700`/红牌 `#e10032`；`IconEventGoal` 进球圆框；`IconEventSub` 26×26 红出绿入换人箭头；`IconMomentumBall` 比赛势头进球标记；`GoalNetSvg` 90×30 立体球网）。用于事件时间线、势头图进球点、阵容球场/替补徽标、技术统计射门地图点与球门图、球员弹层射门地图，替换原先自绘小图标。
+- **乌龙球颜色**：事件行/势头图乌龙球按目标站 `--Events-red`（`#e10032`）显示（不再黑色）；射门地图乌龙球按受益方球队色；`fmMatch.ts` 乌龙射门 `teamColor` 同步为受益方。
+- **阵容球员被场地线/中圈遮挡**：球场图层 `goal/mid z-index:0`、防守半场 `z-index:2`、球员按钮 `z-index:2` 且名字 `3`/评分 `4`/事件徽标 `5`，中圈与场地线回到球员之下；截图确认中路 9 Varela、27 Woltemade、32 Pessina 等不再被遮挡。
+- **标签改为同页切换（不刷新）**：`FmShell` 标签改回 `<button role="tab" data-tab-key aria-selected>`；`FmMatchPage` 为 `'use client'`，用 `FmTabContext` 下发 `goTab`，点击只 `history.pushState` 到 `#<id>:tab=facts|ticker|lineup|table|stats|h2h` 并切换状态，`hashchange`/`popstate` 反向同步，刷新/直达 URL 仍可恢复；独立路由页（`/commentary` `/lineup` `/table` `/stats` `/h2h`）保留可直达。本地实测点击各标签 `window` 标记存活、path 不变；刷新后 hash 对应标签激活；5 个静态路由 200。
+- **阵容筛选按钮可点**：转会价值 / 年龄 / 国家 / 技术统计 4 个 chip 均为按钮并带激活态；前三个在球员头像上方胶囊/右下角国旗显示（身价 `fmtMarketValue` ≥1亿 `x.xx亿` 否则 `x.x万`；球队标为百分位汇总：主力身价 €3.17亿/€6240万、平均年龄 26.5/24.4）；「技术统计」为 `role="menu"` 下拉（12 项指标，点击切换 pill 显示，菜单不被卡片裁剪，z-index 30）。
+- **球员详情弹层**：新增 `components/fm/FmPlayerModal.tsx`（portal 到 body、Esc 关闭、锁滚动），点击球场球员、替补球员、技术统计射门地图球员/点、球员数据表行均可打开：头像+评分、姓名、位置/国家(国旗)/年龄三列、触球次数、射门地图（球门网+该球员射门点列表 分钟/进球状态/xG）、转会价值、重点数据统计列表、底部「球员档案」外链 +「完成」，并支持 ‹ › 在阵容名单内切换。
+- **客户端 BASE 依赖拆分**：新增 `lib/fmBase.ts` 导出 `BASE`，`fmMatch.ts` 改为 `export { BASE }`，客户端组件从 `fmBase` 导入，`next.config.mjs` 增加 `env: { NEXT_BASE }` 避免 fs 打包与 hydration 不一致。
+- **构建/部署（GH，按口径只 GH，CF 不动）**：`NEXT_BASE=matlas NEXT_DIST_DIR=.next-live-final npm run build` 4105 页成功 → `sync_next.ps1` 4105 页 → `deploy_gh.py sync`（实时快照保护生效）→ gh-pages `e5ef342a42`；`tsc --noEmit` 通过；本地 dev 交互脚本验证（标签不刷新、4 chip、12 项菜单、3 处入口弹层、乌龙 `#e10032`）全部通过。

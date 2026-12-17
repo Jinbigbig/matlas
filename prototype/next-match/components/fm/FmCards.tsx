@@ -1,7 +1,12 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { line, curveCatmullRom } from 'd3-shape';
-import type { FmMatchData, FmPlayer, FmEventRow } from '../../lib/fmMatch';
-import { BASE } from '../../lib/fmMatch';
+import type { FmMatchData, FmPlayer, FmEventRow, FmPlayerStatRow } from '../../lib/fmMatch';
+import { BASE } from '../../lib/fmBase';
+import { fmtMarketValue, zhPlayerStat } from '../../lib/fmZh';
 import { fmTabHref } from './FmShell';
+import { useFmTab } from './FmTabContext';
+import { IconMomentumBall, IconEventCard, IconEventGoal, IconEventSub } from './FmIcons';
+import FmPlayerModal, { buildModalPlayer, type FmModalPlayer } from './FmPlayerModal';
 
 /* ---------------- 公共小图标 ---------------- */
 const IconChevron = ({ dir = 'down' }: { dir?: 'down' | 'right' }) => (
@@ -87,10 +92,8 @@ function MomentumChart({ d }: { d: FmMatchData }) {
   if (htIdx < 0) htIdx = pts.findIndex((p) => p.minute === 45);
   if (htIdx < 0) htIdx = Math.min(n - 2, Math.round((n - 1) / 2));
   const htX = xAt(htIdx);
-  // 进球图标：主队进球在顶部，客队进球在底部
+  // 进球图标（对齐目标站）：主队进球贴顶 y=0、客队进球贴底 y=174；常规进球为深色足球图标，乌龙球为红色足球图标
   const goals = d.events.filter((e) => e.kind === 'goal').map((e) => {
-    const own = !!e.ownGoal;
-    const homeGoal = e.side === 'home' ? !own : own;
     let idx = pts.findIndex((p) => p.minute === e.minute);
     if (idx < 0) {
       let best = 0;
@@ -101,7 +104,12 @@ function MomentumChart({ d }: { d: FmMatchData }) {
       });
       idx = best;
     }
-    return { key: `${e.minute}-${e.primary}`, x: xAt(idx) - 9, y: homeGoal ? 0 : 174, homeGoal };
+    return {
+      key: `${e.minute}-${e.primary}`,
+      x: xAt(idx) - 9,
+      y: e.side === 'home' ? 0 : 174,
+      own: !!e.ownGoal,
+    };
   });
   const tickStyle = { fontSize: 14, fontWeight: 700, fill: '#222', paintOrder: 'stroke' as const, stroke: '#fff', strokeWidth: 5, strokeLinejoin: 'round' as const };
   return (
@@ -127,10 +135,7 @@ function MomentumChart({ d }: { d: FmMatchData }) {
         <text x={MOM_PADX + MOM_PLOT_W} y="222" textAnchor="middle" {...tickStyle}>全场</text>
         {goals.map((g) => (
           <g key={g.key} transform={`translate(${g.x},${g.y})`}>
-            <circle cx="9" cy="9" r="9" fill="#fff" />
-            <circle cx="9" cy="9" r="7.2" fill={g.homeGoal ? '#222' : '#e55e5b'} />
-            <path d="M9 5.2l2.4 1.7-.9 2.8H7.5L6.6 6.9z" fill="#fff" />
-            <path d="M9 2.3v2.9M13.3 5.2l-1.9 1.6M12.5 12.4l-1.1-2.7M5.5 12.4l1.1-2.7M4.7 5.2l1.9 1.6" stroke="#fff" strokeWidth="1" fill="none" strokeLinecap="round" />
+            <IconMomentumBall color={g.own ? '#e10032' : '#222'} />
           </g>
         ))}
       </svg>
@@ -139,6 +144,7 @@ function MomentumChart({ d }: { d: FmMatchData }) {
 }
 
 export function FmMomentumStatsCard({ d }: { d: FmMatchData }) {
+  const goTab = useFmTab();
   if (!d.topRows.length) return null;
   const statRows = d.topRows;
   const [ph, pa] = d.possession;
@@ -193,7 +199,7 @@ export function FmMomentumStatsCard({ d }: { d: FmMatchData }) {
           </div>
         </div>
       </div>
-      <a className="fmx-all-stats-btn" href={fmTabHref(d.id, 'stats')}>所有统计 <IconChevron dir="right" /></a>
+      <a className="fmx-all-stats-btn" href={fmTabHref(d.id, 'stats')} onClick={(e) => { e.preventDefault(); goTab('stats'); }}>所有统计 <IconChevron dir="right" /></a>
     </section>
   );
 }
@@ -203,25 +209,22 @@ function EventIcon({ row }: { row: FmEventRow }) {
   if (row.kind === 'card') {
     const red = row.card === 'Red';
     return (
-      <svg viewBox="0 0 24 24" width="22" height="26" aria-hidden="true">
-        <rect x="6" y="2" width="12" height="20" rx="2" fill={red ? '#e10032' : '#f6c700'} />
-      </svg>
+      <span className={`fmx-ev-ic fmx-ev-ic-card${red ? ' red' : ''}`}>
+        <IconEventCard color={red ? '#e10032' : '#f6c700'} />
+      </span>
     );
   }
   if (row.kind === 'goal') {
     return (
-      <svg viewBox="0 0 26 26" width="24" height="24" aria-hidden="true">
-        <circle cx="13" cy="13" r="10" fill="#fff" stroke="#222" strokeWidth="1.6" />
-        <path d="M13 6.5l3.6 2.6-1.4 4.2h-4.4L9.4 9.1z" fill="#222" />
-        <path d="M13 6.5V3.2M16.6 9.1l3-1.4M15.2 13.3l2 3.2M10.8 13.3l-2 3.2M9.4 9.1l-3-1.4" stroke="#222" strokeWidth="1.2" fill="none" />
-      </svg>
+      <span className="fmx-ev-ic fmx-ev-ic-goal">
+        <IconEventGoal color={row.ownGoal ? '#e10032' : '#222'} />
+      </span>
     );
   }
   return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-      <path d="M7 17l10-10M17 7h-6M17 7v6" fill="none" stroke="#009a5f" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M17 17L7 7M7 7h6M7 7v6" fill="none" stroke="#e10032" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <span className="fmx-ev-ic fmx-ev-ic-sub">
+      <IconEventSub />
+    </span>
   );
 }
 
@@ -305,18 +308,14 @@ function ratingBg(r: string): string {
 function PitchBadge({ kind }: { kind: 'subOff' | 'subIn' | 'goal' | 'assist' | 'yellow' | 'red' }) {
   if (kind === 'goal') {
     return (
-      <span className="fmx-pbadge" role="img" aria-label="Goal">
-        <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
-          <circle cx="7" cy="7" r="5.4" fill="#222" />
-          <path d="M7 4l1.8 1.3-.7 2.1H5.9L5.2 5.3z" fill="#fff" />
-          <path d="M7 1.7v1.6M10.3 4l-1.5 1.2M9.7 10.4l-.9-2M4.3 10.4l.9-2M3.7 4l1.5 1.2" stroke="#fff" strokeWidth="0.9" fill="none" />
-        </svg>
+      <span className="fmx-pbadge" role="img" aria-label="进球">
+        <IconEventGoal color="#222" className="fmx-pbadge-svg" />
       </span>
     );
   }
   if (kind === 'assist') {
     return (
-      <span className="fmx-pbadge" role="img" aria-label="Assist">
+      <span className="fmx-pbadge" role="img" aria-label="助攻">
         <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
           <path d="M2 11c2-4 4-5 8-5" stroke="#222" strokeWidth="1.6" fill="none" strokeLinecap="round" />
           <circle cx="10.6" cy="6" r="1.8" fill="none" stroke="#222" strokeWidth="1.4" />
@@ -327,36 +326,63 @@ function PitchBadge({ kind }: { kind: 'subOff' | 'subIn' | 'goal' | 'assist' | '
   if (kind === 'yellow' || kind === 'red') {
     return (
       <span className="fmx-pbadge" role="img" aria-label={kind === 'yellow' ? 'Yellow card' : 'Red card'}>
-        <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
-          <rect x="4" y="1.5" width="6" height="11" rx="1" fill={kind === 'yellow' ? '#f6c700' : '#e10032'} />
-        </svg>
+        <IconEventCard color={kind === 'yellow' ? '#f6c700' : '#e10032'} className="fmx-pbadge-svg" />
       </span>
     );
   }
   return (
-    <span className="fmx-pbadge" role="img" aria-label={kind === 'subOff' ? 'Subbed off' : 'Subbed in'}>
-      <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
-        <circle cx="6" cy="6" r="6" fill={kind === 'subOff' ? '#e10032' : '#009a5f'} />
-        <path d={kind === 'subOff' ? 'M7.6 3.2L4.4 6l3.2 2.8' : 'M4.4 3.2L7.6 6l-3.2 2.8'} fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    <span className="fmx-pbadge" role="img" aria-label={kind === 'subOff' ? '换下' : '换上'}>
+      <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+        <circle cx="7" cy="7" r="7" fill={kind === 'subOff' ? '#e10032' : '#009a5f'} />
+        <path d={kind === 'subOff' ? 'M8.8 3.6L5.2 7l3.6 3.4' : 'M5.2 3.6L8.8 7l-3.6 3.4'} fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </span>
   );
 }
 
-function PitchPlayer({ p, side }: { p: FmPlayer; side: 'home' | 'away' }) {
+type LineupView = 'value' | 'age' | 'country' | 'stat' | null;
+const STAT_CHIP_KEYS = ['FotMob rating', 'Goals', 'Assists', 'Total shots', 'Shots on target', 'Chances created', 'Accurate passes', 'Tackles', 'Clearances', 'Touches', 'Duels won', 'Saves'];
+
+function fmtChipStat(row: FmPlayerStatRow | undefined): string {
+  if (!row) return '';
+  const v = row.v;
+  if (v === null || v === undefined || v === '') return '';
+  const num = Number(v);
+  if (row.total !== null && row.total !== undefined && Number(row.total) > 0 && Number.isFinite(num)) {
+    return `${num}/${row.total}`;
+  }
+  if (typeof v === 'number') {
+    return Number.isInteger(v) ? String(v) : String(Number(v.toFixed(2)));
+  }
+  return String(v);
+}
+
+function PitchPlayer({
+  p, side, view, statVal, onOpen,
+}: {
+  p: FmPlayer; side: 'home' | 'away'; view: LineupView; statVal: string; onOpen: (p: FmPlayer) => void;
+}) {
   const subKind = p.subOff !== null ? 'subOff' : p.subIn !== null ? 'subIn' : null;
   const subTime = p.subOff !== null ? `${p.subOff}'` : p.subIn !== null ? `${p.subIn}'` : '';
   const hasBottom = p.goal || p.assist;
   const hasLeftBottom = p.assist && !p.goal;
+  const valuePill = view === 'value' ? fmtMarketValue(p.marketValue) : view === 'age' ? (p.age !== null ? String(p.age) : '') : view === 'stat' ? statVal : '';
+  const showRating = !view && p.rating;
   return (
     <div className={`fmx-pitch-player ${side}`}>
-      <a href="#" className="fmx-pitch-player-link">
+      <button type="button" className="fmx-pitch-player-link" onClick={() => onOpen(p)} aria-label={`查看 ${p.name} 详情`}>
         <div className="fmx-pitch-head">
           <span className="fmx-shirt">
             {p.img && <img className="fmx-face" src={p.img} alt="" width={40} height={40} loading="lazy" />}
             <span className="fmx-shirt-num">{p.shirt || '–'}</span>
           </span>
-          {p.rating && <span className="fmx-pitch-rating" style={{ background: ratingBg(p.rating) }}><span>{p.rating}</span></span>}
+          {showRating && <span className="fmx-pitch-rating" style={{ background: ratingBg(p.rating) }}><span>{p.rating}</span></span>}
+          {valuePill && <span className="fmx-pitch-info-pill">{valuePill}</span>}
+          {view === 'country' && (
+            p.countryFlag
+              ? <span className="fmx-pitch-flag" title={p.country}><img src={p.countryFlag} alt="" width={16} height={16} loading="lazy" /></span>
+              : <span className="fmx-pitch-flag fallback" title={p.country}>{p.country.slice(0, 3).toUpperCase()}</span>
+          )}
           {subKind && (
             <span className="fmx-pitch-sub">
               <span className="fmx-pitch-subtime">{subTime}</span>
@@ -373,12 +399,17 @@ function PitchPlayer({ p, side }: { p: FmPlayer; side: 'home' | 'away' }) {
           )}
         </div>
         <span className="fmx-pitch-name">{p.shirt && <span className="fmx-pitch-shirt">{p.shirt}</span>}{p.short}</span>
-      </a>
+      </button>
     </div>
   );
 }
 
-function PitchHalf({ players, side, formation }: { players: FmPlayer[]; side: 'home' | 'away'; formation: string }) {
+function PitchHalf({
+  players, side, formation, view, statOf, onOpen,
+}: {
+  players: FmPlayer[]; side: 'home' | 'away'; formation: string; view: LineupView;
+  statOf: (p: FmPlayer) => string; onOpen: (p: FmPlayer) => void;
+}) {
   return (
     <div className={`fmx-pitch-half ${side}`}>
       {players.map((p, i) => {
@@ -388,7 +419,7 @@ function PitchHalf({ players, side, formation }: { players: FmPlayer[]; side: 'h
         const leftPct = side === 'home' ? x * 100 : (1 - x) * 100;
         return (
           <div key={p.id || i} className="fmx-pitch-slot" style={{ left: `${leftPct}%`, top: `${y * 100}%` }}>
-            <PitchPlayer p={p} side={side} />
+            <PitchPlayer p={p} side={side} view={view} statVal={statOf(p)} onOpen={onOpen} />
           </div>
         );
       })}
@@ -397,45 +428,129 @@ function PitchHalf({ players, side, formation }: { players: FmPlayer[]; side: 'h
   );
 }
 
-function BenchRow({ p }: { p: FmPlayer }) {
+function BenchRow({
+  p, view, statVal, onOpen,
+}: { p: FmPlayer; view: LineupView; statVal: string; onOpen: (p: FmPlayer) => void }) {
   const active = p.subIn !== null;
+  const valuePill = view === 'value' ? fmtMarketValue(p.marketValue) : view === 'age' ? (p.age !== null ? String(p.age) : '') : view === 'stat' ? statVal : '';
   return (
     <li className="fmx-bench-row">
-      <div className="fmx-bench-left">
-        <span className="fmx-bench-avatar">
-          {p.img ? <img src={p.img} alt="" width={29} height={29} loading="lazy" /> : (p.name.slice(0, 1) || '')}
-        </span>
-        {p.rating ? <span className="fmx-bench-rating" style={{ background: ratingBg(p.rating) }}><span>{p.rating}</span></span> : <span className="fmx-bench-rating empty" />}
-        <span className="fmx-bench-shirt">{p.shirt}</span>
-        <div className="fmx-bench-text">
-          <span className="fmx-bench-name">{p.name}</span>
-          {p.position && <span className="fmx-bench-pos">{p.position}</span>}
+      <button type="button" className="fmx-bench-btn" onClick={() => onOpen(p)} aria-label={`查看 ${p.name} 详情`}>
+        <div className="fmx-bench-left">
+          <span className="fmx-bench-avatar">
+            {p.img ? <img src={p.img} alt="" width={29} height={29} loading="lazy" /> : (p.name.slice(0, 1) || '')}
+          </span>
+          {view === 'country' && p.countryFlag && (
+            <span className="fmx-bench-flag" title={p.country}><img src={p.countryFlag} alt="" width={14} height={14} loading="lazy" /></span>
+          )}
+          {valuePill
+            ? <span className="fmx-bench-pill">{valuePill}</span>
+            : (p.rating ? <span className="fmx-bench-rating" style={{ background: ratingBg(p.rating) }}><span>{p.rating}</span></span> : <span className="fmx-bench-rating empty" />)}
+          <span className="fmx-bench-shirt">{p.shirt}</span>
+          <div className="fmx-bench-text">
+            <span className="fmx-bench-name">{p.name}</span>
+            {p.position && <span className="fmx-bench-pos">{p.position}</span>}
+          </div>
         </div>
-      </div>
-      {active && (
-        <div className="fmx-bench-sub">
-          <span className="fmx-bench-subtime">{p.subIn}&apos;</span>
-          <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
-            <circle cx="9" cy="9" r="8" fill="#fff" stroke="#00985f" strokeWidth="1.2" />
-            <path d="M9 13V6M6 8.6L9 5.6l3 3" fill="none" stroke="#00985f" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-      )}
+        {active && (
+          <div className="fmx-bench-sub">
+            <span className="fmx-bench-subtime">{p.subIn}&apos;</span>
+            <PitchBadge kind="subIn" />
+          </div>
+        )}
+      </button>
     </li>
   );
 }
 
 export function FmLineupCard({ d, full = false }: { d: FmMatchData; full?: boolean }) {
   const lu = d.lineup;
+  const [view, setView] = useState<LineupView>(null);
+  const [statKey, setStatKey] = useState<string>('Goals');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [modal, setModal] = useState<{ idx: number } | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  const allPlayers = useMemo(() => {
+    if (!lu) return [];
+    return [...lu.home.starters, ...lu.away.starters, ...lu.home.subs, ...lu.away.subs];
+  }, [lu]);
+
+  const statMap = useMemo(() => {
+    const m = new Map<string, Record<string, FmPlayerStatRow>>();
+    for (const p of allPlayers) {
+      const st = d.playerStats.find((x) => x.id === p.id) || d.playerStats.find((x) => x.name === p.name);
+      const rows: Record<string, FmPlayerStatRow> = {};
+      if (st) for (const g of st.groups) Object.assign(rows, g.rows || {});
+      m.set(p.id, rows);
+    }
+    return m;
+  }, [allPlayers, d.playerStats]);
+
+  const statOptions = useMemo(() => {
+    const present = STAT_CHIP_KEYS.filter((k) => allPlayers.some((p) => {
+      const r = statMap.get(p.id)?.[k];
+      return r && r.v !== null && r.v !== undefined && r.v !== '';
+    }));
+    return present.length ? present : STAT_CHIP_KEYS.slice(0, 6);
+  }, [allPlayers, statMap]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onDoc = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onDoc);
+    return () => document.removeEventListener('mousedown', onDoc);
+  }, [menuOpen]);
+
   if (!lu) return null;
   const homeStarters = lu.home.starters;
   const awayStarters = lu.away.starters;
+
+  const statOf = (p: FmPlayer) => {
+    if (view !== 'stat') return '';
+    const rows = statMap.get(p.id);
+    const row = rows?.[statKey];
+    if (!row) return '';
+    if (statKey === 'FotMob rating') {
+      const n = Number(row.v);
+      return Number.isFinite(n) ? n.toFixed(1) : '';
+    }
+    return fmtChipStat(row);
+  };
+
+  const teamAgg = (side: 'home' | 'away'): string | null => {
+    const arr = lu[side].starters;
+    if (view === 'value') {
+      const sum = arr.reduce((s, p) => s + (p.marketValue || 0), 0);
+      return sum > 0 ? fmtMarketValue(sum) : lu[side].rating;
+    }
+    if (view === 'age') {
+      const ages = arr.map((p) => p.age).filter((x): x is number => x !== null);
+      if (!ages.length) return lu[side].rating;
+      return (ages.reduce((a, b) => a + b, 0) / ages.length).toFixed(1);
+    }
+    return null;
+  };
+
+  const openPlayer = (p: FmPlayer) => {
+    const idx = allPlayers.findIndex((x) => x.id === p.id);
+    setModal({ idx: idx >= 0 ? idx : 0 });
+  };
+  const preview = modal && allPlayers[modal.idx];
+  const modalPlayer: FmModalPlayer | null = preview ? buildModalPlayer(d, preview) : null;
+  const stepModal = (dir: number) => {
+    if (!modal || !allPlayers.length) return;
+    setModal({ idx: (modal.idx + dir + allPlayers.length) % allPlayers.length });
+  };
+
   return (
     <section className="fmx-card fmx-lineup">
       <div className="fmx-lu-head">
         <header className="fmx-lu-title">
           <div className="fmx-lu-team home">
-            <span className="fmx-lu-rating" style={{ background: ratingBg(lu.home.rating) }}>{lu.home.rating}</span>
+            <span className="fmx-lu-rating" style={{ background: ratingBg(lu.home.rating) }}>{teamAgg('home') ?? lu.home.rating}</span>
             <a className="fmx-lu-team-link" href="#">
               {d.home.crest && <img className="fmx-lu-crest" src={d.home.crest} alt="" width={28} height={28} loading="lazy" />}
               <h2><span>{d.home.name}</span></h2>
@@ -444,7 +559,7 @@ export function FmLineupCard({ d, full = false }: { d: FmMatchData; full?: boole
           </div>
           <div className="fmx-lu-title-mid" />
           <div className="fmx-lu-team away">
-            <span className="fmx-lu-rating" style={{ background: ratingBg(lu.away.rating) }}>{lu.away.rating}</span>
+            <span className="fmx-lu-rating" style={{ background: ratingBg(lu.away.rating) }}>{teamAgg('away') ?? lu.away.rating}</span>
             <a className="fmx-lu-team-link" href="#">
               {d.away.crest && <img className="fmx-lu-crest" src={d.away.crest} alt="" width={28} height={28} loading="lazy" />}
               <h2><span>{d.away.name}</span></h2>
@@ -452,11 +567,34 @@ export function FmLineupCard({ d, full = false }: { d: FmMatchData; full?: boole
             <span className="fmx-lu-formation">{lu.away.formation}</span>
           </div>
         </header>
-        <div className="fmx-lu-filters">
-          <button type="button" className="fmx-lu-chip">转会价值</button>
-          <button type="button" className="fmx-lu-chip">年龄</button>
-          <button type="button" className="fmx-lu-chip">国家</button>
-          <button type="button" className="fmx-lu-chip">技术统计 <IconChevron /></button>
+        <div className="fmx-lu-filters" ref={menuRef}>
+          <button type="button" className={`fmx-lu-chip${view === 'value' ? ' active' : ''}`} aria-pressed={view === 'value'} onClick={() => setView((v) => (v === 'value' ? null : 'value'))}>转会价值</button>
+          <button type="button" className={`fmx-lu-chip${view === 'age' ? ' active' : ''}`} aria-pressed={view === 'age'} onClick={() => setView((v) => (v === 'age' ? null : 'age'))}>年龄</button>
+          <button type="button" className={`fmx-lu-chip${view === 'country' ? ' active' : ''}`} aria-pressed={view === 'country'} onClick={() => setView((v) => (v === 'country' ? null : 'country'))}>国家</button>
+          <div className="fmx-lu-statfilter">
+            <button
+              type="button"
+              className={`fmx-lu-chip fmx-lu-chip-stat${view === 'stat' || menuOpen ? ' active' : ''}`}
+              aria-haspopup="menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+            >技术统计 <IconChevron dir={menuOpen ? 'down' : 'down'} /></button>
+            {menuOpen && (
+              <ul className="fmx-lu-menu" role="menu" aria-label="技术统计指标">
+                {statOptions.map((k) => (
+                  <li key={k} role="none">
+                    <button
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={view === 'stat' && statKey === k}
+                      className={`fmx-lu-menu-item${view === 'stat' && statKey === k ? ' active' : ''}`}
+                      onClick={() => { setStatKey(k); setView('stat'); setMenuOpen(false); }}
+                    >{zhPlayerStat(k)}</button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
       </div>
       <section className="fmx-pitch">
@@ -477,8 +615,8 @@ export function FmLineupCard({ d, full = false }: { d: FmMatchData; full?: boole
             <path fill="#0d9f68" d="M11.813 150.407h90.813a76.778 76.778 0 0 0 110.748 0h90.813A11.839 11.839 0 0 0 316 138.61V0h-5.906v138.61a5.92 5.92 0 0 1-5.907 5.9H11.813a5.92 5.92 0 0 1-5.907-5.9V0H0v138.61a11.84 11.84 0 0 0 11.813 11.797zm193 0a70.761 70.761 0 0 1-93.619 0z" />
           </svg>
         </span>
-        <PitchHalf players={homeStarters} side="home" formation={lu.home.formation} />
-        <PitchHalf players={awayStarters} side="away" formation={lu.away.formation} />
+        <PitchHalf players={homeStarters} side="home" formation={lu.home.formation} view={view} statOf={statOf} onOpen={openPlayer} />
+        <PitchHalf players={awayStarters} side="away" formation={lu.away.formation} view={view} statOf={statOf} onOpen={openPlayer} />
       </section>
       <div className="fmx-coach-row">
         <div className="fmx-coach home">
@@ -494,14 +632,22 @@ export function FmLineupCard({ d, full = false }: { d: FmMatchData; full?: boole
       <div className="fmx-title-row fmx-sub-title"><h2 className="fmx-title">替补球员</h2></div>
       <section className="fmx-benches">
         <ul className="fmx-bench-col">
-          {lu.home.subs.slice(0, full ? 30 : 5).map((p, i) => <BenchRow key={p.id || i} p={p} />)}
+          {lu.home.subs.slice(0, full ? 30 : 5).map((p, i) => <BenchRow key={p.id || i} p={p} view={view} statVal={statOf(p)} onOpen={openPlayer} />)}
         </ul>
         <ul className="fmx-bench-col">
-          {lu.away.subs.slice(0, full ? 30 : 5).map((p, i) => <BenchRow key={p.id || i} p={p} />)}
+          {lu.away.subs.slice(0, full ? 30 : 5).map((p, i) => <BenchRow key={p.id || i} p={p} view={view} statVal={statOf(p)} onOpen={openPlayer} />)}
         </ul>
       </section>
       {!full && (
         <button type="button" className="fmx-lu-expand">替补席 / 受伤及禁赛球员 <IconChevron /></button>
+      )}
+      {modalPlayer && (
+        <FmPlayerModal
+          player={modalPlayer}
+          onClose={() => setModal(null)}
+          onPrev={() => stepModal(-1)}
+          onNext={() => stepModal(1)}
+        />
       )}
     </section>
   );
