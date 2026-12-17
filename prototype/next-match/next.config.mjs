@@ -8,6 +8,8 @@ const nextConfig = {
   // 让客户端组件也能拿到同一 basePath（避免 hydration 不一致）
   env: { NEXT_BASE: process.env.NEXT_BASE || '' },
   reactStrictMode: true,
+  // 静态生成 4000+ 页时默认按空闲内存起多 worker，内存紧张会 OOM；用 NEXT_BUILD_CPUS 限制并发
+  ...(process.env.NEXT_BUILD_CPUS ? { experimental: { cpus: Number(process.env.NEXT_BUILD_CPUS) } } : {}),
   compiler: {
     // 关键：让 emotion 生成 css-<hash>-<Label> 类名，对齐目标站
     emotion: {

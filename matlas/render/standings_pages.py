@@ -120,76 +120,78 @@ def _load_boards(data_dir: Path) -> dict[str, dict[str, list[dict]]]:
     def norm(name: str) -> str:
         return alias.get(name, name)
 
-    base_leagues: set[str] = set()  # qq 已建立榜单基准的联赛
-
-    def put(lg: str, group: str, row: dict, *, base: bool = False) -> None:
-        if not lg or not isinstance(row, dict):
-            return
-        name = str(row.get("name") or "").strip()
-        if not name:
-            return
-        g = boards.setdefault(lg, {}).setdefault(group or "", {})
-        cur = g.get(name)
-        if cur is None:
-            if lg in base_leagues and not base:
-                return  # 基准已定：非基准源不得新增球队（防混入别赛季/别源多队）
-            g[name] = row
-        else:
-            # 同队多源：字段互补，不覆盖已有值（qq 优先，其它源补 gf/ga/gd）
-            for k, v in row.items():
-                if cur.get(k) is None and v is not None:
-                    cur[k] = v
-
-    def load(path: Path, groups: bool, key: str = "name", *, is_base: bool = False) -> None:
+    # 各源独立收集：{源: {联赛: {组: {规范队名: row}}}}
+    # 关键（2026-12-17 修复）：旧逻辑用 qq 先建基准再让其它源补字段，结果把 qq 的旧轮次
+    # （10 场/27 分）和 ESPN 的 15 场进失球拼进同一行（阿森纳 10 场 27 分却净胜球 +13），
+    # 场次、积分、净胜球互相矛盾。现在按联赛只取「单一完整源」的整张榜，绝不跨源拼字段。
+    def collect(path: Path, groups: bool, key: str = "name") -> dict[str, dict[str, dict[str, dict]]]:
+        out: dict[str, dict[str, dict[str, dict]]] = {}
         try:
             d = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
-            return
-        for lg, v in (d.get("leagues") or {}).items():
-            if groups:
-                for g in v.get("groups") or []:
-                    gname = str(g.get("name") or "")
-                    for t in g.get("teams") or []:
-                        name = norm(to_simplified(str(t.get(key) or t.get("name") or "").strip()))
-                        if name:
-                            put(lg, gname, {**t, "name": name}, base=is_base)
-                            if is_base:
-                                base_leagues.add(lg)
-            else:
-                for t in v.get("teams") or []:
-                    name = norm(to_simplified(str(t.get("name") or "").strip()))
-                    if name:
-                        put(lg, "", {**t, "name": name}, base=is_base)
-                        if is_base:
-                            base_leagues.add(lg)
+            return out
 
-    # qq 先建榜单基准（全中文规范名 + 排名 + 积分），其余源只补字段不新增球队
-    load(data_dir / "standings" / "qq.json", groups=False, is_base=True)
-    load(data_dir / "standings" / "fox.json", groups=True, key="zh")
-    load(data_dir / "standings" / "uefa.json", groups=True, key="zh")
-    load(data_dir / "sporttery_standings.json", groups=True)
-    espn_path = data_dir / "standings" / "espn.json"
-    if espn_path.exists():
-        try:
-            espn = json.loads(espn_path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            espn = {}
-        for lg, v in (espn.get("leagues") or {}).items():
-            if "groups" in v:
-                for g in v["groups"] or []:
+        def add(lg: str, gname: str, t: object) -> None:
+            if not lg or not isinstance(t, dict):
+                return
+            name = norm(to_simplified(str(t.get(key) or t.get("name") or "").strip()))
+            if not name:
+                return
+            out.setdefault(lg, {}).setdefault(gname, {})[name] = {**t, "name": name}
+
+        for lg, v in (d.get("leagues") or {}).items():
+            if not isinstance(v, dict):
+                continue
+            if groups and v.get("groups"):
+                for g in v.get("groups") or []:
+                    if not isinstance(g, dict):
+                        continue
                     gname = str(g.get("name") or "")
                     for t in g.get("teams") or []:
-                        name = norm(to_simplified(str(t.get("name") or "").strip()))
-                        if name:
-                            put(lg, gname, {**t, "name": name})
+                        add(lg, gname, t)
             else:
                 for t in v.get("teams") or []:
-                    name = norm(to_simplified(str(t.get("name") or "").strip()))
-                    if name:
-                        put(lg, "", {**t, "name": name})
-    # 归一化 dict → list（下游 _merge / 轮播按 list 处理）
-    return {lg: {g: list(rows.values()) for g, rows in groups.items()}
-            for lg, groups in boards.items()}
+                    add(lg, "", t)
+        return out
+
+    # 源优先级：体彩官方（排名/场次/胜平负/进失球/积分齐全，覆盖 49 项赛事）优先，
+    # 其次 ESPN（进失球齐全）、fox/uefa（分组赛事），qq 仅排名/积分且可能是旧轮次，兜底。
+    src_tables = [
+        collect(data_dir / "sporttery_standings.json", groups=True),
+        collect(data_dir / "standings" / "espn.json", groups=True),
+        collect(data_dir / "standings" / "fox.json", groups=True, key="zh"),
+        collect(data_dir / "standings" / "uefa.json", groups=True, key="zh"),
+        collect(data_dir / "standings" / "qq.json", groups=False),
+    ]
+
+    def quality(tbl: dict[str, dict[str, dict]]) -> tuple[int, int, int]:
+        """同联赛多源择优：进失球齐全的行数 → 总队数 → 最大已赛场次。"""
+        rows = [r for g in tbl.values() for r in g.values()]
+        complete = sum(1 for r in rows if r.get("gf") is not None and r.get("ga") is not None)
+        max_p = 0
+        for r in rows:
+            try:
+                max_p = max(max_p, int(float(r.get("p") or 0)))
+            except (TypeError, ValueError):
+                pass
+        return (complete, len(rows), max_p)
+
+    # 归一化 dict → list（下游 _merge / 轮播按 list 处理）；每个联赛只保留最优源
+    result: dict[str, dict[str, list[dict]]] = {}
+    leagues = {lg for src in src_tables for lg in src}
+    for lg in leagues:
+        best_tbl: dict[str, dict[str, dict]] | None = None
+        best_q: tuple[int, int, int] | None = None
+        for src in src_tables:
+            tbl = src.get(lg)
+            if not tbl:
+                continue
+            q = quality(tbl)
+            if best_q is None or q > best_q:
+                best_q, best_tbl = q, tbl
+        if best_tbl:
+            result[lg] = {g: list(rows.values()) for g, rows in best_tbl.items()}
+    return result
 
 
 def _merge(groups: dict[str, list[dict]]) -> list[dict]:

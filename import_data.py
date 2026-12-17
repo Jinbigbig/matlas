@@ -42,6 +42,64 @@ ODDS_JSON = DATA / "odds_data.json"
 ODDS_LIVE_JSON = DATA / "odds_full.json"
 # 竞彩赛程开赛时间
 MATCH_TIMES_JSON = DATA / "match_times.json"
+# 开赛时间兜底：FotMob 联赛赛程（data/fotmob_fixtures.json，utc）+ 队名→FotMob teamId
+FOTMOB_FIXTURES_JSON = DATA / "fotmob_fixtures.json"
+FOTMOB_TEAM_IDS_JSON = DATA / "fotmob_team_ids.json"
+# 竞彩短名与 FotMob 队名差异（仅用于赛程匹配，找不到就不填，宁缺勿错）
+FOTMOB_NAME_ALIAS = {"斯海杜克": "哈伊杜克"}
+_fm_fx_idx_cache: dict | None = None
+
+
+def _fm_fixture_kickoff(date: str, home: str, away: str) -> str:
+    """从 FotMob 赛程补开赛时间（北京时间 YYYY-MM-DD HH:MM）。
+
+    import_data 的 kickoff 之前只取竞彩/网易赛程，源缺失时开赛时间为空，
+    首页卡片右上角不显示时间。FotMob 联赛赛程是官方 utc 时间，按队名→
+    teamId 精确配对（允许 ±1 天跨日、主客对调兜底），找不到返回空串不臆造。
+    """
+    global _fm_fx_idx_cache
+    if _fm_fx_idx_cache is None:
+        _fm_fx_idx_cache = {}
+        try:
+            fixtures = json.loads(FOTMOB_FIXTURES_JSON.read_text(encoding="utf-8")).get("leagues") or {}
+            ids = json.loads(FOTMOB_TEAM_IDS_JSON.read_text(encoding="utf-8")) or {}
+            for lg in fixtures.values():
+                for m in lg.get("matches") or []:
+                    h = str((m.get("home") or {}).get("id") or "")
+                    a = str((m.get("away") or {}).get("id") or "")
+                    utc = str(m.get("utc") or "")
+                    if not h or not a or not utc:
+                        continue
+                    try:
+                        t = dt.datetime.strptime(utc[:19], "%Y-%m-%dT%H:%M:%S") + dt.timedelta(hours=8)
+                    except ValueError:
+                        continue
+                    _fm_fx_idx_cache.setdefault((h, a), []).append(t)
+        except (OSError, ValueError):
+            _fm_fx_idx_cache = {}
+    ids = {}
+    try:
+        ids = json.loads(FOTMOB_TEAM_IDS_JSON.read_text(encoding="utf-8")) or {}
+    except (OSError, ValueError):
+        return ""
+    def _tid(name: str) -> str:
+        n = str(name or "").strip()
+        return str(ids.get(n) or ids.get(TEAM_ALIAS.get(n, "")) or ids.get(FOTMOB_NAME_ALIAS.get(n, "")) or "")
+    h, a = _tid(home), _tid(away)
+    if not h or not a:
+        return ""
+    cands = list(_fm_fx_idx_cache.get((h, a)) or []) + list(_fm_fx_idx_cache.get((a, h)) or [])
+    if not cands:
+        return ""
+    try:
+        base = dt.datetime.strptime(date, "%Y-%m-%d")
+    except ValueError:
+        return ""
+    # 竞彩编号按销售日，欧洲夜场北京时间常落在次日；优先取 [date-1, date+1] 内最近的一场
+    best = min(cands, key=lambda t: abs((t.date() - base.date()).days))
+    if abs((best.date() - base.date()).days) > 1:
+        return ""
+    return best.strftime("%Y-%m-%d %H:%M")
 # 赛前环境（采集器产出，缺失自动跳过）
 INJURIES_JSON = DATA / "injuries.json"
 LINEUPS_JSON = DATA / "lineups.json"
@@ -989,6 +1047,9 @@ def convert_match(date: str, m: dict, by_code: dict, by_name: dict,
     # 网易赛程开赛时间（match_times.json）优先，仅套用窗口内日期
     if times_idx and date in (times_days or set()):
         kickoff = str(times_idx.get(code, "") or "") or kickoff
+    # 竞彩/网易时间缺失时，用 FotMob 联赛赛程官方 utc 补开赛时间
+    if not kickoff:
+        kickoff = _fm_fixture_kickoff(date, home, away)
     # 赛前环境：伤停（四源合并）/ 天气（按编号）/ 裁判（对阵模糊匹配），仅当日/近2日
     if env:
         # 伤停四源：lineups（编号，五大联赛+欧战）> injuries（队名，德甲/荷甲）

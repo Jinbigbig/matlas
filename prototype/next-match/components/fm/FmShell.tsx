@@ -2,15 +2,20 @@
 import type { ReactNode } from 'react';
 import { BASE } from '../../lib/fmBase';
 
-export type FmTabKey = 'facts' | 'commentary' | 'lineup' | 'table' | 'stats' | 'h2h';
+export type FmTabKey = 'facts' | 'lineup' | 'table' | 'stats' | 'compare' | 'detail' | 'intel';
 
+/**
+ * 一级标签：数据 / 阵容 / 积分榜 / 技术统计 / 对比 / 详情 / 情报。
+ * 按用户要求删除 FotMob 的「实况」「对决」，把旧站「数据」内的对比、详情与「情报」补在后面。
+ */
 export const FM_TABS: { key: FmTabKey; label: string; route: string; hashKey: string }[] = [
   { key: 'facts', label: '数据', route: '', hashKey: 'facts' },
-  { key: 'commentary', label: '实况', route: 'commentary', hashKey: 'ticker' },
   { key: 'lineup', label: '阵容', route: 'lineup', hashKey: 'lineup' },
   { key: 'table', label: '积分榜', route: 'table', hashKey: 'table' },
   { key: 'stats', label: '技术统计', route: 'stats', hashKey: 'stats' },
-  { key: 'h2h', label: '对决', route: 'h2h', hashKey: 'h2h' },
+  { key: 'compare', label: '对比', route: 'compare', hashKey: 'compare' },
+  { key: 'detail', label: '详情', route: 'detail', hashKey: 'detail' },
+  { key: 'intel', label: '情报', route: 'intel', hashKey: 'intel' },
 ];
 
 export function fmHashKey(tab: FmTabKey): string {

@@ -74,16 +74,15 @@ _CSS = """
 *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
-  background: var(--color-main); color: #000; line-height: 1; min-height: 100vh;
-  font-family: var(--font-default); font-size: 14px;
-  font-feature-settings: 'salt' on, 'ss01' on, 'ss03' on, 'ss04' on;
-  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  background: var(--bg); color: var(--ink); line-height: 1.7; min-height: 100vh;
+  font-family: 'walsheim', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 16px;
   /* sticky footer：内容不足一屏时页脚贴住视口底部，不在页脚下方留大片背景空白 */
   display: flex; flex-direction: column;
 }
 a { color: var(--accent2); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.wrap { max-width: 1328px; margin: 0 auto; padding: 0 1.5rem; } /* 内容区 1280（对齐 FotMob 容器） */
+.wrap { max-width: 1360px; margin: 0 auto; padding: 0 1.5rem; }
 main.wrap { flex: 1 0 auto; width: 100%; padding-bottom: 2.5rem; }
 footer.site { margin-top: auto; }
 /* 只给读屏和搜索引擎的文本（视觉标题用 mc-teams 表达） */
@@ -307,15 +306,16 @@ h4 { font-size: 0.85rem; font-weight: 600; color: var(--muted); text-transform: 
   margin-left: 2px; opacity: 0.7; }
 
 /* ---------- 卡片 ---------- */
-.card { background: var(--color-card); border-radius: var(--radius-card); padding: 1.25rem 1.5rem;
-  margin-bottom: 1.25rem; box-shadow: none; border: 0; display: block; color: inherit; }
-a.card:hover { text-decoration: none; }
+.card { background: var(--bg2); border-radius: 10px; padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  border: 1px solid var(--rule); display: block; color: inherit; }
+a.card:hover { border-color: var(--accent2); text-decoration: none; }
 /* 单场页顶部整块沿用列表卡片的外观：无内边距，头部/主体各自带边距 */
-.card-match { padding: 0; overflow: hidden; border-radius: var(--radius-card); margin-top: 1.25rem; }
+.card-match { padding: 0; overflow: hidden; border-radius: 12px; margin-top: 1.25rem; }
 .card-match .mc-teams { margin: 0.15rem 0 0; }
 
 /* ===== 单场详情：FotMob 两栏版式（内容 1280 = 960 + 16 + 300，2026-12-17 对齐） ===== */
-.fm-match-layout { display: grid; grid-template-columns: minmax(0, 960px) 300px;
+.fm-match-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px;
   gap: 16px; align-items: start; margin-top: 1.25rem; }
 .fm-match-main { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .fm-match-side { display: flex; flex-direction: column; gap: 16px; }
@@ -2944,8 +2944,8 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 .md-ev-badge.md-ev-sub { background: #f5f3ff; color: #7c3aed; }
 .md-ev-text { color: #444; line-height: 1.45; }
 /* FotMob 实况页 1:1（目标图2）：顶部一整张卡(左右两栏+卡底通栏)，事件另起一卡 */
-.md-live-card, .md-events-card { border: 0; border-radius: var(--radius-card);
-  padding: 14px 18px; background: var(--color-card); }
+.md-live-card, .md-events-card { border: 1px solid var(--rule); border-radius: 12px;
+  padding: 14px 18px; background: #fff; }
 /* 与目标 FotMob 一致：两块平级独立卡片，无统一外层标题框；
    pane 内首块贴顶、块间 16px，避免多包一层造成整体显小/比例失真。 */
 .hc-pane.p2 > .md-live-card:first-child { margin-top: 1.25rem; }
@@ -2961,7 +2961,7 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 .md-live-col .md-sub-hd { margin: 0 0 12px; font-size: 14px; color: #222; font-weight: 700; text-align: center; }
 /* 比赛势头：连续波浪面积图，深蓝向下/橙向上，45' 竖虚线，图上事件图标 */
 /* 高度对齐 FotMob 截图比例（实测 FotMob 偏方/略高，~290 最贴近；勿压太扁） */
-.mm-chart { height: 290px; width: 100%; }
+.mm-chart { height: 272px; width: 100%; }
 .mm-title { font-size: 16px !important; font-weight: 700 !important; color: #1a1a1a !important; margin: 0 0 8px !important; }
 .mm-chart .recharts-surface { display: block; }
 .md-live-col { position: relative; }
@@ -2981,8 +2981,8 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 .mm-ev-ico.red { fill: #dc2626; stroke: #fff; stroke-width: 2; }
 .mm-axis { display: flex; justify-content: space-between; font-size: 11px; color: #999; margin-top: 6px; }
 .mm-legend { display: flex; gap: 16px; font-size: 11px; color: #888; margin-top: 8px; }
-.mm-legend .h::before { content: ''; display: inline-block; width: 8px; height: 8px; background: var(--mm-c, #1e3a6d); border-radius: 2px; margin-right: 4px; }
-.mm-legend .a::before { content: ''; display: inline-block; width: 8px; height: 8px; background: var(--mm-c, #f59e0b); border-radius: 2px; margin-right: 4px; }
+.mm-legend .h::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #1e3a6d; border-radius: 2px; margin-right: 4px; }
+.mm-legend .a::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #f59e0b; border-radius: 2px; margin-right: 4px; }
 .mm-tip { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 5px 9px;
   font-size: 11px; color: #374151; box-shadow: 0 2px 8px rgba(0,0,0,.08); white-space: nowrap; }
 .mm-tip b { color: #111; }
@@ -3155,7 +3155,7 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
    margin 是针对旧 panel 24px padding 的贴边写法，这里归零让其自然贴合卡片。 */
 .panel-bare { padding: 0 !important; overflow: hidden; }
 .panel-bare > h3, .panel-bare > .panel-hint { display: none; }
-.mf-bare .mf-top { margin: 0; border-radius: var(--radius-card) var(--radius-card) 0 0; background: #018054; }
+.mf-bare .mf-top { margin: 0; border-radius: 10px 10px 0 0; background: #018054; }
 .mf-bare .mf-filters { margin: 0; }
 .mf-bare .mf-wrap > .mf-field { margin-left: 14px; margin-right: 14px; }
 .ts-bare { padding: 14px 18px 4px !important; }
@@ -3982,9 +3982,9 @@ _SEARCH_JS = """
 
 /* ---------- FotMob 风格自定义日历 ---------- */
 var _fmcalMask = null, _fmcalInput = null, _fmcalView = null, _fmcalDates = [];
-var FMCAL_MON = ["January","February","March","April","May","June",
-  "July","August","September","October","November","December"];
-var FMCAL_DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var FMCAL_MON = ["1月","2月","3月","4月","5月","6月",
+  "7月","8月","9月","10月","11月","12月"];
+var FMCAL_DOW = ["日","一","二","三","四","五","六"];
 function fmcalEnsure() {
   if (_fmcalMask) return _fmcalMask;
   var mask = document.createElement("div");
@@ -4049,7 +4049,7 @@ function fmcalPick(dateStr) {
 }
 function fmcalPaint() {
   var y = _fmcalView.getFullYear(), m = _fmcalView.getMonth();
-  _fmcalMask.querySelector(".fmcal-title").textContent = FMCAL_MON[m] + " " + y;
+  _fmcalMask.querySelector(".fmcal-title").textContent = y + "年" + FMCAL_MON[m];
   var lo = _fmcalInput && _fmcalInput.min ? _fmcalInput.min : null;
   var hi = _fmcalInput && _fmcalInput.max ? _fmcalInput.max : null;
   var sel = _fmcalInput ? _fmcalInput.value : "";

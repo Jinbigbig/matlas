@@ -4195,7 +4195,7 @@ def _fm_standings_carousel(boards: dict[str, dict[str, list[dict]]],
     """FotMob 右栏底部：主流联赛积分榜轮播卡（含分页点与左右箭头）。
 
     boards 来自 standings_pages._load_boards；只取有数据的主流联赛，
-    每卡展示前 13 名（名次/队徽/队名/场次/净胜球/积分），点击进联赛积分榜页。
+    每卡展示完整联赛榜（全部球队：名次/队徽/队名/场次/净胜球/积分），点击进联赛积分榜页。
     """
     featured = [
         ("英超", "England"), ("西甲", "Spain"), ("意甲", "Italy"),
@@ -4253,7 +4253,7 @@ def _fm_standings_carousel(boards: dict[str, dict[str, list[dict]]],
         crest = logos.league_crest_url(lg)
         ic = (f'<img src="{pre}{crest}" alt="" loading="lazy">' if crest else "")
         trs = ""
-        for r in rows[:13]:
+        for r in rows:
             name = str(r.get("name") or r.get("zh") or "")
             team_crest = logos.crest_url(name)
             tc = (f'<img src="{pre}{team_crest}" alt="" loading="lazy">'

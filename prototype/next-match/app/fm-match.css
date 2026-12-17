@@ -799,3 +799,26 @@
 .fmx-insight-box { min-height: 44px; }
 .fmx-pm-shotinfo { grid-template-columns: 48px minmax(0, 1fr); column-gap: 8px; }
 .fmx-pm-si-val { white-space: nowrap; }
+
+
+/* ===== 旧站「对比 / 详情 / 情报」标签内容（复用旧站 panel/hc-* 样式，重置 .fmx 基础规则） ===== */
+.fmx-legacy-pane {
+  font-family: 'walsheim', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 16px; line-height: 1.7; color: #222;
+  font-feature-settings: normal;
+}
+.fmx .fmx-legacy-pane a { color: var(--accent2, #2563eb); }
+.fmx .fmx-legacy-pane a:hover { text-decoration: underline; }
+.fmx .fmx-legacy-pane img { display: inline; }
+.fmx .fmx-legacy-pane h3 {
+  margin: 1.5rem 0 0.75rem; padding: 0; border: 0; background: none; border-radius: 0;
+  font-size: 1.15rem; font-weight: 700; line-height: 1.7; color: inherit; letter-spacing: 0;
+}
+.fmx .fmx-legacy-pane .panel > h3:first-child { margin-top: 0; }
+.fmx .fmx-legacy-pane .panel h3 + h3 { margin-top: 0.75rem; }
+.fmx .fmx-legacy-pane p { margin: 0 0 0.75rem; }
+.fmx .fmx-legacy-pane .panel-empty { margin: 4px 0; font-size: 13px; color: #9ca3af; }
+.fmx .fmx-legacy-pane .panel-hint { margin: 0.25rem 0 0.75rem; font-size: 0.8rem; color: #717171; }
+.fmx .fmx-legacy-pane ul { list-style: revert; margin: revert; padding: revert; }
+.fmx .fmx-legacy-pane .panel { margin-bottom: 1rem; }
