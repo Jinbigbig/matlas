@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { zhGroup, zhStatTitle, zhSurface } from './fmZh';
+import { zhGroup, zhStatTitle, zhSurface, posShort, usualPosZh, zhExpectedReturn, zhUnavailableDate } from './fmZh';
 import { BASE } from './fmBase';
 
 /**
@@ -154,6 +154,21 @@ export type FmPlayer = {
   x: number | null; y: number | null;
   img: string;
   goal: boolean; assist: boolean; yellow: boolean; red: boolean;
+  /** FotMob 位置短码（GK/CB/LB/RB/LWB/RWB/DM/CM/AM/LM/RM/LW/RW/ST） */
+  posCode: string;
+  /** usualPlayingPositionId 中文（守门员/后卫/中场球员/前锋），替补席显示 */
+  usualPos: string;
+  /** 热图 circles（105×68 坐标系，rich.heatmaps），无则空串 */
+  heatmap: string;
+};
+
+export type FmCoach = { id: string; name: string; img: string; yellow: boolean; red: boolean };
+
+export type FmUnavailable = {
+  id: string; name: string; img: string; type: string;
+  expectedReturn: string; expectedReturnDate: string;
+  /** 目标站副文案：injury → 预计回归时间；suspension → 停赛 / 日期 */
+  sub: string;
 };
 
 export type FmEventRow = {
@@ -177,16 +192,25 @@ export type FmShot = {
   y: number;
   minute: number;
   player: string;
+  playerId: string;
   xg: string;
+  xgot: string;
   onTarget: boolean;
   isGoal: boolean;
   isOwnGoal: boolean;
   teamColor: string;
   side: 'home' | 'away';
   situation: string;
+  shotType: string;
+  /** 射门结果（eventType：Goal/AttemptSaved/Miss/Post/OwnGoal） */
+  result: string;
+  /** 球门示意坐标（viewBox 0 0 2 0.68，x∈[0,2], y∈[0,0.68]，y 为离门线高度） */
+  onGoalShot: { x: number; y: number; zoomRatio: number } | null;
+  goalCrossedY: number | null;
+  goalCrossedZ: number | null;
 };
 
-export type FmPlayerStatRow = { v: number | string | null; total: number | null };
+export type FmPlayerStatRow = { v: number | string | null; total: number | null; hide?: boolean };
 export type FmPlayerStatGroup = { title: string; rows: Record<string, FmPlayerStatRow> };
 export type FmPlayerStat = {
   id: string;
@@ -247,19 +271,23 @@ export type FmMatchData = {
   topRows: { title: string; rawTitle: string; stats: [string, string] }[];
   allStats: { title: string; rawTitle: string; rows: { title: string; rawTitle: string; stats: [string, string] }[] }[];
   shots: FmShot[];
+  /** 按球员 id 的射门明细（来自 matchDetails shotmap，弹层射门地图/球门示意用） */
+  shotsByPlayer: Record<string, FmShot[]>;
+  /** 热图 SVG 模板（含 {{circles__placeholder}}），来自 heatmap 接口 */
+  heatmapTemplate: string;
   playerStats: FmPlayerStat[];
   events: FmEventRow[];
   lineup: {
-    home: { rating: string; formation: string; starters: FmPlayer[]; subs: FmPlayer[]; coach: string };
-    away: { rating: string; formation: string; starters: FmPlayer[]; subs: FmPlayer[]; coach: string };
+    home: { rating: string; formation: string; starters: FmPlayer[]; subs: FmPlayer[]; coach: FmCoach; unavailable: FmUnavailable[] };
+    away: { rating: string; formation: string; starters: FmPlayer[]; subs: FmPlayer[]; coach: FmCoach; unavailable: FmUnavailable[] };
   } | null;
-  referee: { name: string; country: string; img: string } | null;
+  referee: { id: string; name: string; country: string; img: string; flag: string } | null;
   insights: FmInsight[];
   review: { title: string; desc: string; img: string; href: string } | null;
   news: { title: string; source: string; time: string; img: string; href: string }[];
   teamForm: { home: TeamFormRow[]; away: TeamFormRow[] } | null;
   nextMatch: { league: string; home: string; away: string; date: string; homeCrest: string; awayCrest: string }[] | null;
-  fixtures: { home: string; away: string; score: string; finished: boolean; date: string }[];
+  fixtures: { home: string; away: string; score: string; finished: boolean; date: string; homeCrest: string; awayCrest: string; current?: boolean }[];
   leagueTable: FmTableRow[] | null;
   h2h: FmH2H | null;
   poll: { home: number; draw: number; away: number } | null;
@@ -300,16 +328,21 @@ function samePlayer(a: string, b: string): boolean {
   return la === lb && la.length > 1;
 }
 
-function mapPlayers(players: any[], subOffMap: Map<string, number>, rawEvents: any[]): FmPlayer[] {
+function mapPlayers(
+  players: any[], subOffMap: Map<string, number>, rawEvents: any[],
+  richSide?: { players?: Record<string, any>; heatmaps?: Record<string, string> },
+): FmPlayer[] {
   return (players || []).map((p) => {
     const name = str(p.name);
+    const pid = str(p.id);
     const ratingNum = Number(p.rating);
     const goal = (rawEvents || []).some((e) => str(e.type) === 'Goal' && !e.own_goal && samePlayer(name, str(e.player)));
     const assist = (rawEvents || []).some((e) => str(e.type) === 'Goal' && str(e.assist) !== '' && samePlayer(name, str(e.assist)));
     const yellow = (rawEvents || []).some((e) => str(e.type) === 'Card' && !/red/i.test(str(e.card)) && samePlayer(name, str(e.player)));
     const red = (rawEvents || []).some((e) => str(e.type) === 'Card' && /red/i.test(str(e.card)) && samePlayer(name, str(e.player)));
+    const richP = richSide?.players?.[pid];
     return {
-      id: str(p.id),
+      id: pid,
       name,
       short: lastWord(name),
       shirt: str(p.shirt),
@@ -324,8 +357,11 @@ function mapPlayers(players: any[], subOffMap: Map<string, number>, rawEvents: a
       marketValue: Number.isFinite(Number(p.market_value)) && Number(p.market_value) > 0 ? Number(p.market_value) : null,
       x: p.x !== null && p.x !== undefined && Number.isFinite(Number(p.x)) ? Number(p.x) : null,
       y: p.y !== null && p.y !== undefined && Number.isFinite(Number(p.y)) ? Number(p.y) : null,
-      img: /^\d+$/.test(str(p.id)) ? `https://images.fotmob.com/image_resources/playerimages/${str(p.id)}.png` : '',
+      img: /^\d+$/.test(pid) ? `https://images.fotmob.com/image_resources/playerimages/${pid}.png` : '',
       goal, assist, yellow, red,
+      posCode: posShort(richP?.posId),
+      usualPos: usualPosZh(richP?.usual),
+      heatmap: richSide?.heatmaps?.[pid] || '',
     };
   });
 }
@@ -454,7 +490,49 @@ function buildTeamForm(teamCn: string, featuredEn: string, beforeDay: string): T
   return rows.slice(0, 5).map((x) => x.row);
 }
 
-function buildFixtures(competition: string, day: string): FmMatchData['fixtures'] {
+/**
+ * 同轮赛程：优先用 FotMob 联赛整季赛程（data/fotmob_fixtures.json）按本场轮次取同轮全部比赛；
+ * 缺该联赛数据时回退 days 同联赛场次（不臆造）。
+ */
+function buildFixtures(
+  competition: string, day: string, homeFmId?: any, awayFmId?: any, homeEn?: string, awayEn?: string,
+): FmMatchData['fixtures'] {
+  const all = (readJson('fotmob_fixtures.json') || {}).leagues || {};
+  const league = all[competition];
+  const rows: any[] = league?.matches || [];
+  if (rows.length) {
+    const hid = str(homeFmId);
+    const aid = str(awayFmId);
+    // 找本场对应的赛程行：优先主客队 id 匹配（同一天附近），否则按英文队名 + 日期兜底
+    let self = rows.find((m) => str(m.home?.id) === hid && str(m.away?.id) === aid && str(m.utc).slice(0, 10) === day);
+    if (!self) self = rows.find((m) => str(m.home?.id) === hid && str(m.away?.id) === aid);
+    if (!self && homeEn && awayEn) {
+      const hn = normName(homeEn);
+      const an = normName(awayEn);
+      self = rows.find((m) => normName(str(m.home?.name)) === hn && normName(str(m.away?.name)) === an);
+    }
+    if (self && str(self.round)) {
+      const round = str(self.round);
+      const out = rows
+        .filter((m) => str(m.round) === round)
+        .sort((a, b) => str(a.utc).localeCompare(str(b.utc)))
+        .map((m) => {
+          const score = str(m.score).replace(/\s*-\s*/, ' - ');
+          return {
+            home: str(m.home?.name),
+            away: str(m.away?.name),
+            score,
+            finished: !!m.finished,
+            date: str(m.utc).slice(0, 10),
+            homeCrest: officialCrest(m.home?.id),
+            awayCrest: officialCrest(m.away?.id),
+            current: str(m.id) === str(self.id),
+          };
+        })
+        .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+      if (out.length) return out;
+    }
+  }
   const daysDir = path.join(DATA_DIR, 'days');
   if (!fs.existsSync(daysDir)) return [];
   const base = new Date(day + 'T12:00:00');
@@ -472,6 +550,10 @@ function buildFixtures(competition: string, day: string): FmMatchData['fixtures'
         out.push({
           home: enName(str(m.home?.name)), away: enName(str(m.away?.name)),
           score: full, finished: !!m.result, date: d,
+          homeCrest: crestFor(str(m.home?.name)), awayCrest: crestFor(str(m.away?.name)),
+          current: homeEn && awayEn
+            ? (normName(enName(str(m.home?.name))) === normName(homeEn) && normName(enName(str(m.away?.name))) === normName(awayEn))
+            : false,
         });
       }
     } catch {}
@@ -586,6 +668,9 @@ export function getFmMatchData(id: string): FmMatchData | null {
   const match = matchIndex().get(id);
   const fm = (readJson('fotmob_details.json') || {})[id];
   if (!match || !fm) return null;
+  const richAll = readJson('fotmob_rich.json') || {};
+  const rich = (richAll.matches || {})[id] || null;
+  const heatmapTemplate = str(richAll.heatmapTemplate);
 
   const extras = match.extras || {};
   const homeCn = str(match.home?.name);
@@ -667,20 +752,55 @@ export function getFmMatchData(id: string): FmMatchData | null {
   }));
 
   const lu = fm.lineup;
+  const richLu = rich?.lineup || null;
+  const buildCoach = (sideKey: 'home' | 'away', fallbackName: any): FmCoach => {
+    const c = richLu?.[sideKey]?.coach;
+    return {
+      id: str(c?.id),
+      name: str(c?.name) || str(fallbackName),
+      img: str(c?.img),
+      yellow: !!c?.yellow,
+      red: !!c?.red,
+    };
+  };
+  const buildUnavailable = (sideKey: 'home' | 'away'): FmUnavailable[] => {
+    const arr: any[] = richLu?.[sideKey]?.unavailable || [];
+    return arr.map((u) => {
+      const type = str(u.type);
+      let sub = '';
+      if (type === 'suspension') {
+        const dt = zhUnavailableDate(str(u.expectedReturnDate));
+        const ret = zhExpectedReturn(str(u.expectedReturn));
+        sub = dt ? `停赛 / ${dt}` : (ret ? `停赛 / ${ret}` : '停赛');
+      } else {
+        sub = zhExpectedReturn(str(u.expectedReturn)) || (type === 'injury' ? '受伤' : '');
+      }
+      return {
+        id: str(u.id), name: str(u.name), img: str(u.img), type,
+        expectedReturn: str(u.expectedReturn), expectedReturnDate: str(u.expectedReturnDate), sub,
+      };
+    }).filter((u) => u.name);
+  };
+  const richSideFor = (sideKey: 'home' | 'away') => ({
+    players: richLu?.[sideKey]?.players || {},
+    heatmaps: rich?.heatmaps || {},
+  });
   const lineup = lu?.home && lu?.away ? {
     home: {
       rating: Number(fm.teams?.home?.rating) ? Number(fm.teams.home.rating).toFixed(1) : '',
       formation: str(lu.home.formation || fm.teams?.home?.formation),
-      starters: mapPlayers(lu.home.starters, subOff, fm.events),
-      subs: mapPlayers(lu.home.subs, subOff, fm.events),
-      coach: str(lu.home.coach?.name),
+      starters: mapPlayers(lu.home.starters, subOff, fm.events, richSideFor('home')),
+      subs: mapPlayers(lu.home.subs, subOff, fm.events, richSideFor('home')),
+      coach: buildCoach('home', lu.home.coach?.name),
+      unavailable: buildUnavailable('home'),
     },
     away: {
       rating: Number(fm.teams?.away?.rating) ? Number(fm.teams.away.rating).toFixed(1) : '',
       formation: str(lu.away.formation || fm.teams?.away?.formation),
-      starters: mapPlayers(lu.away.starters, subOff, fm.events),
-      subs: mapPlayers(lu.away.subs, subOff, fm.events),
-      coach: str(lu.away.coach?.name),
+      starters: mapPlayers(lu.away.starters, subOff, fm.events, richSideFor('away')),
+      subs: mapPlayers(lu.away.subs, subOff, fm.events, richSideFor('away')),
+      coach: buildCoach('away', lu.away.coach?.name),
+      unavailable: buildUnavailable('away'),
     },
   } : null;
 
@@ -698,7 +818,9 @@ export function getFmMatchData(id: string): FmMatchData | null {
       y: Number(s.y) || 0,
       minute: Number(s.min) || 0,
       player: str(s.player),
+      playerId: '',
       xg: Number.isFinite(xgNum) && xgNum > 0 ? xgNum.toFixed(2) : '-',
+      xgot: '',
       onTarget: !!s.on_target,
       isGoal: !!s.is_goal,
       isOwnGoal: own,
@@ -708,27 +830,92 @@ export function getFmMatchData(id: string): FmMatchData | null {
         : (str(s.team_color) || (isHome ? homeColorForShot : awayColorForShot)),
       side: isHome ? 'home' : 'away',
       situation: str(s.situation),
+      shotType: '',
+      result: own ? 'OwnGoal' : (s.is_goal ? 'Goal' : (s.on_target ? 'AttemptSaved' : 'Miss')),
+      onGoalShot: null,
+      goalCrossedY: null,
+      goalCrossedZ: null,
     };
   });
 
-  // 球员统计（player data 表）：仅取阵容内且带 groups 的球员
+  // 按球员的完整射门明细（rich.shotmap）：弹层射门地图/球门示意/射门信息使用
+  const shotsByPlayer: Record<string, FmShot[]> = {};
+  const richShots: any[] = rich?.shotmap || [];
+  for (const s of richShots) {
+    const pid = str(s.playerId);
+    if (!pid) continue;
+    const tid = str(s.teamId);
+    const isHome = tid === homeTeamId;
+    const own = !!s.isOwnGoal;
+    const xgNum = Number(s.expectedGoals);
+    const xgotNum = Number(s.expectedGoalsOnTarget);
+    const ogs = s.onGoalShot && typeof s.onGoalShot === 'object'
+      ? { x: Number(s.onGoalShot.x) || 0, y: Number(s.onGoalShot.y) || 0, zoomRatio: Number(s.onGoalShot.zoomRatio) || 0 }
+      : null;
+    const col = own
+      ? (isHome ? awayColorForShot : homeColorForShot)
+      : (str(s.teamColor) || (isHome ? homeColorForShot : awayColorForShot));
+    const shot: FmShot = {
+      x: Number(s.x) || 0,
+      y: Number(s.y) || 0,
+      minute: Number(s.min) || 0,
+      player: '',
+      playerId: pid,
+      xg: Number.isFinite(xgNum) && xgNum > 0 ? xgNum.toFixed(2) : '-',
+      xgot: Number.isFinite(xgotNum) && xgotNum > 0 ? xgotNum.toFixed(2) : '-',
+      onTarget: !!s.isOnTarget,
+      isGoal: str(s.eventType) === 'Goal',
+      isOwnGoal: own,
+      teamColor: col,
+      side: isHome ? 'home' : 'away',
+      situation: str(s.situation),
+      shotType: str(s.shotType),
+      result: own ? 'OwnGoal' : str(s.eventType),
+      onGoalShot: ogs,
+      goalCrossedY: s.goalCrossedY !== null && s.goalCrossedY !== undefined && Number.isFinite(Number(s.goalCrossedY)) ? Number(s.goalCrossedY) : null,
+      goalCrossedZ: s.goalCrossedZ !== null && s.goalCrossedZ !== undefined && Number.isFinite(Number(s.goalCrossedZ)) ? Number(s.goalCrossedZ) : null,
+    };
+    (shotsByPlayer[pid] ||= []).push(shot);
+  }
+  for (const arr of Object.values(shotsByPlayer)) arr.sort((a, b) => a.minute - b.minute);
+
+  // 球员统计（player data 表）：优先用 rich.playerStats（含 hideInPopupCard 与 0 值行），缺则回退 details
+  const richPS = rich?.playerStats || {};
   const playerStats: FmPlayerStat[] = [];
   if (lu?.home && lu?.away) {
     const sideById = new Map<string, 'home' | 'away'>();
-    for (const p of [...(lu.home.starters || []), ...(lu.home.subs || [])]) if (p?.id) sideById.set(str(p.id), 'home');
-    for (const p of [...(lu.away.starters || []), ...(lu.away.subs || [])]) if (p?.id) sideById.set(str(p.id), 'away');
-    for (const [pid, ps] of Object.entries<any>(fm.player_stats || {})) {
-      const groups = (ps?.groups || []).filter((g: any) => g?.rows && Object.keys(g.rows).length);
-      if (!groups.length) continue;
+    const nameById = new Map<string, string>();
+    const shirtById = new Map<string, string>();
+    for (const p of [...(lu.home.starters || []), ...(lu.home.subs || [])]) {
+      if (p?.id) { sideById.set(str(p.id), 'home'); nameById.set(str(p.id), str(p.name)); shirtById.set(str(p.id), str(p.shirt)); }
+    }
+    for (const p of [...(lu.away.starters || []), ...(lu.away.subs || [])]) {
+      if (p?.id) { sideById.set(str(p.id), 'away'); nameById.set(str(p.id), str(p.name)); shirtById.set(str(p.id), str(p.shirt)); }
+    }
+    const allPids = new Set<string>([...Object.keys(fm.player_stats || {}), ...Object.keys(richPS)]);
+    for (const pid of allPids) {
       const side = sideById.get(pid);
       if (!side) continue;
+      const rp = richPS[pid];
+      const dp = (fm.player_stats || {})[pid];
+      let groups: FmPlayerStatGroup[];
+      if (rp?.groups?.length) {
+        groups = rp.groups.map((g: any) => ({
+          title: str(g.title),
+          rows: Object.fromEntries(Object.entries<any>(g.rows || {}).map(([k, r]) => [k, { v: r.v, total: r.total ?? null, hide: !!r.hide }])),
+        }));
+      } else {
+        const dg = (dp?.groups || []).filter((g: any) => g?.rows && Object.keys(g.rows).length);
+        groups = dg.map((g: any) => ({ title: str(g.title), rows: g.rows }));
+      }
+      if (!groups.length) continue;
       playerStats.push({
         id: pid,
-        name: str(ps.name),
-        shirt: str(ps.shirt),
+        name: str(dp?.name) || str(rp?.name) || nameById.get(pid) || '',
+        shirt: str(dp?.shirt) || shirtById.get(pid) || '',
         img: /^\d+$/.test(pid) ? `https://images.fotmob.com/image_resources/playerimages/${pid}.png` : '',
         side,
-        groups: groups.map((g: any) => ({ title: str(g.title), rows: g.rows })),
+        groups,
       });
     }
     const ratingOf = (p: FmPlayerStat) => {
@@ -770,7 +957,10 @@ export function getFmMatchData(id: string): FmMatchData | null {
   const attendance = Number(venueObj.attendance) || 0;
   const attendancePct = capacity > 0 && attendance > 0 ? Math.round((attendance / capacity) * 100) : 0;
   const weather = extras.weather || {};
-  const temp = weather.t_actual !== undefined ? `${weather.t_actual}°C` : '';
+  const richTemp = rich?.weather !== undefined && rich?.weather !== null ? Number(rich.weather) : null;
+  const temp = richTemp !== null && Number.isFinite(richTemp)
+    ? `${richTemp}°C`
+    : (weather.t_actual !== undefined ? `${weather.t_actual}°C` : '');
 
   const homeForm = buildTeamForm(homeCn, homeEn, str(match.day));
   const awayForm = buildTeamForm(awayCn, awayEn, str(match.day));
@@ -817,18 +1007,24 @@ export function getFmMatchData(id: string): FmMatchData | null {
     topRows,
     allStats,
     shots,
+    shotsByPlayer,
+    heatmapTemplate,
     playerStats,
     events,
     lineup,
     referee: fm.referee?.name ? {
-      name: str(fm.referee.name), country: str(fm.referee.country), img: str(fm.referee.img),
+      id: str(rich?.referee?.id),
+      name: str(fm.referee.name),
+      country: str(fm.referee.country),
+      img: str(rich?.referee?.img) || str(fm.referee.img),
+      flag: flagFor(str(fm.referee.country)),
     } : null,
     insights,
     review,
     news,
     teamForm,
     nextMatch: buildNextMatch(extras),
-    fixtures: buildFixtures(competition, str(match.day)),
+    fixtures: buildFixtures(competition, str(match.day), fm.teams?.home?.id, fm.teams?.away?.id, homeEn, awayEn),
     leagueTable: buildLeagueTable(competition),
     h2h: buildH2H(homeCn, awayCn, homeEn, awayEn, str(match.day)),
     poll,

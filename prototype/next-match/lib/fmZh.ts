@@ -8,6 +8,8 @@ export const STAT_GROUP_ZH: Record<string, string> = {
   Shots: '射门',
   'Expected goals (xG)': '预期进球(xG)',
   Passes: '传球',
+  Attack: '进攻',
+  Defense: '防守',
   Defence: '防守',
   Duels: '对抗',
   Discipline: '犯规',
@@ -103,24 +105,25 @@ export const PLAYER_STAT_ZH: Record<string, string> = {
   'Minutes played': '上场时间',
   Goals: '进球',
   Assists: '助攻',
-  'Expected goals (xG)': 'xG',
-  'Expected assists (xA)': 'xA',
+  'Expected goals (xG)': '预期进球(xG)',
+  'Expected assists (xA)': '预期助攻(xA)',
   'xG + xA': '预期进球 + 预期助攻',
   'Defensive actions': '防守动作',
   'Total shots': '射门次数',
-  'Shots on target': '射正',
+  'Shots on target': '射中',
   'Shots off target': '射偏',
   'Blocked shots': '射门被封堵',
   'Hit woodwork': '击中门框',
-  'Shot accuracy': '射正率',
-  'Chances created': '关键传球',
+  'Shot accuracy': '射门准确度',
+  'Chances created': '创造机会',
   'Accurate passes': '精准传球',
-  'Passes into final third': '传入前场三区',
+  'Passes into final third': '传球进入对方三区次数',
+  'Line breaking passes': '破线传球',
   'Accurate crosses': '精准传中',
   'Accurate long balls': '精准长传',
   Touches: '触球次数',
   'Touches in opposition box': '对方禁区内触球',
-  Dispossessed: '失去球权',
+  Dispossessed: '被抢断',
   Tackles: '抢断',
   Interceptions: '拦截',
   Blocks: '阻挡',
@@ -149,7 +152,7 @@ export const PLAYER_STAT_ZH: Record<string, string> = {
   'Error led to goal': '导致失球的失误',
   'Headed clearance': '头球解围',
   'xG Non-penalty': '非点球xG',
-  'Expected goals on target (xGOT)': '射正xG（xGOT）',
+  'Expected goals on target (xGOT)': '射正预期进球 (xGOT)',
   'Big chances created': '创造得分机会',
   'Big chances missed': '错失得分机会',
   'Penalties won': '获得点球',
@@ -159,7 +162,6 @@ export const PLAYER_STAT_ZH: Record<string, string> = {
   Offsides: '越位',
   'Fantasy assists': '梦幻助攻',
   'Last man tackle': '最后一人抢断',
-  'Line breaking passes': '穿透防线传球',
   'Top speed': '最高速度',
   'Distance covered': '覆盖距离',
   Running: '跑动',
@@ -171,6 +173,101 @@ export const PLAYER_STAT_ZH: Record<string, string> = {
 };
 export function zhPlayerStat(t: string): string {
   return PLAYER_STAT_ZH[t] || t;
+}
+
+/** 射门类型（matchDetails playerStats shotmap.shotType）→ 目标站中文。 */
+export const SHOT_TYPE_ZH: Record<string, string> = {
+  RightFoot: '右脚',
+  LeftFoot: '左脚',
+  Header: '头球',
+  OtherBodyParts: '其他部位',
+};
+export function zhShotType(t: string): string {
+  return SHOT_TYPE_ZH[t] || t || '-';
+}
+
+/** 射门结果（shotmap.eventType）→ 目标站弹层「比分」行文案。 */
+export const SHOT_RESULT_ZH: Record<string, string> = {
+  Goal: '进球',
+  OwnGoal: '乌龙球',
+  AttemptSaved: '射中',
+  Miss: '射偏',
+  Post: '击中门框',
+};
+export function zhShotResult(t: string, ownGoal?: boolean): string {
+  if (ownGoal) return '乌龙球';
+  return SHOT_RESULT_ZH[t] || t || '-';
+}
+
+/**
+ * FotMob 位置枚举 positionId → 目标站位置短码（弹层头部位置、替补席位置）。
+ * 枚举取自 FotMob 官方位置层级（同一位置区间），覆盖 data/fotmob_rich.json 全部取值。
+ */
+const POS_ID_SHORT: Record<number, string> = {
+  11: 'GK',
+  21: 'RB', 22: 'RB', 31: 'RB', 32: 'RB', 41: 'RB', 42: 'RB',
+  28: 'LB', 29: 'LB', 38: 'LB', 39: 'LB', 48: 'LB', 49: 'LB',
+  23: 'CB', 24: 'CB', 25: 'CB', 26: 'CB', 27: 'CB',
+  33: 'CB', 34: 'CB', 35: 'CB', 36: 'CB', 37: 'CB',
+  43: 'CB', 44: 'CB', 45: 'CB', 46: 'CB', 47: 'CB',
+  54: 'CB', 55: 'CB', 56: 'CB',
+  57: 'LWB', 58: 'LWB', 59: 'LWB', 68: 'LWB', 69: 'LWB',
+  51: 'RWB', 52: 'RWB', 53: 'RWB', 61: 'RWB', 62: 'RWB',
+  63: 'DM', 64: 'DM', 65: 'DM', 66: 'DM', 67: 'DM',
+  71: 'RM', 72: 'RM',
+  78: 'LM', 79: 'LM',
+  73: 'CM', 74: 'CM', 75: 'CM', 76: 'CM', 77: 'CM',
+  84: 'AM', 85: 'AM', 86: 'AM', 93: 'AM', 94: 'AM', 95: 'AM', 96: 'AM', 97: 'AM',
+  87: 'LW', 88: 'LW', 89: 'LW', 98: 'LW', 99: 'LW', 107: 'LW', 108: 'LW', 109: 'LW', 118: 'LW', 119: 'LW',
+  81: 'RW', 82: 'RW', 83: 'RW', 91: 'RW', 92: 'RW', 101: 'RW', 102: 'RW', 103: 'RW', 111: 'RW', 112: 'RW',
+  104: 'ST', 105: 'ST', 106: 'ST', 113: 'ST', 114: 'ST', 115: 'ST', 116: 'ST', 117: 'ST',
+};
+export function posShort(posId: any): string {
+  const n = Number(posId);
+  return Number.isFinite(n) ? (POS_ID_SHORT[n] || '') : '';
+}
+
+/** usualPlayingPositionId（0 门将 / 1 后卫 / 2 中场 / 3 前锋）→ 目标站中文位置。 */
+export const USUAL_POS_ZH: Record<number, string> = {
+  0: '守门员',
+  1: '后卫',
+  2: '中场球员',
+  3: '前锋',
+};
+export function usualPosZh(v: any): string {
+  const n = Number(v);
+  return Number.isFinite(n) ? (USUAL_POS_ZH[n] || '') : '';
+}
+
+/** 伤停预计回归时间（英文相对时间）→ 目标站中文。 */
+export function zhExpectedReturn(s: string): string {
+  const t = (s || '').trim();
+  if (!t) return '';
+  if (/^out for season$/i.test(t)) return '无缘本赛季';
+  if (/^doubtful$/i.test(t)) return '不确定';
+  if (/^out indefinitely$/i.test(t)) return '无限期缺阵';
+  const m = /^(early|mid|late)?\s*([A-Za-z]+)\s+(\d{4})$/.exec(t);
+  if (m) {
+    const monthMap: Record<string, number> = {
+      january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+      july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
+    };
+    const mn = monthMap[(m[2] || '').toLowerCase()];
+    if (mn) {
+      const pre = /^early$/i.test(m[1] || '') ? '上旬' : /^mid$/i.test(m[1] || '') ? '中旬' : /^late$/i.test(m[1] || '') ? '下旬' : '';
+      return `${m[3]}年${mn}月${pre}`;
+    }
+  }
+  const md = /^(\d{4})-(\d{2})-(\d{2})/.exec(t);
+  if (md) return `${Number(md[2])}月${Number(md[3])}日`;
+  return t;
+}
+
+/** 伤停日期（ISO）→ 目标站「2026年12月14日」。 */
+export function zhUnavailableDate(s: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec((s || '').trim());
+  if (!m) return '';
+  return `${m[1]}年${Number(m[2])}月${Number(m[3])}日`;
 }
 
 /** 身价显示：对齐目标站（≥1亿显示 x.xx亿，否则按 10 万进位取整，如 €960万 / €3.17亿）。 */

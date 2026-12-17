@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { line, curveCatmullRom } from 'd3-shape';
-import type { FmMatchData, FmPlayer, FmEventRow, FmPlayerStatRow } from '../../lib/fmMatch';
+import type { FmMatchData, FmPlayer, FmEventRow, FmPlayerStatRow, FmUnavailable } from '../../lib/fmMatch';
 import { BASE } from '../../lib/fmBase';
 import { fmtMarketValue, zhPlayerStat } from '../../lib/fmZh';
 import { fmTabHref } from './FmShell';
 import { useFmTab } from './FmTabContext';
-import { IconMomentumBall, IconEventCard, IconEventGoal, IconEventSub } from './FmIcons';
+import { IconMomentumBall, IconEventCard, IconEventGoal, IconEventSub, IconCoachCard } from './FmIcons';
 import FmPlayerModal, { buildModalPlayer, type FmModalPlayer } from './FmPlayerModal';
 
 /* ---------------- 公共小图标 ---------------- */
@@ -433,23 +433,24 @@ function BenchRow({
 }: { p: FmPlayer; view: LineupView; statVal: string; onOpen: (p: FmPlayer) => void }) {
   const active = p.subIn !== null;
   const valuePill = view === 'value' ? fmtMarketValue(p.marketValue) : view === 'age' ? (p.age !== null ? String(p.age) : '') : view === 'stat' ? statVal : '';
+  const posText = p.usualPos || p.position;
   return (
     <li className="fmx-bench-row">
       <button type="button" className="fmx-bench-btn" onClick={() => onOpen(p)} aria-label={`查看 ${p.name} 详情`}>
         <div className="fmx-bench-left">
           <span className="fmx-bench-avatar">
-            {p.img ? <img src={p.img} alt="" width={29} height={29} loading="lazy" /> : (p.name.slice(0, 1) || '')}
+            {p.img ? <img src={p.img} alt="" width={32} height={32} loading="lazy" /> : (p.name.slice(0, 1) || '')}
           </span>
           {view === 'country' && p.countryFlag && (
             <span className="fmx-bench-flag" title={p.country}><img src={p.countryFlag} alt="" width={14} height={14} loading="lazy" /></span>
           )}
           {valuePill
             ? <span className="fmx-bench-pill">{valuePill}</span>
-            : (p.rating ? <span className="fmx-bench-rating" style={{ background: ratingBg(p.rating) }}><span>{p.rating}</span></span> : <span className="fmx-bench-rating empty" />)}
+            : (active && p.rating ? <span className="fmx-bench-rating" style={{ background: ratingBg(p.rating) }}><span>{p.rating}</span></span> : null)}
           <span className="fmx-bench-shirt">{p.shirt}</span>
           <div className="fmx-bench-text">
             <span className="fmx-bench-name">{p.name}</span>
-            {p.position && <span className="fmx-bench-pos">{p.position}</span>}
+            {posText && <span className="fmx-bench-pos">{posText}</span>}
           </div>
         </div>
         {active && (
@@ -460,6 +461,37 @@ function BenchRow({
         )}
       </button>
     </li>
+  );
+}
+
+function UnavailableRow({ u }: { u: FmUnavailable }) {
+  return (
+    <li className="fmx-unavail-row">
+      <span className="fmx-unavail-avatar">
+        {u.img ? <img src={u.img} alt="" width={32} height={32} loading="lazy" /> : (u.name.slice(0, 1) || '')}
+      </span>
+      <div className="fmx-unavail-text">
+        <span className="fmx-unavail-name">{u.name}</span>
+        {u.sub && <span className="fmx-unavail-sub">{u.sub}</span>}
+      </div>
+    </li>
+  );
+}
+
+function UnavailableCard({ home, away }: { home: FmUnavailable[]; away: FmUnavailable[] }) {
+  if (!home.length && !away.length) return null;
+  return (
+    <section className="fmx-card fmx-unavail">
+      <div className="fmx-unavail-head"><h2 className="fmx-title">受伤及禁赛球员</h2></div>
+      <div className="fmx-unavail-cols">
+        <ul className="fmx-unavail-col">
+          {home.map((u) => <UnavailableRow key={u.id || u.name} u={u} />)}
+        </ul>
+        <ul className="fmx-unavail-col">
+          {away.map((u) => <UnavailableRow key={u.id || u.name} u={u} />)}
+        </ul>
+      </div>
+    </section>
   );
 }
 
@@ -620,27 +652,68 @@ export function FmLineupCard({ d, full = false }: { d: FmMatchData; full?: boole
       </section>
       <div className="fmx-coach-row">
         <div className="fmx-coach home">
-          <span className="fmx-coach-avatar">{lu.home.coach.slice(0, 1)}</span>
-          <span className="fmx-coach-name">{lu.home.coach}</span>
+          <span className="fmx-coach-avatar">
+            {lu.home.coach.img ? <img src={lu.home.coach.img} alt="" width={50} height={50} loading="lazy" /> : (lu.home.coach.name.slice(0, 1) || '')}
+          </span>
+          <span className="fmx-coach-name">{lu.home.coach.name}</span>
+          {(lu.home.coach.yellow || lu.home.coach.red) && (
+            <span className="fmx-coach-card"><IconCoachCard color={lu.home.coach.red ? '#e10032' : '#fece2f'} /></span>
+          )}
         </div>
         <span className="fmx-coach-label">教练</span>
         <div className="fmx-coach away">
-          <span className="fmx-coach-name">{lu.away.coach}</span>
-          <span className="fmx-coach-avatar">{lu.away.coach.slice(0, 1)}</span>
+          {(lu.away.coach.yellow || lu.away.coach.red) && (
+            <span className="fmx-coach-card"><IconCoachCard color={lu.away.coach.red ? '#e10032' : '#fece2f'} /></span>
+          )}
+          <span className="fmx-coach-name">{lu.away.coach.name}</span>
+          <span className="fmx-coach-avatar">
+            {lu.away.coach.img ? <img src={lu.away.coach.img} alt="" width={50} height={50} loading="lazy" /> : (lu.away.coach.name.slice(0, 1) || '')}
+          </span>
         </div>
       </div>
-      <div className="fmx-title-row fmx-sub-title"><h2 className="fmx-title">替补球员</h2></div>
-      <section className="fmx-benches">
-        <ul className="fmx-bench-col">
-          {lu.home.subs.slice(0, full ? 30 : 5).map((p, i) => <BenchRow key={p.id || i} p={p} view={view} statVal={statOf(p)} onOpen={openPlayer} />)}
-        </ul>
-        <ul className="fmx-bench-col">
-          {lu.away.subs.slice(0, full ? 30 : 5).map((p, i) => <BenchRow key={p.id || i} p={p} view={view} statVal={statOf(p)} onOpen={openPlayer} />)}
-        </ul>
-      </section>
-      {!full && (
-        <button type="button" className="fmx-lu-expand">替补席 / 受伤及禁赛球员 <IconChevron /></button>
-      )}
+      {(() => {
+        const homePlayed = lu.home.subs.filter((p) => p.subIn !== null);
+        const awayPlayed = lu.away.subs.filter((p) => p.subIn !== null);
+        const homeBench = lu.home.subs.filter((p) => p.subIn === null);
+        const awayBench = lu.away.subs.filter((p) => p.subIn === null);
+        const hPlayed = full ? homePlayed : homePlayed.slice(0, 5);
+        const aPlayed = full ? awayPlayed : awayPlayed.slice(0, 5);
+        const hasMore = homeBench.length > 0 || awayBench.length > 0 || lu.home.unavailable.length > 0 || lu.away.unavailable.length > 0;
+        return (
+          <>
+            {(hPlayed.length > 0 || aPlayed.length > 0) && (
+              <>
+                <div className="fmx-title-row fmx-sub-title"><h2 className="fmx-title">替补球员</h2></div>
+                <section className="fmx-benches">
+                  <ul className="fmx-bench-col">
+                    {hPlayed.map((p, i) => <BenchRow key={p.id || i} p={p} view={view} statVal={statOf(p)} onOpen={openPlayer} />)}
+                  </ul>
+                  <ul className="fmx-bench-col">
+                    {aPlayed.map((p, i) => <BenchRow key={p.id || i} p={p} view={view} statVal={statOf(p)} onOpen={openPlayer} />)}
+                  </ul>
+                </section>
+              </>
+            )}
+            {full && (homeBench.length > 0 || awayBench.length > 0) && (
+              <>
+                <div className="fmx-title-row fmx-sub-title"><h2 className="fmx-title">替补席</h2></div>
+                <section className="fmx-benches">
+                  <ul className="fmx-bench-col">
+                    {homeBench.map((p, i) => <BenchRow key={p.id || i} p={p} view={view} statVal={statOf(p)} onOpen={openPlayer} />)}
+                  </ul>
+                  <ul className="fmx-bench-col">
+                    {awayBench.map((p, i) => <BenchRow key={p.id || i} p={p} view={view} statVal={statOf(p)} onOpen={openPlayer} />)}
+                  </ul>
+                </section>
+              </>
+            )}
+            {full && <UnavailableCard home={lu.home.unavailable} away={lu.away.unavailable} />}
+            {!full && hasMore && (
+              <button type="button" className="fmx-lu-expand">替补席 / 受伤及禁赛球员 <IconChevron /></button>
+            )}
+          </>
+        );
+      })()}
       {modalPlayer && (
         <FmPlayerModal
           player={modalPlayer}

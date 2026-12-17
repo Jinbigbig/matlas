@@ -684,3 +684,118 @@
 .fmx-pm-info { width: 16px; height: 16px; border-radius: 50%; background: #222; color: #fff; font-size: 11px; font-weight: 700; line-height: 16px; text-align: center; font-style: normal; }
 .fmx-pm-done { height: 32px; padding: 0 4px; border: 0; background: transparent; color: #00985f; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
 .fmx-pm-done:hover { color: #007a4c; }
+
+/* ================= 目标站对齐补丁（Step 5）：教练行 / 替补席 / 伤停 / 弹层热图与射门地图 / 右栏 ================= */
+
+/* 教练行：50px 圆形头像 + 姓名，中列「教练」，客队镜像；黄/红牌小方块 */
+.fmx-coach-row { height: 84px; padding: 0 24px; }
+.fmx-coach { gap: 12px; height: 80px; }
+.fmx-coach.away { flex-direction: row; justify-content: flex-end; }
+.fmx-coach-avatar { width: 50px; height: 50px; font-size: 16px; }
+.fmx-coach-avatar img { width: 50px; height: 50px; object-fit: cover; object-position: top center; }
+.fmx-coach-name { font-size: 14px; line-height: 18px; }
+.fmx-coach-label { font-size: 14px; font-weight: 700; line-height: 18px; }
+.fmx-coach-card { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.fmx-coach-card svg { display: block; }
+
+/* 替补球员 / 替补席 */
+.fmx-bench-left { gap: 10px; }
+.fmx-bench-avatar img { width: 32px; height: 32px; object-fit: cover; object-position: top center; }
+.fmx-bench-shirt { font-size: 12px; min-width: 20px; color: #9f9f9f; }
+.fmx-bench-text { gap: 2px; }
+.fmx-bench-name { font-size: 14px; line-height: 16px; }
+.fmx-bench-pos { font-size: 12px; line-height: 14px; color: #9f9f9f; }
+
+/* 受伤及禁赛球员 */
+.fmx-unavail { padding: 0 20px 12px; }
+.fmx-unavail-head { height: 56px; display: flex; align-items: center; justify-content: center; }
+.fmx-unavail-head .fmx-title { font-size: 16px; font-weight: 500; line-height: 20px; }
+.fmx-unavail-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.fmx-unavail-row { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+.fmx-unavail-avatar { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: #ededed; color: #717171; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.fmx-unavail-avatar img { width: 32px; height: 32px; object-fit: cover; object-position: top center; display: block; border-radius: 50%; }
+.fmx-unavail-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fmx-unavail-name { font-size: 14px; line-height: 16px; color: #222; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fmx-unavail-sub { font-size: 12px; line-height: 14px; color: #9f9f9f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 右栏：裁判头像/国旗、同轮赛程队徽 */
+.fmx-ref-avatar img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; object-position: top center; }
+.fmx-ref-country img { width: 12px; height: 12px; border-radius: 50%; object-fit: cover; }
+.fmx-fixture-team { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fmx-fixture-crest { width: 20px; height: 20px; object-fit: contain; flex: none; }
+.fmx-fixture-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 球员弹层：目标站宽版两列（左热图/射门地图，右重点数据+分组统计） */
+.fmx-pm-panel { width: 760px; }
+.fmx-pm-head { padding: 26px 60px 14px; }
+.fmx-pm-avatar-wrap { width: 64px; height: 64px; }
+.fmx-pm-avatar { width: 64px; height: 64px; font-size: 22px; }
+.fmx-pm-avatar img { width: 64px; height: 64px; }
+.fmx-pm-rating { top: -2px; right: -16px; }
+.fmx-pm-name { margin-top: 12px; font-size: 16px; font-weight: 600; }
+.fmx-pm-meta { gap: 56px; margin-top: 12px; }
+.fmx-pm-meta > div { gap: 4px; min-width: 72px; }
+.fmx-pm-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; padding: 0 24px 12px; }
+.fmx-pm-col { min-width: 0; }
+.fmx-pm-statsec { margin-bottom: 8px; }
+.fmx-pm-h3 { margin: 0; padding: 16px 0 8px; font-size: 16px; font-weight: 700; line-height: 20px; color: #222; }
+
+/* 热图 */
+.fmx-pm-heat-head { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 0 8px; }
+.fmx-pm-heat-head .fmx-pm-h3 { padding: 0; }
+.fmx-pm-heat-head .fmx-pm-touches { margin: 0; font-size: 14px; line-height: 18px; color: #222; display: inline-flex; align-items: baseline; gap: 4px; }
+.fmx-pm-heat-head .fmx-pm-touches b { font-weight: 600; }
+.fmx-pm-heatbox { position: relative; width: 100%; max-width: 400px; margin: 0 auto; }
+.fmx-pm-heatfield { position: relative; width: 100%; aspect-ratio: 105 / 68; margin: 8px 0; border-radius: 10px; overflow: hidden; background: #f7f8fa; }
+.fmx-pm-pitch105 { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
+.fmx-pm-heatlayer { position: absolute; inset: 0; z-index: 1; opacity: 0.95; }
+.fmx-pm-heatlayer svg { width: 100%; height: 100%; display: block; }
+.fmx-pm-heat-arrows { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); z-index: 2; width: 40px; height: 24px; border-radius: 12px; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(4.5px); display: flex; align-items: center; justify-content: center; }
+.fmx-pm-heat-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #717171; pointer-events: none; }
+.fmx-pm-col-left .fmx-pm-mv { margin-top: 8px; }
+.fmx-pm-col-left .fmx-pm-mv .fmx-pm-sec-title { margin: 0; font-size: 14px; font-weight: 500; }
+.fmx-pm-col-left .fmx-pm-mv b { font-size: 14px; }
+
+/* 射门地图 */
+.fmx-pm-shotbox { border: 1px solid #f0f0f0; border-radius: 10px; background: #fff; padding: 12px 12px 8px; }
+.fmx-pm-shotcanvas { position: relative; width: 100%; aspect-ratio: 305 / 146; }
+.fmx-pm-shotcanvas > svg { overflow: visible; }
+.fmx-pm-shotpitch { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.fmx-pm-shotmins { list-style: none; margin: 10px 0 8px; padding: 0; display: flex; align-items: center; gap: 8px; }
+.fmx-pm-shotmin { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #e2e2e2; background: #f7f7f7; color: #717171; font: inherit; font-size: 13px; font-weight: 500; line-height: 32px; text-align: center; cursor: pointer; padding: 0; }
+.fmx-pm-shotmin.active { border-color: #e10032; background: #fff; color: #e10032; }
+.fmx-pm-shotinfo-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 4px 2px 2px; }
+.fmx-pm-shotinfo { flex: 1; min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; row-gap: 10px; align-content: start; padding-top: 4px; }
+.fmx-pm-si-title { font-size: 13px; line-height: 16px; color: #717171; white-space: nowrap; }
+.fmx-pm-si-val { font-size: 13px; line-height: 16px; color: #222; font-weight: 500; }
+.fmx-pm-goalwrap { flex: 0 0 46%; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.fmx-pm-goal { position: relative; width: 100%; }
+.fmx-pm-goal .fmx-pm-net { display: block; width: 45.14277%; height: auto; margin: 0 auto; }
+.fmx-pm-goal-shot { position: absolute; top: 0; left: 27.4286%; width: 45.14277%; height: 100%; }
+.fmx-pm-xg { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin-top: 4px; }
+.fmx-pm-xg-val { font-size: 13px; font-weight: 500; line-height: 16px; color: #222; }
+.fmx-pm-xg-title { font-size: 12px; line-height: 14px; color: #717171; margin-right: 6px; }
+
+/* 右列重点数据/分组统计行 */
+.fmx-pm-col-right .fmx-pm-stats li { min-height: 32px; padding: 0 8px; border-radius: 8px; font-size: 14px; line-height: 18px; }
+.fmx-pm-col-right .fmx-pm-stats li:hover { background: #f5f5f5; }
+.fmx-pm-col-right .fmx-pm-stats li span { color: #222; }
+.fmx-pm-col-right .fmx-pm-stats li b { font-weight: 500; color: #222; }
+.fmx-pm-empty { padding: 12px 8px; }
+
+/* 弹层宽度/球场叠层/球门尺寸对齐目标站（576px 面板） */
+.fmx-pm-panel { width: 576px; }
+.fmx-pm-shotpitch { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fmx-pm-shotpitch svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.fmx-pm-shotoverlay { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fmx-pm-goalwrap { flex: 0 0 42%; }
+.fmx-pm-goal .fmx-pm-net { width: 76%; }
+.fmx-pm-goal-shot { left: 12%; width: 76%; }
+.fmx-pm-body { gap: 22px; padding: 0 20px 10px; }
+.fmx-pm-col-right .fmx-pm-stats li { font-size: 13px; min-height: 30px; }
+.fmx-pm-h3 { font-size: 15px; }
+.fmx-insights-list { gap: 6px; }
+.fmx-insight-row { min-height: 0; }
+.fmx-insight-box { min-height: 44px; }
+.fmx-pm-shotinfo { grid-template-columns: 48px minmax(0, 1fr); column-gap: 8px; }
+.fmx-pm-si-val { white-space: nowrap; }

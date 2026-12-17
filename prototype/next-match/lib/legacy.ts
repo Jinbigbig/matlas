@@ -162,11 +162,25 @@ function prefixHref(html: string): string {
 }
 
 /**
+ * 旧站根相对链接（如 features 页的 href="preview/"、href="days/"）在 Next 子路由下
+ * 会解析成 /matlas/features/preview/ → 404。统一补成站点根（含 BASE），
+ * 与旧站根目录部署语义一致；跳过已带协议/锚点/根路径及内联脚本拼接串。
+ */
+function prefixRelativeHref(html: string): string {
+  return html.replace(/\bhref="([^"]*)"/g, (m, url: string) => {
+    if (!url) return m;
+    if (/^(\/|#|https?:|mailto:|javascript:|data:)/i.test(url)) return m;
+    if (/['"+{}]|^\.\.?\//.test(url)) return m;
+    return `href="${BASE}/${url}"`;
+  });
+}
+
+/**
  * 阶段 2：对从 _site 抽取的 HTML 片段做与迁移桥完全一致的链接/资源改写。
  * 供 MatchIntel 等组件的数据层复用，保证接管后 DOM 与 SSR 逐字节一致。
  */
 export function rewriteLegacyFragment(html: string): string {
-  return prefixHref(rewriteLinks(absUrls(html)));
+  return prefixHref(prefixRelativeHref(rewriteLinks(absUrls(html))));
 }
 
 export function legacyPage(rel: string, options: { markSidebar?: boolean; markHeader?: boolean; markIntel?: boolean; markPanes?: boolean } = {}): LegacyPage | null {

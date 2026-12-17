@@ -71,7 +71,7 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
                 <span className="fmx-ref-name">{d.referee.name}</span>
                 {d.referee.country && (
                   <span className="fmx-ref-country">
-                    {d.referee.img && <img src={d.referee.img} alt="" width={14} height={10} />}
+                    {d.referee.flag && <img src={d.referee.flag} alt="" width={12} height={12} />}
                     {d.referee.country}
                   </span>
                 )}
@@ -95,13 +95,19 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
           </header>
           <ul className="fmx-fixtures-list">
             {d.fixtures.map((f, i) => {
-              const isCurrent = f.home === d.home.name && f.away === d.away.name;
+              const isCurrent = !!f.current || (f.home === d.home.name && f.away === d.away.name);
               const parts = f.score.split(' - ');
               return (
                 <li key={i} className={`fmx-fixture-row${isCurrent ? ' current' : ''}`}>
                   <div className="fmx-fixture-teams">
-                    <span className="fmx-fixture-team"><span className="fmx-fixture-name">{f.home}</span></span>
-                    <span className="fmx-fixture-team"><span className="fmx-fixture-name">{f.away}</span></span>
+                    <span className="fmx-fixture-team">
+                      {f.homeCrest && <img className="fmx-fixture-crest" src={f.homeCrest} alt="" width={20} height={20} loading="lazy" />}
+                      <span className="fmx-fixture-name">{f.home}</span>
+                    </span>
+                    <span className="fmx-fixture-team">
+                      {f.awayCrest && <img className="fmx-fixture-crest" src={f.awayCrest} alt="" width={20} height={20} loading="lazy" />}
+                      <span className="fmx-fixture-name">{f.away}</span>
+                    </span>
                   </div>
                   <div className="fmx-fixture-scores">
                     <span>{parts[0] ?? ''}</span>
@@ -122,15 +128,6 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
           <ul className="fmx-insights-list">
             {d.insights.map((ins, i) => (
               <li className="fmx-insight-row" key={i}>
-                {ins.iconCrest ? (
-                  <span className="fmx-insight-icon">
-                    <img src={ins.iconCrest} alt="" width={22} height={22} />
-                  </span>
-                ) : (
-                  <span className="fmx-insight-icon">
-                    <span className="fmx-insight-dot" style={{ background: ins.color }} />
-                  </span>
-                )}
                 <div className="fmx-insight-box" style={{ borderLeftColor: ins.color }}>{ins.text}</div>
               </li>
             ))}

@@ -1,5 +1,6 @@
 import type { FmMatchData } from '../../lib/fmMatch';
 import { BASE } from '../../lib/fmBase';
+import { IconHeroGoal } from './FmIcons';
 
 const IconBack = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -100,11 +101,7 @@ export default function FmHero({ d }: { d: FmMatchData }) {
               ))}
             </ul>
             <span className="fmx-events-mid" aria-hidden="true">
-              <svg viewBox="0 0 12 12" width="12" height="12" fill="none">
-                <circle cx="6" cy="6" r="5.4" fill="#222" />
-                <path d="M6 3.3l1.8 1.3-.7 2.1H4.9L4.2 4.6z" fill="#fff" />
-                <path d="M6 0.9v2.4M9.6 3.1l-1.8 1.5M8.8 9.6l-.8-2.4M3.2 9.6l.8-2.4M2.4 3.1L4.2 4.6" stroke="#fff" strokeWidth="0.9" />
-              </svg>
+              <IconHeroGoal color="#222" />
             </span>
             <ul className="fmx-scorers away">
               {d.scorers.away.map((s, i) => (
