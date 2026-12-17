@@ -26,6 +26,32 @@ _CSS = """
   font-display: swap; src: url('fonts/walsheim-500.woff2') format('woff2'); }
 @font-face { font-family: 'walsheim'; font-style: normal; font-weight: 700;
   font-display: swap; src: url('fonts/walsheim-700.woff2') format('woff2'); }
+/* 目标站 fallback 与 Inter 字体（与 fotmob_live.css 同口径，本地自托管） */
+@font-face { font-family: 'Inter Fallback'; src: local('Arial');
+  ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0%; size-adjust: 107.12%; }
+@font-face { font-family: 'walsheim Fallback'; src: local('Arial');
+  ascent-override: 88.73%; descent-override: 24.16%; line-gap-override: 0%; size-adjust: 101.43%; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('fonts/inter-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('fonts/inter-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('fonts/inter-symbols.woff2') format('woff2');
+  unicode-range: U+1F00-1FFF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('fonts/inter-greek.woff2') format('woff2');
+  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('fonts/inter-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+00??,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 :root {
   --bg: #fafafa; --bg2: #ffffff; --ink: #222222; --muted: #717171; --rule: #ededed;
   --accent: #2563eb; --accent2: #2563eb; --accent3: #f59e0b;
@@ -36,19 +62,28 @@ _CSS = """
   --blue-50: #eff6ff;
   --hc-h: #222222; --hc-a: #9f9f9f;
   --hc-track: #ededed;
+  /* ---- FotMob 设计 token（2026-12-17 从 fotmob_live.css 提取，step 2 对齐） ---- */
+  --color-main: #fafafa; --color-card: #ffffff; --color-cardHover: #f5f5f5;
+  --color-cardBorder: #f0f0f0; --color-border: #f5f5f5;
+  --color-fotMobBlack: #222222; --color-quickSilver: #9f9f9f;
+  --font-default: 'walsheim', 'walsheim Fallback', sans-serif;
+  --font-inter: 'Inter', 'Inter Fallback', sans-serif;
+  --radius-card: 16px;
+  --space-page: 80px;
 }
 *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
-  background: var(--bg); color: var(--ink); line-height: 1.7; min-height: 100vh;
-  font-family: 'walsheim', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 16px;
+  background: var(--color-main); color: #000; line-height: 1; min-height: 100vh;
+  font-family: var(--font-default); font-size: 14px;
+  font-feature-settings: 'salt' on, 'ss01' on, 'ss03' on, 'ss04' on;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   /* sticky footer：内容不足一屏时页脚贴住视口底部，不在页脚下方留大片背景空白 */
   display: flex; flex-direction: column;
 }
 a { color: var(--accent2); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.wrap { max-width: 1360px; margin: 0 auto; padding: 0 1.5rem; }
+.wrap { max-width: 1328px; margin: 0 auto; padding: 0 1.5rem; } /* 内容区 1280（对齐 FotMob 容器） */
 main.wrap { flex: 1 0 auto; width: 100%; padding-bottom: 2.5rem; }
 footer.site { margin-top: auto; }
 /* 只给读屏和搜索引擎的文本（视觉标题用 mc-teams 表达） */
@@ -272,16 +307,15 @@ h4 { font-size: 0.85rem; font-weight: 600; color: var(--muted); text-transform: 
   margin-left: 2px; opacity: 0.7; }
 
 /* ---------- 卡片 ---------- */
-.card { background: var(--bg2); border-radius: 10px; padding: 1.25rem 1.5rem;
-  margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-  border: 1px solid var(--rule); display: block; color: inherit; }
-a.card:hover { border-color: var(--accent2); text-decoration: none; }
+.card { background: var(--color-card); border-radius: var(--radius-card); padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem; box-shadow: none; border: 0; display: block; color: inherit; }
+a.card:hover { text-decoration: none; }
 /* 单场页顶部整块沿用列表卡片的外观：无内边距，头部/主体各自带边距 */
-.card-match { padding: 0; overflow: hidden; border-radius: 12px; margin-top: 1.25rem; }
+.card-match { padding: 0; overflow: hidden; border-radius: var(--radius-card); margin-top: 1.25rem; }
 .card-match .mc-teams { margin: 0.15rem 0 0; }
 
-/* ===== 单场详情：FotMob 两栏版式 ===== */
-.fm-match-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px;
+/* ===== 单场详情：FotMob 两栏版式（内容 1280 = 960 + 16 + 300，2026-12-17 对齐） ===== */
+.fm-match-layout { display: grid; grid-template-columns: minmax(0, 960px) 300px;
   gap: 16px; align-items: start; margin-top: 1.25rem; }
 .fm-match-main { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .fm-match-side { display: flex; flex-direction: column; gap: 16px; }
@@ -2910,8 +2944,8 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 .md-ev-badge.md-ev-sub { background: #f5f3ff; color: #7c3aed; }
 .md-ev-text { color: #444; line-height: 1.45; }
 /* FotMob 实况页 1:1（目标图2）：顶部一整张卡(左右两栏+卡底通栏)，事件另起一卡 */
-.md-live-card, .md-events-card { border: 1px solid var(--rule); border-radius: 12px;
-  padding: 14px 18px; background: #fff; }
+.md-live-card, .md-events-card { border: 0; border-radius: var(--radius-card);
+  padding: 14px 18px; background: var(--color-card); }
 /* 与目标 FotMob 一致：两块平级独立卡片，无统一外层标题框；
    pane 内首块贴顶、块间 16px，避免多包一层造成整体显小/比例失真。 */
 .hc-pane.p2 > .md-live-card:first-child { margin-top: 1.25rem; }
@@ -2926,7 +2960,8 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 }
 .md-live-col .md-sub-hd { margin: 0 0 12px; font-size: 14px; color: #222; font-weight: 700; text-align: center; }
 /* 比赛势头：连续波浪面积图，深蓝向下/橙向上，45' 竖虚线，图上事件图标 */
-.mm-chart { height: 272px; width: 100%; }
+/* 高度对齐 FotMob 截图比例（实测 FotMob 偏方/略高，~290 最贴近；勿压太扁） */
+.mm-chart { height: 290px; width: 100%; }
 .mm-title { font-size: 16px !important; font-weight: 700 !important; color: #1a1a1a !important; margin: 0 0 8px !important; }
 .mm-chart .recharts-surface { display: block; }
 .md-live-col { position: relative; }
@@ -2946,8 +2981,8 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 .mm-ev-ico.red { fill: #dc2626; stroke: #fff; stroke-width: 2; }
 .mm-axis { display: flex; justify-content: space-between; font-size: 11px; color: #999; margin-top: 6px; }
 .mm-legend { display: flex; gap: 16px; font-size: 11px; color: #888; margin-top: 8px; }
-.mm-legend .h::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #1e3a6d; border-radius: 2px; margin-right: 4px; }
-.mm-legend .a::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #f59e0b; border-radius: 2px; margin-right: 4px; }
+.mm-legend .h::before { content: ''; display: inline-block; width: 8px; height: 8px; background: var(--mm-c, #1e3a6d); border-radius: 2px; margin-right: 4px; }
+.mm-legend .a::before { content: ''; display: inline-block; width: 8px; height: 8px; background: var(--mm-c, #f59e0b); border-radius: 2px; margin-right: 4px; }
 .mm-tip { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 5px 9px;
   font-size: 11px; color: #374151; box-shadow: 0 2px 8px rgba(0,0,0,.08); white-space: nowrap; }
 .mm-tip b { color: #111; }
@@ -3120,7 +3155,7 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
    margin 是针对旧 panel 24px padding 的贴边写法，这里归零让其自然贴合卡片。 */
 .panel-bare { padding: 0 !important; overflow: hidden; }
 .panel-bare > h3, .panel-bare > .panel-hint { display: none; }
-.mf-bare .mf-top { margin: 0; border-radius: 10px 10px 0 0; background: #018054; }
+.mf-bare .mf-top { margin: 0; border-radius: var(--radius-card) var(--radius-card) 0 0; background: #018054; }
 .mf-bare .mf-filters { margin: 0; }
 .mf-bare .mf-wrap > .mf-field { margin-left: 14px; margin-right: 14px; }
 .ts-bare { padding: 14px 18px 4px !important; }
@@ -4082,11 +4117,17 @@ _CHART_JS = r"""
         var raw;
       try { raw = JSON.parse(host.getAttribute('data-mm') || '{}'); }
       catch (e) { return; }
-      // 目标站真实算法：数据前后补 0 点，缺失补 null 至 90 分钟
+      // 目标站真实算法（chunk 13202 权威源码）：a=[{minute:0,value:0}, ...data, {minute:90.75,value:r}]
+      // 曲线 type=et[curveType]，默认 curveType=Bezier（= d3 curveBasis → recharts type="basis"）。
+      // 关键：FotMob 不做滑动平均，平滑完全来自 basis 样条本身；之前加 W=5 平均反而偏离 1:1。
       var rawData = (raw.data || []).map(function (p) {
         return { minute: Number(p[0]) || 0, value: Number(p[1]) || 0 };
       });
-      var data = [{ minute: 0, value: 0 }].concat(rawData, [{ minute: 90.75, value: 0 }]);
+      // 统一以 (0,0) 起、(90.75,0) 收，且分钟严格单调（原始末点可能 90.8>90.75，
+      // 直接追加会 backward → 右侧出现竖直截断线）。仅取中段点，两端补零收敛。
+      var data = [{ minute: 0, value: 0 }]
+        .concat(rawData.filter(function (d) { return d.minute > 0 && d.minute < 90.75; }))
+        .concat([{ minute: 90.75, value: 0 }]);
       var marks = raw.marks || [];
       var hName = raw.home || '主队', aName = raw.away || '客队';
       // 目标站队色（取自球队真实 color 字段，随 payload 传入；回退深蓝/橙）
@@ -4155,9 +4196,8 @@ _CHART_JS = r"""
         }
         return el(R.AreaChart, {
           width: p.width, height: p.height, data: data,
-          // 对齐 FotMob 常规图：容器 272 = graphHeight 160 + paddings(28+54) + xAxis 30。
-          // 目标截图是这一档（图标更大、绘图区更高、X 轴贴近底部），不是 200px 小图档。
-          margin: { top: 28, right: 15, bottom: 24, left: 15 }, tabIndex: -1,
+          // 对齐 FotMob 宽扁比例：收窄上下留白、压缩左右边距让绘图区更宽
+          margin: { top: 16, right: 6, bottom: 14, left: 6 }, tabIndex: -1,
           onMouseMove: function (e) {
             cursor.minute = (e && e.activeLabel != null) ? Number(e.activeLabel) : null;
             cursor.redraw();
@@ -4171,20 +4211,20 @@ _CHART_JS = r"""
             el('linearGradient', { id: 'splitColor', x1: '0', y1: '0', x2: '0', y2: '1' },
               el('stop', { offset: split, stopColor: HC, stopOpacity: 1 }),
               el('stop', { offset: split, stopColor: AC, stopOpacity: 1 }))),
-          el(R.CartesianGrid, { key: 'g', vertical: false, stroke: '#e5e7eb', strokeDasharray: '3 5' }),
-          // 目标站 ee 组件：在 z(data).slice(1,-1)（半场/全场）画粗虚线竖线
-          el(R.ReferenceLine, { key: 'brk-ht', x: breakMinutes[1], stroke: '#9aa0a8',
-            strokeWidth: 1.5, strokeDasharray: '3 3', ifOverflow: 'extendDomain' }),
+          // 目标站（FotMob）势头图几乎无水平网格线，去掉 CartesianGrid 以贴合其干净观感
+          // 半场竖线：目标站是极淡的点状虚线，弱化（原粗灰虚线为差异点）
+          el(R.ReferenceLine, { key: 'brk-ht', x: breakMinutes[1], stroke: '#d3d8de',
+            strokeWidth: 1, strokeDasharray: '2 5', ifOverflow: 'extendDomain' }),
           el(R.XAxis, { key: 'x', dataKey: 'minute', type: 'number', domain: [0, 90.75],
             ticks: xticks, tickFormatter: axisTick, interval: 0,
-            tickLine: false, axisLine: false, tick: { fontSize: 12, fill: '#5f6368' }, height: 30 }),
+            tickLine: false, axisLine: false, tick: { fontSize: 12, fill: '#5f6368' }, height: 22 }),
           el(R.YAxis, { key: 'y', hide: true, domain: [-100, 100] }),
           el(R.Tooltip, { key: 'tip', content: function () { return null; },
             cursor: { stroke: 'transparent' }, wrapperStyle: { outline: 'none', pointerEvents: 'none' },
             isAnimationActive: false }),
           el(R.ReferenceLine, { key: 'r0', y: 0, stroke: '#e3e3e3', strokeWidth: 1 }),
-          // 目标站 curveType 默认 Bezier，用 monotone 做平滑近似（原 linear 尖角为差异点）
-          el(R.Area, { key: 'm', type: 'monotone', dataKey: 'value', stroke: 'url(#splitColor)',
+          // 与目标站一致：curveType=Bezier → recharts type="basis"（原始数据直接喂，不平滑）
+          el(R.Area, { key: 'm', type: 'basis', dataKey: 'value', stroke: 'url(#splitColor)',
             fill: 'url(#splitColor)', fillOpacity: 0.9, activeDot: false,
             isAnimationActive: false, dot: false }),
           // 目标站进球/乌龙球图标固定在绘图区顶部
