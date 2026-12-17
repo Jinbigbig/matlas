@@ -399,4 +399,5 @@
   3. **kickoff 时间缺失**：`days` 中 `kickoff=""`、`match_times.json` 空，目标 About「19:45 UTC」与 hero「Tue, December 15, 3:45 AM」无法还原（不臆造），仅显示日期。
   4. **字体**：目标站 walsheim 字体未随站分发，回退系统无衬线导致字重/字宽略有差异（全站文本抗锯齿差）。
   5. **站点外壳**：页面顶部 0–202px 为 Matlas 旧站 header（目标站为 FotMob 导航），属既有外壳保留，不在单场组件范围。
-- **构建/部署（GH，按口径默认只 GH，CF 不动）**：`NEXT_BASE=matlas NEXT_DIST_DIR=.next-live-final npm run build` 3550 页成功 → `sync_next.ps1`（3550 页、单场 chunk 断言通过）→ `deploy_gh.py sync`（实时快照保护生效）→ gh-pages `63b5d9191d`。生产构建本地验证：有明细场 200 且含 `.fmx` 全套组件/0 破图/live 脚本保留；无明细场 2026-12-01-004 走 legacy 200；`tsc --noEmit` 通过；显式补充 `d3-shape`/`@types/d3-shape` 依赖声明。
+- **构建/部署（GH，按口径默认只 GH，CF 不动）**：`NEXT_BASE=matlas NEXT_DIST_DIR=.next-live-final npm run build` 3550 页成功 → `sync_next.ps1`（3550 页、单场 chunk 断言通过）→ `deploy_gh.py sync`（实时快照保护生效）→ gh-pages `63b5d9191d`；main 源码对应 `beeed82350`（含新增 `app/fm-match.css`、`components/fm/`、`lib/fmMatch.ts`、`public/sw.js` 及 `d3-shape` 依赖声明）。生产构建本地验证：有明细场 200 且含 `.fmx` 全套组件/0 破图/live 脚本保留；无明细场 2026-12-01-004 走 legacy 200；`tsc --noEmit` 通过。
+- **线上复测（GH Pages `https://jinbigbig.github.io/matlas/match/2026-12-14-002/`）**：200、`.fmx` 组件树已生效、0 破图、页高 5004 与本地一致；同口径截图对比 view **5.58%** / full **3.70%**（与本地构建 5.51% / 3.61% 基本一致，细微差为动态内容等待时间所致）。
