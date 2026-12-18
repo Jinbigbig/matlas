@@ -153,15 +153,36 @@ def _norm_status(raw: str, settled: bool) -> str:
 
 
 def _goal_events(match_id: str) -> list[dict]:
-    """单场进球时间线：ESPN 赛后详情优先，FotMob 明细兜底。
+    """单场进球时间线：FotMob 赛后明细优先（名字/分钟口径与静态页一致），ESPN 兜底。
 
     只输出已经落盘的真实数据；供单场页在终场后即时切到「全场」并补齐进球者。
     """
+    out: list[dict] = []
+    try:
+        fm = json.loads((DATA / "fotmob_details" / f"{match_id}.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        fm = {}
+    for e in fm.get("events") or []:
+        if e.get("type") != "Goal":
+            continue
+        own = bool(e.get("own_goal"))
+        is_home = bool(e.get("is_home"))
+        side = ("home" if not is_home else "away") if own else ("home" if is_home else "away")
+        name = str(e.get("short") or e.get("player") or "").strip()
+        if not name:
+            continue
+        raw_minute = str(e.get("timeStr") if e.get("timeStr") not in (None, "") else (e.get("minute") or ""))
+        if re.fullmatch(r"\d+\s*\+\s*\d+", raw_minute.strip()):
+            raw_minute = re.sub(r"\s*\+\s*", "+", raw_minute.strip())
+        if raw_minute and not raw_minute.endswith("'"):
+            raw_minute += "'"
+        out.append({"side": side, "name": name, "minute": raw_minute, "own": own})
+    if out:
+        return out
     md = (_read(MATCH_DETAILS) or {}).get(match_id) or {}
     espn_teams = md.get("espn_teams") or {}
     home_en = str(espn_teams.get("home") or "")
     away_en = str(espn_teams.get("away") or "")
-    out: list[dict] = []
     for e in md.get("events") or []:
         kind = str(e.get("type_key") or "").lower()
         if not (e.get("scoring") or kind in ("goal", "own-goal", "penalty-goal")):
@@ -175,25 +196,6 @@ def _goal_events(match_id: str) -> list[dict]:
         if minute and not minute.endswith("'"):
             minute += "'"
         out.append({"side": side, "name": name, "minute": minute, "own": kind == "own-goal"})
-    if out:
-        return out
-    try:
-        fm = json.loads((DATA / "fotmob_details" / f"{match_id}.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return []
-    for e in fm.get("events") or []:
-        if e.get("type") != "Goal":
-            continue
-        own = bool(e.get("own_goal"))
-        is_home = bool(e.get("is_home"))
-        side = ("home" if not is_home else "away") if own else ("home" if is_home else "away")
-        name = str(e.get("short") or e.get("player") or "").strip()
-        if not name:
-            continue
-        minute = str(e.get("minute") or "")
-        if minute and not minute.endswith("'"):
-            minute += "'"
-        out.append({"side": side, "name": name, "minute": minute, "own": own})
     return out
 
 

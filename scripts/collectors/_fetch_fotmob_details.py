@@ -87,9 +87,9 @@ _SIGN_LOCK = threading.Lock()
 
 # 备用值：官网结构变动、动态提取失败时兜底（2026-12-18 抓取）
 _FALLBACK = {
-    "foo": "production:0c6ea251deb968b0e59ca436c8d17506390adfa6",
-    "buildTime": "1797517924831",
-    "secret": "9e906b50f4831f02b403a1ebbee784b292de97003f2c73fc3d858efe4b4a6a3c",
+    "foo": "production:b525caf7f8c805a0be0099db827350ad875c60e9",
+    "buildTime": "1797597267951",
+    "secret": "0e3815f07e994ece3712d55bc9c2ba127e492b2006f53fb9b7beb4e1de3fa9a3",
 }
 # Turnstile 校验后的会话 Cookie + 浏览器 UA（接口 403 TURNSTILE_REQUIRED 时由 Edge 会话脚本刷新）
 SESSION = ROOT / "data" / ".fotmob_session.json"
@@ -177,7 +177,9 @@ def _load_sign() -> None:
                 js = _http(apps[0], timeout=25)
                 m_foo = re.search(r'foo:"(production:[0-9a-f]+)"', js)
                 m_build = re.search(r'buildTime:"(\d+)"', js)
-                m_secret = re.search(r'JSON\.stringify\(n\)`([0-9a-f]{64})`', js)
+                # 2026-12-18 晚官网 _app 重新打包：模板从 `${JSON.stringify(n)}<secret>` 改成
+                # `${JSON.stringify(n)}<secret>`（中间多出插值右花括号），旧正则匹配不到会退回过期 secret → 401 bad-signature。
+                m_secret = re.search(r'JSON\.stringify\([A-Za-z_$][\w$]*\)\}?([0-9a-f]{64})', js)
                 if m_foo:
                     sign["foo"] = m_foo.group(1)
                 if m_build:
@@ -355,9 +357,12 @@ def _extract(d: dict, our_id: str) -> dict | None:
             }
 
         coach = lu.get("coach") or {}
+        coach_id = str(coach.get("id") or "")
         lineup[side] = {
             "rating": lu.get("rating"), "formation": lu.get("formation"),
-            "coach": {"name": coach.get("name") or "", "age": coach.get("age"),
+            "coach": {"id": coach_id,
+                      "name": coach.get("name") or "", "age": coach.get("age"),
+                      "img": f"https://images.fotmob.com/image_resources/playerimages/{coach_id}.png" if coach_id else "",
                       "country": coach.get("countryName") or ""},
             "starters": [player(p) for p in (lu.get("starters") or [])],
             "subs": [player(p) for p in (lu.get("subs") or [])],
@@ -449,8 +454,12 @@ def _extract(d: dict, our_id: str) -> dict | None:
         "attendance": ib.get("Attendance"),
     }
     referee = {
+        "id": str(ref.get("id") or ""),
         "name": ref.get("text") or "", "country": ref.get("country") or "",
-        "country_code": ref.get("countryCode") or "", "img": ref.get("imgUrl") or "",
+        "country_code": ref.get("countryCode") or "",
+        # infoBox.imgUrl 实际是国家队/足协队徽（teamlogo/<country>.png），裁判本人头像是 playerimages/<id>.png
+        "img": (f"https://images.fotmob.com/image_resources/playerimages/{ref.get('id')}.png"
+                if ref.get("id") else (ref.get("imgUrl") or "")),
         "stats": [{"type": s.get("type"), "value": s.get("value"),
                    "valueType": s.get("valueType"), "average": s.get("average")}
                   for s in (ref.get("stats") or [])],
@@ -675,6 +684,8 @@ def main() -> int:
     # 本站日期索引 + 队名（赛程库匹配用）
     date_of: dict[str, str] = {}
     names: dict[str, tuple[str, str]] = {}
+    kickoffs: dict[str, str] = {}
+    finished_of: set[str] = set()
     for p in (ROOT / "data" / "days").glob("*.json"):
         try:
             d = json.loads(p.read_text(encoding="utf-8"))
@@ -688,15 +699,41 @@ def main() -> int:
             if not mid:
                 continue
             date_of[mid] = day
+            kickoffs[mid] = str(m.get("kickoff") or "")
+            if str((m.get("result") or {}).get("full_score") or ""):
+                finished_of.add(mid)
             names[mid] = (str((m.get("home") or {}).get("name") or ""),
                           str((m.get("away") or {}).get("name") or ""))
 
     cutoff = ns.date or (dt.date.today() - dt.timedelta(days=ns.days)).isoformat()
     today = dt.date.today().isoformat()
     targets = []
+    stale_refresh = 0
     for mid, day in date_of.items():
         if not ns.force and mid in existing:
-            continue
+            # 赛前抓过的明细（events/all_stats/momentum 为空）在终场后要主动重抓一次；
+            # 以开球时间+3h 作为“已过终场”的保守估计，刷新后 fetched_at 晚于该时刻即不再重复。
+            stale = False
+            fin = espn.get(mid) or {}
+            if mid in finished_of or (fin and (fin.get("score") or fin.get("events"))):
+                kt = None
+                try:
+                    kt = dt.datetime.fromisoformat(kickoffs.get(mid, "").replace(" ", "T")[:16])
+                except ValueError:
+                    try:
+                        kt = dt.datetime.fromisoformat(day + "T12:00")
+                    except ValueError:
+                        kt = None
+                ft = str((existing.get(mid) or {}).get("fetched_at") or "")
+                try:
+                    fdt = dt.datetime.fromisoformat(ft[:19])
+                except ValueError:
+                    fdt = None
+                if kt is not None and (fdt is None or fdt < kt + dt.timedelta(hours=3)):
+                    stale = True
+            if not stale:
+                continue
+            stale_refresh += 1
         if ns.date:
             if day != ns.date:
                 continue
@@ -712,7 +749,8 @@ def main() -> int:
             targets.append((mid, day, fid, h, a, score))
 
     targets.sort(key=lambda x: x[1], reverse=True)
-    print(f"[i] 待采 {len(targets)} 场（{cutoff} 起，赛程 ID 命中 {sum(1 for t in targets if t[2])}）")
+    print(f"[i] 待采 {len(targets)} 场（{cutoff} 起，赛程 ID 命中 {sum(1 for t in targets if t[2])}；"
+          f"已结束刷新 {stale_refresh}）")
 
     search_cache: dict[str, list] = {}
     done = 0

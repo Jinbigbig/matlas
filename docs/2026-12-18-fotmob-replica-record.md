@@ -2,6 +2,11 @@
 
 > 记录日期：2026-12-18　范围：联赛页 / 单场页 / 比赛列表 / 功能页 / 世界杯总览 的 FotMob 版式复刻与全量同步；采集与发布链路的当日修复；顶栏精简、首页非竞彩分组折叠、非竞彩实时数据、队徽自动补全（第七节）。
 > 结论口径：全部来自本地产物与线上实测，不做推测。
+>
+> **维护约定（2026-12-18 起，用户明确要求）：每次任务完成，必须清理本次产生的无用数据占用，并把关键内容更新到本文档。**
+> - 构建前移走的旧 `.next*`、旧发布快照、临时导出、压缩包、缓存、日志等，确认不再被任何进程使用后立即删除；不得把旧构建长期留在 `C:\Users\Jin\AppData\Local\Temp`（C 盘曾因此堆积约 33GB 的 `matlas-next-live-final-old-*` / `matlas-next-stale-*`，已清理，C 可用 20.9→54.4GB）。
+> - 以后旧 Next 构建临时目录放 `D:\matlas\.tmp\next-old-<时间戳>`，新构建成功后立即删除；`C:\Users\Jin\matlas` 是指向 `D:\matlas` 的 junction，不计 C 盘占用。
+> - 每次收尾在文末追加「本轮变更 / 验证 / 发布 / 清理释放空间 / 遗留边界」，没有改动也要写明「本轮无新增记录」。
 
 ---
 
@@ -321,7 +326,7 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 | 移动端底部导航一起调；移动端还有很多地方要调 | ≤768 原为固定底部四项（赛事/数据/功能/我的），且首页/联赛/单场在 390 宽下溢出 | ≤768 隐藏底部四项导航，显示顶部 ☰，复用同一张展开菜单（宽度 `min(380px, 100vw-24px)`，390 宽 366、无溢出）。同时修：首页/日页网格 `minmax(0,1fr)` + 工具栏紧凑；联赛页宽表卡内横滑、标签/内边距收紧；单场 hero 队名/顶栏/比分区收紧；积分榜 390 内完整显示；宽表（趋势/elo/赔率/投注/数据排名）沿用 `.tbl-wrap/.bets-twrap/.tw` 横滑并 nowrap；终场后「数据」首屏的进球者两列对齐、阵容头与筛选条适配 | 1440 / 768 / 390 / 360 菜单不溢出；首页/日页 `scrollWidth` 470→390；`/matches` 宽 390；联赛表格卡可横滑；单场模拟终场后可切到 7 标签 |
 | 单场页应显示中文、联赛图标不一致 | `fmMatch.ts` 的 `leagueName` 取 `LEAGUE_EN` 得 A-League；hero 队名取 `homeEn/awayEn`；联赛图标 URL 无版本参数，同名文件可能命中旧缓存 | 联赛名改为 `competition`（澳超）；hero、阵容头、票数占位改用 `nameCn || name`；联赛图标 URL 加 `?v=20261218a`（本地/线上均为红底 A-League 新徽标）；图标文件仍取 `assets/logo/competitions/leagues/113.png` | 单场 001：`澳超 第9轮`、`悉尼FC`、`珀斯`，图标 `113.png?v=20261218a` |
 | 已结束仍显示未开始、无进球信息、下方不切到其他标签 | 单场 React 页的 `finished` 只读静态 `data/days` 的 `result`；构建时 001 尚未回填，`fotmob_details` 为赛前抓取（events=0）；`_LIVE_JS` 只改比分，不改状态/标签/进球者 | ① 数据补录：`data/days/2026-12-18.json` 的 001 写入 `result`（2-1 / 半 0-0 / 四项命中），`data/match_details.json` 写入 ESPN summary 401892122 解析的 27 条事件（含 3 个进球）；② `fmMatch.ts`：FotMob events 为空时回退 ESPN events 生成 scorers；③ `live_server.live_for(full)` 新增 `goals`（ESPN 优先、FotMob 兜底）；`cf_push.CORE_FIELDS` 加 `goals`；④ `_LIVE_JS` 单场轮询：`已结束→全场`、`进行中→分钟+进行中`，并派发 `matlas:fm-live` + `window.__fmLastLive`；⑤ 新 hook `useFmLiveMatch.ts`，`FmMatchPage` 的 `started = 静态finished || live进行中/已结束`，动态使用全量 `FM_TABS` 并自动切到「数据」；`FmHero` 用 live 的比分/状态/进球 | 静态 001：`2 - 1 全场`、进球 `Gabriel Popovic 86' / 90+9'`、`Henry Hore 61'`、标签 `数据/阵容/积分榜/技术统计/对比/详情/情报`；对 003 用 route 注入「已结束 1-0 + 测试进球」模拟：3.5s 内 `未开始→全场`、`VS→1 - 0`、标签 3→7、active=数据、进球行出现、0 pageerror |
-| `/matches` 时间选择框按目标截图改；按钮名称和功能都改为全部/竞彩/其他，筛选竞彩赛程，默认全部 | 原为独立 `.ml-tabs` 三颗蓝胶囊 + 横向 12 日蓝条；「非竞彩」命名不一致；无目标样式的箭头/下拉 | `render_matches` 重写顶部：`.ml-timebox` 白卡（圆角 16）→ 头部左右圆箭头 + 中间 `<details>`「今天 ▾」日期下拉（3 列日期）→ 分隔线 → 圆角描边胶囊 **全部 / 竞彩 / 其他**，active 前加灰点；保留 radio 纯 CSS 筛选与默认 `ml-all`；JS 更新标题、上一/下一天 `for`、边界禁用、选择后收起下拉、Esc/点外关闭、图片 eagerize；去掉旧 `.ml-jump` 横向日期条和旧标签 | 1440/390：标签文本 `[全部,竞彩,其他]`；可见行 36 / 8 / 28，切到竞彩全部 `data-jc=1`、其他全部 `data-jc=0`；next：今天→周六 12-19（选中 day-2026-12-19）；prev×2→周四 12-17；默认全部；页面无横向溢出 |
+| ~~`/matches` 时间选择框按目标截图改~~ **（已更正：该时间选择框应做在首页，`/matches` 已恢复原样，见第九节）**；按钮名称和功能都改为全部/竞彩/其他，筛选竞彩赛程，默认全部 | 原为独立 `.ml-tabs` 三颗蓝胶囊 + 横向 12 日蓝条；「非竞彩」命名不一致；无目标样式的箭头/下拉 | `render_matches` 重写顶部：`.ml-timebox` 白卡（圆角 16）→ 头部左右圆箭头 + 中间 `<details>`「今天 ▾」日期下拉（3 列日期）→ 分隔线 → 圆角描边胶囊 **全部 / 竞彩 / 其他**，active 前加灰点；保留 radio 纯 CSS 筛选与默认 `ml-all`；JS 更新标题、上一/下一天 `for`、边界禁用、选择后收起下拉、Esc/点外关闭、图片 eagerize；去掉旧 `.ml-jump` 横向日期条和旧标签（**第九节已把这套组件迁到首页并恢复 /matches**） | 1440/390：标签文本 `[全部,竞彩,其他]`；可见行 36 / 8 / 28，切到竞彩全部 `data-jc=1`、其他全部 `data-jc=0`；next：今天→周六 12-19（选中 day-2026-12-19）；prev×2→周四 12-17；默认全部；页面无横向溢出 |
 
 ### 2. 本轮变更文件
 
@@ -357,3 +362,48 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 
 - 移动端只做了首屏与最主要列表/表格/单场 hero；**单场「数据」页球场站位在 390 宽仍有部分球员姓名/评分互相挤压**，其它深层子页（转会行、深度数据图、世界杯横向对阵图的手势提示等）仍需继续逐页打磨；桌面版式未改。
 - `_fetch_fotmob_details.py` 默认 `skip existing`，赛前已抓的场次不会自动重抓赛后事件；本轮 001 的进球来自 ESPN `match_details` 回退。后续可考虑让赛后详情采集主动刷新已开赛/已结束场次（本轮未改采集频率）。
+
+---
+
+## 九、2026-12-18 晚第四轮（时间框归位首页 / 001 赛后明细 / 裁判教练头像 / 清理约定）
+
+### 1. 时间选择框归位首页；比赛列表恢复原样
+
+- 用户澄清：截图里的新时间选择框是**首页**的，不是比赛列表。已把 `render_matches` / `_ML_JUMP_JS` 完整恢复为改动前版本：`/matches` 恢复原来的蓝色胶囊「全部 / 竞彩 / 非竞彩」+ `.ml-jump` 横向日期条（9 天）+ 旧脚本；CSS 里旧 `.ml-jump*`、`#ml-*` 规则一直保留。回读 `.publish/matches/index.html`：有 `.ml-jump`、无 `.ml-timebox`、唯一旧标签「非竞彩」。
+- 首页/归档首页 `pages.py::_fm_home_body`：`.fm-col-main` 内先输出 `radio#ml-all/ml-jc/ml-njc`（name=`hmscope`，默认 `ml-all` checked）→ `.ml-timebox` 白卡 → `.fm-list-body`。
+  - 头部左右箭头沿用 `a.fm-arrow` 并加 `ml-timenav ml-prev/ml-next`，href 仍 `{pre}days/<d>.html`，因此原**原地切日（dayfrag + history.replaceState）**拦截不用改；中间 `.fm-day.ml-timelabel` 内仍是原 `.date-cal`，点它仍开 FotMob 风格自定义日历 `fmcalOpen()`，日期范围仍是全量 dates（data-dates）。
+  - 标题：`day.date == dates[0]` 显示「今天」，其他日期显示 `周X MM-DD`；箭头无前/后一天时输出 `.disabled` span。
+  - 第二行胶囊 **全部 / 竞彩 / 其他**：纯 CSS `#ml-jc:checked ~ .fm-list-body > .fm-xcard {display:none}`、`#ml-njc:checked ~ .fm-list-body > .fm-match {display:none}`；默认全部。旧 toolbar 的 `＋`、`★关注`、折叠箭头不再输出（相关旧 JS 对 null 安全）。
+- 验证（本地 `.publish`，1440/390）：首页 `.ml-timebox` 存在、`.fm-toolbar` 不存在；全部 `fm-match 8 + fm-xcard 5`；竞彩 `8 + 0`；其他 `0 + 5`；点击左箭头 → URL `/matlas/days/2026-12-17/`、标题「周四 12-17」、新卡片「欧协联」、`.ml-timebox` 仍在、0 pageerror；点中间日期弹出自定义日历。`/matches` 恢复：旧横条 9 天、旧标签 `[全部,竞彩,非竞彩]`、无 `.ml-timebox`。
+
+### 2. 001 势头图 / 技术统计 / 事件缺失：根因与修复
+
+- 现象：`match/2026-12-18-001` 只有终场比分/七个标签，比赛势头、重点数据、事件等空；12-17-001 正常。
+- 根因 1（数据旧）：`data/fotmob_details/2026-12-18-001.json` 是 **14:53 赛前抓的 7,627B 快照**（`fetched_at=2026-12-18T14:53:37`，events=0 / momentum=0 / all_stats=0 / shots=0 / top_stats={}）；12-17-001 是赛后完整 94KB（momentum=94、all_stats=7）。
+- 根因 2（补抓失败）：手动 `--match 1000017597 --id 2026-12-18-001` 返回 `HTTP 401 x-mas-rejected: bad-signature`。FotMob 当晚重新打包 `_app-b55e5afacafd28a9.js`：签名 secret 已换，模板变成 `u(\`${JSON.stringify(n)}<64位hex>\`)`（插值多出右花括号），旧正则 `JSON.stringify(n)\`…\`` 提取不到 → 退回旧 fallback secret。修 `_load_sign` 正则 `JSON\.stringify\([A-Za-z_$][\w$]*\)\}?([0-9a-f]{64})`，fallback 同时更新为当前 `foo=production:b525caf7…` / `buildTime=1797597267951` / `secret=0e3815f0…`；`fotmob_session.mjs` 重刷 `.fotmob_session.json`（22:32:05）后可正常取数。
+- 修复：重抓 001 成功 → **99,121B，fetched_at=22:32:57，events=19（3 个进球），momentum=94，all_stats=7，shots=35，top_stats=41**。重建后桌面回读：比赛势头面积图完整（0' / 半场 / 全场、进球点），重点数据控球率 69%-31%、xG 1.89-1.46、射门 24-11、对方禁区触球 50-25，事件列表恢复；裁判头像实拍。
+- 防复发：`_fetch_fotmob_details.py` 主流程不再一律跳过已存在明细；对**已结束**（`data/days` 有 `result.full_score` 或 ESPN match_details 有 score/events）且 `fetched_at < kickoff + 3h` 的赛前/赛中缓存主动重抓（打印「已结束刷新 N」）；刷新后 fetched_at 晚于阈值不再重复。`--date 2026-12-18` 验证：刷新完成后待采 0 场。
+- 顺带修复：FotMob 新事件的补时分钟是字符串 `"90 + 9"`，旧 `Number(e.minute)` 会得 NaN / 0'。`fmMatch.ts` 新增 `eventClock(e)`：数值分钟 90 + 标签 `90+9'`，用于事件时间线与 hero scorers；`live_server._goal_events` 现优先 FotMob 明细（名字/分钟口径与静态页一致），ESPN 仅兜底 → 001 实时 goals 为 `Hore 61'`、`Popović 86'`、`Popović 90+9'`。
+
+### 3. 裁判 / 教练头像全量修复
+
+- 根因：`_extract` 把 `matchFacts.infoBox.Referee.imgUrl` 当裁判头像，但该字段实际是 `teamlogo/<国家>.png`（足协队徽/国旗）；教练只保存 name/age/country，**没有 id/img**。全量统计修复前 1190 份明细：`referee.img` 1170 条但全部是队徽不是人像；coach.img = 0 条；只有 `fotmob_rich` 的 111 场旧富数据有真实头像。所以页面显示首字母占位（少数显示的是国旗/队徽）。
+- 修复：
+  - `_fetch_fotmob_details.py::_extract`：`Referee.id` → `https://images.fotmob.com/image_resources/playerimages/<id>.png`；`lineup.home/away.coach` 保存 `id` + 同规则 `img`（不再用 infoBox.imgUrl 当头像）。
+  - `fmMatch.ts::buildCoach` 优先 `fm.lineup[side].coach` 的 id/name/img（rich 仅补 yellow/red 及兜底）；referee.img 只接受 `/playerimages/` 的真头像，若旧值是 teamlogo 则不用，rich 兜底；已回读 001：裁判 1001077975、主教练 32595、客队教练 34460 均为 playerimages 且页面实拍显示。
+  - 新增 `scripts/collectors/_backfill_fotmob_people.py`：按已落盘明细的 FotMob 数字 matchId 重取 matchDetails，只补 referee.id/img 与 coach.id/img，不覆盖统计/事件；支持 `--missing --workers N --only --limit`。FotMob 对 16 并发约 600 请求后 CloudFront 403 限流，之后降 4 并发/2 并发分批重试。
+- 回填结果（1190 场）：**裁判真人头像 1170/1190（98.3%）；裁判 + 双方教练三项齐全 1153/1190（96.9%）**；共修改 1187 份 `data/fotmob_details/<mid>.json`。其余 37 场至少一位是上游 API 本身没给 `id`（例如日职/巴西联赛部分助教或裁判，如 09-26-003 双方教练均无 id），不臆造，仍显示首字母占位（rich 有则用 rich）。001 与 12-17-001 均已覆盖。
+
+### 4. 清理无用数据占用（按新的维护约定）
+
+- 已删除 C 盘 `%TEMP%` 下 7 个旧构建：`matlas-next-live-final-old-20261218-{202831,205825,211802,213302,214223}`、`matlas-next-stale-20261218-{183725,192350}`，合计约 33.2GB，C 可用 20.9→54.4GB；`%TEMP%\matlas-next-*` 现为空。
+- 构建旧 `.next-live-final` 改为移到 `D:\matlas\.tmp\next-old-<时间戳>` 并在新构建成功后立即删除；本轮已删，无 `next-old-*` 残留。
+- 已删除 D 盘本轮 deploy 产生的旧输出：`matlas-gh-trash-*` 8 个（合计约 40.8GB）、空 `matlas-gh-snap-*` 8 个、早期沙盒构建 `.tmp/nav-menu-sandbox/site` 0.85GB；D 可用 37.26→79.49GB（释放约 41.6GB）。CF 临时副本 `.publish/matlas-site-cf` 3.4GB 在部署完成后删除。
+- 保留的仅是本轮报告需要的截图/日志（小文件，位于 `.tmp/nav-menu-sandbox`）和项目当前有效构建。
+
+### 5. 本轮验证与发布
+
+- 构建：`build.py --strict` 通过，Next build（NEXT_BASE=matlas / NEXT_DIST_DIR=.next-live-final / CPUS=4）成功，`sync_next.ps1` 10651 页。
+- 像素回归：首轮 home 2.275%、home-cal 1.999%、matches 2.37%+高度变化（前两者是首页时间框有意改版、matches 是恢复原样）；`--update --only home,home-cal,matches` 后复跑 **18/18 PASS**。
+- GH Pages：本轮站点提交 **`04e324b7443`** 已 push；线上 `/matlas/matches/` 旧时间条已恢复，首页 `.ml-timebox` 已上线，`/matlas/match/2026-12-18-001/` 含 Popović 86'/90+9'、Hore 61'、momentum、实拍裁判；`/matlas/match/2026-12-17-001/` 仍正常。
+- CF Pages：见下方发布记录（最终部署 URL）。

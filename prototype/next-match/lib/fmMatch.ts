@@ -388,6 +388,23 @@ function enName(cn: string): string {
   return enNameMap().get(cn) || cn;
 }
 
+/** FotMob 补时事件 minute 可能是 "90 + 9"（数字字段只有 90）；同时给出数值分钟与展示标签。 */
+function eventClock(e: any): { minute: number; label: string } {
+  const raw = e?.timeStr ?? e?.minute ?? e?.time ?? 0;
+  if (typeof raw === 'number') {
+    const n = Number.isFinite(raw) ? raw : 0;
+    return { minute: n, label: `${n}'` };
+  }
+  const s = str(raw);
+  const plus = /^(\d+)\s*\+\s*(\d+)$/.exec(s);
+  if (plus) return { minute: Number(plus[1]), label: `${plus[1]}+${plus[2]}'` };
+  const n = Number(s);
+  if (s && Number.isFinite(n)) return { minute: n, label: `${n}'` };
+  const t = Number(e?.time);
+  if (Number.isFinite(t)) return { minute: t, label: `${t}'` };
+  return { minute: 0, label: '' };
+}
+
 function buildEvents(fm: any, homeColor: string, awayColor: string): { rows: FmEventRow[]; subOff: Map<string, number> } {
   const raw: any[] = fm?.events || [];
   const rows: FmEventRow[] = [];
@@ -397,7 +414,9 @@ function buildEvents(fm: any, homeColor: string, awayColor: string): { rows: FmE
 
   // 先按分钟推进比分（数据里 event 带有 new_home/new_away，但半场/末段也按事件顺序兜底）
   for (const e of raw) {
-    const minute = Number(e.minute) || 0;
+    const clock = eventClock(e);
+    const minute = clock.minute;
+    const minuteLabel = clock.label;
     const side: 'home' | 'away' = e.is_home ? 'home' : 'away';
     const type = str(e.type);
     if (type === 'Goal') {
@@ -407,14 +426,14 @@ function buildEvents(fm: any, homeColor: string, awayColor: string): { rows: FmE
       const name = str(e.player) || str(e.short);
       const own = !!e.own_goal;
       rows.push({
-        kind: 'goal', side, minute, minuteLabel: `${minute}'`,
+        kind: 'goal', side, minute, minuteLabel,
         primary: `${name} (${nh} - ${na})`,
         secondary: e.assist ? `${str(e.assist)}的助攻` : (own ? '乌龙球' : ''),
         ownGoal: own, score: [nh, na],
       });
     } else if (type === 'Card') {
       rows.push({
-        kind: 'card', side, minute, minuteLabel: `${minute}'`,
+        kind: 'card', side, minute, minuteLabel,
         primary: str(e.player), secondary: '犯规', card: str(e.card) || 'Yellow',
       });
     } else if (type === 'Substitution') {
@@ -423,7 +442,7 @@ function buildEvents(fm: any, homeColor: string, awayColor: string): { rows: FmE
       const off = swap[1]?.name ? str(swap[1].name) : '';
       if (off) subOff.set(off, minute);
       rows.push({
-        kind: 'sub', side, minute, minuteLabel: `${minute}'`,
+        kind: 'sub', side, minute, minuteLabel,
         primary: on, secondary: off || '',
         subOn: on, subOff: off,
       });
@@ -437,7 +456,7 @@ function buildEvents(fm: any, homeColor: string, awayColor: string): { rows: FmE
         primary: `${isFT ? '全场' : '半场'} ${h} - ${a}`, secondary: '', score: [h, a],
       });
     } else if (type === 'AddedTime') {
-      rows.push({ kind: 'half', side: 'center', minute, minuteLabel: `${minute}'`, primary: str(e.text), secondary: '' });
+        rows.push({ kind: 'half', side: 'center', minute, minuteLabel, primary: str(e.text), secondary: '' });
     }
   }
   // 若数据里没有 Half 事件，按 45/90 分钟兜底补 HT/FT
@@ -736,7 +755,8 @@ export function getFmMatchData(id: string): FmMatchData | null {
     const own = !!e.own_goal;
     // 乌龙球计入对方（进球受益方）；目标站标题行按受益球队归属
     const benefitHome = own ? !e.is_home : !!e.is_home;
-    (benefitHome ? scorers.home : scorers.away).push({ name, minute: `${Number(e.minute)}'`, own });
+    const minute = eventClock(e).label || `${Number(e.minute) || 0}'`;
+    (benefitHome ? scorers.home : scorers.away).push({ name, minute, own });
   }
   // FotMob 明细可能是赛前抓的（events 为空）：有 ESPN 赛后详情时补进球时间线
   if (!scorers.home.length && !scorers.away.length) {
@@ -794,10 +814,11 @@ export function getFmMatchData(id: string): FmMatchData | null {
   const richLu = rich?.lineup || null;
   const buildCoach = (sideKey: 'home' | 'away', fallbackName: any): FmCoach => {
     const c = richLu?.[sideKey]?.coach;
+    const fc = fm.lineup?.[sideKey]?.coach || {};
     return {
-      id: str(c?.id),
-      name: str(c?.name) || str(fallbackName),
-      img: str(c?.img),
+      id: str(fc.id) || str(c?.id),
+      name: str(fc.name) || str(c?.name) || str(fallbackName),
+      img: str(fc.img) || str(c?.img),
       yellow: !!c?.yellow,
       red: !!c?.red,
     };
@@ -1052,10 +1073,11 @@ export function getFmMatchData(id: string): FmMatchData | null {
     events,
     lineup,
     referee: fm.referee?.name ? {
-      id: str(rich?.referee?.id),
+      id: str(fm.referee.id) || str(rich?.referee?.id),
       name: str(fm.referee.name),
       country: str(fm.referee.country),
-      img: str(rich?.referee?.img) || str(fm.referee.img),
+      // fm.referee.img 旧值是 teamlogo/<国家>.png（队徽），只接受真正的裁判本人头像 playerimages/<id>.png
+      img: (/playerimages\//.test(str(fm.referee.img)) ? str(fm.referee.img) : '') || str(rich?.referee?.img),
       flag: flagFor(str(fm.referee.country)),
     } : null,
     insights,
