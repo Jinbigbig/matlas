@@ -4557,16 +4557,13 @@ function snapDate(arr, v) {{
 // .fm-home 整块替换当前页的同名容器，再用 replaceState 更新地址栏（title 不动）。
 // 这样选日期后仍是同一个标签页，符合「标签页不要跟着变」。
 // 日期页缓存：优先拉轻量片段 data/dayfrag/<date>.html（仅 .fm-home 整块，约 8KB gzip），
-// 片段缺失时回退整页 HTML。同一日期只发一次请求；预取串行且可被用户切换打断，
+// 片段缺失时回退整页 HTML。同一日期只发一次请求；预取并发 3、只取消排队不中断在途请求，
 // 当前日期前后各两天预取完成后，翻日/选日期直接命中缓存。
 var fmDayCache = {{}};
 var fmDayPending = {{}};
 var fmPrefetchQ = [];
 var fmPrefetchBusy = 0;
-var fmPrefetchCtl = [];
 var fmPrefetchTimer = null;
-var fmPrefetchEpoch = 0;
-var fmPrefetchPre = "";
 var fmJumpSeq = 0;
 function fmDateFromHref(href) {{
   var m = (href || "").match(/days\\/(\\d{{4}}-\\d{{2}}-\\d{{2}})/);
@@ -4581,13 +4578,11 @@ function fmDayUrls(dateStr, pre) {{
   return {{ frag: (pre || "") + "data/dayfrag/" + dateStr + ".html",
            full: (pre || "") + "days/" + dateStr + ".html" }};
 }}
-function fmFetchDay(dateStr, pre, signal) {{
+function fmFetchDay(dateStr, pre) {{
   if (fmDayCache[dateStr]) return Promise.resolve(fmDayCache[dateStr]);
   if (fmDayPending[dateStr]) return fmDayPending[dateStr];
   var u = fmDayUrls(dateStr, pre);
-  var opt = {{ cache: "force-cache" }};
-  if (signal) opt.signal = signal;
-  var p = fetch(u.frag, opt).then(function (r) {{
+  var p = fetch(u.frag, {{ cache: "force-cache" }}).then(function (r) {{
     if (r.ok) return r.text();
     return fetch(u.full, {{ cache: "force-cache" }}).then(function (r2) {{
       return r2.ok ? r2.text() : null;
@@ -4603,37 +4598,32 @@ function fmFetchDay(dateStr, pre, signal) {{
   fmDayPending[dateStr] = p;
   return p;
 }}
-function fmAbortPrefetch() {{
-  fmPrefetchEpoch++;
+function fmCancelQueued() {{
   fmPrefetchQ = [];
   if (fmPrefetchTimer) {{ clearTimeout(fmPrefetchTimer); fmPrefetchTimer = null; }}
-  fmPrefetchCtl.forEach(function (c) {{ try {{ c.abort(); }} catch (e) {{}} }});
-  fmPrefetchCtl = [];
-  fmPrefetchBusy = 0;
+}}
+function fmScheduleNext(ms) {{
+  if (!fmPrefetchTimer && fmPrefetchQ.length) fmPrefetchTimer = setTimeout(fmPrefetchRun, ms);
 }}
 function fmPrefetchRun() {{
   fmPrefetchTimer = null;
-  while (fmPrefetchBusy < 2 && fmPrefetchQ.length) {{
-    var ds = fmPrefetchQ.shift();
-    if (fmDayCache[ds] || fmDayPending[ds]) continue;
-    var epoch = fmPrefetchEpoch;
-    var ctl = window.AbortController ? new AbortController() : null;
-    if (ctl) fmPrefetchCtl.push(ctl);
+  while (fmPrefetchBusy < 3 && fmPrefetchQ.length) {{
+    var job = fmPrefetchQ.shift();
+    if (fmDayCache[job.d] || fmDayPending[job.d]) continue;
     fmPrefetchBusy++;
-    fmFetchDay(ds, fmPrefetchPre, ctl ? ctl.signal : null).then(function () {{
-      if (epoch !== fmPrefetchEpoch) return;
-      fmPrefetchBusy = Math.max(0, fmPrefetchBusy - 1);
-      fmPrefetchTimer = setTimeout(fmPrefetchRun, 40);
-    }}, function () {{
-      if (epoch !== fmPrefetchEpoch) return;
-      fmPrefetchBusy = Math.max(0, fmPrefetchBusy - 1);
-      fmPrefetchTimer = setTimeout(fmPrefetchRun, 200);
-    }});
+    (function (d, pre) {{
+      fmFetchDay(d, pre).then(function () {{
+        fmPrefetchBusy = Math.max(0, fmPrefetchBusy - 1);
+        fmScheduleNext(40);
+      }}, function () {{
+        fmPrefetchBusy = Math.max(0, fmPrefetchBusy - 1);
+        fmScheduleNext(200);
+      }});
+    }})(job.d, job.pre);
   }}
 }}
 function fmPrefetchAround(dateStr, pre) {{
-  fmAbortPrefetch();
-  fmPrefetchPre = pre || "";
+  fmCancelQueued();
   var dates = null;
   var cal = document.querySelector(".date-cal");
   try {{ dates = cal ? JSON.parse(cal.getAttribute("data-dates") || "null") : null; }} catch (e) {{}}
@@ -4654,10 +4644,11 @@ function fmPrefetchAround(dateStr, pre) {{
     }});
   }}
   list.forEach(function (d) {{
-    if (fmDayCache[d] || fmPrefetchQ.indexOf(d) >= 0) return;
-    fmPrefetchQ.push(d);
+    if (fmDayCache[d] || fmDayPending[d]) return;
+    for (var k = 0; k < fmPrefetchQ.length; k++) if (fmPrefetchQ[k].d === d) return;
+    fmPrefetchQ.push({{ d: d, pre: pre || "" }});
   }});
-  if (fmPrefetchQ.length) fmPrefetchTimer = setTimeout(fmPrefetchRun, 350);
+  fmScheduleNext(300);
 }}
 function fmPrefetchCurrent() {{
   var cal = document.querySelector(".date-cal");
@@ -4692,10 +4683,9 @@ function fmJumpToDate(dateStr, pre, fromChange) {{
   var seq = ++fmJumpSeq;
   var oldFav = document.getElementById("fm-fav-filter");
   var favOn = !!(oldFav && oldFav.getAttribute("aria-pressed") === "true");
-  // 用户切换优先：先停掉后台预取，避免和这次请求抢带宽（目标日期本身在途时复用它）
-  if (!fmDayPending[dateStr]) fmAbortPrefetch();
-  fmPrefetchQ = [];
-  fmFetchDay(dateStr, pre, null).then(function (html) {{
+  // 只取消排队中的预取，在途请求继续完成并落缓存（下次切到该日直接命中）
+  fmCancelQueued();
+  fmFetchDay(dateStr, pre).then(function (html) {{
       if (seq !== fmJumpSeq) return;
       if (!html) {{ window.location.href = url; return; }}
       var cur2 = document.querySelector(".fm-home");
@@ -4722,7 +4712,7 @@ function fmJumpToDate(dateStr, pre, fromChange) {{
       if (window.__livePollCards) {{ try {{ window.__livePollCards(); }} catch (e) {{}} }}
       window.scrollTo({{ top: 0, behavior: "auto" }});
       // 新的一天继续预取它的相邻日（稍等片刻，让首屏图片先加载）
-      setTimeout(function () {{ if (seq === fmJumpSeq) fmPrefetchAround(dateStr, pre); }}, 700);
+      setTimeout(function () {{ if (seq === fmJumpSeq) fmPrefetchAround(dateStr, pre); }}, 300);
     }})
     .catch(function () {{
       if (seq === fmJumpSeq) window.location.href = url;
