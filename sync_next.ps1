@@ -53,8 +53,9 @@ if ($srcMatchChunk -and -not (Test-Path -LiteralPath (Join-Path $nextStatic "chu
 Write-Output "[4/5] assets（队徽/字体/style.css）"
 robocopy "$SITE\assets" "$PUB\assets" /E /NFL /NDL /NJH /NJS /NP | Out-Null
 
-Write-Output "[5/5] data/odds + search_index + 404"
+Write-Output "[5/5] data/odds + data/dayfrag + search_index + 404"
 robocopy "$SITE\data\odds" "$PUB\data\odds" /E /NFL /NDL /NJH /NJS /NP | Out-Null
+node "$ROOT\prototype\next-match\scripts\make_dayfrag.mjs" "$APP\days" "$PUB\data\dayfrag"
 if (Test-Path -LiteralPath "$ROOT\prototype\next-match\public\search_index.json") {
   Copy-Item -LiteralPath "$ROOT\prototype\next-match\public\search_index.json" -Destination "$PUB\search_index.json" -Force
 }

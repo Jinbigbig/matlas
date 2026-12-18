@@ -3659,14 +3659,7 @@ window.LIVE_MODE = "remote";
   }
 
   // 首页/归档/联赛/球队卡片：比分实时替换（data-live-card = match_id）
-  var cards = [].slice.call(document.querySelectorAll("[data-live-card]"));
-  if (cards.length) {
-    var cardDates = {};
-    cards.forEach(function (c) {
-      var mid = c.getAttribute("data-live-card") || "";
-      var d = mid.slice(0, 10);
-      if (d.length === 10) (cardDates[d] = cardDates[d] || []).push(c);
-    });
+  if (document.querySelector("[data-live-card]")) {
     function applyCard(c, m) {
       var sc = c.querySelector("[data-live='score']");
       if (sc && m.score) {
@@ -3764,6 +3757,13 @@ window.LIVE_MODE = "remote";
       }
     }
     function pollCards() {
+      // 每次轮询重新收集卡片：首页原地切日后 .fm-home 整块被替换，旧引用已失效。
+      var cardDates = {};
+      [].slice.call(document.querySelectorAll("[data-live-card]")).forEach(function (c) {
+        var mid = c.getAttribute("data-live-card") || "";
+        var d = mid.slice(0, 10);
+        if (d.length === 10) (cardDates[d] = cardDates[d] || []).push(c);
+      });
       Object.keys(cardDates).forEach(function (d) {
         fetchLive(d, true).then(function (res) {
           if (!res || !res.matches) return;
@@ -3776,6 +3776,7 @@ window.LIVE_MODE = "remote";
         });
       });
     }
+    window.__livePollCards = pollCards;
     loop(pollCards);
     return;
   }
@@ -4555,53 +4556,161 @@ function snapDate(arr, v) {{
 // 日期原地切换：不整页跳转、不改标签标题。fetch 目标归档页，取其中的
 // .fm-home 整块替换当前页的同名容器，再用 replaceState 更新地址栏（title 不动）。
 // 这样选日期后仍是同一个标签页，符合「标签页不要跟着变」。
-// 日期页内存缓存：hover/首屏空闲时预取相邻日，点击箭头/日历直接命中，避免每次等待整页下载。
+// 日期页缓存：优先拉轻量片段 data/dayfrag/<date>.html（仅 .fm-home 整块，约 8KB gzip），
+// 片段缺失时回退整页 HTML。同一日期只发一次请求；预取串行且可被用户切换打断，
+// 当前日期前后各两天预取完成后，翻日/选日期直接命中缓存。
 var fmDayCache = {{}};
+var fmDayPending = {{}};
+var fmPrefetchQ = [];
+var fmPrefetchBusy = 0;
+var fmPrefetchCtl = [];
+var fmPrefetchTimer = null;
+var fmPrefetchEpoch = 0;
+var fmPrefetchPre = "";
+var fmJumpSeq = 0;
 function fmDateFromHref(href) {{
   var m = (href || "").match(/days\\/(\\d{{4}}-\\d{{2}}-\\d{{2}})/);
   return m ? m[1] : "";
 }}
-function fmFetchDay(url, ds) {{
-  if (ds && fmDayCache[ds]) return Promise.resolve(fmDayCache[ds]);
-  return fetch(url, {{ cache: "force-cache" }}).then(function (r) {{ return r.ok ? r.text() : null; }})
-    .then(function (t) {{ if (t && ds) fmDayCache[ds] = t; return t; }});
+function fmDayUrls(dateStr, pre) {{
+  var nb = window.__SITE_BASE__;
+  if (typeof nb === "string") {{
+    return {{ frag: nb + "/data/dayfrag/" + dateStr + ".html",
+             full: nb + "/days/" + dateStr + "/" }};
+  }}
+  return {{ frag: (pre || "") + "data/dayfrag/" + dateStr + ".html",
+           full: (pre || "") + "days/" + dateStr + ".html" }};
 }}
-function fmPrefetchDays() {{
-  var seen = {{}};
-  [].slice.call(document.querySelectorAll(".fm-arrow[href], .v4-day-arrow[href]")).forEach(function (a) {{
-    var ds = fmDateFromHref(a.getAttribute("href"));
-    if (!ds || seen[ds] || fmDayCache[ds]) return;
-    seen[ds] = 1;
-    try {{ fmFetchDay(a.href, ds); }} catch (e) {{}}
+function fmFetchDay(dateStr, pre, signal) {{
+  if (fmDayCache[dateStr]) return Promise.resolve(fmDayCache[dateStr]);
+  if (fmDayPending[dateStr]) return fmDayPending[dateStr];
+  var u = fmDayUrls(dateStr, pre);
+  var opt = {{ cache: "force-cache" }};
+  if (signal) opt.signal = signal;
+  var p = fetch(u.frag, opt).then(function (r) {{
+    if (r.ok) return r.text();
+    return fetch(u.full, {{ cache: "force-cache" }}).then(function (r2) {{
+      return r2.ok ? r2.text() : null;
+    }});
+  }}).then(function (t) {{
+    delete fmDayPending[dateStr];
+    if (t) fmDayCache[dateStr] = t;
+    return t;
+  }}, function (err) {{
+    delete fmDayPending[dateStr];
+    throw err;
   }});
+  fmDayPending[dateStr] = p;
+  return p;
 }}
-if (document.readyState === "complete") setTimeout(fmPrefetchDays, 500);
-else window.addEventListener("load", function () {{ setTimeout(fmPrefetchDays, 500); }});
+function fmAbortPrefetch() {{
+  fmPrefetchEpoch++;
+  fmPrefetchQ = [];
+  if (fmPrefetchTimer) {{ clearTimeout(fmPrefetchTimer); fmPrefetchTimer = null; }}
+  fmPrefetchCtl.forEach(function (c) {{ try {{ c.abort(); }} catch (e) {{}} }});
+  fmPrefetchCtl = [];
+  fmPrefetchBusy = 0;
+}}
+function fmPrefetchRun() {{
+  fmPrefetchTimer = null;
+  while (fmPrefetchBusy < 2 && fmPrefetchQ.length) {{
+    var ds = fmPrefetchQ.shift();
+    if (fmDayCache[ds] || fmDayPending[ds]) continue;
+    var epoch = fmPrefetchEpoch;
+    var ctl = window.AbortController ? new AbortController() : null;
+    if (ctl) fmPrefetchCtl.push(ctl);
+    fmPrefetchBusy++;
+    fmFetchDay(ds, fmPrefetchPre, ctl ? ctl.signal : null).then(function () {{
+      if (epoch !== fmPrefetchEpoch) return;
+      fmPrefetchBusy = Math.max(0, fmPrefetchBusy - 1);
+      fmPrefetchTimer = setTimeout(fmPrefetchRun, 40);
+    }}, function () {{
+      if (epoch !== fmPrefetchEpoch) return;
+      fmPrefetchBusy = Math.max(0, fmPrefetchBusy - 1);
+      fmPrefetchTimer = setTimeout(fmPrefetchRun, 200);
+    }});
+  }}
+}}
+function fmPrefetchAround(dateStr, pre) {{
+  fmAbortPrefetch();
+  fmPrefetchPre = pre || "";
+  var dates = null;
+  var cal = document.querySelector(".date-cal");
+  try {{ dates = cal ? JSON.parse(cal.getAttribute("data-dates") || "null") : null; }} catch (e) {{}}
+  var list = [];
+  if (dates && dates.length && dateStr) {{
+    var i = dates.indexOf(dateStr);
+    if (i >= 0) {{
+      [1, -1, 2, -2].forEach(function (k) {{
+        var d = dates[i + k];
+        if (d) list.push(d);
+      }});
+    }}
+  }}
+  if (!list.length) {{
+    [].slice.call(document.querySelectorAll(".fm-arrow[href], .v4-day-arrow[href]")).forEach(function (a) {{
+      var d = fmDateFromHref(a.getAttribute("href"));
+      if (d && d !== dateStr) list.push(d);
+    }});
+  }}
+  list.forEach(function (d) {{
+    if (fmDayCache[d] || fmPrefetchQ.indexOf(d) >= 0) return;
+    fmPrefetchQ.push(d);
+  }});
+  if (fmPrefetchQ.length) fmPrefetchTimer = setTimeout(fmPrefetchRun, 350);
+}}
+function fmPrefetchCurrent() {{
+  var cal = document.querySelector(".date-cal");
+  var cur = cal ? cal.value : "";
+  var a0 = document.querySelector(".fm-arrow[href], .v4-day-arrow[href]");
+  var pre = "";
+  if (a0 && (a0.getAttribute("href") || "").indexOf("../") === 0) pre = "../";
+  if (cur) fmPrefetchAround(cur, pre);
+}}
+if (document.readyState === "complete") setTimeout(fmPrefetchCurrent, 500);
+else window.addEventListener("load", function () {{ setTimeout(fmPrefetchCurrent, 500); }});
+function fmBuildNextNode(html) {{
+  var next = null;
+  var s = (html || "").replace(/^\\s+/, "");
+  if (s.indexOf("<div") === 0) {{
+    var tpl = document.createElement("template");
+    tpl.innerHTML = s;
+    next = tpl.content.querySelector(".fm-home");
+    if (next) return next;
+  }}
+  var doc = new DOMParser().parseFromString(html, "text/html");
+  return doc.querySelector(".fm-home");
+}}
 function fmJumpToDate(dateStr, pre, fromChange) {{
   // 用 location.pathname 判断站点形态（此 script 块内没有 ROOT 变量）：
   // GH Pages 挂在 /matlas/ 子路径下，页面是 clean URL（无 .html），归档页形如
   // /matlas/days/<date>/；Python 源站 / CF 站则是 /days/<date>.html。
   // 两种形态分别拼 URL，同一份脚本在两站都能原地切日，不再落到 404。
-  var url;
-  // Next 迁移桥注入 window.__SITE_BASE__（GH="/matlas"，CF/根部署=""），
-  // 用它判断是否为 clean URL 部署：有值时用无 .html 的目录式 URL，否则用 .html。
-  var nb = window.__SITE_BASE__;
-  if (typeof nb === "string") {{
-    url = nb + "/days/" + dateStr + "/";
-  }} else {{
-    url = (pre || "") + "days/" + dateStr + ".html";
-  }}
+  var url = fmDayUrls(dateStr, pre).full;
   var cur = document.querySelector(".fm-home");
+  if (!cur) {{ window.location.href = url; return; }}
+  var seq = ++fmJumpSeq;
   var oldFav = document.getElementById("fm-fav-filter");
   var favOn = !!(oldFav && oldFav.getAttribute("aria-pressed") === "true");
-  fmFetchDay(url, dateStr).then(function (html) {{
-      if (!html || !cur) {{ window.location.href = url; return; }}
-      var doc = new DOMParser().parseFromString(html, "text/html");
-      var next = doc.querySelector(".fm-home");
+  // 用户切换优先：先停掉后台预取，避免和这次请求抢带宽（目标日期本身在途时复用它）
+  if (!fmDayPending[dateStr]) fmAbortPrefetch();
+  fmPrefetchQ = [];
+  fmFetchDay(dateStr, pre, null).then(function (html) {{
+      if (seq !== fmJumpSeq) return;
+      if (!html) {{ window.location.href = url; return; }}
+      var cur2 = document.querySelector(".fm-home");
+      if (!cur2) {{ window.location.href = url; return; }}
+      var next = fmBuildNextNode(html);
       if (!next) {{ window.location.href = url; return; }}
-      cur.replaceWith(next);
+      cur2.replaceWith(document.importNode(next, true));
       // 地址栏同步到目标日期，但 document.title 保持不变（标签标题不随日期变）。
-      try {{ history.replaceState(null, "", url); }} catch (e) {{}}
+      // 保留原 state 并标记 __NA：跳过 Next 路由补丁的整树重渲染。
+      try {{
+        var st = window.history.state;
+        var ns = (st && typeof st === "object") ? Object.assign({{}}, st) : {{}};
+        ns.__NA = true;
+        history.replaceState(ns, "", url);
+      }} catch (e) {{}}
       // 重跑替换后需要的初始化（均为幂等或事件委托）。
       var newFav = document.getElementById("fm-fav-filter");
       if (newFav) newFav.setAttribute("aria-pressed", favOn ? "true" : "false");
@@ -4610,11 +4719,14 @@ function fmJumpToDate(dateStr, pre, fromChange) {{
       if (window.injectStars) window.injectStars();
       if (window.syncFmListFollow) window.syncFmListFollow();
       window.dispatchEvent(new Event("matlas-star"));
+      if (window.__livePollCards) {{ try {{ window.__livePollCards(); }} catch (e) {{}} }}
       window.scrollTo({{ top: 0, behavior: "auto" }});
-      // 新的一天继续预取它的相邻日
-      setTimeout(fmPrefetchDays, 300);
+      // 新的一天继续预取它的相邻日（稍等片刻，让首屏图片先加载）
+      setTimeout(function () {{ if (seq === fmJumpSeq) fmPrefetchAround(dateStr, pre); }}, 700);
     }})
-    .catch(function () {{ window.location.href = url; }});
+    .catch(function () {{
+      if (seq === fmJumpSeq) window.location.href = url;
+    }});
 }}
 // 前后翻日箭头：拦截为原地切换（首页 .fm-arrow / 归档页 .v4-day-arrow 都是 <a href=days/...>）。
 document.addEventListener("click", function (e) {{

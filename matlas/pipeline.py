@@ -169,12 +169,13 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
                 date=m.day, competition=m.competition,
                 home=m.home.name, away=m.away.name, score=m.result.full_score))
         rel = f"days/{d.date}.html"
-        L.write(cfg, rel, P.render_day(cfg, d, is_today=False, rel=rel,
-                                       ranking=ranking, team_ranking=team_ranking,
-                                       dates=dates_desc, ai_digest=ai_digest,
-                                       all_leagues=_all_leagues,
-                                       fixtures=fixtures.get(d.date) or [],
-                                       boards=_boards))
+        _day_html = P.render_day(cfg, d, is_today=False, rel=rel,
+                                 ranking=ranking, team_ranking=team_ranking,
+                                 dates=dates_desc, ai_digest=ai_digest,
+                                 all_leagues=_all_leagues,
+                                 fixtures=fixtures.get(d.date) or [],
+                                 boards=_boards)
+        L.write(cfg, rel, _day_html)
         stats["files"] += 1
         for m in d.matches:
             L.write(cfg, f"matches/{m.match_id}.html",
