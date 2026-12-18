@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { line, curveCatmullRom } from 'd3-shape';
 import type { FmMatchData, FmPlayer, FmEventRow, FmPlayerStatRow, FmUnavailable } from '../../lib/fmMatch';
 import { BASE } from '../../lib/fmBase';
@@ -405,13 +405,15 @@ function PitchPlayer({
 }
 
 function PitchHalf({
-  players, side, formation, view, statOf, onOpen,
+  players, side, formation, view, statOf, onOpen, label,
 }: {
   players: FmPlayer[]; side: 'home' | 'away'; formation: string; view: LineupView;
   statOf: (p: FmPlayer) => string; onOpen: (p: FmPlayer) => void;
+  label: ReactNode;
 }) {
   return (
     <div className={`fmx-pitch-half ${side}`}>
+      <div className="fmx-pitch-half-label">{label}</div>
       {players.map((p, i) => {
         // fotmob_details 的 x 为 0~1（对应本半场 0~0.5 全场），y 为纵向 0~1（自上而下）
         const x = p.x !== null ? p.x : (0.2 + (i % 4) * 0.2);
@@ -647,8 +649,20 @@ export function FmLineupCard({ d, full = false }: { d: FmMatchData; full?: boole
             <path fill="#0d9f68" d="M11.813 150.407h90.813a76.778 76.778 0 0 0 110.748 0h90.813A11.839 11.839 0 0 0 316 138.61V0h-5.906v138.61a5.92 5.92 0 0 1-5.907 5.9H11.813a5.92 5.92 0 0 1-5.907-5.9V0H0v138.61a11.84 11.84 0 0 0 11.813 11.797zm193 0a70.761 70.761 0 0 1-93.619 0z" />
           </svg>
         </span>
-        <PitchHalf players={homeStarters} side="home" formation={lu.home.formation} view={view} statOf={statOf} onOpen={openPlayer} />
-        <PitchHalf players={awayStarters} side="away" formation={lu.away.formation} view={view} statOf={statOf} onOpen={openPlayer} />
+        <PitchHalf players={homeStarters} side="home" formation={lu.home.formation} view={view} statOf={statOf} onOpen={openPlayer}
+          label={<>
+            {d.home.crest && <img className="fmx-pitch-half-crest" src={d.home.crest} alt="" width={20} height={20} loading="lazy" />}
+            <span className="fmx-pitch-half-name">{d.home.nameCn || d.home.name}</span>
+            <span className="fmx-pitch-half-formation">{lu.home.formation}</span>
+            <span className="fmx-pitch-half-rating" style={{ background: ratingBg(lu.home.rating) }}>{lu.home.rating}</span>
+          </>} />
+        <PitchHalf players={awayStarters} side="away" formation={lu.away.formation} view={view} statOf={statOf} onOpen={openPlayer}
+          label={<>
+            {d.away.crest && <img className="fmx-pitch-half-crest" src={d.away.crest} alt="" width={20} height={20} loading="lazy" />}
+            <span className="fmx-pitch-half-name">{d.away.nameCn || d.away.name}</span>
+            <span className="fmx-pitch-half-formation">{lu.away.formation}</span>
+            <span className="fmx-pitch-half-rating" style={{ background: ratingBg(lu.away.rating) }}>{lu.away.rating}</span>
+          </>} />
       </section>
       <div className="fmx-coach-row">
         <div className="fmx-coach home">

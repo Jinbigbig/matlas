@@ -4326,6 +4326,20 @@ _FM_CC_COUNTRY = {
 _FM_COUNTRY_ZH = {en: zh for en, _flag, zh in _COUNTRIES}
 _FM_PLACEHOLDER_RE = re.compile(r"^(winner|loser|tbd|tba|1st|2nd|3rd|group)\b", re.I)
 _FM_TID_CACHE: dict[str, str] = {}
+_FM_TEAM_ZH_CACHE: dict[str, str] | None = None
+
+
+def _fm_team_zh(name: str) -> str:
+    """非竞彩队名英文→中文：163 今日页核对表 + 既有 MANUAL_EN 中英对应；查不到保留原英文。"""
+    global _FM_TEAM_ZH_CACHE
+    if _FM_TEAM_ZH_CACHE is None:
+        try:
+            raw = json.loads((Path(__file__).resolve().parents[2] / "data" / "fotmob_team_zh.json")
+                             .read_text(encoding="utf-8"))
+            _FM_TEAM_ZH_CACHE = raw.get("names") or {}
+        except (OSError, ValueError):
+            _FM_TEAM_ZH_CACHE = {}
+    return _FM_TEAM_ZH_CACHE.get(name, name)
 
 
 def _fm_local(utc: str) -> dt.datetime | None:
@@ -4490,36 +4504,37 @@ def _fm_extra_card(idx: int, lg: str, league: dict, matches: list[dict],
                 f'<div class="fm-xsep">{after_cnt} 场比赛在午夜后开始</div>')
             sep_pending = False
         hm, am = m.get("home") or {}, m.get("away") or {}
-        hname, aname = str(hm.get("name") or ""), str(am.get("name") or "")
+        hname = _fm_team_zh(str(hm.get("name") or ""))
+        aname = _fm_team_zh(str(am.get("name") or ""))
         finished = bool(m.get("finished"))
         started = bool(m.get("started"))
         cancelled = bool(m.get("cancelled"))
         score = str(m.get("score") or "").strip()
+        hhmm = local.strftime("%H:%M") if local else ""
+        next_day = bool(local and local.date().isoformat() > day_date)
+        # 时间/状态一律放行右上角（与竞彩灰头的 .fm-card-time/.mc-live 位置一致）；
+        # 中间与竞彩白身一致：未开赛显示 VS，进行中/已结束显示比分。
         if cancelled and not finished:
-            pill, pill_cls = "延期", ""
-            mid = '<span class="fm-xwhen"><span>—</span></span>'
+            pill, pill_cls, mid = "延期", "", "VS"
         elif finished:
             sc_disp = re.sub(r"\s*-\s*", " - ", score) if score else "VS"
-            pill, pill_cls, mid = "全场", "", C.esc(sc_disp)
+            pill, pill_cls, mid = "全场", "", sc_disp
         elif started:
             minute = str(m.get("minute") or "")
             sc_disp = re.sub(r"\s*-\s*", " - ", score) if score else "VS"
-            pill, pill_cls, mid = (minute or "进行中"), " live", C.esc(sc_disp)
+            pill, pill_cls, mid = (minute or "进行中"), " live", sc_disp
         else:
-            pill, pill_cls = "未开", ""
-            hhmm = local.strftime("%H:%M") if local else ""
-            if local and local.date().isoformat() > day_date:
-                mid = f'<span class="fm-xwhen"><small>+1天</small><span>{hhmm}</span></span>'
-            else:
-                mid = f'<span class="fm-xwhen"><span>{hhmm}</span></span>'
+            pill = (f'<small>+1天</small>{C.esc(hhmm)}' if next_day else C.esc(hhmm))
+            pill_cls, mid = " time", "VS"
         mid_id = str(m.get("id") or "")
         rows_html.append(
             f'<div class="fm-row fm-xrow" data-fx-live="fx-fm-{C.esc(mid_id)}"'
-            f' data-fx-date="{C.esc(day_date)}">'
-            f'<span class="fm-xpill{pill_cls}" data-fx="pill">{C.esc(pill)}</span>'
+            f' data-fx-date="{C.esc(day_date)}" data-fx-kick="{C.esc(hhmm)}"'
+            f' data-fx-next="{"1" if next_day else "0"}">'
+            f'<span class="fm-xpill{pill_cls}" data-fx="pill">{pill}</span>'
             f'<span class="fm-side"><span>{C.esc(hname)}</span>'
             f'{crest_img(str(hm.get("id") or ""), hname)}</span>'
-            f'<span class="fm-score" data-fx="score">{mid}</span>'
+            f'<span class="fm-score" data-fx="score">{C.esc(mid)}</span>'
             f'<span class="fm-side away">{crest_img(str(am.get("id") or ""), aname)}'
             f'<span>{C.esc(aname)}</span></span>'
             "</div>"
@@ -4954,8 +4969,8 @@ def render_archive_index(cfg: Config, days: list[str],
     tm_view = _dim_grid(teams or [], "teams", "队徽",
                         logos.crest_url) or '<p class="sub">暂无球队数据。</p>'
     body = (
-        "<h1>历史归档</h1>"
-        '<p class="sub arch-count">'
+        L.page_title("days", "历史归档")
+        + '<p class="sub arch-count">'
         f'<span class="ac-date">共 {len(ds)} 个交易日</span>'
         f'<span class="ac-lg">共 {len(leagues or [])} 项赛事</span>'
         f'<span class="ac-tm">共 {len(teams or [])} 支球队</span>'
@@ -5435,8 +5450,8 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
     )
 
     body = (
-        f"<h1 class='page-h1'>{L.ICON_DATA} 数据统计</h1>"
-        '<div class="stats-grid stats-main">'
+        L.page_title("data", "数据统计")
+        + '<div class="stats-grid stats-main">'
         f'<div class="stat-card"><div class="pct stat-num">{n_matches}</div><div class="stat-lbl">📊 总预测场次</div></div>'
         f'<div class="stat-card"><div class="pct stat-num">{acc_all:.1f}%</div><div class="stat-lbl">🎯 整体准确率</div></div>'
         f'<div class="stat-card"><div class="pct stat-num">{acc:.1f}%</div><div class="stat-lbl">🧭 方向命中率</div></div>'
@@ -5528,8 +5543,8 @@ def render_preview_index(cfg: Config, ordered: list[Day]) -> str:
             + "</details>"
         )
     body = (
-        f"<h1 class='page-h1'>{L.ICON_ARCHIVE} 每日赛事前瞻</h1>"
-        '<p class="pv-lead">每日 AI 报告列表。</p>'
+        L.page_title("preview", "赛事前瞻")
+        + '<p class="pv-lead">每日 AI 报告列表。</p>'
         '<div class="pv-tree">' + "".join(year_blocks) + "</div>"
     )
     return L.page(
@@ -5768,7 +5783,7 @@ def render_matches(cfg: Config, days: list[Day],
     by_date = {d.date: d.matches for d in days}
     recent = sorted(by_date, reverse=True)[:4]
     dates = sorted({*recent, *fixtures}, reverse=True)[:12]
-    head = f"<h1 class='page-h1'>{L.ICON_SPORTS} 比赛列表</h1>"
+    head = L.page_title("matches", "比赛列表")
     if not dates:
         return L.page(
             cfg, title="比赛列表", description="按日浏览全部赛程与预测",
@@ -5909,25 +5924,25 @@ def render_features(cfg: Config) -> str:
     base = cfg.base_url.rstrip("/")
     # 世界杯属于联赛，不在此单列入口；专题页从「所有联赛」页的世界杯卡进入。
     items = [
-        (L.ICON_SPORTS, "赛事前瞻", "每日 AI 报告列表，逐日归档可回溯", "preview/", "赛事"),
-        (L.ICON_CALENDAR, "比赛列表", "按日浏览全部赛事，方向与比分旁边就是赛果", "matches.html", "赛事"),
-        (L.ICON_ARCHIVE, "历史归档", "逐日归档，历史结论可回溯比对", "days/", "赛事"),
-        (L.ICON_ACTIVITY, "深度数据", "各联赛球队六维战力、赔率与让球走势", "depth/", "赛事"),
-        (L.ICON_TREND, "赔率数据", "竞彩赔率快照按日浏览，完赛对照高亮，附模型与市场分歧", "odds.html", "数据"),
-        (L.ICON_FILTER, "指标筛选", "按主胜概率、场均进失、射门转换率、大球率筛赛事", "screen.html", "数据"),
-        (L.ICON_RESONANCE, "趋势共振", "双方近五场走势对照：共振上行、共振下行、强弱分化", "trends.html", "数据"),
-        (L.ICON_SHIELD, "Elo 评级", "全量赛果迭代的球队实力评级与未来赛程难度", "elo.html", "数据"),
-        (L.ICON_TROPHY, "联赛横比", "各联赛进球、胜负分布、大球与攻防节奏横比", "leagues/", "数据"),
-        (L.ICON_CALC, "策略回测", "五类赛前信号的注单数、命中率与回报率", "strategy.html", "数据"),
-        (L.ICON_WALLET, "投注助手", "投注记录本地留存，赛果自动结算与盈亏统计", "bets.html", "工具"),
-        (L.ICON_DOC, "赛事文章", "逐场赛前前瞻与赛后复盘，可独立索引", "review/", "赛事"),
+        ("preview", "赛事前瞻", "每日 AI 报告列表，逐日归档可回溯", "preview/", "赛事"),
+        ("matches", "比赛列表", "按日浏览全部赛事，方向与比分旁边就是赛果", "matches.html", "赛事"),
+        ("days", "历史归档", "逐日归档，历史结论可回溯比对", "days/", "赛事"),
+        ("depth", "深度数据", "各联赛球队六维战力、赔率与让球走势", "depth/", "赛事"),
+        ("odds", "赔率数据", "竞彩赔率快照按日浏览，完赛对照高亮，附模型与市场分歧", "odds.html", "数据"),
+        ("screen", "指标筛选", "按主胜概率、场均进失、射门转换率、大球率筛赛事", "screen.html", "数据"),
+        ("trends", "趋势共振", "双方近五场走势对照：共振上行、共振下行、强弱分化", "trends.html", "数据"),
+        ("elo", "Elo 评级", "全量赛果迭代的球队实力评级与未来赛程难度", "elo.html", "数据"),
+        ("leagues", "联赛横比", "各联赛进球、胜负分布、大球与攻防节奏横比", "leagues/", "数据"),
+        ("strategy", "策略回测", "五类赛前信号的注单数、命中率与回报率", "strategy.html", "数据"),
+        ("bets", "投注助手", "投注记录本地留存，赛果自动结算与盈亏统计", "bets.html", "工具"),
+        ("review", "赛事文章", "逐场赛前前瞻与赛后复盘，可独立索引", "review/", "赛事"),
     ]
     subs = [
         ("数据健康", "各数据源新鲜度、规模与完赛回填覆盖", "health.html"),
         ("机器可读数据", "llms.txt 与全量数据集，供工具直接取用", "llms.txt"),
         ("RSS 订阅", "最近赛后复盘的订阅源", "feed.xml"),
     ]
-    from . import feature_icons as FI
+    from . import nav_icons as NI
     groups: dict[str, list[tuple[str, str, str, int]]] = {}
     for i, (_ico, name, desc, url, sec) in enumerate(items):
         groups.setdefault(sec, []).append((name, desc, url, i))
@@ -5936,7 +5951,7 @@ def render_features(cfg: Config) -> str:
     for si, (sec_name, rows_) in enumerate(groups.items()):
         row_html = []
         for name, desc, url, idx in rows_:
-            ic = (f'<span class="feat-ico">{FI.icon(idx)}</span>' if idx >= 0
+            ic = (f'<span class="feat-ico">{NI.badge(items[idx][0], "-feat")}</span>' if idx >= 0
                   else '<span class="feat-ico feat-ico-dot"></span>')
             row_html.append(
                 f'<a class="feat-row" href="{url}">'
@@ -6380,8 +6395,8 @@ def render_odds(cfg: Config, ordered: list[Day]) -> str:
     data_js = _json.dumps({"dates": dates, "rows": head_rows},
                           ensure_ascii=False, separators=(",", ":"))
     body = (
-        f"<h1 class='page-h1'>{L.ICON_TREND} 赔率</h1>"
-        '<input type="date" class="date-cal" id="odds-dates" data-mode="odds" '
+        L.page_title("odds", "赔率数据")
+        + '<input type="date" class="date-cal" id="odds-dates" data-mode="odds" '
         f'value="{dates[0]}" min="{min(dates)}" max="{max(dates)}" '
         f"data-dates='{_json.dumps(dates, separators=(',', ':'))}'>"
         '<div id="odds-out"></div>'
@@ -6558,8 +6573,8 @@ def render_bets(cfg: Config, ordered: list[Day]) -> str:
                           ensure_ascii=False, separators=(",", ":"))
     person_opts = "ABCDEF"
     body = (
-        f"<h1 class='page-h1'>{L.ICON_ACTIVITY} 投注</h1>"
-        '<div class="bets-stats" id="bk-stats"></div>'
+        L.page_title("bets", "投注助手")
+        + '<div class="bets-stats" id="bk-stats"></div>'
         '<div class="bets-card"><h3>📊 投注汇总</h3><div id="bk-person"></div></div>'
         '<div class="nb-layout">'
         '<div class="nb-main">'
@@ -7488,8 +7503,8 @@ def render_depth(cfg: Config, days: list[Day], board: dict[str, dict]) -> str:
             "</a>"
         )
     body = (
-        f"<h1 class='page-h1'>{L.ICON_ACTIVITY} 深度数据</h1>"
-        f'<p class="sub">{len(rows)} 支球队 · {len(zones)} 项赛事</p>'
+        L.page_title("depth", "深度数据")
+        + f'<p class="sub">{len(rows)} 支球队 · {len(zones)} 项赛事</p>'
         '<div class="depth-tools">'
         f'<select id="dt-lg" aria-label="按赛事筛选"><option value="">全部赛事</option>{opts}</select>'
         '<span class="sub" id="dt-count"></span>'

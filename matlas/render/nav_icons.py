@@ -23,9 +23,13 @@ _BADGES = [
 ]
 
 
-def badge(key: str) -> str:
+def badge(key: str, uid: str = "") -> str:
+    """返回徽章 SVG；uid 用于同页多处复用（如顶栏菜单 + 页面标题）时区分渐变 id。"""
     for k, _label, _href, body in _BADGES:
         if k == key:
+            if uid:
+                body = (body.replace(f'id="nvi-{k}"', f'id="nvi-{k}{uid}"')
+                            .replace(f'url(#nvi-{k})', f'url(#nvi-{k}{uid})'))
             return f'<svg {_S}>{body}</svg>'
     return ''
 

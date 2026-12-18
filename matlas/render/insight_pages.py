@@ -729,8 +729,8 @@ def render_article(cfg: Config, m, board: dict | None = None) -> str:
 
     head_line = f'<p class="art-lead">{_e(lead)}</p>' if lead else ""
     body = (
-        f"<h1 class='page-h1'>{L.ICON_DOC} {pair} {kind}</h1>"
-        f'<p class="art-meta">{_e(meta)}</p>'
+        L.page_title("review", f"{pair} {kind}")
+        + f'<p class="art-meta">{_e(meta)}</p>'
         + head_line
         + (post if finished else "")
         + pre
@@ -773,8 +773,8 @@ def render_review_index(cfg: Config, days: list[Day]) -> str:
         )
     n = sum(len(d.matches) for d in days)
     body = (
-        f"<h1 class='page-h1'>{L.ICON_DOC} 赛事文章</h1>"
-        f'<div class="stat-card"><div class="stat-num">{n}</div><div class="stat-lbl">文章总数</div></div>'
+        L.page_title("review", "赛事文章")
+        + f'<div class="stat-card"><div class="stat-num">{n}</div><div class="stat-lbl">文章总数</div></div>'
         + "".join(groups)
     )
     return L.page(

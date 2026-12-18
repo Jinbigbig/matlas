@@ -178,8 +178,8 @@ def render_screen(cfg: Config, rows: list[A.ScreenRow], limit: int = 400) -> str
 </script>"""
 
     body = (
-        f"<h1 class='page-h1'>{L.ICON_FILTER} 指标筛选</h1>"
-        f'<div class="scr-panel">{sliders}</div>'
+        L.page_title("screen", "指标筛选")
+        + f'<div class="scr-panel">{sliders}</div>'
         f'<p class="scr-sum">匹配 <span class="pct" id="scr-cnt">{len(rows)}</span> 场'
         f'<a class="dl-btn" href="data/csv/matches.csv" download>下载 CSV</a></p>'
         + table
@@ -197,7 +197,7 @@ def render_screen(cfg: Config, rows: list[A.ScreenRow], limit: int = 400) -> str
 def render_trends(cfg: Config, rows: list[A.TrendRow]) -> str:
     base = cfg.base_url.rstrip("/")
     if not rows:
-        body = f"<h1 class='page-h1'>{L.ICON_ACTIVITY} 趋势共振</h1>" + _empty()
+        body = L.page_title("trends", "趋势共振") + _empty()
         return L.page(cfg, title="趋势共振", description="双方近期走势对照",
                       body=body, canonical=f"{base}/trends.html", depth=0)
 
@@ -228,7 +228,7 @@ def render_trends(cfg: Config, rows: list[A.TrendRow]) -> str:
         ["日期", "编号", "联赛", "对阵", "主队近5", "主得分率", "客队近5", "客得分率", "判定"],
         body_rows,
     )
-    body = f"<h1 class='page-h1'>{L.ICON_ACTIVITY} 趋势共振</h1>" + table
+    body = L.page_title("trends", "趋势共振") + table
     return L.page(
         cfg, title="趋势共振", description="双方近期走势对照：共振上行、共振下行、强弱分化",
         body=body, canonical=f"{base}/trends.html", depth=0,
@@ -320,8 +320,8 @@ def render_strategy(cfg: Config, tracks: list[A.Track], total: int) -> str:
             + _spark(t.curve)
         )
     body = (
-        f"<h1 class='page-h1'>{L.ICON_TARGET} 策略回测</h1>"
-        f'<div class="trk-wrap">{"".join(cards)}</div>'
+        L.page_title("strategy", "策略回测")
+        + f'<div class="trk-wrap">{"".join(cards)}</div>'
         f'<p class="an-empty">归集 {total} 场已结算赛事，单注 1 单位</p>'
     )
     return L.page(
@@ -341,7 +341,7 @@ def render_elo(cfg: Config, elo: dict[str, A.EloRow],
     rows = sorted(elo.values(), key=lambda r: -r.rating)
     rows = [r for r in rows if r.played >= 5][:top]
     if not rows:
-        body = f"<h1 class='page-h1'>{L.ICON_SHIELD} Elo 评级</h1>" + _empty()
+        body = L.page_title("elo", "Elo 评级") + _empty()
         return L.page(cfg, title="Elo 评级", description="全量赛果迭代的球队实力评级",
                       body=body, canonical=f"{base}/elo.html", depth=0)
 
@@ -384,7 +384,7 @@ def render_elo(cfg: Config, elo: dict[str, A.EloRow],
     diff_tbl = _table(["球队", "未来场次", "对手均评级", "下一对手", "对手评级", "日期"], diff_rows)
 
     body = (
-        f"<h1 class='page-h1'>{L.ICON_SHIELD} Elo 评级</h1>"
+        L.page_title("elo", "Elo 评级")
         + elo_tbl
         + '<section class="ins-sec"><h2>赛程难度</h2>'
         + diff_tbl
@@ -404,7 +404,7 @@ def render_league_index(cfg: Config, rows: list[A.LeagueRow],
                         alias: dict[str, str] | None = None) -> str:
     base = cfg.base_url.rstrip("/")
     if not rows:
-        body = f"<h1 class='page-h1'>{L.ICON_TROPHY} 联赛横比</h1>" + _empty()
+        body = L.page_title("leagues", "联赛横比") + _empty()
         return L.page(cfg, title="联赛横比", description="各联赛进球、胜负分布与攻防节奏对比",
                       body=body, canonical=f"{base}/leagues/index.html", depth=1)
 
@@ -461,8 +461,8 @@ def render_league_index(cfg: Config, rows: list[A.LeagueRow],
         pass
 
     body = (
-        f"<h1 class='page-h1'>{L.ICON_TROPHY} 所有联赛</h1>"
-        '<p class="page-sub">按已收录场次排序，点联赛查看积分榜、赛程与逐场分析。</p>'
+        L.page_title("leagues", "联赛横比")
+        + '<p class="page-sub">按已收录场次排序，点联赛查看积分榜、赛程与逐场分析。</p>'
         + '<div class="lgx-grid">' + "".join(cards) + "</div>"
     )
     return L.page(

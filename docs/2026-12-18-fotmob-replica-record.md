@@ -407,3 +407,45 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 像素回归：首轮 home 2.275%、home-cal 1.999%、matches 2.37%+高度变化（前两者是首页时间框有意改版、matches 是恢复原样）；`--update --only home,home-cal,matches` 后复跑 **18/18 PASS**。
 - GH Pages：本轮站点提交 **`04e324b7443`** 已 push；线上回读：首页 `.ml-timebox` 存在、labels 全部/竞彩/其他、无旧 `.fm-toolbar`；`/matlas/matches/` `.ml-jump` 存在、`.ml-timebox` 不存在、旧标签 `非竞彩` 恢复；`/matlas/match/2026-12-18-001/` 状态全场、scorers `Popović 86' / 90+9' / Hore 61'`、momentum=true、裁判 `playerimages/1001077975.png`、教练 `playerimages/32595.png`、无 NaN；`/matlas/match/2026-12-17-001/` 仍正常。
 - main：**`0e1f883d10f`** 已 push（代码 + 1190 份 `fotmob_details` 回填 + 记录，共 1199 项变更）。CF Pages：wrangler 部署成功 **`41f6475c.matlas-ath.pages.dev`**（Uploaded 10788 files / 792.13s，含 Functions）。回读部署地址：`/matches/` oldjump=true/timebox=false/非竞彩存在；首页 timebox + labels 存在；`/match/2026-12-18-001/` Popović、比赛势头、教练 32595、裁判 1001077975 均存在。
+
+---
+
+## 十、2026-12-19 凌晨第五轮续（非竞彩中文名/时间位置对齐竞彩、功能页标题徽章、移动端细排）
+
+### 1. 非竞彩英文队名 → 网易彩票中文名
+
+- 按用户给的来源抓取并解析 `https://sports.163.com/caipiao/match/football/today`（2026-12-18 夜，HTML 约 3.0MB，解出 394 条对阵），以开赛北京时间 + 联赛 + 主客对阵核对。
+- 新增 `data/fotmob_team_zh.json`：`names` 共 278 条英文→中文；其中今日首页非竞彩 12 场 24 队逐一对齐（Al Khaleej→赛哈海湾、Al Diriyah→迪里耶、Al-Taawoun→布赖合作、Al-Faisaly→哈马费萨、Energie Cottbus→科特布斯、Holstein Kiel→基尔、FC Dordrecht→多德雷赫特、FC Den Bosch→邓伯什、FC Volendam→福伦丹、FC Emmen→埃门、Helmond Sport→海尔蒙德体育、Jong AZ Alkmaar→阿尔克马尔青年队、Jong PSV→PSV埃因霍温青年、FC Eindhoven→FC埃因霍温、MVV Maastricht→马斯特里赫特、TOP Oss→奥斯、NAC Breda→布雷达、Roda JC Kerkrade→罗达JC、RKC Waalwijk→瓦尔韦克、Jong Ajax→阿贾克斯青年队、Telstar→特尔斯达、Willem II→威廉二世、Lecce→莱切、Inter→国际米兰），其余由 `_build_fotmob_crest_map.MANUAL_EN` 既有中英对应补充。
+- `pages.py::_fm_team_zh()` 只在 `_fm_extra_card` 显示层翻译（数据与实时匹配仍用英文原名）；查不到保留英文。1440/390 回读 12 行全部为中文、无横向溢出；5 组非竞彩卡保留原分组/折叠。
+
+### 2. 非竞彩时间/实时状态位置对齐竞彩
+
+- 根因：竞彩卡把开赛时间/直播分钟放灰头右上角（`.fm-card-time`/`.mc-live`），中间未开始显示 `VS`、进行中/结束显示比分；非竞彩 xcard 原来把状态 pill 放最左、把开赛时间塞在中间，两套口径不一致。
+- `pages.py::_fm_extra_card` + CSS：`.fm-xrow` 改网格（`minmax(0,1fr) 62px minmax(0,1fr)`，上部留 28px 给右上角 meta）；未开赛右上角显示 `HH:MM`（次日带 `+1天` 小字），中间 `VS`；进行中右上角红底白字矩形徽章（同竞彩 live），中间比分；已完赛右上角灰 pill「全场」，中间比分；延期同理。手机/桌面共用。
+- `layout.py::applyXRow` 同步新 DOM 口径：进行中读 `minute`→红徽章、结束→全场、未开→`m.time`（兜底 `data-fx-kick`/+1天）→time 文本，比分/VS 同步重置。用本地实时路由模拟：`67'` 红徽章 + `2-1`、`全场` + `3-2`、已完 `4-1` 均即时替换正确。
+- 验证（`.publish` 打包后 1440/390）：样例 `全场 赛哈海湾 1-5 迪里耶`、`57' 布赖合作 2-0 哈马费萨`、`+1天 01:30 科特布斯 VS 基尔`；`documentElement.scrollWidth=390`，0 pageerror。
+
+### 3. 功能页标题/图标统一（对齐顶栏展开菜单）
+
+- `layout.py::page_title(key,label)`：与 `nav_icons` 展开菜单同款彩色圆形徽章 + 20px/800 粗体标题（≤480 手机 19px / 30px 图标）；`nav_icons.badge(key, uid)` 支持同页多份渐变唯一 id（避免顶栏隐藏 SVG 的 `nvi-data` 与标题重复导致标题图标发白）。
+- 更新的 13 个入口：数据统计、赛事前瞻（h1 由每日赛事前瞻改为菜单名）、比赛列表、历史归档、深度数据、赔率数据、指标筛选、趋势共振、Elo 评级、联赛横比、策略回测、投注助手、赛事文章（含文章详情标题）；赔率/投注/联赛横比/前瞻的可见 h1 与展开菜单同名。`/features` 列表 12 个功能行也改用同款徽章（uid `-feat`），去掉旧扁平图标的混用。
+- 细节：实际 DOM 是 `main.wrap > h1`（main 自己带 wrap），旧样式 `main .wrap > h1` 匹配不到导致新标题一度退回浏览器默认 32px / SVG 撑满；补 `main.wrap > h1...` 后实测 20px/800/图标32×32（手机19/30），13 页全 200、徽章均渲染、0 pageerror。
+
+### 4. 移动端日期框不再同时弹两个
+
+- 现象：390 手机点首页日期框同时出现页面自定义 `fmcal` + 手机系统原生日期选择器。根因是透明 `input.date-cal` 覆盖并接收触摸，原生 date 控件先弹，document click preventDefault 在移动端拦不住。
+- 修复：`.fm-day .date-cal { pointer-events: none; }`，触摸事件落到 `.fm-day` 父级（仍有 data-dates、input value），只调用 `fmcalOpen()`。390 hasTouch 实测：input pointerEvents=none、`activeElement=BODY`、tap 后 `.fmcal-mask.open` 数量 1（DOM 仅 1 个自定义弹层）、标题 2026年12月；没有系统 input 焦点。
+
+### 5. 移动端单场页深排（对照 FotMob 390px 真机页面）
+
+- 方法：Playwright 390×844 / isMobile+hasTouch 模拟手机逐屏审计；用已有 Edge 免验证 profile 打开 `https://www.fotmob.com/match/1000017597` 的移动端页面截图（`.tmp/nav-menu-sandbox/fotmob-target-mobile*.png`）对照。目标移动端 Lineup 是**每队一块全宽绿色球场**，大圆头像 + 小号名字/评分，不是双队半边挤在一起。
+- 已修问题（都在 `.publish` 390 下截图复验）：
+  1. **事件时间轴左右截断**：原 283px+40+283 桌面列在手机变两列但球员/助攻文字 nowrap 向两侧溢出视口。手机 CSS：两列 `minmax(0,1fr) 34px minmax(0,1fr)`、icon 22、clock 32、姓名 12px / 助攻 11px、允许换行 `overflow-wrap:anywhere`，列 `overflow:hidden`。重建截图：所有换人两行（上场绿/下场红）、进球+助攻、补时 90+1/90+2/90+9/90+10、黄牌均完整可读，无左右裁切。
+  2. **阵容球场重叠**：原手机仍双半场并排，每半仅182px，固定92px槽位+44头像导致名字、评分、换人/进球角标互相覆盖；教练名字也撞到中间「教练」。手机改为 `.fmx-pitch` 纵向、每队 `fmx-pitch-half` 全宽 600px，总高1200px，两队上下各一块；`FmCards.tsx` 加仅手机显示的队头（队徽+中文队名+阵型+评分）；槽宽76px、正文名字12px可换行、整体下移16px避开队头。现在头像/评分/角标/名字清晰；教练行 `minmax(0,1fr) auto minmax(0,1fr)`、头像26px、12px字，显示 `Patrick Kisnorbo / 教练 / Adam Griffiths` 不再重叠。
+  3. 其他代表页 390 审计：宽表（英超积分/赔率历史/趋势/elo/投注记录等）都在横向滚动容器内，可滑动，不是裁切；数据页 SVG 内部坐标/世界杯装饰光斑非内容外溢。清理审计误报后不存在不可滚动的正文外溢；功能页标题统一、首页/赔率/趋势/联赛首屏正常。移动单场总分页高度约6910（阵容由并排改成两块全宽，增加滚动但可读性优先）。
+- 桌面端未改：像素回归18/18通过（仅有意把 matches 标题换徽章后更新其基线）；Next 重建最终产物10636页（跨到12-19自然日后的路由数），GH 最终移动修复提交 `5c445ad6ca0`。
+
+### 6. 本轮验证/发布
+
+- 功能/队名/标题/日期框提交 GH `2c1105cd0e4`；移动单场修复提交 GH `5c445ad6ca0`（均在 gh-pages，含后续实时快照）。main 代码+文档见下一次提交。
+- CF 部署与清理结果见第十一节收尾。

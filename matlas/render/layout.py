@@ -3463,6 +3463,36 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
   .ml-timebox .ml-timenav.fm-arrow { width: 32px; height: 32px; }
   .fm-home .ml-timebox .fm-day.ml-timelabel { font-size: 17px; gap: 8px; }
 }
+
+/* 非竞彩分组行：时间/分钟/全场统一放右上角（对齐竞彩灰头），中间未开赛显示 VS、开赛/完赛显示比分 */
+.fm-xrow { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 62px minmax(0, 1fr);
+  align-items: center; gap: 9px; min-height: 0; padding: 28px 14px 12px; }
+.fm-xrow .fm-side { min-width: 0; }
+.fm-xrow .fm-xpill { position: absolute; top: 6px; right: 14px; width: auto; min-width: 0;
+  padding: 2px 8px; font-size: 11px; line-height: 1.4; white-space: nowrap; }
+.fm-xrow .fm-xpill.time { display: inline-flex; align-items: baseline; gap: 4px; padding: 0;
+  border-radius: 0; background: transparent; color: #9f9f9f; font-size: 12.5px; font-weight: 600; }
+.fm-xrow .fm-xpill.time small { font-size: 10.5px; font-weight: 500; color: #9f9f9f; }
+.fm-xrow .fm-xpill.live { color: #fff; background: #dc2626; border-radius: 4px; font-size: 11px;
+  font-weight: 700; padding: 2px 7px; }
+.fm-xrow .fm-score { width: 62px; display: flex; align-items: center; justify-content: center; }
+
+/* 功能页统一标题（数据统计 / 赔率数据 / 指标筛选 / 趋势共振 / Elo 评级 / 联赛横比 / 策略回测等） */
+main.wrap > h1.page-h1.page-h1-badge,
+main .wrap > h1.page-h1.page-h1-badge { font-weight: 800; font-size: 20px; letter-spacing: -0.015em;
+  line-height: 1.3; gap: 10px; margin: 1.25rem 0 0.85rem; }
+h1.page-h1.page-h1-badge .ph-badge { width: 32px; height: 32px; display: inline-flex;
+  align-items: center; justify-content: center; flex: none; }
+h1.page-h1.page-h1-badge .ph-badge svg { display: block; width: 32px; height: 32px;
+  margin: 0; vertical-align: 0; }
+@media (max-width: 480px) {
+  main.wrap > h1.page-h1.page-h1-badge,
+  main .wrap > h1.page-h1.page-h1-badge { font-size: 19px; gap: 9px; }
+  h1.page-h1.page-h1-badge .ph-badge,
+  h1.page-h1.page-h1-badge .ph-badge svg { width: 30px; height: 30px; }
+}
+/* 移动端首页日期框：透明 input[type=date] 只做数据载体，禁止接收指针/唤起系统日历，只保留自定义 fmcal 弹窗 */
+.fm-day .date-cal { pointer-events: none; }
 """
 
 
@@ -3490,6 +3520,15 @@ def _nav_menu_html(pre: str) -> str:
             f'<span class="nav-ci-lbl">{C.esc(label)}</span></a>'
         )
     return head + '<div class="nav-menu-grid">' + "".join(cells) + "</div>"
+
+
+def page_title(key: str, label: str) -> str:
+    """功能页统一标题：与顶栏展开菜单同款彩色徽章图标 + 目标站式粗体标题。"""
+    from . import nav_icons as NI
+    return ('<h1 class="page-h1 page-h1-badge">'
+            f'<span class="ph-badge" aria-hidden="true">{NI.badge(key, "-title")}</span>'
+            f'<span class="ph-text">{C.esc(label)}</span></h1>')
+
 
 ICON_SEARCH = (
     f'<svg {_ICON_ATTRS}>'
@@ -3973,6 +4012,8 @@ window.LIVE_MODE = "remote";
     function applyXRow(row, m) {
       var pill = row.querySelector("[data-fx='pill']");
       var sc = row.querySelector("[data-fx='score']");
+      var kick = row.getAttribute("data-fx-kick") || "";
+      var nextDay = row.getAttribute("data-fx-next") === "1";
       if (pill && m.status) {
         if (m.status === "进行中") {
           pill.textContent = m.minute || "进行中";
@@ -3984,12 +4025,17 @@ window.LIVE_MODE = "remote";
           pill.textContent = "延期";
           pill.className = "fm-xpill";
         } else {
-          pill.textContent = "未开";
-          pill.className = "fm-xpill";
+          // 与竞彩一致：未开赛时右上角显示开赛时间（跨日保留 +1天 小字）。
+          pill.innerHTML = (nextDay ? "<small>+1天</small>" : "") + (m.time || kick);
+          pill.className = "fm-xpill time";
         }
       }
-      if (sc && m.score && (m.status === "进行中" || m.status === "已结束")) {
-        sc.textContent = String(m.score).replace(/\\s*-\\s*/g, " - ");
+      if (sc) {
+        if (m.score && (m.status === "进行中" || m.status === "已结束")) {
+          sc.textContent = String(m.score).replace(/\\s*-\\s*/g, " - ");
+        } else if (m.status && m.status !== "进行中" && m.status !== "已结束") {
+          sc.textContent = "VS";
+        }
       }
     }
     function pollCards() {
