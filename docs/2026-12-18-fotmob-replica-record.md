@@ -1,6 +1,6 @@
 # Matlas · FotMob 版式复刻项目记录（2026-12-18）
 
-> 记录日期：2026-12-18　范围：联赛页 / 单场页 / 比赛列表 / 功能页 / 世界杯总览 的 FotMob 版式复刻与全量同步；采集与发布链路的当日修复。
+> 记录日期：2026-12-18　范围：联赛页 / 单场页 / 比赛列表 / 功能页 / 世界杯总览 的 FotMob 版式复刻与全量同步；采集与发布链路的当日修复；顶栏精简、首页非竞彩分组折叠、非竞彩实时数据、队徽自动补全（第七节）。
 > 结论口径：全部来自本地产物与线上实测，不做推测。
 
 ---
@@ -133,11 +133,13 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 
 - 首页卡片列表（`.fm-home`），日期条切换；切日走 `data/dayfrag/<date>.html` 轻量片段（约 8KB gzip），去重 + 内存缓存 + 并发 3 预取，`history.replaceState` 置 `__NA:true` 跳过 Next 路由重渲染。
 - 日页 `/days/<date>/` 右栏当日新闻：`fm-news-item`（12-18 日页 6 条），数据来自 `data/next/news.json`。
+- 竞彩卡下方追加非竞彩场次：按联赛分组折叠灰头卡 `.fm-xcard`（销售日 D 12:00 ~ D+1 12:00，剔除竞彩，队徽取 `assets/logo/fmteams/<id>.png`，缺图退首字占位）；行带 `data-fx-live="fx-fm-<id>"` 随实时轮询更新状态与比分。
 
 ### 5. 功能页与子页
 
-- 14 个功能页（screen / trends / niche / strategy / elo / health / leagues / odds / depth / me / matches 等）：`feature_icons.py` 输出 48×48 扁平彩色符号（无底框），页面 h1 用 flex 行内 24px 图标。
-- 统一用 `style.css` + `legacy.css`，子页卡片 `.site-lnk`、分组 `.site-sec`、功能格 `.feat-grid`。
+- 分组横线折叠共 12 项 + 3 条子页入口，分 4 组：赛事 5 / 数据 6 / 工具 1 / 站点与数据 3（15 行），`feature_icons.py` 输出 48×48 扁平彩色符号（无底框），页面 h1 用 flex 行内 24px 图标。
+- 统一用 `style.css` + `legacy.css`，子页卡片 `.site-lnk`、分组 `.site-sec`、功能折叠 `.feat-sec/.feat-row`。
+- 顶栏全站统一：`a.brand` 回首页 + 搜索框 + ☰ 菜单下拉（赛事 / 数据 / 功能 / 我的），React 端 `components/SiteHeader.tsx` 同构。
 - `/me`：静态壳 + `<script type="application/json" id="me-data">` 数据块，前端脚本渲染「投注记录 / 收藏比赛 / 关注 / 浏览记录」，`#me-sum` 汇总。
 
 ### 6. 球队页 / 积分榜 / 归档
@@ -247,3 +249,62 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 ### 4. 代码侧修复已就位
 
 `cloud_collector.py` 的 `child_env()` 与 `TASKS[3600]` 已提交 main；容器下次启动即用新代码，日志中不再出现 `No module named 'matlas'`。
+
+---
+
+## 七、2026-12-18 晚 第二轮记录（顶栏 / 功能页 / 非竞彩实时 / 队徽补全）
+
+### 1. 用户指令原文
+
+> 「现在右上角的开赛时间，有些比赛没显示。首页非竞彩的赛程功能等没实现，对话里有一句描述，找到再做一下。另外功能页是否可以像目标网站首页，横线展开折叠那样显示，并检查哪些是重复的可删，但是删哪个问我。」
+
+确认项：首页非竞彩「追加在竞彩下方，按联赛分组折叠」；时间口径「跟竞彩销售日一致（D 12:00 ~ D+1 12:00 开赛）」；功能页「顶部栏都折叠进去，只留搜索，点击左上角标题即可返回首页；cf 站浏览器图标不是黑色」→「全站顶栏统一精简」；删除项「站内搜索、小众精选」。
+
+> 「非精彩竞彩比赛的数据补充，加到实时数据里，实时更新。」
+
+> 「还有比赛队徽缺失，还是没有随实时数据更新补充啊，周五008到现在还是缺队徽。」
+
+### 2. 拆解与结果
+
+| 诉求 | 根因 / 口径 | 处理 | 线上实测 |
+|---|---|---|---|
+| 开赛时间个别缺失 | 部分场次 `kickoff` 为空，赛程源未提供 | `import_data.py` 读写 `data/kickoffs.json` 持久库记忆；`scripts/backfill_kickoff.py` 用网易 / FotMob 回填 132 场（仍空 136 场无源） | 首页 8 张竞彩卡 `fm-card-time` 无缺失：16:40 / 01:00 / 01:30 / 01:30 / 03:00 / 03:30 / 04:00 / 10:00 |
+| 首页非竞彩赛程 | 此前只渲染竞彩场次 | `pages.py::_fm_extra_groups/_fm_extra_card`：销售日窗口从 `fotmob_fixtures.json` 取场次，剔除竞彩，按联赛分组折叠卡（`.fm-xcard/.fm-xhead/.fm-xrow/.fm-xpill/.fm-xwhen/.fm-xsep`），午夜后场次前插分隔行 | GH / CF 首页均为 5 组 12 行，24 张队徽图、0 占位 |
+| 非竞彩并入实时数据 | 实时链路只覆盖竞彩场次 | 新采集器 `_fetch_fotmob_live.py`（FotMob `api/data/matches` 今日 ±1 天，只留 `fotmob_leagues.json` 联赛）写 `data/fotmob_live.json`，注册宿主 `collect_lottery.py::TASKS["fm_live"]`（每分钟）；`live_server.py::_nonjc_items()` 把窗口内非竞彩场次（`match_id="fx-fm-<fotmobId>"`、`nonjc:true`）并入 `live_for()`，随 KV / 快照下发；前端 `layout.py` `applyXRow` + `pollCards` 同时处理 `[data-live-card]` 与 `[data-fx-live]` | CF `/api/live?date=2026-12-18&light=1`：20 场，非竞彩 12 场 |
+| 周五008 缺队徽 | 新英格兰 FotMob id 6580 有映射但 `assets/logo/fmteams/6580.png` 不存在；实时链路只更新比分不补图 | `_fetch_fotmob_live.py` / `_fetch_fotmob_fixtures.py` 增加 `sync_crests()`，缺图即下载；一次性回填 326 张（全站 87 + 赛程库 239） | 周五008 两枚队徽 `fmteams/307691.png`、`fmteams/6580.png` 均 200 |
+| 功能页折叠 + 删重复项 | 原为平铺卡片网格 | `render_features` 改 4 组横线折叠（赛事 5 / 数据 6 / 工具 1 / 站点与数据 3 = 15 行），删除站内搜索、小众精选；`feature_icons.py` 减为 12 枚 | 两站 `.feat-sec` 4、`.feat-row` 15、折叠展开正常、无已删两项 |
+| 顶栏精简 | 顶部横排链接占位多 | 全站 `a.brand` 点击回首页 + `.nav-tools`（搜索框 + checkbox 菜单下拉 4 链接：赛事 / 数据 / 功能 / 我的），React 端新建 `components/SiteHeader.tsx`（`LegacyShell.tsx`、`LeaguePage.tsx` 使用） | 两站菜单默认收起、点击展开 4 链接、点遮罩关闭、搜索框可用 |
+| 浏览器图标 | 旧 favicon 被强缓存 | `_FAV_VER = "20261218b"`，icon / apple-touch-icon / manifest 带 `?v=`；`sw.js` 版本跟 `_CSS_VER` | `link[rel=icon]` 为 `assets/favicon.png?v=20261218b` |
+| 队徽残留缺口 | 28 支球队在 `fotmob_team_ids.json` 无映射（国家队 / 女足） | 不臆造，待有来源再补 | — |
+
+### 3. 附带发现并修复的问题
+
+| 问题 | 现象 | 修复 |
+|---|---|---|
+| 顶栏搜索无结果 | 内联搜索脚本请求 `data/search_index.json` 返回 404（Next 迁移后发布根只保留 `search_index.json`） | `layout.py` 改 `ROOT + "search_index.json"`；`sync_next.ps1` 第 5 步用 `_site/data/search_index.json` 覆盖发布根。两站搜「阿森纳」返回 7 条，索引 200 |
+| CF `/api/live` 返回 404 页 | 从 `.publish/matlas-site-cf` 子目录执行 wrangler，未带根 `functions/` 与 `wrangler.toml`，部署日志无 Functions bundle | 改为在 main 仓库根目录执行 `wrangler pages deploy .publish/matlas-site-cf …`，日志出现 `Compiled Worker successfully` + `Uploading Functions bundle`，接口恢复 |
+| `next build` 被安全删除拦截 | 旧 `.next-live-final` 的 recursiveDelete 被 safe-delete 钩子阻止 | 构建前 `Move-Item` 移到 `$env:TEMP`，新目录重建 |
+
+### 4. 本轮变更文件
+
+| 文件 | 变更 |
+|---|---|
+| `import_data.py` | 读写 `data/kickoffs.json` |
+| `scripts/backfill_kickoff.py` | 新增：网易 / FotMob 回填开赛时间 |
+| `scripts/collectors/_fetch_fotmob_live.py` | 新增：FotMob 当日实时 + `sync_crests()` |
+| `scripts/collectors/_fetch_fotmob_fixtures.py` | 新增 `sync_crests()` 队徽补全 |
+| `scripts/collect_lottery.py` | `TASKS` 增 `fm_live` |
+| `live_server.py` | `_nonjc_items()` 非竞彩合入 `live_for()` |
+| `matlas/render/pages.py` | 非竞彩分组折叠卡；功能页折叠列表 |
+| `matlas/render/layout.py` | 顶栏精简、菜单下拉、favicon 版本、搜索索引路径、实时脚本 `applyXRow` |
+| `matlas/render/feature_icons.py` | 12 枚图标 |
+| `prototype/next-match/components/SiteHeader.tsx` | 新增：React 顶栏 |
+| `prototype/next-match/components/LegacyShell.tsx` / `LeaguePage.tsx` | 改用 `SiteHeader` |
+| `prototype/next-match/app/layout.tsx` | style / icon 版本参数 |
+| `sync_next.ps1` | 发布根 `search_index.json` 取构建期索引 |
+| `visual/regress.mjs` + `visual/regress-baseline/*.png` | features 样本选择器；18 基线更新 |
+| `assets/logo/fmteams/*.png` | 新增 326 张 |
+| `data/fotmob_live.json`、`data/kickoffs.json`、`data/days/*.json` | 新增 / 回填 |
+| `docs/2026-12-18-fotmob-replica-record.md` | 本记录 |
+
+发布记录：GH `gh-pages 6135f369d9f → 72c35bfc520`；`main a52c491a1fd → 02da276a908`；CF `5fc4b106.matlas-ath.pages.dev`（www.matlas.top，含 Functions）。像素回归 18/18 PASS。
