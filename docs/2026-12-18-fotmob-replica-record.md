@@ -351,7 +351,7 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 像素回归：`deploy_gh.py sync` 首轮 2 项失败（home 1.527%、matches 2.371%+高度变化），均为有意改版/实时比分变化；`regress.mjs --update --only home,home-cal,matches` 后复跑 **18/18 PASS**（home 0、home-cal 0、matches 0，match-facts 0.177%）。
 - 浏览器/接口：桌面顶栏、移动 390/360 首页、/matches、单场 001、模拟终场 003、联赛 8 标签、积分榜 390 宽、宽表横滑均 0 pageerror；`cf_push.py --once` 后 `.publish/data/live/2026-12-18.json` 中 001 已有 `goals`（3 条）。
 - GH Pages：提交 `dcfb079e71b`（含实时快照提交 HEAD `af99f3e0e6e`）；线上 `matches/index.html` 已含 `ml-timebox`。
-- CF Pages：wrangler `pages deploy .publish/matlas-site-cf --project-name matlas --branch main`（从头 `cf-deploy-final.out.log` 可查本轮部署 URL）。CF 目录 14675 文件：仅复制**被引用**的 229 张球员头像（未引用的 9786 张不随 CF 上传，规避 Pages 20,000 文件上限；GH 全量保留）；含 `data/live/*`（13 份）与 `_redirects`（`/matlas/*\t/:splat\t200\n` 字节校验一致）。
+- CF Pages：wrangler `pages deploy .publish/matlas-site-cf --project-name matlas --branch main`，部署成功 **`2fe3f8a7.matlas-ath.pages.dev`**（`Uploading Functions bundle`，`Compiled Worker successfully`；上传 10802 个新文件，805.78s）。CF 目录 14675 文件：仅复制**被引用**的 229 张球员头像（未引用的 9786 张不随 CF 上传，规避 Pages 20,000 文件上限；GH 全量保留）；含 `data/live/*`（13 份）与 `_redirects`（`/matlas/*\t/:splat\t200\n` 字节校验一致）。独立回读 `2fe3f8a7…/matches/` 文本已含全新顶栏宫格 + 全部/竞彩/其他 + 今天日期选择框；`…/match/2026-12-18-001/` 为 `澳超 第9轮`、`悉尼FC 2 - 1 全场 珀斯`、3 条进球者、7 个标签、leagueIcon `?v=20261218a`。
 
 ### 4. 本轮边界 / 仍需继续
 
