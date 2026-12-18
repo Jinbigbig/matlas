@@ -91,8 +91,8 @@ export function findMatch(matchId: string): { date: string; match: Match } | nul
 
 /** FotMob 赛后详情（xG/势头/评分/阵容/事件/射门/裁判/场馆） */
 export function getFotmobDetail(matchId: string): any | null {
-  const all = readJson<Record<string, any>>('fotmob_details.json', {});
-  return all[matchId] || null;
+  const one = readJson<Record<string, any> | null>(`fotmob_details/${matchId}.json`, null);
+  return one || null;
 }
 
 /** 联赛页数据 */

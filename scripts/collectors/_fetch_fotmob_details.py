@@ -56,6 +56,7 @@ pages/_app-<hash>.js 里，本脚本每次运行动态提取（FotMob 部署更�
 from __future__ import annotations
 
 import argparse
+import os
 import base64
 import concurrent.futures as cf
 import datetime as dt
@@ -63,13 +64,18 @@ import hashlib
 import json
 import pathlib as _pathlib
 import re
+import subprocess
+import sys
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
 ROOT = _pathlib.Path(__file__).resolve().parent.parent.parent
-OUT = ROOT / "data" / "fotmob_details.json"
+sys.path.insert(0, str(ROOT))
+from matlas import fmstore  # noqa: E402
+OUT = fmstore.DETAIL_DIR
 ROUNDS = ROOT / "data" / "fotmob_rounds.json"
 DETAILS = ROOT / "data" / "match_details.json"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -79,17 +85,79 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 _SIGN: dict[str, str] = {}
 _SIGN_LOCK = threading.Lock()
 
-# 备用值：官网结构变动、动态提取失败时兜底（2026-12-15 抓取）
+# 备用值：官网结构变动、动态提取失败时兜底（2026-12-18 抓取）
 _FALLBACK = {
-    "foo": "production:552e165d2b73d50bd96d690629ccd2857d1dfe56",
-    "buildTime": "1797259977821",
-    "secret": "090907ea690f19a2349327ccba1800a58985d36021a4d4f982d9e63f3bbe1b59",
+    "foo": "production:0c6ea251deb968b0e59ca436c8d17506390adfa6",
+    "buildTime": "1797517924831",
+    "secret": "9e906b50f4831f02b403a1ebbee784b292de97003f2c73fc3d858efe4b4a6a3c",
 }
+# Turnstile 校验后的会话 Cookie + 浏览器 UA（接口 403 TURNSTILE_REQUIRED 时由 Edge 会话脚本刷新）
+SESSION = ROOT / "data" / ".fotmob_session.json"
+SESSION_HELPER = ROOT / "prototype" / "next-match" / "visual" / "fotmob_session.mjs"
+_SESSION: dict = {}
+_SESSION_LOCK = threading.Lock()
+_REFRESH_AT = [0.0]
+EDGE_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+           "(KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36 Edg/141.0.0.0")
+
+
+def _load_session(force: bool = False) -> dict:
+    with _SESSION_LOCK:
+        if _SESSION and not force:
+            return _SESSION
+        if SESSION.exists():
+            try:
+                d = json.loads(SESSION.read_text(encoding="utf-8"))
+                if isinstance(d, dict) and d.get("cookie"):
+                    _SESSION.clear()
+                    _SESSION.update(d)
+            except (ValueError, OSError):
+                pass
+        return _SESSION
+
+
+def _write_session(cookie: str, ua: str = "") -> None:
+    with _SESSION_LOCK:
+        _SESSION.clear()
+        _SESSION.update({"cookie": cookie, "ua": ua or EDGE_UA,
+                         "fetched_at": dt.datetime.now().isoformat(timespec="seconds")})
+        try:
+            SESSION.write_text(json.dumps(_SESSION, ensure_ascii=False),
+                               encoding="utf-8")
+        except OSError:
+            pass
+
+
+def _refresh_session() -> bool:
+    """调 Edge 会话脚本过 Turnstile 并导出 Cookie（30 秒内不重复触发）。"""
+    now = time.time()
+    if now - _REFRESH_AT[0] < 30:
+        return False
+    _REFRESH_AT[0] = now
+    if not SESSION_HELPER.exists():
+        return False
+    try:
+        p = subprocess.run(["node", str(SESSION_HELPER)], cwd=str(ROOT),
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           timeout=150)
+        out = (p.stdout or b"").decode("utf-8", "replace")
+        if p.returncode == 0:
+            _load_session(force=True)
+            return bool(_SESSION.get("cookie"))
+        print(f"[!] FotMob 会话刷新失败: {out.strip()[-200:]}")
+    except Exception as e:  # noqa: BLE001
+        print(f"[!] FotMob 会话刷新异常: {type(e).__name__}: {e}")
+    return False
 
 
 def _http(url: str, headers: dict[str, str] | None = None, timeout: int = 25) -> str:
-    h = {"User-Agent": UA, "Accept": "application/json, text/plain, */*",
-         "Accept-Language": "en-US,en;q=0.9"}
+    sess = _load_session()
+    h = {"User-Agent": sess.get("ua") or EDGE_UA,
+         "Accept": "application/json, text/plain, */*",
+         "Accept-Language": "en-US,en;q=0.9",
+         "Referer": "https://www.fotmob.com/"}
+    if sess.get("cookie"):
+        h["Cookie"] = sess["cookie"]
     if headers:
         h.update(headers)
     with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout) as r:
@@ -140,11 +208,23 @@ def _signed_headers(url: str) -> dict[str, str]:
 
 def api(path: str, timeout: int = 25) -> dict | list | None:
     url = "https://www.fotmob.com" + path
-    try:
-        raw = _http(url, _signed_headers(url), timeout=timeout)
-        return json.loads(raw)
-    except Exception:  # noqa: BLE001
-        return None
+    for attempt in (0, 1):
+        try:
+            raw = _http(url, _signed_headers(url), timeout=timeout)
+            return json.loads(raw)
+        except urllib.error.HTTPError as e:
+            body = b""
+            try:
+                body = e.read()[:200]
+            except Exception:  # noqa: BLE001
+                pass
+            if e.code == 403 and b"TURNSTILE" in body and attempt == 0:
+                if _refresh_session():
+                    continue
+            return None
+        except Exception:  # noqa: BLE001
+            return None
+    return None
 
 
 def _norm(s: str) -> str:
@@ -406,12 +486,19 @@ def _extract(d: dict, our_id: str) -> dict | None:
 
 
 def load_existing() -> dict:
-    if OUT.exists():
+    """按场次读取已采明细（data/fotmob_details/<match_id>.json）。"""
+    data = fmstore.load_all()
+    # 兼容旧单文件：还在时并入内存（写回时自动落到分文件）
+    legacy = ROOT / "data" / "fotmob_details.json"
+    if legacy.exists():
         try:
-            return json.loads(OUT.read_text(encoding="utf-8")) or {}
+            old = json.loads(legacy.read_text(encoding="utf-8")) or {}
         except (ValueError, OSError):
-            pass
-    return {}
+            old = {}
+        for k, v in old.items():
+            if k not in data:
+                data[k] = v
+    return data
 
 
 def load_rounds() -> dict:
@@ -473,6 +560,58 @@ def fetch_league_fixtures(league_ids: set[str], rounds: dict) -> dict:
     return rounds
 
 
+FIXTURES = ROOT / "data" / "fotmob_fixtures.json"
+TEAM_IDS = ROOT / "data" / "fotmob_team_ids.json"
+
+
+def _fixture_index() -> dict[tuple[str, str], list[tuple[str, str]]]:
+    """(主队 FotMob id, 客队 FotMob id) → [(utc 日期, FotMob matchId)]。"""
+    if not FIXTURES.exists():
+        return {}
+    try:
+        d = json.loads(FIXTURES.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+    idx: dict[tuple[str, str], list[tuple[str, str]]] = {}
+    for lg in (d.get("leagues") or {}).values():
+        for m in lg.get("matches") or []:
+            h = str((m.get("home") or {}).get("id") or "")
+            a = str((m.get("away") or {}).get("id") or "")
+            utc = str(m.get("utc") or "")[:10]
+            if h and a and m.get("id") and utc:
+                idx.setdefault((h, a), []).append((utc, str(m["id"])))
+    return idx
+
+
+def _team_id_index() -> dict[str, str]:
+    if not TEAM_IDS.exists():
+        return {}
+    try:
+        d = json.loads(TEAM_IDS.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+    return {str(k): str(v) for k, v in (d or {}).items() if v}
+
+
+def _fixture_fid(day: str, home: str, away: str, idx: dict, tids: dict) -> str:
+    hi, ai = tids.get(home), tids.get(away)
+    if not (hi and ai):
+        return ""
+    try:
+        d0 = dt.date.fromisoformat(day)
+    except ValueError:
+        return ""
+    best, best_d = "", 99
+    for utc, fid in idx.get((hi, ai)) or []:
+        try:
+            delta = abs((dt.date.fromisoformat(utc) - d0).days)
+        except ValueError:
+            continue
+        if delta < best_d and delta <= 1:
+            best, best_d = fid, delta
+    return best
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="FotMob 官方接口采集体测数据")
     ap.add_argument("--date", help="只采某个日期 YYYY-MM-DD")
@@ -480,7 +619,33 @@ def main() -> int:
     ap.add_argument("--match", help="直接指定 FotMob matchId")
     ap.add_argument("--id", help="配合 --match，指定本站 match_id")
     ap.add_argument("--force", action="store_true", help="强制重采已存在的场次")
+    ap.add_argument("--workers", type=int, default=3, help="并发数（过高会被 CloudFront 限流）")
+    ap.add_argument("--from-raw", help="从 Edge 会话批量抓取的原始 JSON 目录导入")
+    ap.add_argument("--list", help="配合 --from-raw：待导入清单（mid/fid 对应）")
     ns = ap.parse_args()
+
+    if ns.from_raw and ns.list:
+        raw_dir = ROOT / ns.from_raw if not os.path.isabs(ns.from_raw) else _pathlib.Path(ns.from_raw)
+        pend = json.loads(_pathlib.Path(ns.list).read_text(encoding="utf-8"))
+        n = f = 0
+        for it in pend:
+            rp = raw_dir / f"{it.get('fid')}.json"
+            if not rp.exists():
+                f += 1
+                continue
+            try:
+                raw = json.loads(rp.read_text(encoding="utf-8"))
+            except (ValueError, OSError):
+                f += 1
+                continue
+            obj = _extract(raw, str(it.get("mid") or ""))
+            if obj:
+                fmstore.save(str(it["mid"]), obj)
+                n += 1
+            else:
+                f += 1
+        print(f"[✓] 从原始 JSON 导入 {n} 场，跳过/失败 {f} 场，目录共 {len(fmstore.ids())} 场")
+        return 0
 
     existing = load_existing()
     if ns.match and ns.id:
@@ -493,48 +658,61 @@ def main() -> int:
             print("[!] 数据解析为空")
             return 1
         existing[ns.id] = obj
-        OUT.write_text(json.dumps(existing, ensure_ascii=False,
-                                  separators=(",", ":")), encoding="utf-8")
+        fmstore.save(ns.id, obj)
         if obj.get("league_id"):
             fetch_league_fixtures({obj["league_id"]}, load_rounds())
         print(f"[✓] 已写入 {ns.id} ← FotMob {ns.match}")
         return 0
 
-    if not DETAILS.exists():
-        print("[!] 缺少 data/match_details.json，先跑 ESPN 采集")
-        return 1
-    espn = json.loads(DETAILS.read_text(encoding="utf-8"))
-    # 本站日期索引
+    espn = {}
+    if DETAILS.exists():
+        try:
+            espn = json.loads(DETAILS.read_text(encoding="utf-8")) or {}
+        except (ValueError, OSError):
+            espn = {}
+    fx_idx = _fixture_index()
+    tids = _team_id_index()
+    # 本站日期索引 + 队名（赛程库匹配用）
     date_of: dict[str, str] = {}
+    names: dict[str, tuple[str, str]] = {}
     for p in (ROOT / "data" / "days").glob("*.json"):
         try:
-            day = json.loads(p.read_text(encoding="utf-8")).get("date") or ""
+            d = json.loads(p.read_text(encoding="utf-8"))
         except (ValueError, OSError):
             continue
+        day = str(d.get("date") or "")
         if not day:
             continue
-        for m in (json.loads(p.read_text(encoding="utf-8")).get("matches") or []):
-            date_of[str(m.get("match_id") or "")] = day
+        for m in (d.get("matches") or []):
+            mid = str(m.get("match_id") or "")
+            if not mid:
+                continue
+            date_of[mid] = day
+            names[mid] = (str((m.get("home") or {}).get("name") or ""),
+                          str((m.get("away") or {}).get("name") or ""))
 
     cutoff = ns.date or (dt.date.today() - dt.timedelta(days=ns.days)).isoformat()
+    today = dt.date.today().isoformat()
     targets = []
-    for mid, det in espn.items():
+    for mid, day in date_of.items():
         if not ns.force and mid in existing:
             continue
-        day = date_of.get(mid, "")
         if ns.date:
             if day != ns.date:
                 continue
-        elif day < cutoff:
+        elif day < cutoff or day > today:
             continue
-        score = str(det.get("score") or "")
+        hname, aname = names.get(mid, ("", ""))
+        fid = _fixture_fid(day, hname, aname, fx_idx, tids)
+        det = espn.get(mid) or {}
         teams = det.get("espn_teams") or {}
         h, a = str(teams.get("home") or ""), str(teams.get("away") or "")
-        if h and a and score:
-            targets.append((mid, day, h, a, score))
+        score = str(det.get("score") or "")
+        if fid or (h and a and score):
+            targets.append((mid, day, fid, h, a, score))
 
     targets.sort(key=lambda x: x[1], reverse=True)
-    print(f"[i] 待采 {len(targets)} 场（{cutoff} 起）")
+    print(f"[i] 待采 {len(targets)} 场（{cutoff} 起，赛程 ID 命中 {sum(1 for t in targets if t[2])}）")
 
     search_cache: dict[str, list] = {}
     done = 0
@@ -544,14 +722,24 @@ def main() -> int:
 
     def work(t: tuple) -> None:
         nonlocal done, failed
-        mid, day, h, a, score = t
-        fid = find_match_id(day, h, a, score, search_cache)
+        mid, day, fid, h, a, score = t
+        if not fid:
+            if not (h and a and score):
+                with lock:
+                    failed += 1
+                return
+            fid = find_match_id(day, h, a, score, search_cache)
         if not fid:
             with lock:
                 failed += 1
             return
         raw = api(f"/api/data/matchDetails?matchId={fid}", timeout=40)
+        if raw is None:
+            # 限流退避后重试一次
+            time.sleep(3)
+            raw = api(f"/api/data/matchDetails?matchId={fid}", timeout=40)
         obj = _extract(raw, mid) if raw else None
+        time.sleep(0.25)
         with lock:
             if obj:
                 existing[mid] = obj
@@ -560,22 +748,21 @@ def main() -> int:
                 done += 1
             else:
                 failed += 1
-            if (done + failed) % 10 == 0:
-                OUT.write_text(json.dumps(existing, ensure_ascii=False,
-                                          separators=(",", ":")), encoding="utf-8")
+            if obj:
+                fmstore.save(mid, obj)
+            if (done + failed) % 20 == 0:
+                print(f"[i] 进度 {done + failed}/{len(targets)}（成功 {done} 失败 {failed}）", flush=True)
 
-    with cf.ThreadPoolExecutor(max_workers=4) as ex:
+    with cf.ThreadPoolExecutor(max_workers=max(1, ns.workers)) as ex:
         list(ex.map(work, targets))
 
-    OUT.write_text(json.dumps(existing, ensure_ascii=False,
-                              separators=(",", ":")), encoding="utf-8")
     # 补同轮比分：本批采到的联赛 + 现有数据里所有联赛（覆盖已缓存场次）
     league_ids |= {str(x.get("league_id") or "") for x in existing.values()
                    if isinstance(x, dict) and x.get("league_id")}
     if league_ids:
         fetch_league_fixtures(league_ids, load_rounds())
     print(f"[✓] 完成：{done} 场新增/更新，{failed} 场未匹配，"
-          f"文件共 {len(existing)} 场 → {OUT.relative_to(ROOT)}")
+          f"目录共 {len(fmstore.ids())} 场 → {OUT.relative_to(ROOT)}")
     return 0
 
 

@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures as cf
 import json
+import sys
 import pathlib as _pathlib
 import urllib.request
 
@@ -30,9 +31,11 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 
 
 def collect_ids() -> list[str]:
-    if not DETAILS.exists():
+    sys.path.insert(0, str(ROOT))
+    from matlas import fmstore
+    data = fmstore.load_all()
+    if not data:
         return []
-    data = json.loads(DETAILS.read_text(encoding="utf-8"))
     ids: set[str] = set()
     for m in data.values():
         lu = m.get("lineup") or {}

@@ -653,23 +653,45 @@ function parseAbout(data: Omit<FmMatchData, 'about'>): string {
   return parts.join(' ');
 }
 
-export function hasFmMatch(id: string): boolean {
-  const d = readJson('fotmob_details.json') || {};
-  return !!d[id];
+const fmDetailCache = new Map<string, any | null>();
+/** 单场 FotMob 明细（按场次分文件：data/fotmob_details/<match_id>.json）。 */
+function readFmDetail(id: string): any | null {
+  if (fmDetailCache.has(id)) return fmDetailCache.get(id) ?? null;
+  const p = path.join(DATA_DIR, 'fotmob_details', `${id}.json`);
+  let val: any = null;
+  if (fs.existsSync(p)) {
+    try { val = JSON.parse(fs.readFileSync(p, 'utf-8')); } catch { val = null; }
+  }
+  fmDetailCache.set(id, val);
+  return val;
 }
 
+export function hasFmMatch(id: string): boolean {
+  return !!readFmDetail(id);
+}
+
+/** 走 FotMob React 组件树的场次：需同时具备明细与富数据（热图/教练/裁判头像等）。
+ *  只有明细、没有富数据的场次仍走旧站整页 DOM（明细同样参与渲染），控制静态页规模。 */
 export function getFmMatchIds(): string[] {
-  const fm = readJson('fotmob_details.json') || {};
+  const dir = path.join(DATA_DIR, 'fotmob_details');
+  if (!fs.existsSync(dir)) return [];
   const idx = matchIndex();
-  return Object.keys(fm).filter((id) => idx.has(id));
+  const richAll = readJson('fotmob_rich.json') || {};
+  const richMap = richAll.matches || {};
+  return fs.readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => f.slice(0, -5))
+    .filter((id) => idx.has(id) && !!richMap[id])
+    .sort();
 }
 
 export function getFmMatchData(id: string): FmMatchData | null {
   const match = matchIndex().get(id);
-  const fm = (readJson('fotmob_details.json') || {})[id];
+  const fm = readFmDetail(id);
   if (!match || !fm) return null;
   const richAll = readJson('fotmob_rich.json') || {};
   const rich = (richAll.matches || {})[id] || null;
+  if (!rich) return null;
   const heatmapTemplate = str(richAll.heatmapTemplate);
 
   const extras = match.extras || {};

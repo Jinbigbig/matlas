@@ -284,7 +284,7 @@ export function getMatchSidebarData(id: string): SidebarData {
 
   const match = found.match;
   const extras = match.extras || {};
-  const fm = (readJson('fotmob_details.json') || {})[id] || {};
+  const fm = readJson(`fotmob_details/${id}.json`) || {};
   const det = (readJson('match_details.json') || {})[id] || {};
 
   const insights = (fm.insights || []).slice(0, 6).map((it: any) => ({

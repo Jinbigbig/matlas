@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import collections
 import json
+import sys
 import pathlib
 import re
 import unicodedata
@@ -147,7 +148,9 @@ def cjk(value: str) -> bool:
 
 def main() -> int:
     leagues = load("data/fotmob_leagues.json", {})
-    details = load("data/fotmob_details.json", {})
+    sys.path.insert(0, str(ROOT))
+    from matlas import fmstore
+    details = fmstore.load_all()
     standings = load("data/next/standings.json", {})
     crest_full = load("data/next/crest_full.json", {})
     board = load("data/next/board.json", {})

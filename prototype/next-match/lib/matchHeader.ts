@@ -212,7 +212,7 @@ export function getMatchHeaderData(id: string): HeaderData {
   if (!match) return empty;
 
   const extras = match.extras || {};
-  const fm = (readJson('fotmob_details.json') || {})[id] || {};
+  const fm = readJson(`fotmob_details/${id}.json`) || {};
   const competition = str(match.competition);
 
   // 赛事名 + 轮次（与 pages.py 同口径）

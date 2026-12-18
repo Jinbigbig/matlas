@@ -195,7 +195,9 @@ def fetch_one(item, prev_match=None):
 
 
 def main():
-    details = json.loads(DETAILS.read_text(encoding="utf-8"))
+    sys.path.insert(0, str(ROOT))
+    from matlas import fmstore
+    details = fmstore.load_all()
     items = []
     for code, d in details.items():
         if d.get("match_id"):

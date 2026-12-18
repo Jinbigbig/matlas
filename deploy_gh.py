@@ -20,10 +20,30 @@ NEXT_SITE = ROOT / ".publish" / "matlas-site"   # Next.js 迁移产物
 PUB = ROOT / ".publish"                          # gh-pages 工作树
 
 
+def visual_gate():
+    """发布前像素回归闸门：样本与基线逐像素比对，超阈值阻断发布。"""
+    import subprocess
+    if os.environ.get("SKIP_VISUAL_REGRESS") == "1":
+        print("[gh] 已跳过像素回归（SKIP_VISUAL_REGRESS=1）")
+        return
+    script = ROOT / "prototype" / "next-match" / "visual" / "regress.mjs"
+    if not script.exists():
+        return
+    p = subprocess.run(["node", str(script), "--dir", str(NEXT_SITE)], cwd=str(ROOT))
+    if p.returncode != 0:
+        print("[!] 像素回归未通过，已阻断发布。确认是有意改版后运行: "
+              "node prototype/next-match/visual/regress.mjs --dir .publish/matlas-site --update",
+              file=sys.stderr)
+        sys.exit(1)
+
+
 def sync():
     if not NEXT_SITE.exists():
         print(f"[!] 找不到迁移产物 {NEXT_SITE}", file=sys.stderr)
         sys.exit(1)
+
+    # 1.5) 像素回归闸门（每类页面固定样本 + 交互态，超阈值阻断发布）
+    visual_gate()
 
     # 1) 校验当前分支必须是 gh-pages
     import subprocess

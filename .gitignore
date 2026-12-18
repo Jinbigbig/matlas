@@ -100,3 +100,7 @@ data/engine/_calc_result.json
 
 # 像素金标准采集产物（截图/HTML/diff，可由 visual/golden.mjs 重新生成）
 prototype/next-match/visual/golden/
+
+# FotMob 会话 Cookie 与 Edge 配置（运行时生成，不进仓库）
+data/.fotmob_session.json
+data/.edge-fotmob-profile/

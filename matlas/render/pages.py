@@ -3377,8 +3377,8 @@ def _fm_round_matches(m: Match) -> list[dict]:
     # 联赛/轮次来源：本场 details 文件（_fm_data 为空时的权威回退）
     lid, rnd = "", ""
     try:
-        det_all = _j.loads((root / "data" / "fotmob_details.json").read_text(encoding="utf-8"))
-        one = det_all.get(str(m.match_id)) or {}
+        from matlas.fmstore import one as _fm_one
+        one = _fm_one(str(m.match_id)) or {}
         lid = str(one.get("league_id") or "")
         rnd = str(one.get("round") or "").strip()
     except (OSError, ValueError):
@@ -3412,8 +3412,8 @@ def _fm_league_card(m: Match, det: dict, pre: str) -> str:
     from pathlib import Path as _P
     _det1 = {}
     try:
-        _det1 = (_j.loads((_P(__file__).resolve().parents[2] / "data" / "fotmob_details.json")
-                          .read_text(encoding="utf-8")).get(str(m.match_id)) or {})
+        from matlas.fmstore import one as _fm_one
+        _det1 = _fm_one(str(m.match_id)) or {}
     except (OSError, ValueError):
         pass
     round_num = str(_det1.get("round") or fm.get("round") or m.round or "").strip()

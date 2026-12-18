@@ -462,3 +462,18 @@
 - **右栏新闻兜底**：`_fm_news_col` 在 hc_news 缺失时读取 `data/next/news.json` 按当日场次汇总（2026-12-14 与归档页一致；2026-12-17 当日 news.json 无 12-17 条目，暂为空）。
 - **实时比分格式**：`layout.py` 实时脚本对 `.fmx-hero` 按 `1 - 2` 回写，消除水合不一致（#425）导致的首次点击失效。
 - **发布**：gh-pages `351f9c03c9`（后接实时快照提交），main `fe95531b6a`；线上 `match/2026-12-14-002` 520044 字节、`compare` 含「核心数据对比」、`matches` 三档标签在位、首页含 `fmDayCache`/`syncFmListFollow`。
+
+### Step 4 — 补齐数据覆盖（2026-12-18）
+- **采集通道**：FotMob `/api/data/matchDetails` 新增 Turnstile 校验 + 签名轮换（新 `foo/buildTime/secret`）；直连会被 CloudFront 按客户端拦截。`scripts/collectors/_fetch_fotmob_details.py` 改为：Cookie 会话（`data/.fotmob_session.json`，403 时调 `visual/fotmob_session.mjs` 用 Edge 过 Turnstile 刷新）+ 新签名；批量回补走 Edge 会话通道 `visual/fotmob_batch_fetch.mjs`（原始 JSON 落 `.tmp/fm_raw`，`--from-raw` 导入）。
+- **匹配口径**：优先用 `data/fotmob_fixtures.json`（39 联赛 8308 场）+ `data/fotmob_team_ids.json` 按 (主队 id, 客队 id) 与 utc 日期（±1 天）定位 FotMob matchId；ESPN 英文名 search suggest 作为回退。
+- **存储**：`data/fotmob_details.json`（单文件，100MB+ 超 GitHub 单文件上限、构建逐页读整文件过慢）拆为 `data/fotmob_details/<match_id>.json`，读取统一走 `matlas/fmstore.py` 与 `lib/fmMatch.ts::readFmDetail`。
+- **覆盖**：1305 场中 1053 场有明细（80.7%，原 111 场）；余 252 场为欧国联/国际赛/美职联/韩K联等队名未映射场次，未强行猜测。
+- **定时增量**：`_fetch_fotmob_details.py` 仍在 `cloud_collector.py` 的 TASKS 中（FotMob赛后数据），默认近 14 天、`--workers 3`。
+
+### Step 5 — 像素回归闸门（2026-12-18）
+- 工具：`visual/regress.mjs`（内置静态服务，1440x1000 DPR1，冻结动画/光标）。样本 18 个：首页（默认/关注筛选/日历弹层）、单场（数据/对比/情报）、联赛 ×3、球队 ×3、积分榜 ×3、列表/功能/归档。阈值默认 1.5%，高度变化亦判失败。
+- 基线：`visual/regress-baseline/<name>.png`；有意改版后运行 `--update` 重建。
+- 闸门：`deploy_gh.py sync` 开头调用 `visual_gate()`，未通过直接 exit 1 阻断发布（`SKIP_VISUAL_REGRESS=1` 可跳过）。
+
+### 图标风格（2026-12-18）
+- 功能页 `.feat-item` 改为白底小卡片、图标缩到 44px（对齐目标站快捷入口），名称 600 字重。
