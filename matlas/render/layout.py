@@ -3957,7 +3957,7 @@ window.LIVE_MODE = "remote";
 })();
 """
 
-# 顶部栏实时联想搜索：异步加载 data/search_index.json，分类联想，Ctrl+K 聚焦。
+# 顶部栏实时联想搜索：异步加载 search_index.json（站点根），分类联想，Ctrl+K 聚焦。
 # 保留 search.html 作为完整检索兜底。
 _SEARCH_JS = """
 (function () {
@@ -3972,7 +3972,7 @@ _SEARCH_JS = """
     if (idx) { cb(); return; }
     if (loading) return;
     loading = true;
-    var u = ROOT + "data/search_index.json?v=" + Date.now();
+    var u = ROOT + "search_index.json?v=" + Date.now();
     fetch(u).then(function (r) { return r.json(); })
       .then(function (d) { idx = d || {teams:[],leagues:[],matches:[]}; loading = false; cb(); })
       .catch(function () { idx = {teams:[],leagues:[],matches:[]}; loading = false; cb(); });

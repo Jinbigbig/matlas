@@ -58,7 +58,7 @@ Matlas（Match Atlas · 赛图）是足球赛事量化图谱：采集、计算�
 | 站 | 域名 | 产物来源 |
 |---|---|---|
 | GH | `jinbigbig.github.io/matlas/` | `.publish/matlas-site`（`NEXT_BASE=matlas`，basePath `/matlas`） |
-| CF | `www.matlas.top` | `.publish/matlas-site-cf` = GH 产物**原样复制** + `data/live/*` + `_redirects`（`/matlas/* → /:splat 200`） |
+| CF | `www.matlas.top` | `.publish/matlas-site-cf` = GH 产物**原样复制** + `data/live/*` + `_redirects`（`/matlas/* → /:splat 200`）；wrangler 在 main 仓库根目录执行，Functions 取根 `functions/`、KV 绑定取根 `wrangler.toml` |
 
 红线：**页面独立、数据统一**。CF 与 GH 各自部署、互不跳转；实时数据只有一份权威来源（KV），静态快照只维护 GH 那一份（`.publish/data/live`），CF 前端 KV 不可达时跨域读 GH 快照。
 
@@ -79,7 +79,7 @@ scripts/collectors/*.py  ──(cloud_collector.py 按 clock.py 档位调度)─
         next build (NEXT_BASE=matlas) ──► .next-live-final/server/app/*.html
         sync_next.ps1（5 步）──► .publish/matlas-site + dayfrag
         deploy_gh.py sync ──► .publish git commit/push ──► GH Pages
-        wrangler pages deploy .publish/matlas-site-cf ──► CF Pages
+        wrangler pages deploy .publish/matlas-site-cf（在 main 仓库根目录执行，带 functions 与 wrangler.toml）──► CF Pages
 ```
 
 ### 4. 实时链路
