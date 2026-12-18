@@ -185,3 +185,21 @@ main.wrap { max-width: 1400px; margin: 16px auto; padding: 0 24px; }
   .lg-page .lg-pitch { aspect-ratio: 1.1; }
   .lg-page .lg-hero-acts { margin-left: 0; }
 }
+
+/* 世界杯总览：A-L 小组积分榜 */
+.lg-page .lg-wcwrap { padding: 14px; }
+.lg-page .lg-wcchamp { display: flex; align-items: center; gap: 10px; padding: 4px 4px 14px; font-size: 14px; color: #717171; }
+.lg-page .lg-wcchamp-t { font-size: 12px; color: #00985f; background: #eaf7f1; border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+.lg-page .lg-wcchamp b { font-size: 17px; color: #111; font-weight: 700; }
+.lg-page .lg-wcchamp-r { margin-left: auto; font-size: 12.5px; color: #9f9f9f; }
+.lg-page .lg-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.lg-page .lg-gcard { border: 1px solid #f0f0f0; border-radius: 12px; overflow: hidden; background: #fff; }
+.lg-page .lg-gcard-h { padding: 10px 14px 8px; font-size: 13px; font-weight: 700; color: #111; background: #fafafa; border-bottom: 1px solid #f0f0f0; }
+.lg-page .lg-gtbl { font-size: 12.5px; }
+.lg-page .lg-gtbl th { padding: 7px 3px 6px; font-size: 11.5px; }
+.lg-page .lg-gtbl td { padding: 7px 3px; }
+.lg-page .lg-gtbl .c-rk { width: 26px; }
+.lg-page .lg-gtbl .c-team { min-width: 0; padding-left: 2px; font-size: 12.5px; }
+.lg-page .lg-gtbl .c-team span { overflow: hidden; text-overflow: ellipsis; max-width: 84px; display: inline-block; vertical-align: middle; }
+.lg-page .lg-flag { width: 18px; height: 12px; object-fit: cover; border-radius: 2px; margin-right: 6px; vertical-align: middle; flex: none; background: #eee; }
+@media (max-width: 1100px) { .lg-page .lg-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

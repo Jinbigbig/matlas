@@ -162,7 +162,9 @@ function absUrls(s: string): string {
     .replace(/src="\.\.\//g, `src="${BASE}/`)
     .replace(/href="\.\.\//g, `href="${BASE}/`)
     .replace(/src="\.\//g, `src="${BASE}/`)
-    .replace(/href="\.\//g, `href="${BASE}/`);
+    .replace(/href="\.\//g, `href="${BASE}/`)
+    .replace(/src="assets\//g, `src="${BASE}/assets/`)
+    .replace(/href="assets\//g, `href="${BASE}/assets/`);
 }
 
 /** href 绝对路径统一补部署前缀；已带前缀的不重复添加。 */

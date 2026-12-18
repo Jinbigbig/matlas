@@ -177,3 +177,32 @@ export function statLabel(h: string | undefined): string {
   const k = String(h || '');
   return STAT_LABEL[k] || k;
 }
+
+// 世界杯总览：ESPN 采集的小组积分榜（data/worldcup.json），按 A-L 组返回。
+export type WcRow = {
+  rank: number; name: string; flag: string;
+  p: number; w: number; d: number; l: number; gf: number; ga: number; gd: number; pts: number;
+};
+export type WcGroup = { key: string; label: string; rows: WcRow[] };
+export type WorldCupInfo = { champion: string; runnerUp: string; groups: WcGroup[] };
+
+export function getWorldCupInfo(): WorldCupInfo {
+  const wc = readJson<any>('worldcup.json', {});
+  const groups = wc?.groups || {};
+  const keys = Object.keys(groups).sort((a, b) => a.localeCompare(b));
+  return {
+    champion: String(wc?.champion || ''),
+    runnerUp: String(wc?.runner_up || ''),
+    groups: keys.map((k) => {
+      const m = /([A-Za-z0-9]+)\s*$/.exec(k);
+      const rows: WcRow[] = (groups[k] || []).map((t: any) => ({
+        rank: Number(t.rank) || 0,
+        name: String(t.name_cn || t.team || ''),
+        flag: String(t.flag || ''),
+        p: Number(t.p) || 0, w: Number(t.w) || 0, d: Number(t.d) || 0, l: Number(t.l) || 0,
+        gf: Number(t.gf) || 0, ga: Number(t.ga) || 0, gd: Number(t.gd) || 0, pts: Number(t.pts) || 0,
+      })).sort((a, b) => a.rank - b.rank);
+      return { key: k, label: m ? `${m[1]}组` : k, rows };
+    }),
+  };
+}

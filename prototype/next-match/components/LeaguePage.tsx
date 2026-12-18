@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { BASE, leagueCrestUrl } from '../lib/data';
 import {
   getLeagueFixtures, getLeagueXi, getLeagueNews, teamFormAndNext, countryName, beijingTime, statLabel,
-  type Fixture, type TeamForm,
+  getWorldCupInfo, type Fixture, type TeamForm, type WorldCupInfo,
 } from '../lib/leagueOverview';
 import './league.css';
 
@@ -122,6 +122,48 @@ function DimensionTables({ tables }: { tables: any }) {
       {DIMS.map(([key], i) => (
         <div className={`lg-dimpane d${i + 1}`} key={key}><FullTable rows={all[key] || []} /></div>
       ))}
+    </div>
+  );
+}
+
+function WorldCupGroups({ info }: { info: WorldCupInfo }) {
+  if (!info.groups.length) return <div className="lg-empty">暂无数据</div>;
+  return (
+    <div className="lg-wcwrap">
+      {info.champion ? (
+        <div className="lg-wcchamp">
+          <span className="lg-wcchamp-t">冠军</span>
+          <b>{info.champion}</b>
+          {info.runnerUp ? <span className="lg-wcchamp-r">亚军 {info.runnerUp}</span> : null}
+        </div>
+      ) : null}
+      <div className="lg-groups">
+        {info.groups.map((g) => (
+          <div className="lg-gcard" key={g.key}>
+            <div className="lg-gcard-h">{g.label}</div>
+            <table className="lg-tbl lg-gtbl">
+              <thead><tr>
+                <th className="c-rk">#</th><th className="c-team" />
+                <th>场</th><th>胜</th><th>平</th><th>负</th><th>+/-</th><th>分</th>
+              </tr></thead>
+              <tbody>
+                {g.rows.map((r) => (
+                  <tr key={r.name}>
+                    <td className="c-rk">{r.rank}</td>
+                    <td className="c-team">
+                      {r.flag ? <img className="lg-flag" src={`${BASE}/assets/logo/flags/${r.flag}.png`} alt="" loading="lazy" /> : null}
+                      <span>{r.name}</span>
+                    </td>
+                    <td>{r.p}</td><td>{r.w}</td><td>{r.d}</td><td>{r.l}</td>
+                    <td className="c-gf">{r.gd > 0 ? `+${r.gd}` : r.gd}</td>
+                    <td className="c-pts">{r.pts}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -268,6 +310,7 @@ export default function LeaguePage({ league, name }: Props) {
   const transfers = league?.transfers || [];
   const seasons = league?.seasons || [];
   const rows = league?.table?.tables?.all || [];
+  const wc = name === '世界杯' ? getWorldCupInfo() : null;
   return (
     <>
       <header className="site"><div className="wrap">
@@ -305,17 +348,28 @@ export default function LeaguePage({ league, name }: Props) {
             </div>
             <div className="lg-panes">
               <div className="lg-pane t1">
-                <div className="lg-grid">
-                  <div className="lg-maincol">
-                    <div className="lg-card lg-card-tbl"><OverviewTable rows={rows} forms={forms} /></div>
+                {wc ? (
+                  <div className="lg-grid">
+                    <div className="lg-maincol">
+                      <div className="lg-card lg-card-tbl"><WorldCupGroups info={wc} /></div>
+                    </div>
+                    <aside className="lg-sidecol">
+                      <TeamOfWeek rounds={xi} />
+                    </aside>
                   </div>
-                  <aside className="lg-sidecol">
-                    <TeamOfWeek rounds={xi} />
-                  </aside>
-                </div>
+                ) : (
+                  <div className="lg-grid">
+                    <div className="lg-maincol">
+                      <div className="lg-card lg-card-tbl"><OverviewTable rows={rows} forms={forms} /></div>
+                    </div>
+                    <aside className="lg-sidecol">
+                      <TeamOfWeek rounds={xi} />
+                    </aside>
+                  </div>
+                )}
               </div>
               <div className="lg-pane t2">
-                <div className="lg-card"><DimensionTables tables={league?.table?.tables} /></div>
+                <div className="lg-card">{wc ? <WorldCupGroups info={wc} /> : <DimensionTables tables={league?.table?.tables} />}</div>
               </div>
               <div className="lg-pane t3">
                 <div className="lg-card"><FixturesPane fixtures={fixtures} /></div>

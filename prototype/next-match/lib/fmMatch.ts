@@ -670,18 +670,16 @@ export function hasFmMatch(id: string): boolean {
   return !!readFmDetail(id);
 }
 
-/** 走 FotMob React 组件树的场次：需同时具备明细与富数据（热图/教练/裁判头像等）。
- *  只有明细、没有富数据的场次仍走旧站整页 DOM（明细同样参与渲染），控制静态页规模。 */
+/** 走 FotMob React 组件树的场次：凡有明细的场次统一走新组件树；
+ *  富数据（热图/教练/裁判头像/完整射门坐标）有则显示，无则按缺省隐藏或回退明细。 */
 export function getFmMatchIds(): string[] {
   const dir = path.join(DATA_DIR, 'fotmob_details');
   if (!fs.existsSync(dir)) return [];
   const idx = matchIndex();
-  const richAll = readJson('fotmob_rich.json') || {};
-  const richMap = richAll.matches || {};
   return fs.readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
     .map((f) => f.slice(0, -5))
-    .filter((id) => idx.has(id) && !!richMap[id])
+    .filter((id) => idx.has(id))
     .sort();
 }
 
@@ -691,7 +689,6 @@ export function getFmMatchData(id: string): FmMatchData | null {
   if (!match || !fm) return null;
   const richAll = readJson('fotmob_rich.json') || {};
   const rich = (richAll.matches || {})[id] || null;
-  if (!rich) return null;
   const heatmapTemplate = str(richAll.heatmapTemplate);
 
   const extras = match.extras || {};

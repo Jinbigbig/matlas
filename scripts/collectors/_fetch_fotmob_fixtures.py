@@ -39,21 +39,8 @@ COOKIE = _cookie()
 
 
 def api_json(path: str, timeout: int = 40):
-    url = "https://www.fotmob.com" + path
-    h = {
-        "User-Agent": fdc.UA,
-        "Accept": "application/json, text/plain, */*",
-        "Accept-Language": "en-US,en;q=0.9",
-        "Referer": "https://www.fotmob.com/",
-    }
-    if COOKIE:
-        h["Cookie"] = f"turnstile_verified={COOKIE}"
-    h.update(fdc._signed_headers(url))
-    try:
-        raw = urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout).read()
-        return json.loads(raw.decode("utf-8", "ignore"))
-    except Exception:
-        return None
+    """复用明细采集器的签名与请求封装（x-mas 动态提取，官网更新自动适配）。"""
+    return fdc.api(path, timeout=timeout)
 
 
 def fetch_league(item):
@@ -96,7 +83,10 @@ def main():
             else:
                 fail.append(comp)
     payload = {"updated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "leagues": out}
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if ok:
+        OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    else:
+        print("[!] 全部联赛拉取失败，保留旧文件不覆盖")
     print(f"[ok] leagues={ok}/{len(items)} matches={sum(len(v['matches']) for v in out.values())} fail={fail}")
 
 

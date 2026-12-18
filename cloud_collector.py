@@ -64,6 +64,7 @@ TASKS: dict[int, list[tuple[str, str]]] = {
         ("FotMob赛后数据", "_fetch_fotmob_details.py"),  # FotMob 官方：xG/势头/评分/站位/裁判/解析/射门坐标
         ("FotMob球员头像", "_fetch_fotmob_players.py"),  # 真人头像：按新采到的球员 id 增量下载（幂等）
         ("FotMob联赛专题", "_fetch_fotmob_leagues.py"),  # 联赛页 6 板块：积分榜五维/射手评分助攻榜/统计/转会/赛季（含离线队徽）
+        ("FotMob联赛赛程", "_fetch_fotmob_fixtures.py"),  # 各联赛整季赛程与赛果（联赛页近5场/下一场、比赛列表非竞彩赛果）
         ("ESPN全联赛积分", "_fetch_espn_standings.py"),  # 赛果驱动的积分榜，覆盖中小联赛
     ],
 }
@@ -114,7 +115,7 @@ def child_env() -> dict:
     """子进程环境：显式把仓库根加入 PYTHONPATH，避免容器内 -m matlas.* 找不到包
     （2026-12-17 实测容器里 python -m matlas.engine.run / fetch_squads 均
     ModuleNotFoundError: No module named 'matlas'，导致当日预测/报告一直为空）。"""
-    env = child_env()
+    env = os.environ.copy()
     pp = env.get("PYTHONPATH")
     root = str(ROOT)
     env["PYTHONPATH"] = root + (os.pathsep + pp if pp else "")

@@ -5380,11 +5380,53 @@ def _same_fx(a: str, b: str) -> bool:
                                         and (a in b or b in a))))
 
 
+_ML_FX_CACHE: dict | None = None
+
+
+def _ml_fx_result(home: str, away: str, day: str) -> str:
+    """非竞彩场次赛果：按队名映射 FotMob teamId，在同一对阵的赛程里取已完赛比分。"""
+    global _ML_FX_CACHE
+    if _ML_FX_CACHE is None:
+        ids, idx = {}, {}
+        try:
+            root = Path(__file__).resolve().parents[2] / "data"
+            ids = json.loads((root / "fotmob_team_ids.json").read_text(encoding="utf-8"))
+            fx = json.loads((root / "fotmob_fixtures.json").read_text(encoding="utf-8"))
+            for lg in (fx.get("leagues") or {}).values():
+                for m in lg.get("matches") or []:
+                    h = str((m.get("home") or {}).get("id") or "")
+                    a = str((m.get("away") or {}).get("id") or "")
+                    utc = str(m.get("utc") or "")[:10]
+                    if h and a and utc:
+                        idx.setdefault((h, a), []).append(
+                            (utc, bool(m.get("finished")), str(m.get("score") or "")))
+        except (OSError, ValueError):
+            ids, idx = {}, {}
+        _ML_FX_CACHE = {"ids": ids, "idx": idx}
+    ids, idx = _ML_FX_CACHE["ids"], _ML_FX_CACHE["idx"]
+    hi, ai = str(ids.get((home or "").strip()) or ""), str(ids.get((away or "").strip()) or "")
+    if not (hi and ai) or not day:
+        return ""
+    try:
+        prev = (dt.date.fromisoformat(day) - dt.timedelta(days=1)).isoformat()
+    except ValueError:
+        return ""
+    for utc, fin, sc in idx.get((hi, ai), []):
+        if utc in (day, prev) and fin and sc:
+            return sc
+    return ""
+
+
 def _ml_pending(r: dict, board: dict | None = None, date: str = "") -> str:
     """只有赛程的行：竞彩场次标待分析，其它联赛标仅赛程。"""
     jc = 1 if r.get("jc") else 0
+    score = str(r.get("score") or "").strip()
+    if not jc and not score:
+        score = _ml_fx_result(r.get("home") or "", r.get("away") or "", date)
     if jc:
         stat = '<span class="ml-st ml-cta">待分析</span>'
+    elif score:
+        stat = f'<span class="ml-st ml-score">{C.esc(score)}</span>'
     else:
         s = str(r.get("st") or "").strip()
         label = s if any(w in s for w in ("延期", "取消", "完场", "完赛")) else "仅赛程"
@@ -5522,13 +5564,26 @@ def render_matches(cfg: Config, days: list[Day],
         for m in ms:
             t = _ml_time_of(m, fx)
             items.append((_ml_sort_key(t, str(m.code or ""), 0),
-                          _ml_row(m, board, t, d)))
+                          _ml_row(m, board, t, d),
+                          (m.competition or "其他").strip() or "其他"))
         for r in pend:
             t = (str(r.get("time") or "").strip() or "—")[:5]
             items.append((_ml_sort_key(t, str(r.get("code") or ""), 1),
-                          _ml_pending(r, board, d)))
-        items.sort(key=lambda x: x[0])
-        rows = "".join(html for _, html in items)
+                          _ml_pending(r, board, d),
+                          (str(r.get("league") or "其他")).strip() or "其他"))
+        buckets: dict[str, list] = {}
+        for it in items:
+            buckets.setdefault(it[2], []).append(it)
+        rows = ""
+        for lg_name, rows_l in sorted(buckets.items(),
+                                      key=lambda kv: min(x[0] for x in kv[1])):
+            inner = "".join(html for _, html, _ in sorted(rows_l, key=lambda x: x[0]))
+            rows += (
+                f'<div class="ml-league" data-lg="{C.esc(lg_name)}">'
+                f'<div class="ml-league-h"><span class="ml-league-n">{C.esc(lg_name)}</span>'
+                f'<span class="ml-league-c">{len(rows_l)} 场</span></div>'
+                f'<div class="mlines">{inner}</div></div>')
+        rows_html = rows
         more = "" if jn else (
             f'<label class="ml-more" for="ml-all">{d[5:].replace("-", "/")}'
             f' · {n} 场赛程，查看全部</label>')
@@ -5539,7 +5594,7 @@ def render_matches(cfg: Config, days: list[Day],
             f'<span class="n-all">{n} 场</span>'
             f'<span class="n-jc">{jn} 场</span>'
             f'<span class="n-njc">{njc_counts[d]} 场</span>{tag}</h2>'
-            f'<div class="mlines">{rows}</div>{more}</section>'
+            f'{rows_html}{more}</section>'
         )
 
     week = "一二三四五六日"

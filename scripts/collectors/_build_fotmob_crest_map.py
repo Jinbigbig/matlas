@@ -109,6 +109,60 @@ MANUAL_EN = {
     "南特": "Nantes", "甘冈": "Guingamp", "罗德兹": "Rodez",
     "索肖": "Sochaux", "拉瓦勒": "Laval", "克莱蒙": "Clermont Foot",
     "格勒诺布": "Grenoble",
+    # 国家队（洲际赛/世界杯预选/亚运）
+    "中国": "China", "中国女": "China (W)", "中国亚": "China U23",
+    "中国港亚": "Hong Kong U23", "中国港女": "Hong Kong (W)",
+    "乌兹别克斯坦": "Uzbekistan", "乌拉圭": "Uruguay", "加拿大": "Canada",
+    "厄瓜多尔": "Ecuador", "哥伦比亚": "Colombia", "塔吉克": "Tajikistan",
+    "委内瑞拉": "Venezuela", "巴拉圭": "Paraguay", "巴林": "Bahrain",
+    "巴西": "Brazil", "新加坡": "Singapore", "新西兰": "New Zealand",
+    "日本": "Japan", "智利": "Chile", "澳大利亚": "Australia",
+    "秘鲁": "Peru", "美国": "USA", "阿根廷": "Argentina", "韩国": "South Korea",
+    "马尔代夫": "Maldives", "马来西亚": "Malaysia",
+    "丹麦": "Denmark", "亚美尼亚": "Armenia", "保加利亚": "Bulgaria",
+    "克罗地亚": "Croatia", "冰岛": "Iceland", "匈牙利": "Hungary",
+    "北爱尔兰": "Northern Ireland", "卢森堡": "Luxembourg", "土耳其": "Turkiye",
+    "塞尔维亚": "Serbia", "塞浦路斯": "Cyprus", "奥地利": "Austria",
+    "威尔士": "Wales", "希腊": "Greece", "拉脱维亚": "Latvia", "挪威": "Norway",
+    "捷克": "Czechia", "摩尔多瓦": "Moldova", "格鲁吉亚": "Georgia",
+    "法国": "France", "法罗群岛": "Faroe Islands", "波兰": "Poland",
+    "波黑": "Bosnia and Herzegovina", "爱尔兰": "Ireland", "爱沙尼亚": "Estonia",
+    "瑞典": "Sweden", "科索沃": "Kosovo", "罗马尼亚": "Romania",
+    "葡萄牙": "Portugal", "阿尔巴尼": "Albania", "黑山": "Montenegro",
+    "乌兹别女": "Uzbekistan (W)", "日本女": "Japan (W)", "朝鲜女": "North Korea (W)",
+    "菲律宾女": "Philippines (W)", "越南女": "Vietnam (W)", "韩国女": "South Korea (W)",
+    "乌兹别亚": "Uzbekistan U23", "伊朗23": "Iran U23", "卡塔尔23": "Qatar U23",
+    "吉尔吉23": "Kyrgyzstan U23", "日本23": "Japan U23", "日本亚": "Japan U23",
+    "朝鲜亚": "North Korea U23", "泰国亚": "Thailand U23", "越南亚": "Vietnam U23",
+    "阿联酋亚": "UAE U23", "韩国23": "South Korea U23", "韩国亚": "South Korea U23",
+    # 俱乐部补齐
+    "千叶市原": "JEF United Chiba", "水户蜀葵": "Mito Hollyhock",
+    "光州FC": "Gwangju FC", "安养FC": "FC Anyang", "富川FC": "Bucheon FC 1995",
+    "济州SK": "Jeju SK", "蔚山现代": "Ulsan HD FC", "金泉尚武": "Gimcheon Sangmu",
+    "布拉干RB": "RB Bragantino", "沙佩科恩斯": "Chapecoense",
+    "LASK林茨": "LASK", "斯拉维亚": "Slavia Prague",
+    "基多体大": "LDU de Quito", "德尔瓦耶独立": "Independiente del Valle",
+    "拉普大学": "Estudiantes", "普拉滕斯": "Club Atlético Platense",
+    "哥伦布": "Columbus Crew", "圣何塞": "San Jose Earthquakes",
+    "圣路易城": "St. Louis City", "夏洛特FC": "Charlotte FC",
+    "多伦多": "Toronto FC", "新英格兰": "New England Revolution",
+    "波特兰": "Portland Timbers", "洛城银河": "LA Galaxy",
+    "洛杉矶FC": "Los Angeles FC", "盐湖城": "Real Salt Lake",
+    "科罗拉多": "Colorado Rapids", "纳什维尔": "Nashville SC",
+    "纽约城": "New York City FC", "纽约红牛": "Red Bull New York",
+    "芝加哥": "Chicago Fire FC", "西雅图": "Seattle Sounders FC",
+    "费城": "Philadelphia Union", "迈国际": "Inter Miami CF",
+    "布里兰": "Buriram United", "棉农": "Pakhtakor Tashkent",
+    "艾因": "Al-Ain", "迪拜连接": "Shabab Al-Ahli Dubai FC",
+    "上海申花": "Shanghai Shenhua", "巴吞联": "BG Pathum United",
+    "淡宾尼士": "Tampines Rovers FC",
+    "伯顿": "Burton Albion", "克劳利": "Crawley Town", "奥德汉姆": "Oldham Athletic",
+    "巴恩斯利": "Barnsley", "布罗姆利": "Bromley", "布莱克浦": "Blackpool",
+    "格里姆": "Grimsby Town", "米尔顿": "Milton Keynes Dons",
+    "诺茨郡": "Notts County", "谢周三": "Sheffield Wednesday",
+    "阿克宁顿": "Accrington Stanley",
+    "托卢卡": "Toluca", "马姆洛迪": "Mamelodi Sundowns FC",
+    "斯海杜克": "Hajduk Split",
 }
 
 # 同名/旧研究稿误命中时的显式修正；每个 ID 都能在官方积分榜/详情中找到。
@@ -181,10 +235,16 @@ def main() -> int:
         for side in ("home", "away"):
             team = (match.get("teams") or {}).get(side) or {}
             add_pair(team.get("name"), team.get("id"), "details")
+    fixtures_all = (load("data/fotmob_fixtures.json", {}) or {}).get("leagues", {}) or {}
+    for lg in fixtures_all.values():
+        for fx in lg.get("matches", []) or []:
+            for side in ("home", "away"):
+                team = fx.get(side) or {}
+                add_pair(team.get("name"), team.get("id"), "fixtures")
     official_ids = set(id_names)
 
-    # 站内出现过、需要映射的所有中文名。
-    names: set[str] = set(crest_full) | set(board)
+    # 站内出现过、需要映射的所有中文名（含既有映射表的键，避免重建丢失）。
+    names: set[str] = set(crest_full) | set(board) | set(load("data/fotmob_team_ids.json", {}) or {})
     day_matches: dict[str, dict] = {}
     for path in (DATA / "days").glob("*.json"):
         try:
@@ -209,6 +269,10 @@ def main() -> int:
         ident = str(fid or "")
         if name and ident.isdigit():
             votes[name][ident] += score
+
+    # 0) 已有映射作为低权重种子，避免重建时丢失此前已确认的条目。
+    for _nm, _fid in (load("data/fotmob_team_ids.json", {}) or {}).items():
+        vote(_nm, _fid, 2, "existing")
 
     # 1) 中文→英文研究稿，英文名必须能在官方数据中唯一命中。
     for zh, en in en_names.items():
@@ -270,6 +334,57 @@ def main() -> int:
             fid = ((detail.get("teams") or {}).get(side) or {}).get("id")
             if name and str(fid or "").isdigit():
                 vote(name, fid, 10, "match-detail")
+
+    # 5b) 同联赛同场配对：站内中文名已知一队 → 由 FotMob 赛程库同场次推出另一队。
+    #     覆盖只出现在赛程、不进积分榜/明细的队（如欧协联斯海杜克、亚冠/亚运队伍）。
+    import datetime as _dt
+    fixed_names: dict[str, dict[str, list[str]]] = {}
+    for _lg_name, _lg in fixtures_all.items():
+        _bd: dict[str, list[tuple[str, str]]] = collections.defaultdict(list)
+        for _m in _lg.get("matches", []) or []:
+            _utc = str(_m.get("utc") or "")[:10]
+            _h, _a = str((_m.get("home") or {}).get("id") or ""), str((_m.get("away") or {}).get("id") or "")
+            if _utc and _h and _a:
+                _bd[_utc].append((_h, _a))
+        fixed_names[_lg_name] = _bd
+    _pair_cache: dict[str, str | None] = {}
+    for _r in range(4):
+        _best: dict[str, str] = {}
+        _best_votes: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+        for _mid, _match in day_matches.items():
+            _comp = str(_match.get("competition") or "")
+            _bd = fixed_names.get(_comp)
+            if not _bd:
+                continue
+            _hn = (_match.get("home") or {}).get("name")
+            _an = (_match.get("away") or {}).get("name")
+            _hi = votes[_hn].most_common(1)[0][0] if votes[_hn] else None
+            _ai = votes[_an].most_common(1)[0][0] if votes[_an] else None
+            if _hi and _ai:
+                continue
+            if not (_hi or _ai):
+                continue
+            _day = str(_match.get("day") or (_match.get("kickoff") or "")[:10])
+            try:
+                _d0 = _dt.date.fromisoformat(_day)
+            except ValueError:
+                continue
+            for _fx_h, _fx_a in (_bd.get(_d0.isoformat(), []) + _bd.get((_d0 + _dt.timedelta(days=1)).isoformat(), [])):
+                if _hi and _fx_h == _hi and not _ai:
+                    _best_votes[_an][_fx_a] += 9
+                    _ai = _fx_a
+                elif _ai and _fx_a == _ai and not _hi:
+                    _best_votes[_hn][_fx_h] += 9
+                    _hi = _fx_h
+                if _hi and _ai:
+                    break
+        _changed = False
+        for _nm, _ctr in _best_votes.items():
+            if len(_ctr) == 1:
+                vote(_nm, next(iter(_ctr)), 9, "fixture-pair")
+                _changed = True
+        if not _changed:
+            break
 
     # 6) 旧 crest 编号相同的译名视作同一队，只在唯一候选时传播。
     old_groups: dict[str, set[str]] = collections.defaultdict(set)
