@@ -493,6 +493,13 @@ def _export_next_data(cfg: Config, *, ordered, hist, board, boards,
                 })
     dump("news", news_items)
 
+    # 联赛最佳阵容：按已完赛轮次的真实球员评分选 4-4-2 最佳 11 人（门将/后卫/中场/前锋）
+    try:
+        from .render import league_xi as _LXI
+        dump("league_xi", _LXI.build(cfg.data_dir))
+    except Exception as _xi_err:  # noqa: BLE001 - 导出失败不影响主流程
+        print(f"[!] 联赛最佳阵容导出跳过：{_xi_err}")
+
     # 完整队徽映射：导出 logos.crest_url 的全部结果，供 Next.js 用同一映射显示队徽。
     # 覆盖 TEAM_CREST + 自动补图映射 + 站内出现的所有队名，与旧站渲染完全同源。
     try:
