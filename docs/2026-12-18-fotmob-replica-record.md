@@ -1,0 +1,249 @@
+# Matlas · FotMob 版式复刻项目记录（2026-12-18）
+
+> 记录日期：2026-12-18　范围：联赛页 / 单场页 / 比赛列表 / 功能页 / 世界杯总览 的 FotMob 版式复刻与全量同步；采集与发布链路的当日修复。
+> 结论口径：全部来自本地产物与线上实测，不做推测。
+
+---
+
+## 一、本轮对话记录
+
+### 1. 用户指令原文
+
+> 「联赛页没有改好，例如世界杯总览没有看到。昨天的比赛有一场没有队徽，我的实时数据应该会补充，为什么没有补充找一下原因。还有今日的比赛实时数据也没跑。遗留项继续全部做完，哪里不不清楚就问我。除了已经改好的那场比赛改好了单场页，其他比赛还没同步，按照那场的做完的结果，同步其他比赛。做完同步cf站，现在cf站还是旧代码。」
+
+### 2. 指令拆解与结果
+
+| # | 诉求 | 根因 | 处理 | 线上实测 |
+|---|---|---|---|---|
+| 1 | 联赛页世界杯总览看不到 | `fotmob_leagues['世界杯'].table.tables` 为空，总览组件只认这个字段 | 新增 `getWorldCupInfo()` 读 `data/worldcup.json`（12 组），`LeaguePage.tsx` 新增 `WorldCupGroups` 组件，总览两处渲染位都挂 | 24 张 `.lg-gcard`（12 组 × 2 处），96 行，冠军西班牙 / 亚军阿根廷 |
+| 2 | 12-17 某场无队徽，实时应补但没补 | ① 实时快照 `live_for()` 不带 logo 字段，补图靠 `fotmob_team_ids.json` 映射；该表无「斯海杜克」② 采集子进程全部失败（见 #3），映射无法更新 | `_build_fotmob_crest_map.py` 补种子/赛程队名/同场配对/英文别名 → 865 条，斯海杜克 = 10154；`crest_full.json` 含 `fmteams/10154.png`；`crest_pending.json` 清为 `{}` | 2026-12-17-003 页面出 10154 队徽 |
+| 3 | 当日（12-18）实时数据没跑 | `cloud_collector.py::child_env()` 递归调用自身 → 子进程 `ModuleNotFoundError: No module named 'matlas'`，所有采集与版本任务静默退出 | 改 `env = os.environ.copy()`；`TASKS[3600]` 追加 `("FotMob联赛赛程", "_fetch_fotmob_fixtures.py")` | 本地补跑 12-18 预测与日页（8 场）；线上 `/api/live?date=2026-12-18` 正常返回 8 场实时状态 |
+| 4 | 遗留项 | — | 右栏当日新闻、功能页及子页风格统一、`/matches` 联赛分组 + 非竞彩赛果、明细补齐，见下 | 见下 |
+| 5 | 其余比赛单场页按 12-14-002 同步 | 单场页只在 `fotmob_rich` 命中的 111 场上启用新版组件 | `lib/fmMatch.ts` 去掉 `getFmMatchIds()` 的 `!!richMap[id]` 过滤与 `getFmMatchData` 的 `if (!rich) return null`（rich 引用均为可选链） | 1190 场走 `FmMatchPage`，Next 静态页 10633 |
+| 6 | CF 站同步（还是旧代码） | 此前 CF 只有旧构建 | `.publish/matlas-site` 原样复制到 `.publish/matlas-site-cf`，补 `data/live/*` 与 `_redirects`，`wrangler pages deploy` | 两次部署：`5f52857c` → `3c92a04f.matlas-ath.pages.dev`；`www.matlas.top` 全页复验通过 |
+
+### 3. 复刻/同步过程中发现并修掉的附带问题
+
+| 问题 | 现象 | 修复 |
+|---|---|---|
+| /me 页脚本报错 | `SyntaxError: Unexpected token ':'`，`me-sum` 为空（GH 与 CF 都有） | `lib/legacy.ts` 抽取 `<script>` 时把 `<script id="me-data" type="application/json">` 当可执行脚本抽走；条件改为保留 `application/(?:ld+)?json` |
+| /matches 队徽 340 处 404 | 根目录 legacy 页里 `assets/` 相对路径在子路由下失效 | `lib/legacy.ts::absUrls` 增加 `src="assets/` / `href="assets/` 改写为 `BASE/assets/` |
+| 功能页/子页风格突兀 | 全局 `h2` 带 `border-bottom:3px solid var(--accent)`，图标套圆角方块底 | `layout.py` 去全局 h2 蓝线、h1 改 flex + 24px 图标、feat 项去白卡；`feature_icons.py` 重写为 14 枚扁平彩色符号；`style.css?v=20261218flat` |
+| `_LIVE_JS` SyntaxWarning | `\s` 在 Python 三引号字符串里未转义 | 改 `/\\s*-\\s*/g` |
+| CF `_redirects` tab 丢失 | PowerShell `Set-Content` 会吃掉 tab | `[System.IO.File]::WriteAllText` + `[char]9` 写入，字节校验 |
+
+### 4. 未做 / 有边界的项
+
+| 项 | 现状 |
+|---|---|
+| 网易赛果兜底 | 未实现。`/matches` 里所有「仅赛程」行都是 12-18 ~ 12-23 未开赛，没有历史待兜底场次可验证 |
+| 115 场无 FotMob 明细 | 共 1305 场，明细 1190。缺：欧国联 45、国际赛 23、亚运男足 15、芬超 12、亚运女足 7、日职联 4、法甲 3、巴西杯 3 等；多数为未映射国家队；法国杯「尼斯–图卢兹」(2026-12-18-002) 无 FotMob 联赛 id，搜索 API 不可用，未补 |
+| 队徽别名 | 新队首次进红彩才有 `teamEnName`；从未进红彩的队需一条人工英文别名（`crest_map.add(中文名, en=...)`），本轮已累积 865 条 |
+
+---
+
+## 二、项目分析
+
+### 1. 定位
+
+Matlas（Match Atlas · 赛图）是足球赛事量化图谱：采集、计算、发布都在本机闭环，**Next.js 静态站**承载全部页面，Python 侧负责采集、引擎与数据导出。
+
+### 2. 双站与分支
+
+| 分支 | 内容 | 位置 |
+|---|---|---|
+| `main` | 源码 + 数据 | 工作区 |
+| `gh-pages` | 构建产物（GH 站） | `.publish/` 工作树 |
+
+| 站 | 域名 | 产物来源 |
+|---|---|---|
+| GH | `jinbigbig.github.io/matlas/` | `.publish/matlas-site`（`NEXT_BASE=matlas`，basePath `/matlas`） |
+| CF | `www.matlas.top` | `.publish/matlas-site-cf` = GH 产物**原样复制** + `data/live/*` + `_redirects`（`/matlas/* → /:splat 200`） |
+
+红线：**页面独立、数据统一**。CF 与 GH 各自部署、互不跳转；实时数据只有一份权威来源（KV），静态快照只维护 GH 那一份（`.publish/data/live`），CF 前端 KV 不可达时跨域读 GH 快照。
+
+### 3. 数据流
+
+```
+scripts/collectors/*.py  ──(cloud_collector.py 按 clock.py 档位调度)──►  data/*.json
+        │                                                                    │
+        ├─ fotmob_fixtures.json   全量赛程 + 比分（8208 场）                  │
+        ├─ fotmob_details/<mid>.json  单场明细（1190 份）                    │
+        ├─ fotmob_leagues.json    联赛积分榜 / 统计                           │
+        ├─ fotmob_team_ids.json   球队 → FotMob id（865）                    │
+        ├─ worldcup.json          世界杯 12 组                               │
+        └─ fixtures / odds_* / injuries / lineups / intel / hongcai ...      ▼
+        matlas/engine/run  ──► data/pred/{date}.json ──► import_data.py ──► data/days/
+        matlas/pipeline.py::_export_next_data ──► data/next/*.json（20 个导出）
+        build.py --strict ──► _site/（旧站 HTML，仍是 legacy 桥的数据源）
+        next build (NEXT_BASE=matlas) ──► .next-live-final/server/app/*.html
+        sync_next.ps1（5 步）──► .publish/matlas-site + dayfrag
+        deploy_gh.py sync ──► .publish git commit/push ──► GH Pages
+        wrangler pages deploy .publish/matlas-site-cf ──► CF Pages
+```
+
+### 4. 实时链路
+
+- 站内 `live_server.py::live_for()` 每场给出 `status / score / half / odds / result`。
+- 本地计划任务每 1 分钟：`cf_push.py --once`（差异化推 KV，CORE_FIELDS 变动才写，配额 900/日）、`collect_lottery.py`（体彩盘口/赛程）、`fetch_odds_full.py`。
+- CF 站 `/api/live?date=` 读 KV（`source: cf-kv`）；`/api/health` 返回日期数、更新时间。
+- 静态页通过版本任务追平，页面内联脚本轮询替换（`data-live` 标记）。
+
+### 5. Next 站结构（`prototype/next-match/`）
+
+```
+app/                        27 类路由，全部数据驱动，generateStaticParams 预渲染
+  match/[id]                单场页（FmMatchPage 或 legacy 桥）
+  league/[name]             联赛页（LeaguePage.tsx + league.css）
+  days/[date]、standings/[league]、teams、news/[slug] ...
+components/fm/              FmShell / FmHero / FmTabCards / FmStatsPanel / FmSidebar
+                             / FmCards / FmPlayerModal / FmIcons / FmRoute / FmTabContext
+components/                 LeaguePage / MatchDetail 等旧壳组件
+lib/                        fmMatch.ts（明细读取）、leagueOverview.ts（积分榜/近5场/世界杯）
+                             legacy.ts（旧 HTML → React 桥）、fmZh.ts（中文映射）、fmSvg.ts
+visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
+```
+
+---
+
+## 三、页面做法
+
+### 1. 单场页（FotMob 组件树）
+
+- **数据**：`data/fotmob_details/<mid>.json` 为主，`fotmob_fixtures.json` 补赛程/比分，`crest_full.json` 补队徽。
+- **结构**：`FmShell`（头图 + 标题 + 比分）→ `FmHero`（比分/时间/状态/场地）→ `FmTabCards`（一级 `数据 / 情报` 下划线标签；数据下二级 `对比 / 详情` 胶囊）→ `FmStatsPanel` / `FmSidebar` / `FmPlayerModal`。
+- **内容分层**：对比＝积分排名 / 核心数据对比 / 历史交锋 / 近期战绩 / 进球时段；详情＝指数分析 / 积分榜 / 赔率曲线；情报＝伤停状态 / 赛前情报 / 赛前军情 / 赛前分析。赔率数值表已删除（与指数分析重复），走势只画曲线（`_trend_panel`，`data-live="trend"`）。
+- **空值**：数据字段缺失即隐藏该块，不补白；不加解释性文案。
+
+### 2. 联赛页（`LeaguePage.tsx`）
+
+- hero（联赛徽标 / 名 / 英文国家名 / 赛季 / 关注）+ 8 标签：总览 / 积分榜 / 赛程 / 球员数据 / 球队数据 / 转会 / 赛季 / 新闻。
+- 总览左表：`# 队 场 胜 平 负 +/- 净 分 最近5场战绩 之后`，`table-layout: fixed`；胜绿 / 平灰 / 负红；排名色条区分欧冠区 / 欧战区 / 降级区；「之后」列 = 下一场对手队徽。
+- 右栏「本周最佳阵容」：4-4-2 球场（`aspect-ratio` 球场线 + 球员 chip 评分/头像/姓名），数据由 `matlas/render/league_xi.py` 从 `fotmob_details` 评分生成（`data/next/league_xi.json`，27 联赛）。
+- 世界杯：`getWorldCupInfo()` + `WorldCupGroups`（12 组卡片、国旗、积分表、冠亚军），不依赖 `fotmob_leagues` 的 table 字段。
+- CSS 全部 `.lg-page .lg-*` 作用域，避免与 legacy `.lg-*` 冲突。
+
+### 3. `/matches` 比赛列表
+
+- `matlas/render/pages.py::render_matches` 按联赛分桶输出 `.ml-league`（62 组）。
+- 三种行状态：`jc 待分析` / 已出比分（`.ml-st.ml-score`）/ `仅赛程`；非竞彩赛果由 `_ml_fx_result()` 从 `fotmob_fixtures.json` 取 finished 比分（19 条命中）。
+- Next 侧走 `legacy.ts` 桥，`absUrls` 把 `assets/` 相对路径改写成 `BASE/assets/`。
+
+### 4. 首页与日页
+
+- 首页卡片列表（`.fm-home`），日期条切换；切日走 `data/dayfrag/<date>.html` 轻量片段（约 8KB gzip），去重 + 内存缓存 + 并发 3 预取，`history.replaceState` 置 `__NA:true` 跳过 Next 路由重渲染。
+- 日页 `/days/<date>/` 右栏当日新闻：`fm-news-item`（12-18 日页 6 条），数据来自 `data/next/news.json`。
+
+### 5. 功能页与子页
+
+- 14 个功能页（screen / trends / niche / strategy / elo / health / leagues / odds / depth / me / matches 等）：`feature_icons.py` 输出 48×48 扁平彩色符号（无底框），页面 h1 用 flex 行内 24px 图标。
+- 统一用 `style.css` + `legacy.css`，子页卡片 `.site-lnk`、分组 `.site-sec`、功能格 `.feat-grid`。
+- `/me`：静态壳 + `<script type="application/json" id="me-data">` 数据块，前端脚本渲染「投注记录 / 收藏比赛 / 关注 / 浏览记录」，`#me-sum` 汇总。
+
+### 6. 球队页 / 积分榜 / 归档
+
+- 球队页六维：`power.team_board(days, history)` = 站内 611 场 + `data/history.json` 3534 场；不做「样本不足」判定。
+- 积分榜：四源合并（qq_standings → fox_standings → uefa_standings → sporttery_standings），分组榜按组过滤整榜、门槛 4；大联赛 8。
+- 归档：`/leagues/`、`/days/`、搜索 `/search`，数据来自 `data/next/*.json`。
+
+---
+
+## 四、1:1 复刻的方法
+
+### 1. 三条原则
+
+1. **数据先行，视觉随后**：先把参考页面每个区块对应到具体数据字段（或确认字段不存在 → 不渲染），再做 DOM/样式。字段原样显示，不换算量纲、不编造。
+2. **结构对齐而非截图临摹**：对齐的是「组件树 + 类名语义 + 交互状态（tab/维度/空态）」，不是某一张截图。
+3. **每次改动过像素门**：`visual/regress.mjs` 比对 18 个样本，阈值 1.5%，页面高度变化直接判失败。
+
+### 2. 步骤（以单场页 / 联赛页为例）
+
+| 步 | 动作 | 产物 |
+|---|---|---|
+| 1 | 取参考（FotMob 页面/截图）拆区块：hero、tabs、卡片、列表、侧栏 | 区块清单 |
+| 2 | 区块 → 数据字段映射；缺字段去数据层补（采集器或导出），不写死 | `lib/*.ts` 读取函数、`data/next/*.json` |
+| 3 | 建组件（服务端组件取数，交互点抽客户端小组件 + Context） | `components/fm/Fm*.tsx` |
+| 4 | CSS 按页面前缀作用域（`.lg-*` / `.fmx-*`），复用 tokens 变量，不碰 legacy 同名类 | `league.css` / `fm-match.css` |
+| 5 | 空态与降级：缺数据显示纯状态词（暂无数据），无括注、无实现说明 | — |
+| 6 | 像素回归：`node visual/regress.mjs --dir .publish/matlas-site`，改版样本 `--update --only <name>` | `visual/regress-last.json`、基线图 |
+| 7 | 发布：`build.py --strict` → `next build` → `sync_next.ps1` → `deploy_gh.py sync` → `.publish` push；CF 复制目录后 `wrangler pages deploy` | 线上两站 |
+
+### 3. 复刻中验证过的坑
+
+| 坑 | 说明 |
+|---|---|
+| 不能对 RSC flight 做文本替换 | Next 内嵌 flight 数据带 `_rowLength` 长度前缀，任何 `/matlas/`→`/` 文本替换会破坏流 → 白屏。CF 用 `_redirects` 200 rewrite 兼容 basePath，不改 HTML/JS。 |
+| `sync_next.ps1` 清 `_next/static` | 必须移出（mv）而非删除（安全删除钩子会拦）；残留旧 chunk 会导致 webpack 404 → React #423。 |
+| Emotion 类名 | `next.config.mjs` 固定 `autoLabel: 'always'`、`labelFormat: '[local]'`，生成 `css-<hash>-<Label>` 与目标站同格式。 |
+| 日期片段必须从 Next 产物提取 | Python 直接改 `_site/days/*.html` 得到的是 `../assets/...` 相对路径，放进子路由 404；`scripts/make_dayfrag.mjs` 从 Next 改写后的日页提取。 |
+| 像素回归的 ROOT | 脚本 ROOT 必须是 `HERE/../../..`，否则 `--update` 截到 404 页。 |
+| 实时快照与 `deploy_gh.py sync` 并发 | 后台 `cf_push` 每几分钟往 `.publish` 提交 `data/live`，`.git/worktrees/-publish/index.lock` 会锁 1–2 分钟；sync 前从 `.live_backup_1218` 保留的 13 个 live 文件补回，锁释放后再提交。 |
+| 页面文案口径 | 页面上不写括号补充、实现细节、操作说明；空态只留纯状态词；图例与功能页副标题除外。 |
+
+### 4. 验收口径
+
+- 像素：`regress.mjs` 18/18 PASS（本轮更新 home / home-fav / home-cal / standings-ucl / matches / features 6 个基线）。
+- 浏览器：Playwright 1440×1000 遍历 home / 世界杯 / 12-17 单场 / 09-05 单场 / matches / features / me / day1218：0 pageerror、无破图、关键元素计数符合预期。
+- 线上：`/api/health` 返回 `source: cf-kv`，`/api/live?date=` 返回当日场次与状态。
+
+---
+
+## 五、2026-12-18 变更文件索引
+
+| 文件 | 变更 |
+|---|---|
+| `prototype/next-match/components/LeaguePage.tsx` | `WorldCupGroups` + `getWorldCupInfo()` 接入 |
+| `prototype/next-match/lib/leagueOverview.ts` | 世界杯数据读取 |
+| `prototype/next-match/components/league.css` | `.lg-wcwrap / .lg-wcchamp* / .lg-groups / .lg-gcard* / .lg-gtbl* / .lg-flag` |
+| `prototype/next-match/lib/fmMatch.ts` | 去掉 rich 过滤，全部有明细场次走新版单场页 |
+| `prototype/next-match/lib/legacy.ts` | `assets/` 路径改写；保留 `application/(?:ld+)?json` 脚本 |
+| `prototype/next-match/app/layout.tsx` | `style.css?v=20261218flat` |
+| `matlas/render/feature_icons.py` | 14 枚扁平彩色图标 |
+| `matlas/render/layout.py` | h1/h2/feat/site 样式；`_LIVE_JS` 正则转义 |
+| `matlas/render/pages.py` | `render_matches` 联赛分桶、`_ml_fx_result()`、新闻栏兜底 |
+| `cloud_collector.py` | `child_env()` 修复；新增 FotMob 联赛赛程任务 |
+| `scripts/collectors/_build_fotmob_crest_map.py` | 种子/投票/别名累积 → 865 条 |
+| `scripts/collectors/_fetch_fotmob_fixtures.py` | `fdc.api()` 回退；空结果不覆盖旧文件 |
+| `visual/regress-baseline/*.png` | 6 个基线更新 |
+| `data/fotmob_details/*.json` | 1053 → 1190 |
+| `data/fotmob_team_ids.json` | 865 条（含斯海杜克 10154） |
+| `data/fotmob_fixtures.json` | 8208 场 |
+| `data/next/crest_full.json` | 含 `fmteams/10154.png` |
+
+发布记录：GH `gh-pages ab6f73c38d9 → f5e16985463`；`main 145f7541597 → ddd2b4b0b02`；CF 部署 `5f52857c` → `3c92a04f.matlas-ath.pages.dev`。
+
+---
+
+## 六、采集容器的现场检查（2026-12-18 17:17–17:25）
+
+### 1. 实际起作用的实时链路与本机计划任务
+
+| 计划任务 | 周期 | 执行 | 最近结果 |
+|---|---|---|---|
+| `matlas-cf-push` | 1 分钟 | `pythonw cf_push.py --once` | 17:17 结果 0 |
+| `matlas-lottery` | 1 分钟 | `pythonw scripts/collect_lottery.py` | 17:16 结果 0 |
+| `matlas-odds-full` | 1 分钟 | `pythonw scripts/fetch_odds_full.py` | 17:16 结果 0 |
+
+- 线上 `/api/health`：`{"ok":true,"source":"cf-kv","dates":99,"updated":"2026-12-18 17:09:24"}`。
+- `/api/live?date=2026-12-18`：8 场，`updated 17:15:19`，2026-12-18-001 悉尼FC vs 珀斯 `进行中 0-0`。
+- 结论：**实时接口与快照推送正常**；容器负责的网页源采集（天气/伤停/首发/情报/红彩/FotMob）在其停止后不再更新。
+
+### 2. 容器故障时间线
+
+| 时间 (+08) | 事件 |
+|---|---|
+| 12-14 19:31 | Docker Desktop / com.docker.backend 启动（PID 4504），此后再未重启 |
+| 12-15 21:31 | 后端 IPC 的周期心跳停止（日志止于此），VM 保持运行 |
+| 12-18 16:14–16:21 | 容器内 `cloud_collector` 仍写 `data/cloud_collector.log`（`/app/data/...`）；末条 16:21:02「入库 1 项」 |
+| 12-18 17:13–17:16 | Docker Desktop 日志反复 `backend already running, signaling show-dashboard` + `AbortError`；引擎管道 `dockerDesktopLinuxEngine` 不存在，`docker` CLI 报 `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified` |
+
+### 3. 处理与阻塞点
+
+- 结束僵尸后端与桌面进程后重新启动 Docker Desktop，引擎管道 20 秒内出现，但 `docker ps` 返回 `Docker Desktop is unable to start`。
+- 后端日志：`fork/exec C:\Windows\System32\wsl.exe: Access is denied`（`com.docker.backend.exe.wslexec`），即 WSL2 引擎无法拉起。
+- 原因：本机安全策略将 `wsl.exe` 列入程序黑名单（`PROGRAM BLOCKED BY SECURITY POLICY ... Program Blacklist: wsl.exe`），从当前会话派生的 Docker Desktop 子进程同样受限。
+- 已清理本次启动的 Docker 进程（无残留进程、无 docker 管道），机器回到容器停止状态；需从桌面正常启动 Docker Desktop 后执行 `docker compose up -d` 拉起 `matlas-collector`（代码为 bind mount，修复已随仓库生效，无需重新 build）。
+
+### 4. 代码侧修复已就位
+
+`cloud_collector.py` 的 `child_env()` 与 `TASKS[3600]` 已提交 main；容器下次启动即用新代码，日志中不再出现 `No module named 'matlas'`。

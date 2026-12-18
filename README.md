@@ -130,3 +130,8 @@ matlas/
 ├── data/engine/      引擎标定物 + 赛果日归档
 └── _site/            构建产物（gitignored）
 ```
+
+## 文档
+
+- [docs/qiuxiaoce-render-analysis.md](docs/qiuxiaoce-render-analysis.md) —— 球小策页面渲染与结构实测分析
+- [docs/2026-12-18-fotmob-replica-record.md](docs/2026-12-18-fotmob-replica-record.md) —— FotMob 版式复刻项目记录：对话记录、项目分析、页面做法、1:1 复刻方法
