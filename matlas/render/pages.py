@@ -7,6 +7,7 @@ import json
 import math
 import re
 from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
 from ..config import Config
@@ -4173,6 +4174,26 @@ def _fm_news_col(ms: list[Match], pre: str = "") -> str:
             items.append((title, meta, img, url))
         if len(items) >= 24:
             break
+    if not items:
+        # 兜底：上游 hc_news 缺失时，从站内 news.json 汇总当日各场相关新闻
+        try:
+            _np = Path(__file__).resolve().parents[2] / "data" / "next" / "news.json"
+            _news = json.loads(_np.read_text(encoding="utf-8")) if _np.exists() else []
+        except (OSError, ValueError):
+            _news = []
+        ids = {m.match_id for m in ms}
+        for n in _news if isinstance(_news, list) else []:
+            if str(n.get("match_id") or "") not in ids:
+                continue
+            title = str(n.get("title") or "").strip()
+            if not title:
+                continue
+            meta = " · ".join(x for x in (str(n.get("competition") or ""), str(n.get("time") or "")) if x)
+            img = str(n.get("img") or "")
+            url = f"{pre}news/{n.get('slug')}.html" if n.get("slug") else ""
+            items.append((title, meta, img, url))
+            if len(items) >= 20:
+                break
     items = items[:20]
     if not items:
         return ""
@@ -5476,6 +5497,7 @@ def render_matches(cfg: Config, days: list[Day],
     today = min(fixtures) if fixtures else (max(by_date) if by_date else "")
     counts: dict[str, int] = {}
     jc_counts: dict[str, int] = {}
+    njc_counts: dict[str, int] = {}
     sections = []
     for d in dates:
         fx = fixtures.get(d) or []
@@ -5490,6 +5512,7 @@ def render_matches(cfg: Config, days: list[Day],
         jn = len(ms) + sum(1 for r in pend if r.get("jc"))
         counts[d] = n
         jc_counts[d] = jn
+        njc_counts[d] = n - jn
         tag = ""
         if d > today:
             tag = '<span class="mini">未开赛</span>'
@@ -5509,10 +5532,13 @@ def render_matches(cfg: Config, days: list[Day],
         more = "" if jn else (
             f'<label class="ml-more" for="ml-all">{d[5:].replace("-", "/")}'
             f' · {n} 场赛程，查看全部</label>')
+        sec_cls = "ml-sec" + ("" if jn else " empty-jc") + ("" if njc_counts[d] else " empty-njc")
         sections.append(
-            f'<section class="ml-sec{"" if jn else " empty-jc"}" id="d-{d}" data-day="{d}">'
+            f'<section class="{sec_cls}" id="d-{d}" data-day="{d}">'
             f'<h2 class="ml-day">{d[5:].replace("-", "/")} · '
-            f'<span class="n-jc">{jn} 场</span><span class="n-all">{n} 场</span>{tag}</h2>'
+            f'<span class="n-all">{n} 场</span>'
+            f'<span class="n-jc">{jn} 场</span>'
+            f'<span class="n-njc">{njc_counts[d]} 场</span>{tag}</h2>'
             f'<div class="mlines">{rows}</div>{more}</section>'
         )
 
@@ -5551,8 +5577,9 @@ def render_matches(cfg: Config, days: list[Day],
     )
     sub_days = "".join(
         f'<span class="sub-day sub-{d}">'
+        f'<span class="n-all">{counts.get(d, 0)}</span>'
         f'<span class="n-jc">{jc_counts.get(d, 0)}</span>'
-        f'<span class="n-all">{counts.get(d, 0)}</span> 场</span>'
+        f'<span class="n-njc">{njc_counts.get(d, 0)}</span> 场</span>'
         for d in sorted(dates)
     )
     panel = (
@@ -5564,10 +5591,12 @@ def render_matches(cfg: Config, days: list[Day],
     body = (
         head
         + '<div class="ml-tabs">'
-        + '<input type="radio" name="mlscope" id="ml-jc" class="fp-radio" checked>'
-        + '<label class="fp-opt" for="ml-jc">仅竞彩</label>'
-        + '<input type="radio" name="mlscope" id="ml-all" class="fp-radio">'
-        + '<label class="fp-opt" for="ml-all">全部赛程</label>'
+        + '<input type="radio" name="mlscope" id="ml-all" class="fp-radio" checked>'
+        + '<label class="fp-opt" for="ml-all">全部</label>'
+        + '<input type="radio" name="mlscope" id="ml-jc" class="fp-radio">'
+        + '<label class="fp-opt" for="ml-jc">竞彩</label>'
+        + '<input type="radio" name="mlscope" id="ml-njc" class="fp-radio">'
+        + '<label class="fp-opt" for="ml-njc">非竞彩</label>'
         + day_inputs
         + day_css
         + f'<div class="ml-panel">{panel}</div>'

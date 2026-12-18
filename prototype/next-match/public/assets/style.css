@@ -2650,15 +2650,20 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
   .ml-teams { gap: 5px; }
 }
 .ml-tabs .fp-opt { margin-bottom: 10px; cursor: pointer; }
-.ml-panel .n-all { display: none; }
+.ml-panel .n-all, .ml-panel .n-jc, .ml-panel .n-njc { display: none; }
 #ml-all:checked ~ .ml-panel .n-all { display: inline; }
-#ml-all:checked ~ .ml-panel .n-jc { display: none; }
+#ml-jc:checked ~ .ml-panel .n-jc { display: inline; }
+#ml-njc:checked ~ .ml-panel .n-njc { display: inline; }
 #ml-jc:checked ~ .ml-panel .mline[data-jc="0"] { display: none; }
+#ml-njc:checked ~ .ml-panel .mline[data-jc="1"] { display: none; }
 #ml-jc:checked ~ .ml-panel .ml-sec.empty-jc .mlines,
 #ml-jc:checked ~ .ml-panel .ml-sec.empty-jc .ml-day { display: none; }
+#ml-njc:checked ~ .ml-panel .ml-sec.empty-njc .mlines,
+#ml-njc:checked ~ .ml-panel .ml-sec.empty-njc .ml-day { display: none; }
 .ml-sec { scroll-margin-top: 70px; }
-.ml-sec.empty-jc { margin-top: 8px; }
+.ml-sec.empty-jc, .ml-sec.empty-njc { margin-top: 8px; }
 #ml-all:checked ~ .ml-panel .ml-more { display: none; }
+#ml-jc:checked ~ .ml-panel .ml-more { display: none; }
 .ml-more { display: block; margin: 10px 0 6px; padding: 10px 14px; text-align: center;
   border: 1px dashed var(--rule); border-radius: 10px; background: #fff;
   font-size: 0.8rem; color: var(--accent); cursor: pointer; }

@@ -2668,15 +2668,20 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
   .ml-teams { gap: 5px; }
 }
 .ml-tabs .fp-opt { margin-bottom: 10px; cursor: pointer; }
-.ml-panel .n-all { display: none; }
+.ml-panel .n-all, .ml-panel .n-jc, .ml-panel .n-njc { display: none; }
 #ml-all:checked ~ .ml-panel .n-all { display: inline; }
-#ml-all:checked ~ .ml-panel .n-jc { display: none; }
+#ml-jc:checked ~ .ml-panel .n-jc { display: inline; }
+#ml-njc:checked ~ .ml-panel .n-njc { display: inline; }
 #ml-jc:checked ~ .ml-panel .mline[data-jc="0"] { display: none; }
+#ml-njc:checked ~ .ml-panel .mline[data-jc="1"] { display: none; }
 #ml-jc:checked ~ .ml-panel .ml-sec.empty-jc .mlines,
 #ml-jc:checked ~ .ml-panel .ml-sec.empty-jc .ml-day { display: none; }
+#ml-njc:checked ~ .ml-panel .ml-sec.empty-njc .mlines,
+#ml-njc:checked ~ .ml-panel .ml-sec.empty-njc .ml-day { display: none; }
 .ml-sec { scroll-margin-top: 70px; }
-.ml-sec.empty-jc { margin-top: 8px; }
+.ml-sec.empty-jc, .ml-sec.empty-njc { margin-top: 8px; }
 #ml-all:checked ~ .ml-panel .ml-more { display: none; }
+#ml-jc:checked ~ .ml-panel .ml-more { display: none; }
 .ml-more { display: block; margin: 10px 0 6px; padding: 10px 14px; text-align: center;
   border: 1px dashed var(--rule); border-radius: 10px; background: #fff;
   font-size: 0.8rem; color: var(--accent); cursor: pointer; }
@@ -3617,7 +3622,11 @@ window.LIVE_MODE = "remote";
           // 单场 hero 比分号：只更新文本，保留 .fm-mh-score-num 大字号与外层结构；
           // 同时把「未开赛/VS」换成真实赛果，并在有半场比分时补一行小字。
           if (sc.classList.contains("fm-mh-score-num")) {
-            sc.textContent = m.score;
+            // React 单场页（.fmx-hero）比分是「1 - 2」带空格格式，实时快照是「1-2」：
+            // 格式不一致会在水合前改写文本，触发 React #425 并重渲染、吞掉首次点击。
+            // 这里按目标格式回写，旧站（.fm-h card）仍保持「1-2」原样。
+            var isReactHero = !!sc.closest(".fmx-hero");
+            sc.textContent = isReactHero ? String(m.score).replace(/\s*-\s*/g, " - ") : m.score;
             // 注意：不要用变量名 mid——外层 IIFE 已用 mid 存比赛 ID，var 提升会将其覆盖，
             // 导致 for 循环里 ms[i].match_id === mid 永远为假、实时数据被丢弃。
             var scoreMid = sc.parentNode;
@@ -4546,6 +4555,28 @@ function snapDate(arr, v) {{
 // 日期原地切换：不整页跳转、不改标签标题。fetch 目标归档页，取其中的
 // .fm-home 整块替换当前页的同名容器，再用 replaceState 更新地址栏（title 不动）。
 // 这样选日期后仍是同一个标签页，符合「标签页不要跟着变」。
+// 日期页内存缓存：hover/首屏空闲时预取相邻日，点击箭头/日历直接命中，避免每次等待整页下载。
+var fmDayCache = {{}};
+function fmDateFromHref(href) {{
+  var m = (href || "").match(/days\\/(\\d{{4}}-\\d{{2}}-\\d{{2}})/);
+  return m ? m[1] : "";
+}}
+function fmFetchDay(url, ds) {{
+  if (ds && fmDayCache[ds]) return Promise.resolve(fmDayCache[ds]);
+  return fetch(url, {{ cache: "force-cache" }}).then(function (r) {{ return r.ok ? r.text() : null; }})
+    .then(function (t) {{ if (t && ds) fmDayCache[ds] = t; return t; }});
+}}
+function fmPrefetchDays() {{
+  var seen = {{}};
+  [].slice.call(document.querySelectorAll(".fm-arrow[href], .v4-day-arrow[href]")).forEach(function (a) {{
+    var ds = fmDateFromHref(a.getAttribute("href"));
+    if (!ds || seen[ds] || fmDayCache[ds]) return;
+    seen[ds] = 1;
+    try {{ fmFetchDay(a.href, ds); }} catch (e) {{}}
+  }});
+}}
+if (document.readyState === "complete") setTimeout(fmPrefetchDays, 500);
+else window.addEventListener("load", function () {{ setTimeout(fmPrefetchDays, 500); }});
 function fmJumpToDate(dateStr, pre, fromChange) {{
   // 用 location.pathname 判断站点形态（此 script 块内没有 ROOT 变量）：
   // GH Pages 挂在 /matlas/ 子路径下，页面是 clean URL（无 .html），归档页形如
@@ -4561,8 +4592,9 @@ function fmJumpToDate(dateStr, pre, fromChange) {{
     url = (pre || "") + "days/" + dateStr + ".html";
   }}
   var cur = document.querySelector(".fm-home");
-  fetch(url, {{ cache: "no-store" }}).then(function (r) {{ return r.ok ? r.text() : null; }})
-    .then(function (html) {{
+  var oldFav = document.getElementById("fm-fav-filter");
+  var favOn = !!(oldFav && oldFav.getAttribute("aria-pressed") === "true");
+  fmFetchDay(url, dateStr).then(function (html) {{
       if (!html || !cur) {{ window.location.href = url; return; }}
       var doc = new DOMParser().parseFromString(html, "text/html");
       var next = doc.querySelector(".fm-home");
@@ -4571,11 +4603,16 @@ function fmJumpToDate(dateStr, pre, fromChange) {{
       // 地址栏同步到目标日期，但 document.title 保持不变（标签标题不随日期变）。
       try {{ history.replaceState(null, "", url); }} catch (e) {{}}
       // 重跑替换后需要的初始化（均为幂等或事件委托）。
+      var newFav = document.getElementById("fm-fav-filter");
+      if (newFav) newFav.setAttribute("aria-pressed", favOn ? "true" : "false");
       if (window.initFmStars) window.initFmStars();
       if (window.applyFavFilter) window.applyFavFilter();
       if (window.injectStars) window.injectStars();
+      if (window.syncFmListFollow) window.syncFmListFollow();
       window.dispatchEvent(new Event("matlas-star"));
       window.scrollTo({{ top: 0, behavior: "auto" }});
+      // 新的一天继续预取它的相邻日
+      setTimeout(fmPrefetchDays, 300);
     }})
     .catch(function () {{ window.location.href = url; }});
 }}
@@ -4874,56 +4911,59 @@ function applyFavFilter() {{
   [].slice.call(document.querySelectorAll(".fm-row.fm-pending"))
     .forEach(function (el) {{ el.style.display = "none"; }});
 }}
-var fmFavBtn = document.getElementById("fm-fav-filter");
-if (fmFavBtn) {{
-  fmFavBtn.addEventListener("click", function () {{
-    var on = fmFavBtn.getAttribute("aria-pressed") !== "true";
-    fmFavBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    applyFavFilter();
-  }});
-}}
+// 收藏/关注按钮用事件委托：切日替换 .fm-home 后新按钮无需重新绑定
+document.addEventListener("click", function (e) {{
+  var fb = e.target.closest ? e.target.closest("#fm-fav-filter") : null;
+  if (!fb) return;
+  var on = fb.getAttribute("aria-pressed") !== "true";
+  fb.setAttribute("aria-pressed", on ? "true" : "false");
+  applyFavFilter();
+}});
 window.addEventListener("matlas-star", function () {{ initFmStars(); applyFavFilter(); }});
 window.addEventListener("storage", function () {{ initFmStars(); applyFavFilter(); }});
 initFmStars();
 applyFavFilter();
 // 列表头「＋关注」：一键收藏 / 取消收藏下方全部比赛（复用 matlas_star_v1）
-(function () {{
+function syncFmListFollow() {{
   var btn = document.querySelector(".fm-list-follow");
   if (!btn) return;
-  function rows() {{ return [].slice.call(document.querySelectorAll(".fm-list-body .fm-star")); }}
-  function ids() {{ return rows().map(function (b) {{ return b.getAttribute("data-star-mid") || ""; }}).filter(Boolean); }}
-  function sync() {{
-    var all = ids(), have = starGet().map(function (x) {{ return x.id; }});
-    var allOn = all.length > 0 && all.every(function (id) {{ return have.indexOf(id) >= 0; }});
-    btn.classList.toggle("on", allOn);
-    btn.textContent = allOn ? "✓" : "＋";
-    btn.title = allOn ? "取消关注当日全部赛事" : "关注当日全部赛事";
-  }}
-  btn.addEventListener("click", function (e) {{
-    e.preventDefault();
-    var all = ids(), have = starGet();
-    var on = all.length > 0 && all.every(function (id) {{ return have.some(function (x) {{ return x.id === id; }}); }});
-    if (on) {{
-      have = have.filter(function (x) {{ return all.indexOf(x.id) < 0; }});
-    }} else {{
-      rows().forEach(function (b) {{
-        var mid = b.getAttribute("data-star-mid") || "";
-        if (!mid || have.some(function (x) {{ return x.id === mid; }})) return;
-        have.push({{
-          id: mid,
-          home: b.getAttribute("data-home") || "", away: b.getAttribute("data-away") || "",
-          comp: b.getAttribute("data-comp") || "", code: b.getAttribute("data-code") || "",
-          time: b.getAttribute("data-time") || "", ts: Date.now()
-        }});
+  var rows = [].slice.call(document.querySelectorAll(".fm-list-body .fm-star"));
+  var all = rows.map(function (b) {{ return b.getAttribute("data-star-mid") || ""; }}).filter(Boolean);
+  var have = starGet().map(function (x) {{ return x.id; }});
+  var allOn = all.length > 0 && all.every(function (id) {{ return have.indexOf(id) >= 0; }});
+  btn.classList.toggle("on", allOn);
+  btn.textContent = allOn ? "✓" : "＋";
+  btn.title = allOn ? "取消关注当日全部赛事" : "关注当日全部赛事";
+}}
+window.syncFmListFollow = syncFmListFollow;
+document.addEventListener("click", function (e) {{
+  var btn = e.target.closest ? e.target.closest(".fm-list-follow") : null;
+  if (!btn) return;
+  e.preventDefault();
+  var rows = [].slice.call(document.querySelectorAll(".fm-list-body .fm-star"));
+  var all = rows.map(function (b) {{ return b.getAttribute("data-star-mid") || ""; }}).filter(Boolean);
+  var have = starGet();
+  var on = all.length > 0 && all.every(function (id) {{ return have.some(function (x) {{ return x.id === id; }}); }});
+  if (on) {{
+    have = have.filter(function (x) {{ return all.indexOf(x.id) < 0; }});
+  }} else {{
+    rows.forEach(function (b) {{
+      var mid = b.getAttribute("data-star-mid") || "";
+      if (!mid || have.some(function (x) {{ return x.id === mid; }})) return;
+      have.push({{
+        id: mid,
+        home: b.getAttribute("data-home") || "", away: b.getAttribute("data-away") || "",
+        comp: b.getAttribute("data-comp") || "", code: b.getAttribute("data-code") || "",
+        time: b.getAttribute("data-time") || "", ts: Date.now()
       }});
-    }}
-    starSet(have);
-    window.dispatchEvent(new Event("matlas-star"));
-    sync();
-  }});
-  sync();
-  window.addEventListener("storage", sync);
-}})();
+    }});
+  }}
+  starSet(have);
+  window.dispatchEvent(new Event("matlas-star"));
+  syncFmListFollow();
+}});
+syncFmListFollow();
+window.addEventListener("storage", syncFmListFollow);
 // 积分榜轮播：左右箭头根据当前选中项动态指向上/下一张（首尾循环）
 (function () {{
   [].slice.call(document.querySelectorAll(".fm-st-carousel")).forEach(function (box) {{

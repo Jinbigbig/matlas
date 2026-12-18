@@ -18,6 +18,10 @@ export const FM_TABS: { key: FmTabKey; label: string; route: string; hashKey: st
   { key: 'intel', label: '情报', route: 'intel', hashKey: 'intel' },
 ];
 
+/** 未开赛只有 对比 / 详情 / 情报 三个标签；有赛果后才显示全部。 */
+export const FM_PRE_KEYS: FmTabKey[] = ['compare', 'detail', 'intel'];
+export const FM_TABS_PRE = FM_TABS.filter((t) => FM_PRE_KEYS.includes(t.key));
+
 export function fmHashKey(tab: FmTabKey): string {
   return FM_TABS.find((x) => x.key === tab)?.hashKey || 'facts';
 }
@@ -38,7 +42,7 @@ export function fmTabHref(id: string, tab: FmTabKey): string {
 }
 
 export default function FmShell({
-  id, activeTab, hero, content, right, onTab,
+  id, activeTab, hero, content, right, onTab, tabs = FM_TABS,
 }: {
   id: string;
   activeTab: FmTabKey;
@@ -46,6 +50,7 @@ export default function FmShell({
   content: ReactNode;
   right: ReactNode;
   onTab?: (tab: FmTabKey) => void;
+  tabs?: typeof FM_TABS;
 }) {
   const activeHash = fmHashKey(activeTab);
   return (
@@ -56,7 +61,7 @@ export default function FmShell({
           <section className="fmx-card fmx-header-card">
             {hero}
             <nav className="fmx-tabs" role="tablist" aria-label="比赛栏目">
-              {FM_TABS.map((t) => (
+              {tabs.map((t) => (
                 <button
                   key={t.key}
                   type="button"

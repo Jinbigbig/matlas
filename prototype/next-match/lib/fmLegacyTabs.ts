@@ -85,6 +85,11 @@ function stripScripts(html: string): string {
 
 const cache = new Map<string, FmLegacyTabs>();
 
+/** 只取某个标签的片段（按标签缓存）。用于按路由注入，避免三段片段全进每页 RSC 负载。 */
+export function getFmLegacyTab(id: string, key: 'compare' | 'detail' | 'intel'): string {
+  return getFmLegacyTabs(id)[key] || '';
+}
+
 export function getFmLegacyTabs(id: string): FmLegacyTabs {
   if (cache.has(id)) return cache.get(id)!;
   const empty: FmLegacyTabs = { compare: '', detail: '', intel: '' };

@@ -1,6 +1,28 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import type { FmMatchData } from '../../lib/fmMatch';
 import { BASE } from '../../lib/fmBase';
 import { IconHeroGoal } from './FmIcons';
+
+const STAR_KEY = 'matlas_star_v1';
+
+function readStars(): { id: string }[] {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STAR_KEY) || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeStars(arr: { id: string }[]) {
+  try {
+    localStorage.setItem(STAR_KEY, JSON.stringify(arr.slice(0, 120)));
+  } catch {
+    /* ignore */
+  }
+}
 
 const IconBack = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -35,6 +57,40 @@ export default function FmHero({ d }: { d: FmMatchData }) {
   const leagueHref = `${BASE}/leagues/${encodeURIComponent(d.competition)}`;
   const homeHref = `${BASE}/team/${encodeURIComponent(d.home.nameCn)}`;
   const awayHref = `${BASE}/team/${encodeURIComponent(d.away.nameCn)}`;
+  const [fav, setFav] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setFav(readStars().some((x) => x.id === d.id));
+    sync();
+    window.addEventListener('matlas-star', sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener('matlas-star', sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, [d.id]);
+
+  const toggleFav = () => {
+    const list = readStars();
+    const has = list.some((x) => x.id === d.id);
+    const next = has
+      ? list.filter((x) => x.id !== d.id)
+      : [
+          {
+            id: d.id,
+            home: d.home.nameCn || d.home.name,
+            away: d.away.nameCn || d.away.name,
+            comp: d.competition,
+            code: d.code,
+            time: '',
+            ts: Date.now(),
+          },
+          ...list,
+        ];
+    writeStars(next);
+    setFav(!has);
+    window.dispatchEvent(new Event('matlas-star'));
+  };
   return (
     <div className="fmx-hero" data-live-match={d.id}>
       <div className="fmx-hero-top">
@@ -51,7 +107,7 @@ export default function FmHero({ d }: { d: FmMatchData }) {
           </a>
         </div>
         <div className="fmx-hero-right">
-          <button type="button" className="fmx-follow" data-fav-id={d.id}>关注</button>
+          <button type="button" className={`fmx-follow${fav ? ' on' : ''}`} data-fav-id={d.id} aria-pressed={fav} onClick={toggleFav}>{fav ? '已关注' : '关注'}</button>
         </div>
       </div>
 
@@ -76,7 +132,7 @@ export default function FmHero({ d }: { d: FmMatchData }) {
             <TeamMarkup side="home" name={d.home.name} crest={d.home.crest} href={homeHref} />
           </div>
           <div className="fmx-score-wrap">
-            <span className="fmx-score-num fm-mh-score-num" data-live="score">{d.scoreText}</span>
+            <span className="fmx-score-num fm-mh-score-num" data-live="score" suppressHydrationWarning>{d.scoreText}</span>
             <span className="fmx-score-status">{d.statusText}</span>
           </div>
           <div className="fmx-team-side away">
