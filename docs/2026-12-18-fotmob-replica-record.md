@@ -398,12 +398,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 
 - 已删除 C 盘 `%TEMP%` 下 7 个旧构建：`matlas-next-live-final-old-20261218-{202831,205825,211802,213302,214223}`、`matlas-next-stale-20261218-{183725,192350}`，合计约 33.2GB，C 可用 20.9→54.4GB；`%TEMP%\matlas-next-*` 现为空。
 - 构建旧 `.next-live-final` 改为移到 `D:\matlas\.tmp\next-old-<时间戳>` 并在新构建成功后立即删除；本轮已删，无 `next-old-*` 残留。
-- 已删除 D 盘本轮 deploy 产生的旧输出：`matlas-gh-trash-*` 8 个（合计约 40.8GB）、空 `matlas-gh-snap-*` 8 个、早期沙盒构建 `.tmp/nav-menu-sandbox/site` 0.85GB；D 可用 37.26→79.49GB（释放约 41.6GB）。CF 临时副本 `.publish/matlas-site-cf` 3.4GB 在部署完成后删除。
+- 已删除 D 盘本轮 deploy 产生的旧输出：`matlas-gh-trash-*` 8 个（合计约 40.8GB）、空 `matlas-gh-snap-*` 8 个、早期沙盒构建 `.tmp/nav-menu-sandbox/site` 0.85GB；D 可用 37.26→79.49GB（释放约 41.6GB）。CF 临时副本 `.publish/matlas-site-cf` 3.4GB 在部署完成后删除（D 可用 82.9GB）。C 盘 54.37GB 可用。
 - 保留的仅是本轮报告需要的截图/日志（小文件，位于 `.tmp/nav-menu-sandbox`）和项目当前有效构建。
 
 ### 5. 本轮验证与发布
 
 - 构建：`build.py --strict` 通过，Next build（NEXT_BASE=matlas / NEXT_DIST_DIR=.next-live-final / CPUS=4）成功，`sync_next.ps1` 10651 页。
 - 像素回归：首轮 home 2.275%、home-cal 1.999%、matches 2.37%+高度变化（前两者是首页时间框有意改版、matches 是恢复原样）；`--update --only home,home-cal,matches` 后复跑 **18/18 PASS**。
-- GH Pages：本轮站点提交 **`04e324b7443`** 已 push；线上 `/matlas/matches/` 旧时间条已恢复，首页 `.ml-timebox` 已上线，`/matlas/match/2026-12-18-001/` 含 Popović 86'/90+9'、Hore 61'、momentum、实拍裁判；`/matlas/match/2026-12-17-001/` 仍正常。
-- CF Pages：见下方发布记录（最终部署 URL）。
+- GH Pages：本轮站点提交 **`04e324b7443`** 已 push；线上回读：首页 `.ml-timebox` 存在、labels 全部/竞彩/其他、无旧 `.fm-toolbar`；`/matlas/matches/` `.ml-jump` 存在、`.ml-timebox` 不存在、旧标签 `非竞彩` 恢复；`/matlas/match/2026-12-18-001/` 状态全场、scorers `Popović 86' / 90+9' / Hore 61'`、momentum=true、裁判 `playerimages/1001077975.png`、教练 `playerimages/32595.png`、无 NaN；`/matlas/match/2026-12-17-001/` 仍正常。
+- main：**`0e1f883d10f`** 已 push（代码 + 1190 份 `fotmob_details` 回填 + 记录，共 1199 项变更）。CF Pages：wrangler 部署成功 **`41f6475c.matlas-ath.pages.dev`**（Uploaded 10788 files / 792.13s，含 Functions）。回读部署地址：`/matches/` oldjump=true/timebox=false/非竞彩存在；首页 timebox + labels 存在；`/match/2026-12-18-001/` Popović、比赛势头、教练 32595、裁判 1001077975 均存在。
