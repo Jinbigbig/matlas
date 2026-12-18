@@ -500,3 +500,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 
 - `build.py --strict`通过；Next build通过；`sync_next.ps1`输出10677页（100个dayfrag）；像素回归18/18通过（更新了跨日新数据与有意改版的 home/home-fav/home-cal/team-juve/team-ars/team-liv/matches/preview 基线，其余通过）。
 - GH最终站点提交 `25df733b6ee`（站点提交后自动快照 ed7d619dfcf）。main代码+文档提交见下一次提交。CF最终部署与清理见第十三节。
+---
+
+## 十三、第七轮最终发布 / 验证 / 清理（2026-12-19 02:11）
+
+- main：**`545ed257540`** 已 push（`data/fotmob_team_zh.json` 282条、`fmMatch.ts` teamZh接入、`FmCards.tsx` CSS变量坐标+MobilePitchArt、`fm-match.css` 手机标签/势头/统计/竖版球场、`pages.py` 去星/+1天/新闻标题%、`layout.py` 功能标题flex对齐与首页日期query逻辑、8个回归基线、完整记录）。
+- GH Pages：站点提交 **`25df733b6ee`** 已 push（随后自动快照 ed7d619dfcf）。传播后 raw 回读：match HTML 含 `fmx-pitch-art`，home HTML 含 `fm-next-day`/`fmHomeUrl`/`fmInitDateFromQuery`，odds 含 `page-h1-badge`；本地 `.publish` 同产物 Playwright 390 已完整验证标签7项、势头比例、stats单列、竖版球场及日期原地切换。
+- CF Pages：wrangler 成功部署 **`bb59dbbf.matlas-ath.pages.dev`**（Uploaded 10824 files / 743.89s，含 Functions）。回读部署 HTML：首页含 `fm-next-day`、`fmHomeUrl`、`fmInitDateFromQuery`；match001 含 `fmx-pitch-art` 与 `阿德莱德`；赔率页含 `page-h1-badge`。
+- 清理：删除本轮 deploy 生成的 `matlas-gh-trash-*` 2 个（3.57GB+3.55GB=7.12GB）与空 `matlas-gh-snap-*` 2 个；删除 CF 临时副本 `.publish/matlas-site-cf` 3.44GB；旧 Next 构建目录均移到 D 临时并立即删除。收尾 **C 可用54.16GB、D 可用82.28GB**；无 `%TEMP%\\matlas-next-*`、`matlas-gh-*`、`.tmp/next-old-*`、CF staging 残留。文档更新提交见 main 最新一条。
