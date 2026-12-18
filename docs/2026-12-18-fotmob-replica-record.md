@@ -449,3 +449,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 
 - 功能/队名/标题/日期框提交 GH `2c1105cd0e4`；移动单场修复提交 GH `5c445ad6ca0`（均在 gh-pages，含后续实时快照）。main 代码+文档见下一次提交。
 - CF 部署与清理结果见第十一节收尾。
+---
+
+## 十一、第六轮最终发布 / 线上验证 / 清理（2026-12-19 00:50）
+
+- main：**`24bc7ae9a8b`** 已 push（`data/fotmob_team_zh.json`、布局标题/徽章、非竞彩时间口径、FmCards 手机队头、`fm-match.css` 手机深排、回归基线、完整记录）。
+- GH Pages：`2c1105cd0e4`（队名/标题/日期框）+ `5c445ad6ca0`（移动单场深排）已 push；等待传播后 390 手机回读最终态：match001 hasTouch 中两块球场 `364×1200`（每半364宽×600高），队头 `悉尼FC 4-2-3-1 7.4`、`珀斯 4-4-2 6.8`，事件助攻字体 11px，`scrollWidth=390`；首页三行示例 `全场 赛哈海湾 1 - 5 迪里耶`、`57' 布赖合作 2 - 0 哈马费萨`、`+1天 01:30 科特布斯 VS 基尔`，日期输入 `pointer-events:none`；赔率页 h1 徽章标题 19px / 图标30px。
+- CF Pages：wrangler 部署成功 **`0f149edf.matlas-ath.pages.dev`**（Uploaded 10765 files / 722.18s，含 Functions）。回读部署 HTML：首页含 `赛哈海湾` + `fm-xpill time`；match001 含 `fmx-pitch-half-label` + `fmx-pitch-half-name` + 新 CSS chunk `44dd4ecdc7f062ba.css`；赔率页含 `page-h1-badge`/赔率数据；`/matches/` 仍 `ml-jump=true / ml-timebox=false`。
+- 清理：本轮删除 deploy 生成的 `matlas-gh-trash-*` 2 个（3.55GB + 3.56GB = 7.12GB）、空 `matlas-gh-snap-*` 2 个；CF 临时副本 `.publish/matlas-site-cf` 3.39GB 部署后删除；旧 Next 构建两份移 D 临时并已删。收尾 C 可用 **54.32GB**、D 可用 **82.55GB**；`%TEMP%\matlas-next-*` 与 `D:\matlas\matlas-gh-*`、`.tmp\next-old-*` 均无残留。
