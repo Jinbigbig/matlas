@@ -3430,3 +3430,16 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
   .ml-timeopts { padding: 10px 14px 12px; gap: 8px; }
   .ml-timeopts .fp-opt { min-height: 36px; padding: 0 16px; font-size: 14px; }
 }
+/* 首页/归档首页：复用 .ml-timebox；中间日期沿用 .fm-day + .date-cal（自定义日历、dayfrag 切日 JS 不动） */
+.ml-timebox .fm-day.ml-timelabel { flex: 0 1 auto; min-width: 0; padding: 5px 12px; gap: 8px;
+  font-size: 18px; font-weight: 700; color: #111; background: transparent; }
+.ml-timebox .fm-day.ml-timelabel:hover { background: #f7f7f7; }
+.ml-timebox .ml-timenav.fm-arrow { width: 34px; height: 34px; }
+.ml-timebox .ml-timenav.fm-arrow.disabled { opacity: .35; }
+.fm-home .ml-timebox .fm-day.ml-timelabel { font-size: 18px; gap: 8px; }
+#ml-jc:checked ~ .fm-list-body > .fm-xcard { display: none; }
+#ml-njc:checked ~ .fm-list-body > .fm-match { display: none; }
+@media (max-width: 640px) {
+  .ml-timebox .ml-timenav.fm-arrow { width: 32px; height: 32px; }
+  .fm-home .ml-timebox .fm-day.ml-timelabel { font-size: 17px; gap: 8px; }
+}
