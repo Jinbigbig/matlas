@@ -221,7 +221,7 @@ export function legacyPage(rel: string, options: { markSidebar?: boolean; markHe
   // 外链脚本与 JSON-LD 留在 body 里（后者不执行也无害；外链后续单独处理）。
   const scripts: string[] = [];
   body = body.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (mm, attrs: string, code: string) => {
-    if (/\bsrc\s*=/.test(attrs) || /application\/ld\+json/.test(attrs)) return mm;
+    if (/\bsrc\s*=/.test(attrs) || /application\/(?:ld\+)?json\b/.test(attrs)) return mm;
     scripts.push(code);
     return '';
   });
