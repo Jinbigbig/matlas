@@ -38,6 +38,9 @@ RESULTS = DATA / "results_data.json"
 FIXTURES = DATA / "fixtures.json"
 ODDS_FULL = DATA / "odds_full.json"
 LIVE_SCORES = DATA / "live_scores.json"  # 体彩官方比分直播
+FOTMOB_FIXTURES = DATA / "fotmob_fixtures.json"  # FotMob 各联赛整季赛程（非竞彩）
+FOTMOB_LIVE = DATA / "fotmob_live.json"  # FotMob 当日实时比分（非竞彩，宿主每分钟采集）
+FOTMOB_IDS = DATA / "fotmob_team_ids.json"
 
 CACHE: dict[str, tuple[float, object]] = {}
 
@@ -209,6 +212,112 @@ def _trend_html(tk: list) -> str:
         return ""
 
 
+_FM_PLACEHOLDER_RE = re.compile(r"^(winner|loser|tbd|tba|1st|2nd|3rd|group)\b", re.I)
+
+
+def _bj_dt(utc: str) -> dt.datetime | None:
+    s = str(utc or "").strip()[:19]
+    if len(s) < 19:
+        return None
+    try:
+        return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S") + dt.timedelta(hours=8)
+    except ValueError:
+        return None
+
+
+def _nonjc_items(date: str, day: dict | None, fx_rows: list[dict]) -> list[dict]:
+    """销售日（D 12:00 ~ D+1 12:00 北京时间）内的非竞彩场次实时条目。
+
+    骨架取自 FotMob 赛程库，状态/比分/分钟用 fotmob_live.json 覆盖；
+    已进入当日竞彩（站内场次 + 带编号赛程）的对阵剔除。
+    """
+    fx = _read(FOTMOB_FIXTURES) or {}
+    live = ((_read(FOTMOB_LIVE) or {}).get("matches")) or {}
+    ids = _read(FOTMOB_IDS) or {}
+    try:
+        lo = dt.datetime.fromisoformat(f"{date}T12:00:00")
+    except ValueError:
+        return []
+    hi = lo + dt.timedelta(days=1)
+
+    pairs: list[tuple[str, str]] = []
+    for m in (day or {}).get("matches") or []:
+        pairs.append((str((m.get("home") or {}).get("name") or ""),
+                      str((m.get("away") or {}).get("name") or "")))
+    for r in fx_rows or []:
+        if r.get("code"):
+            pairs.append((str(r.get("home") or ""), str(r.get("away") or "")))
+    cache: dict[str, str] = {}
+
+    def tid_of(name: str) -> str:
+        if name in cache:
+            return cache[name]
+        tid = str(ids.get(name) or "")
+        if not tid:
+            for k, v in ids.items():
+                if _name_match(k, name):
+                    tid = str(v)
+                    break
+        cache[name] = tid
+        return tid
+
+    jc_ids = {(tid_of(h), tid_of(a)) for h, a in pairs if h and a}
+    jc_ids = {p for p in jc_ids if p[0] and p[1]}
+
+    out: list[dict] = []
+    for info in (fx.get("leagues") or {}).values():
+        for m in (info or {}).get("matches") or []:
+            local = _bj_dt(m.get("utc") or "")
+            if not local or not (lo <= local < hi):
+                continue
+            hm, am = m.get("home") or {}, m.get("away") or {}
+            hname = str(hm.get("name") or "").strip()
+            aname = str(am.get("name") or "").strip()
+            if not hname or not aname:
+                continue
+            if _FM_PLACEHOLDER_RE.match(hname) or _FM_PLACEHOLDER_RE.match(aname):
+                continue
+            hid, aid = str(hm.get("id") or ""), str(am.get("id") or "")
+            if (hid, aid) in jc_ids:
+                continue
+            if any(_name_match(hname, h) and _name_match(aname, a) for h, a in pairs):
+                continue
+            mid = str(m.get("id") or "")
+            lv = live.get(mid) if isinstance(live, dict) else None
+            finished = bool(m.get("finished"))
+            started = bool(m.get("started"))
+            score = str(m.get("score") or "").strip()
+            minute = ""
+            cancelled = False
+            if isinstance(lv, dict):
+                finished = bool(lv.get("finished"))
+                started = bool(lv.get("started"))
+                cancelled = bool(lv.get("cancelled"))
+                if lv.get("score") and (finished or started):
+                    score = str(lv["score"])
+                minute = str(lv.get("minute") or "")
+            status = ("已取消" if cancelled else
+                      ("已结束" if finished else ("进行中" if started else "未开赛")))
+            sc = re.sub(r"\s*-\s*", "-", score) if (finished or started) else ""
+            item = {
+                "match_id": f"fx-fm-{mid or (hname + '-' + aname)}",
+                "code": "",
+                "home": hname,
+                "away": aname,
+                "time": local.strftime("%H:%M"),
+                "status": status,
+                "score": sc,
+                "half": "",
+                "odds": {},
+                "nonjc": True,
+            }
+            if status == "进行中" and minute:
+                item["minute"] = minute
+            out.append(item)
+    out.sort(key=lambda x: (x["time"], x["match_id"]))
+    return out
+
+
 def _skeleton(date: str, day: dict | None, fx_rows: list[dict]) -> list[tuple[str, str, str, str]]:
     """统一场次骨架 → [(match_id, code, home, away)]。
 
@@ -320,6 +429,9 @@ def live_for(date: str, *, light: bool = False) -> dict | None:
             item["odds_ticks"] = tk
             item["trend_html"] = _trend_html(tk)
         matches.append(item)
+
+    # 非竞彩场次（销售日窗口内 FotMob 赛程）：与竞彩同列实时数据，供首页赛程卡实时更新。
+    matches.extend(_nonjc_items(date, day, fx_rows))
 
     return {
         "date": date,

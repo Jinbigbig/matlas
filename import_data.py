@@ -42,6 +42,8 @@ ODDS_JSON = DATA / "odds_data.json"
 ODDS_LIVE_JSON = DATA / "odds_full.json"
 # 竞彩赛程开赛时间
 MATCH_TIMES_JSON = DATA / "match_times.json"
+# 开赛时间持久库（match_id -> 北京时间 YYYY-MM-DD HH:MM）：跨次重导不丢（一次性源隔天消失）
+KICKOFF_STORE_JSON = DATA / "kickoffs.json"
 # 开赛时间兜底：FotMob 联赛赛程（data/fotmob_fixtures.json，utc）+ 队名→FotMob teamId
 FOTMOB_FIXTURES_JSON = DATA / "fotmob_fixtures.json"
 FOTMOB_TEAM_IDS_JSON = DATA / "fotmob_team_ids.json"
@@ -1329,6 +1331,15 @@ def _load_match_times() -> tuple[set, dict]:
     return days, times
 
 
+def _load_kickoff_store() -> dict[str, str]:
+    """开赛时间持久库：重导时先写后读，源缺失的场次沿用历史已得时间。"""
+    try:
+        d = json.loads(KICKOFF_STORE_JSON.read_text(encoding="utf-8"))
+        return {str(k): str(v) for k, v in d.items() if str(v).strip()}
+    except (OSError, ValueError):
+        return {}
+
+
 def _load_odds_index() -> dict[tuple, dict]:
     """竞彩全玩法赔率（odds_data.json，本站采集器维护）。
 
@@ -1483,6 +1494,7 @@ def main() -> None:
     standings = _load_standings()
     odds_idx = _load_odds_index()
     times_days, times_idx = _load_match_times()
+    ko_store = _load_kickoff_store()
     env = _load_env()
     h2h_idx = _h2h_index()
     history = _history_pool()
@@ -1508,6 +1520,10 @@ def main() -> None:
             if not cm["match_id"] or cm["match_id"] in seen:
                 cm["match_id"] = f"{date}-{i + 1:03d}"
             seen.add(cm["match_id"])
+            if cm.get("kickoff"):
+                ko_store[cm["match_id"]] = str(cm["kickoff"])
+            else:
+                cm["kickoff"] = ko_store.get(cm["match_id"], "")
             if cm.get("result"):
                 n_results += 1
             matches.append(cm)
@@ -1539,6 +1555,10 @@ def main() -> None:
         # 未来赛程（本站 _fetch_fixtures.py 产）：比赛列表页的「待分析」场次
         if fx_text:
             write_text_safe(OUT_DIR.parent / "fixtures.json", fx_text)
+        write_text_safe(
+            KICKOFF_STORE_JSON,
+            json.dumps(ko_store, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
+        )
         n_h2h = sum(
             1 for p in OUT_DIR.glob("*.json")
             for mm in json.loads(p.read_text(encoding="utf-8")).get("matches", [])

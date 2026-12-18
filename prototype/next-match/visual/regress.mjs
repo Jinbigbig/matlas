@@ -57,7 +57,7 @@ const SAMPLES = [
   { name: 'standings-ucl', path: `${PREFIX}/standings/${encodeURIComponent('欧冠')}/`, wait: 'body' },
   // 其他主入口（3）
   { name: 'matches', path: `${PREFIX}/matches/`, wait: 'body' },
-  { name: 'features', path: `${PREFIX}/features/`, wait: '.feat-grid' },
+  { name: 'features', path: `${PREFIX}/features/`, wait: '.feat-sec' },
   { name: 'preview', path: `${PREFIX}/preview/`, wait: 'body' },
 ];
 

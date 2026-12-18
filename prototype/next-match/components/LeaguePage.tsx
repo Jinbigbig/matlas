@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import SiteHeader from './SiteHeader';
 import { BASE, leagueCrestUrl } from '../lib/data';
 import {
   getLeagueFixtures, getLeagueXi, getLeagueNews, teamFormAndNext, countryName, beijingTime, statLabel,
@@ -313,12 +314,7 @@ export default function LeaguePage({ league, name }: Props) {
   const wc = name === '世界杯' ? getWorldCupInfo() : null;
   return (
     <>
-      <header className="site"><div className="wrap">
-        <Link className="brand" href="/"><span className="brand-mark">M</span>Matlas<span>足球赛事量化图谱</span></Link>
-        <nav className="site">
-          <Link className="active" href="/">赛事</Link><Link href="/data">数据</Link><Link href="/features">功能</Link>
-        </nav>
-      </div></header>
+      <SiteHeader active="match" />
       <main className="wrap">
         <div className="lg-page">
           <div className="lg-hero">

@@ -4316,6 +4316,227 @@ def _fm_standings_carousel(boards: dict[str, dict[str, list[dict]]],
     )
 
 
+_FM_TEAM_DIR = Path(__file__).resolve().parents[2] / "assets" / "logo" / "fmteams"
+_FM_CC_COUNTRY = {
+    "ENG": "England", "ITA": "Italy", "GER": "Germany", "NED": "Netherlands",
+    "AUS": "Australia", "KSA": "Saudi Arabia", "USA": "United States",
+    "ESP": "Spain", "FRA": "France", "JPN": "Japan", "KOR": "South Korea",
+    "POR": "Portugal", "BRA": "Brazil", "NOR": "Norway", "SWE": "Sweden",
+    "INT": "International",
+}
+_FM_COUNTRY_ZH = {en: zh for en, _flag, zh in _COUNTRIES}
+_FM_PLACEHOLDER_RE = re.compile(r"^(winner|loser|tbd|tba|1st|2nd|3rd|group)\b", re.I)
+_FM_TID_CACHE: dict[str, str] = {}
+
+
+def _fm_local(utc: str) -> dt.datetime | None:
+    """FotMob utc 字符串 → 北京时间 datetime。"""
+    s = str(utc or "").strip()[:19]
+    if len(s) < 19:
+        return None
+    try:
+        return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S") + dt.timedelta(hours=8)
+    except ValueError:
+        return None
+
+
+def _fm_round_label(round_: Any) -> str:
+    s = str(round_ or "").strip()
+    if not s:
+        return ""
+    if s.isdigit():
+        return f"第{s}轮"
+    t = s.lower()
+    m = re.match(r"^group stage - round (\d+)$", t)
+    if m:
+        return f"小组赛第{m.group(1)}轮"
+    m = re.match(r"^(\d+)(?:st|nd|rd|th) round$", t)
+    if m:
+        return f"第{m.group(1)}轮"
+    if t == "final":
+        return "决赛"
+    if t == "bronze":
+        return "季军赛"
+    if t in ("semi-finals", "semi-final"):
+        return "半决赛"
+    if t in ("quarter-finals", "quarter-final"):
+        return "四分之一决赛"
+    if t == "8th finals":
+        return "1/8决赛"
+    if re.fullmatch(r"1/\d+", s):
+        return "半决赛" if s == "1/2" else f"{s}决赛"
+    if t == "preliminary round":
+        return "预选赛"
+    return s
+
+
+def _fm_extra_groups(day_date: str, ms: list[Match],
+                     fixtures: list[dict]) -> list[tuple[str, dict, list[dict]]]:
+    """销售日（D 12:00 ~ D+1 12:00 北京时间）内的非竞彩赛程，按联赛分组。
+
+    数据取自 FotMob 赛程库；已进入当日竞彩（站内场次 + 带编号赛程）的对阵剔除。
+    """
+    root = Path(__file__).resolve().parents[2] / "data"
+
+    def _load(name: str) -> Any:
+        try:
+            return json.loads((root / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+
+    fx = _load("fotmob_fixtures.json") or {}
+    lgs = _load("fotmob_leagues.json") or {}
+    ids = _load("fotmob_team_ids.json") or {}
+    live = ((_load("fotmob_live.json") or {}).get("matches")) or {}
+    try:
+        lo = dt.datetime.fromisoformat(f"{day_date}T12:00:00")
+    except ValueError:
+        return []
+    hi = lo + dt.timedelta(days=1)
+
+    jc_pairs: list[tuple[str, str]] = [(m.home.name, m.away.name) for m in ms]
+    for r in fixtures or []:
+        if r.get("code"):
+            jc_pairs.append((str(r.get("home") or ""), str(r.get("away") or "")))
+
+    def tid_of(name: str) -> str:
+        if name in _FM_TID_CACHE:
+            return _FM_TID_CACHE[name]
+        tid = str(ids.get(name) or "")
+        if not tid:
+            for k, v in ids.items():
+                if _same_fx(k, name):
+                    tid = str(v)
+                    break
+        _FM_TID_CACHE[name] = tid
+        return tid
+
+    jc_ids = {(tid_of(h), tid_of(a)) for h, a in jc_pairs if h and a}
+    jc_ids = {p for p in jc_ids if p[0] and p[1]}
+
+    out: dict[str, list[dict]] = {}
+    for lg, info in (fx.get("leagues") or {}).items():
+        for m in (info or {}).get("matches") or []:
+            local = _fm_local(m.get("utc") or "")
+            if not local or not (lo <= local < hi):
+                continue
+            hm, am = m.get("home") or {}, m.get("away") or {}
+            hname = str(hm.get("name") or "").strip()
+            aname = str(am.get("name") or "").strip()
+            if not hname or not aname:
+                continue
+            if _FM_PLACEHOLDER_RE.match(hname) or _FM_PLACEHOLDER_RE.match(aname):
+                continue
+            if (str(hm.get("id") or ""), str(am.get("id") or "")) in jc_ids:
+                continue
+            if any(_same_fx(hname, h) and _same_fx(aname, a) for h, a in jc_pairs):
+                continue
+            row = dict(m)
+            lv = live.get(str(m.get("id") or "")) if isinstance(live, dict) else None
+            if isinstance(lv, dict):
+                row["finished"] = bool(lv.get("finished"))
+                row["started"] = bool(lv.get("started"))
+                row["cancelled"] = bool(lv.get("cancelled"))
+                if lv.get("score") and (row["finished"] or row["started"]):
+                    row["score"] = str(lv["score"])
+                row["minute"] = str(lv.get("minute") or "")
+            out.setdefault(lg, []).append(row)
+
+    groups: list[tuple[str, str, dict, list[dict]]] = []
+    for lg, arr in out.items():
+        arr.sort(key=lambda m: str(m.get("utc") or ""))
+        groups.append((str(arr[0].get("utc") or ""), lg, lgs.get(lg) or {}, arr))
+    groups.sort(key=lambda x: (x[0], x[1]))
+    return [(lg, info, arr) for _, lg, info, arr in groups]
+
+
+def _fm_extra_card(idx: int, lg: str, league: dict, matches: list[dict],
+                   day_date: str, pre: str = "") -> str:
+    """非竞彩联赛分组卡：灰头（联赛徽 + 地区·联赛 + 轮次 + 折叠箭头）+ 行列表。"""
+    label = _lg_label(lg)
+    country = _LEAGUE_COUNTRY.get(lg) or _FM_CC_COUNTRY.get(
+        str(league.get("country") or ""), "")
+    zh = _FM_COUNTRY_ZH.get(country, "")
+    title = f"{zh} - {label}" if zh and zh != "国际" else label
+    rounds: list[str] = []
+    for m in matches:
+        rl = _fm_round_label(m.get("round"))
+        if rl and rl not in rounds:
+            rounds.append(rl)
+    if rounds:
+        title += " " + " / ".join(rounds[:1])
+
+    crest = logos.league_crest_url(lg)
+    ic = (f'<img class="fm-card-lg" src="{pre}{crest}" alt="" loading="lazy">'
+          if crest else "")
+
+    def crest_img(tid: str, name: str) -> str:
+        if tid.isdigit() and (_FM_TEAM_DIR / f"{tid}.png").exists():
+            return (f'<img class="fm-crest" src="{pre}assets/logo/fmteams/{tid}.png"'
+                    ' alt="" loading="lazy">')
+        return f'<span class="fm-crest crest-ph">{C.esc(name[:1])}</span>'
+
+    after_cnt = 0
+    locals_ = []
+    for m in matches:
+        local = _fm_local(m.get("utc") or "")
+        locals_.append(local)
+        if local and local.date().isoformat() > day_date:
+            after_cnt += 1
+    sep_pending = 0 < after_cnt < len(matches)
+    rows_html: list[str] = []
+    for m, local in zip(matches, locals_):
+        if sep_pending and local and local.date().isoformat() > day_date:
+            rows_html.append(
+                f'<div class="fm-xsep">{after_cnt} 场比赛在午夜后开始</div>')
+            sep_pending = False
+        hm, am = m.get("home") or {}, m.get("away") or {}
+        hname, aname = str(hm.get("name") or ""), str(am.get("name") or "")
+        finished = bool(m.get("finished"))
+        started = bool(m.get("started"))
+        cancelled = bool(m.get("cancelled"))
+        score = str(m.get("score") or "").strip()
+        if cancelled and not finished:
+            pill, pill_cls = "延期", ""
+            mid = '<span class="fm-xwhen"><span>—</span></span>'
+        elif finished:
+            sc_disp = re.sub(r"\s*-\s*", " - ", score) if score else "VS"
+            pill, pill_cls, mid = "全场", "", C.esc(sc_disp)
+        elif started:
+            minute = str(m.get("minute") or "")
+            sc_disp = re.sub(r"\s*-\s*", " - ", score) if score else "VS"
+            pill, pill_cls, mid = (minute or "进行中"), " live", C.esc(sc_disp)
+        else:
+            pill, pill_cls = "未开", ""
+            hhmm = local.strftime("%H:%M") if local else ""
+            if local and local.date().isoformat() > day_date:
+                mid = f'<span class="fm-xwhen"><small>+1天</small><span>{hhmm}</span></span>'
+            else:
+                mid = f'<span class="fm-xwhen"><span>{hhmm}</span></span>'
+        mid_id = str(m.get("id") or "")
+        rows_html.append(
+            f'<div class="fm-row fm-xrow" data-fx-live="fx-fm-{C.esc(mid_id)}"'
+            f' data-fx-date="{C.esc(day_date)}">'
+            f'<span class="fm-xpill{pill_cls}" data-fx="pill">{C.esc(pill)}</span>'
+            f'<span class="fm-side"><span>{C.esc(hname)}</span>'
+            f'{crest_img(str(hm.get("id") or ""), hname)}</span>'
+            f'<span class="fm-score" data-fx="score">{mid}</span>'
+            f'<span class="fm-side away">{crest_img(str(am.get("id") or ""), aname)}'
+            f'<span>{C.esc(aname)}</span></span>'
+            "</div>"
+        )
+    return (
+        '<div class="fm-xcard">'
+        f'<input type="checkbox" id="fm-xg-{idx}" class="fm-xg-toggle" checked>'
+        f'<label for="fm-xg-{idx}" class="fm-card-head fm-xhead">'
+        f'{ic}<span class="fm-card-lgname">{C.esc(title)}</span>'
+        '<span class="fm-card-right"><span class="fm-xarrow">▾</span></span>'
+        "</label>"
+        f'<div class="fm-xbody">{"".join(rows_html)}</div>'
+        "</div>"
+    )
+
+
 def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
                   dates: list[str] | None = None, pre: str = "",
                   all_leagues: list[str] | None = None,
@@ -4462,12 +4683,17 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
         rows.append((_code_num(code), code, _fm_fixture_row(r, pre=pre)))
     rows.sort(key=lambda x: (x[0], x[1]))
     groups = "".join(html for _, _, html in rows)
-    if not groups:
+    # 非竞彩赛程：销售日窗口内 FotMob 赛程，按联赛分组折叠，追加在竞彩下方。
+    extra = "".join(
+        _fm_extra_card(i, lg, info, arr, day.date, pre=pre)
+        for i, (lg, info, arr) in enumerate(_fm_extra_groups(day.date, ms, fixtures or []))
+    )
+    if not groups and not extra:
         groups = '<div class="fm-hint">当日无赛事数据。</div>'
     # 每场一个独立「灰头+白身」圆角卡，按编号全程排序；不再用「赛事」总头包裹。
     list_body = (
         '<input type="checkbox" id="fm-list-fold" class="fm-list-fold-toggle" checked>'
-        f'<div class="fm-list-body">{groups}</div>'
+        f'<div class="fm-list-body">{groups}{extra}</div>'
     )
     main = (
         '<div class="fm-col fm-col-main">'
@@ -5665,52 +5891,58 @@ def render_matches(cfg: Config, days: list[Day],
 
 
 def render_features(cfg: Config) -> str:
-    """功能页：站点功能清单。只列已上线的能力，每条给真实入口。
-
-    版式与全站统一：白卡网格 + 单色线性 SVG 图标（不用 emoji）。
-    """
+    """功能页：站点功能清单，分组横线折叠列表（灰头分组 + 灰线分隔的功能行）。"""
     base = cfg.base_url.rstrip("/")
     # 世界杯属于联赛，不在此单列入口；专题页从「所有联赛」页的世界杯卡进入。
     items = [
-        (L.ICON_SPORTS, "赛事前瞻", "每日 AI 报告列表，逐日归档可回溯", "preview/"),
-        (L.ICON_CALENDAR, "比赛列表", "按日浏览全部赛事，方向与比分旁边就是赛果", "matches.html"),
-        (L.ICON_ARCHIVE, "历史归档", "逐日归档，历史结论可回溯比对", "days/"),
-        (L.ICON_ACTIVITY, "深度数据", "各联赛球队六维战力、赔率与让球走势", "depth/"),
-        (L.ICON_TREND, "赔率数据", "竞彩赔率快照按日浏览，完赛对照高亮，附模型与市场分歧", "odds.html"),
-        (L.ICON_FILTER, "指标筛选", "按主胜概率、场均进失、射门转换率、大球率筛赛事", "screen.html"),
-        (L.ICON_SEARCH, "站内搜索", "按队名、联赛、编号检索历史赛事", "search.html"),
-        (L.ICON_RESONANCE, "趋势共振", "双方近五场走势对照：共振上行、共振下行、强弱分化", "trends.html"),
-        (L.ICON_SHIELD, "Elo 评级", "全量赛果迭代的球队实力评级与未来赛程难度", "elo.html"),
-        (L.ICON_TROPHY, "联赛横比", "各联赛进球、胜负分布、大球与攻防节奏横比", "leagues/"),
-        (L.ICON_TARGET, "小众精选", "非主流联赛中冷门判定概率偏高的场次", "niche.html"),
-        (L.ICON_CALC, "策略回测", "五类赛前信号的注单数、命中率与回报率", "strategy.html"),
-        (L.ICON_WALLET, "投注助手", "投注记录本地留存，赛果自动结算与盈亏统计", "bets.html"),
-        (L.ICON_DOC, "赛事文章", "逐场赛前前瞻与赛后复盘，可独立索引", "review/"),
+        (L.ICON_SPORTS, "赛事前瞻", "每日 AI 报告列表，逐日归档可回溯", "preview/", "赛事"),
+        (L.ICON_CALENDAR, "比赛列表", "按日浏览全部赛事，方向与比分旁边就是赛果", "matches.html", "赛事"),
+        (L.ICON_ARCHIVE, "历史归档", "逐日归档，历史结论可回溯比对", "days/", "赛事"),
+        (L.ICON_ACTIVITY, "深度数据", "各联赛球队六维战力、赔率与让球走势", "depth/", "赛事"),
+        (L.ICON_TREND, "赔率数据", "竞彩赔率快照按日浏览，完赛对照高亮，附模型与市场分歧", "odds.html", "数据"),
+        (L.ICON_FILTER, "指标筛选", "按主胜概率、场均进失、射门转换率、大球率筛赛事", "screen.html", "数据"),
+        (L.ICON_RESONANCE, "趋势共振", "双方近五场走势对照：共振上行、共振下行、强弱分化", "trends.html", "数据"),
+        (L.ICON_SHIELD, "Elo 评级", "全量赛果迭代的球队实力评级与未来赛程难度", "elo.html", "数据"),
+        (L.ICON_TROPHY, "联赛横比", "各联赛进球、胜负分布、大球与攻防节奏横比", "leagues/", "数据"),
+        (L.ICON_CALC, "策略回测", "五类赛前信号的注单数、命中率与回报率", "strategy.html", "数据"),
+        (L.ICON_WALLET, "投注助手", "投注记录本地留存，赛果自动结算与盈亏统计", "bets.html", "工具"),
+        (L.ICON_DOC, "赛事文章", "逐场赛前前瞻与赛后复盘，可独立索引", "review/", "赛事"),
     ]
-    from . import feature_icons as FI
-    cards = "".join(
-        f'<a class="feat-item" href="{url}" title="{C.esc(desc)}">'
-        f'<span class="feat-ico">{FI.icon(i)}</span>'
-        f'<span class="feat-name">{name}</span></a>'
-        for i, (ico, name, desc, url) in enumerate(items)
-    )
     subs = [
         ("数据健康", "各数据源新鲜度、规模与完赛回填覆盖", "health.html"),
         ("机器可读数据", "llms.txt 与全量数据集，供工具直接取用", "llms.txt"),
         ("RSS 订阅", "最近赛后复盘的订阅源", "feed.xml"),
     ]
-    sub_links = "".join(
-        f'<a class="site-lnk" href="{url}"><span class="site-lnk-name">{name}</span>'
-        f'<span class="site-lnk-desc">{desc}</span></a>'
-        for name, desc, url in subs
-    )
-    body = (
-        f"<h1 class='page-h1'>{L.ICON_FUNCT} 功能</h1><div class='feat-grid'>{cards}</div>"
-        + (f'<div class="site-sec"><h2 class="site-sec-h">站点与数据</h2>'
-           f'<div class="site-lnks">{sub_links}</div></div>' if sub_links else "")
-    )
+    from . import feature_icons as FI
+    groups: dict[str, list[tuple[str, str, str, int]]] = {}
+    for i, (_ico, name, desc, url, sec) in enumerate(items):
+        groups.setdefault(sec, []).append((name, desc, url, i))
+    groups["站点与数据"] = [(name, desc, url, -1) for name, desc, url in subs]
+    secs = []
+    for si, (sec_name, rows_) in enumerate(groups.items()):
+        row_html = []
+        for name, desc, url, idx in rows_:
+            ic = (f'<span class="feat-ico">{FI.icon(idx)}</span>' if idx >= 0
+                  else '<span class="feat-ico feat-ico-dot"></span>')
+            row_html.append(
+                f'<a class="feat-row" href="{url}">'
+                f'{ic}'
+                f'<span class="feat-row-main"><span class="feat-name">{name}</span>'
+                f'<span class="feat-desc">{desc}</span></span>'
+                '<span class="feat-row-arrow">›</span></a>'
+            )
+        secs.append(
+            '<div class="feat-sec">'
+            f'<input type="checkbox" id="feat-s{si}" class="feat-sec-toggle" checked>'
+            f'<label for="feat-s{si}" class="feat-sec-head">'
+            f'<span class="feat-sec-name">{C.esc(sec_name)}</span>'
+            f'<span class="feat-sec-n">{len(rows_)}</span>'
+            '<span class="feat-sec-arrow">▾</span></label>'
+            f'<div class="feat-sec-body">{"".join(row_html)}</div></div>'
+        )
+    body = f"<h1 class='page-h1'>{L.ICON_FUNCT} 功能</h1>" + "".join(secs)
     return L.page(
-        cfg, title="功能", description="站点功能清单：每日前瞻、历史归档、赛事Top、站内搜索、赛事文章",
+        cfg, title="功能", description="站点功能清单：每日前瞻、历史归档、深度数据、赛事文章",
         body=body, canonical=f"{base}/features.html", depth=0,
     )
 

@@ -18,6 +18,7 @@ ROOT = _pathlib.Path(__file__).resolve().parent.parent.parent
 LEAGUES = ROOT / "data" / "fotmob_leagues.json"
 OUT = ROOT / "data" / "fotmob_fixtures.json"
 STATE = ROOT / ".tmp" / "fm_state.json"
+TEAM_DIR = ROOT / "assets" / "logo" / "fmteams"
 
 spec = importlib.util.spec_from_file_location("fdc", _pathlib.Path(__file__).with_name("_fetch_fotmob_details.py"))
 fdc = importlib.util.module_from_spec(spec)
@@ -65,6 +66,43 @@ def fetch_league(item):
     return comp, {"leagueId": str(lid), "matches": rows}
 
 
+def _fetch_crest(tid: str) -> bool:
+    dst = TEAM_DIR / f"{tid}.png"
+    if dst.exists() and dst.stat().st_size > 200:
+        return False
+    url = f"https://images.fotmob.com/image_resources/logo/teamlogo/{tid}.png"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            raw = r.read()
+        if len(raw) > 200:
+            dst.write_bytes(raw)
+            return True
+    except Exception:  # noqa: BLE001
+        pass
+    return False
+
+
+def sync_crests(payload: dict) -> int:
+    """赛程里出现的球队队徽补全（只缺才下，幂等）。"""
+    ids = set()
+    for v in (payload.get("leagues") or {}).values():
+        for m in (v or {}).get("matches") or []:
+            for s in ("home", "away"):
+                tid = str((m.get(s) or {}).get("id") or "")
+                if tid.isdigit():
+                    ids.add(tid)
+    TEAM_DIR.mkdir(parents=True, exist_ok=True)
+    done = 0
+    with cf.ThreadPoolExecutor(max_workers=8) as ex:
+        for new in ex.map(_fetch_crest, sorted(ids)):
+            if new:
+                done += 1
+    print(f"[crest] fixtures teams={len(ids)} new={done} "
+          f"total={len(list(TEAM_DIR.glob('*.png')))}")
+    return done
+
+
 def main():
     leagues = json.loads(LEAGUES.read_text(encoding="utf-8"))
     items = []
@@ -85,6 +123,7 @@ def main():
     payload = {"updated": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "leagues": out}
     if ok:
         OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        sync_crests(payload)
     else:
         print("[!] 全部联赛拉取失败，保留旧文件不覆盖")
     print(f"[ok] leagues={ok}/{len(items)} matches={sum(len(v['matches']) for v in out.values())} fail={fail}")

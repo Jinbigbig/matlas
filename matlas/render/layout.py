@@ -14,6 +14,8 @@ from . import components as C
 # CSS 版本号：每次构建变化 → style.css 引用带 ?v=，部署后浏览器不再吃旧缓存
 # （此前筛选面板的联动修复因 Pages 10 分钟 CSS 缓存迟迟不生效）
 _CSS_VER = str(int(time.time()))
+# 站点图标版本：黑色 M 图标，带版本参数避开浏览器/SW 旧缓存
+_FAV_VER = "20261218b"
 
 _CSS = """
 /* 视觉基准：FotMob（fotmob.com）——浅灰底 #fafafa、白色圆角卡（16px）、
@@ -187,6 +189,32 @@ a.site-lnk:hover { border-color: #dbe6ff; box-shadow: 0 2px 8px rgba(15, 23, 42,
 .site-lnk-name { display: block; font-size: 13px; font-weight: 600; color: var(--ink); }
 .site-lnk-desc { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
 @media (max-width: 640px) { .site-lnks { grid-template-columns: 1fr; } }
+/* 功能页：分组横线折叠列表（灰头分组卡 + 灰线分隔的功能行） */
+.feat-sec { position: relative; background: #fff; border-radius: 14px;
+  border: 1px solid #dcdcdc; margin-bottom: 10px; overflow: hidden; }
+.feat-sec-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.feat-sec-head { display: flex; align-items: center; gap: 8px; padding: 13px 16px;
+  background: #f2f2f2; border-bottom: 1px solid #ededed; cursor: pointer; }
+.feat-sec-head:hover { background: #ededed; }
+.feat-sec-name { font-size: 15px; font-weight: 700; color: #222; }
+.feat-sec-n { font-size: 12.5px; color: #9f9f9f; }
+.feat-sec-arrow { margin-left: auto; color: #9f9f9f; font-size: 13px;
+  transition: transform .15s; }
+.feat-sec-toggle:not(:checked) ~ .feat-sec-head { border-bottom: none; }
+.feat-sec-toggle:not(:checked) ~ .feat-sec-body { display: none; }
+.feat-sec-toggle:not(:checked) ~ .feat-sec-head .feat-sec-arrow {
+  transform: rotate(-90deg); }
+.feat-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0; text-decoration: none; color: #222; }
+.feat-row:last-child { border-bottom: none; }
+.feat-row:hover { background: #fafafa; text-decoration: none; }
+.feat-row .feat-ico { width: 30px; height: 30px; }
+.feat-ico-dot { border-radius: 50%; background: #e8e8e8; }
+.feat-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.feat-row .feat-name { font-size: 14px; font-weight: 600; color: #222; }
+.feat-desc { font-size: 12px; color: #9f9f9f; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.feat-row-arrow { flex: none; color: #b0b0b0; font-size: 18px; line-height: 1; }
 .me-card { background: #fff; border: 1px solid var(--rule); border-radius: 12px;
   padding: 32px 20px; text-align: center; max-width: 480px; margin: 20px auto; }
 .me-avatar { width: 68px; height: 68px; margin: 0 auto; border-radius: 50%;
@@ -205,15 +233,30 @@ header.site {
 header.site .wrap { position: relative; z-index: 1;
   display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .brand { font-weight: 800; font-size: 1.32rem; letter-spacing: -0.03em; color: #222;
-  display: flex; align-items: center; gap: 8px; }
+  display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.brand:hover { text-decoration: none; color: #222; }
 .brand .brand-mark { width: 30px; height: 30px; border-radius: 8px;
   background: #222; color: #fff;
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 15px; font-weight: 800; letter-spacing: -0.03em; flex: none; }
 .brand span { font-weight: 400; color: #9f9f9f; font-size: 0.72rem; margin-left: 2px; }
-nav.site { margin-left: auto; display: flex; align-items: center; gap: 0.5rem;
+/* 顶部栏：Logo + 搜索 + 菜单按钮；导航链接折叠进下拉菜单 */
+.nav-tools { margin-left: auto; display: flex; align-items: center; gap: 8px;
+  position: relative; }
+.nav-menu-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.nav-menu-btn { width: 40px; height: 40px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #222; }
+.nav-menu-btn:hover { background: #f5f5f5; }
+.nav-menu-btn svg { width: 22px; height: 22px; }
+.nav-menu-mask { display: none; position: fixed; inset: 0; z-index: 90; }
+.nav-menu-toggle:checked ~ .nav-menu-mask { display: block; }
+nav.site { display: none; position: absolute; top: calc(100% + 10px); right: 0; z-index: 120;
+  background: #fff; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.16);
+  padding: 8px; min-width: 188px; flex-direction: column; align-items: stretch; gap: 2px;
   font-size: 15px; }
-nav.site a { color: #222; padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+.nav-menu-toggle:checked ~ nav.site { display: flex; }
+nav.site a { color: #222; padding: 10px 14px; border-radius: 10px; white-space: nowrap;
   display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
 nav.site a svg { flex: none; color: #717171; width: 18px; height: 18px; }
 nav.site a:hover { color: #222; background: #f5f5f5; text-decoration: none; }
@@ -229,7 +272,7 @@ nav.site label.is-icon { display: inline-flex; align-items: center; cursor: poin
 @media (max-width: 768px) { .back-top { right: 14px; bottom: 76px; } }
 nav.site label.is-icon:hover { color: var(--accent); background: #eff6ff; }
 /* 顶部搜索框：FotMob 药丸样式，常驻导航最右侧（浅灰底 #f0f0f0 / radius 23px） */
-.nav-search-form { position: relative; display: flex; align-items: center; margin-left: 8px; }
+.nav-search-form { position: relative; display: flex; align-items: center; margin-left: 0; }
 .nav-search-form > svg { position: absolute; left: 13px; width: 16px; height: 16px;
   color: #717171; pointer-events: none; z-index: 1; }
 .nav-search-input { width: 240px; height: 40px; border: 0; outline: none;
@@ -1960,6 +2003,25 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 /* 仅赛程、无分析报告的场次：编号淡灰，开赛时间仍按未开赛红色 */
 .fm-row.fm-pending .fm-code { color: #b0b0b0; }
 .fm-row.fm-pending .fm-state.live { color: #dd3636; }
+/* 非竞彩赛程卡：灰头（联赛徽 + 地区·联赛 + 轮次 + 折叠箭头）+ 可折叠行列表 */
+.fm-xcard { position: relative; background: #fff; border-radius: 14px;
+  border: 1px solid #dcdcdc; margin-bottom: 10px; overflow: hidden; }
+.fm-xg-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.fm-xhead { cursor: pointer; min-height: 42px; padding: 10px 14px; }
+.fm-xhead:hover { background: #ededed; }
+.fm-xarrow { color: #9f9f9f; font-size: 13px; transition: transform .15s; }
+.fm-xg-toggle:not(:checked) ~ .fm-xbody { display: none; }
+.fm-xg-toggle:not(:checked) ~ .fm-xhead .fm-xarrow { transform: rotate(-90deg); }
+.fm-xrow { min-height: 48px; padding: 14px 14px; }
+.fm-xrow .fm-xpill { flex: none; width: 42px; text-align: center; font-size: 11.5px;
+  color: #717171; background: #f2f2f2; border-radius: 999px; padding: 2px 0;
+  line-height: 1.5; white-space: nowrap; }
+.fm-xrow .fm-xpill.live { color: #dd3636; background: #fdecec; }
+.fm-xrow .fm-score { display: flex; align-items: center; justify-content: center; }
+.fm-xwhen { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.fm-xwhen small { font-size: 11px; font-weight: 400; color: #9f9f9f; }
+.fm-xsep { text-align: center; font-size: 12px; color: #9f9f9f; padding: 9px 0;
+  border-bottom: 1px solid #f5f5f5; }
 /* FotMob 行内补回旧 days 预测信息：四维标签居中 + 左下重点 + 右下天气 */
 .fm-pred { padding: 0 14px 11px; }
 .fm-pred .mc-tags { display: flex; justify-content: center; gap: 8px; margin-top: 0;
@@ -2146,8 +2208,8 @@ footer.site { background: var(--bg2); border-top: 1px solid var(--rule); padding
   .mc-tags { gap: 6px; }
   .mc-tag { font-size: 10px; padding: 3px 8px; }
   .mc-footer { padding: 8px 12px; margin: 0 -12px -12px; }
-  /* 移动端：顶部文字导航让位给底部固定导航 */
-  header.site nav.site { display: none; }
+  /* 移动端：顶部导航让位给底部固定导航，菜单按钮一并隐藏 */
+  header.site nav.site, .nav-menu-btn, .nav-menu-toggle, .nav-menu-mask { display: none; }
   .v4-bottom-nav-global { display: flex; position: fixed; bottom: 0; left: 0; width: 100%;
     background: #fff; border-top: 1px solid #e5e7eb; justify-content: space-around;
     align-items: center; height: 60px; z-index: 9999;
@@ -3317,6 +3379,11 @@ ICON_SEARCH = (
     f'<svg {_ICON_ATTRS}>'
     '<circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>'
 )
+ICON_MENU = (
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" '
+    'stroke-width="2" stroke-linecap="round" aria-hidden="true">'
+    '<path d="M4 7h16M4 12h16M4 17h16"></path></svg>'
+)
 ICON_SPORTS = (  # 赛事：足球
     f'<svg {_ICON_ATTRS}><circle cx="12" cy="12" r="9"></circle>'
     '<path d="M12 7.2l4.6 3.3-1.8 5.4H9.2L7.4 10.5z"></path>'
@@ -3467,7 +3534,7 @@ self.addEventListener('fetch', e => {
         "display": "standalone",
         "background_color": "#fafafa",
         "theme_color": "#2563eb",
-        "icons": [{"src": "assets/favicon.png", "sizes": "any", "type": "image/png"}],
+        "icons": [{"src": f"assets/favicon.png?v={_FAV_VER}", "sizes": "any", "type": "image/png"}],
     }
     write_text_safe(cfg.out_dir / "manifest.webmanifest",
                     json.dumps(manifest, ensure_ascii=False))
@@ -3675,7 +3742,7 @@ window.LIVE_MODE = "remote";
   }
 
   // 首页/归档/联赛/球队卡片：比分实时替换（data-live-card = match_id）
-  if (document.querySelector("[data-live-card]")) {
+  if (document.querySelector("[data-live-card]") || document.querySelector("[data-fx-live]")) {
     function applyCard(c, m) {
       var sc = c.querySelector("[data-live='score']");
       if (sc && m.score) {
@@ -3772,22 +3839,55 @@ window.LIVE_MODE = "remote";
         }
       }
     }
+    function applyXRow(row, m) {
+      var pill = row.querySelector("[data-fx='pill']");
+      var sc = row.querySelector("[data-fx='score']");
+      if (pill && m.status) {
+        if (m.status === "进行中") {
+          pill.textContent = m.minute || "进行中";
+          pill.className = "fm-xpill live";
+        } else if (m.status === "已结束") {
+          pill.textContent = "全场";
+          pill.className = "fm-xpill";
+        } else if (m.status === "已取消" || m.status === "已延期") {
+          pill.textContent = "延期";
+          pill.className = "fm-xpill";
+        } else {
+          pill.textContent = "未开";
+          pill.className = "fm-xpill";
+        }
+      }
+      if (sc && m.score && (m.status === "进行中" || m.status === "已结束")) {
+        sc.textContent = String(m.score).replace(/\\s*-\\s*/g, " - ");
+      }
+    }
     function pollCards() {
       // 每次轮询重新收集卡片：首页原地切日后 .fm-home 整块被替换，旧引用已失效。
-      var cardDates = {};
+      var cardDates = {}, fxDates = {};
       [].slice.call(document.querySelectorAll("[data-live-card]")).forEach(function (c) {
         var mid = c.getAttribute("data-live-card") || "";
         var d = mid.slice(0, 10);
         if (d.length === 10) (cardDates[d] = cardDates[d] || []).push(c);
       });
-      Object.keys(cardDates).forEach(function (d) {
+      [].slice.call(document.querySelectorAll("[data-fx-live]")).forEach(function (r) {
+        var d = r.getAttribute("data-fx-date") || "";
+        if (d.length === 10) (fxDates[d] = fxDates[d] || []).push(r);
+      });
+      var allDates = {};
+      Object.keys(cardDates).forEach(function (d) { allDates[d] = 1; });
+      Object.keys(fxDates).forEach(function (d) { allDates[d] = 1; });
+      Object.keys(allDates).forEach(function (d) {
         fetchLive(d, true).then(function (res) {
           if (!res || !res.matches) return;
           var map = {};
           res.matches.forEach(function (m) { map[m.match_id] = m; });
-          cardDates[d].forEach(function (c) {
+          (cardDates[d] || []).forEach(function (c) {
             var m = map[c.getAttribute("data-live-card")];
             if (m) applyCard(c, m);
+          });
+          (fxDates[d] || []).forEach(function (r) {
+            var m = map[r.getAttribute("data-fx-live")];
+            if (m) applyXRow(r, m);
           });
         });
       });
@@ -4359,8 +4459,8 @@ def page(
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{C.esc(head_title)}</title>
 <meta name="description" content="{C.esc(description)}">
-<link rel="icon" type="image/png" href="{pre}assets/favicon.png">
-<link rel="apple-touch-icon" href="{pre}assets/favicon.png">
+<link rel="icon" type="image/png" href="{pre}assets/favicon.png?v={_FAV_VER}">
+<link rel="apple-touch-icon" href="{pre}assets/favicon.png?v={_FAV_VER}">
 <link rel="canonical" href="{C.esc(canonical)}">
 <link rel="stylesheet" href="{pre}assets/style.css?v={_CSS_VER}">
 <link rel="manifest" href="{pre}manifest.webmanifest">
@@ -4372,12 +4472,8 @@ def page(
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <div class="brand"><span class="brand-mark">M</span>{C.esc(cfg.site_name)}<span>{C.esc(cfg.site_tagline)}</span></div>
-  <nav class="site">
-    <a href="{home}">{ICON_SPORTS}赛事</a>
-    <a href="{pre}data.html">{ICON_DATA}数据</a>
-    <a href="{pre}features.html">{ICON_FUNCT}功能</a>
-    <a href="{pre}me.html">{ICON_USER}我的</a>
+  <a class="brand" href="{home}"><span class="brand-mark">M</span>{C.esc(cfg.site_name)}<span>{C.esc(cfg.site_tagline)}</span></a>
+  <div class="nav-tools">
     <div class="nav-search-form" role="search">
       {ICON_SEARCH}
       <input class="nav-search-input" id="nav-q" type="text" placeholder="Search"
@@ -4394,7 +4490,16 @@ def page(
         <a class="nsp-all" href="{pre}search.html">查看全部搜索结果 →</a>
       </div>
     </div>
-  </nav>
+    <input type="checkbox" id="nav-menu-toggle" class="nav-menu-toggle" aria-label="菜单">
+    <label for="nav-menu-toggle" class="nav-menu-btn" aria-label="菜单" title="菜单">{ICON_MENU}</label>
+    <label for="nav-menu-toggle" class="nav-menu-mask" aria-hidden="true"></label>
+    <nav class="site">
+      <a href="{home}">{ICON_SPORTS}赛事</a>
+      <a href="{pre}data.html">{ICON_DATA}数据</a>
+      <a href="{pre}features.html">{ICON_FUNCT}功能</a>
+      <a href="{pre}me.html">{ICON_USER}我的</a>
+    </nav>
+  </div>
 </div></header>
 <main class="wrap">
 {body}

@@ -27,6 +27,7 @@ TASKS = {
     "ticks": ("盘口时序", "_fetch_odds_ticks.py"),
     "fixtures": ("赛程赛果", "_fetch_fixtures.py"),
     "live": ("比分直播", "_fetch_live_scores.py"),
+    "fm_live": ("非竞彩比分", "_fetch_fotmob_live.py"),
 }
 
 
