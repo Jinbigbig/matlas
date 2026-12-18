@@ -240,7 +240,8 @@
 .fmx-pitch-goal.right { top: 36%; right: -2px; transform: rotate(90deg) translateY(-39%); }
 .fmx-pitch-goal svg { display: block; }
 .fmx-pitch-half { position: relative; width: 50%; height: 100%; }
-.fmx-pitch-slot { position: absolute; width: 92px; height: 25%; transform: translate(-50%, -50%); display: flex; justify-content: center; align-items: center; }
+.fmx-pitch-slot { position: absolute; left: calc(var(--mx) * 100%); top: calc(var(--my) * 100%); width: 92px; height: 25%; transform: translate(-50%, -50%); display: flex; justify-content: center; align-items: center; }
+.fmx-pitch-art { display: none; }
 .fmx-pitch-player { pointer-events: none; width: 100%; display: flex; justify-content: center; }
 .fmx-pitch-player-link { display: flex; flex-direction: column; align-items: center; padding-top: 27px; max-width: 100%; color: #fff; }
 .fmx-pitch-head { position: relative; width: 44px; height: 44px; flex: none; }
@@ -921,4 +922,65 @@
   .fmx-coach-avatar img { width: 24px; height: 24px; }
   .fmx-coach-name { min-width: 0; }
   .fmx-coach-label { font-size: 12px; line-height: 16px; }
+}
+
+/* 2026-12-19 第七轮：对照 FotMob 390px 移动端实际页面
+   标签足够紧凑全部可见；势头图不改变纵横比；技术统计单列；阵容为一整块竖版双队球场。 */
+@media (max-width: 600px) {
+  .fmx-tabs { height: 52px; gap: 0; padding: 0 12px; justify-content: space-between;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .fmx-tabs::-webkit-scrollbar { display: none; }
+  .fmx-tab { flex: 0 0 auto; font-size: 13px; line-height: 16px; }
+
+  .fmx-momentum { padding: 0 6px; }
+  .fmx-momentum-chart { height: auto; }
+  .fmx-momentum-chart svg { height: auto; aspect-ratio: 463 / 248; }
+  .fmx-momentum-axis { padding: 0 6px; font-size: 11px; }
+  .fmx-topstats { padding: 0 6px 8px; }
+  .fmx-stat-group { padding: 0 12px; }
+  .fmx-stat-row { grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr); }
+  .fmx-stat-title { font-size: 13px; }
+  .fmx-stat-pill { padding: 4px 7px; font-size: 13px; }
+  .fmx-poss-row { height: 90px; }
+  .fmx-poss-seg span { font-size: 15px; }
+
+  .fmx-stats-filters { height: auto; padding: 16px 12px; gap: 8px; }
+  .fmx-stats-filter { flex: 1 1 0; height: 36px; padding: 0 8px; font-size: 13px; }
+  .fmx-stats-top { grid-template-columns: minmax(0, 1fr); }
+  .fmx-shotmap-col { padding: 0 12px 16px; }
+  .fmx-stats-title { height: 48px; font-size: 15px; }
+  .fmx-stats-key { border-left: 0; padding: 0 16px 18px; }
+  .fmx-stats-poss-title { margin-top: 0; font-size: 13px; }
+  .fmx-stats-possbar { height: 32px; margin-top: 14px; }
+  .fmx-stats-poss-seg { height: 32px; padding-left: 12px; }
+  .fmx-stats-poss-seg.away { padding: 0 12px 0 0; }
+  .fmx-stats-poss-seg span { font-size: 15px; }
+  .fmx-stats-key-row { height: 44px; grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr); }
+  .fmx-stats-key-title { font-size: 13px; }
+  .fmx-spill { padding: 4px 7px; font-size: 13px; }
+  .fmx-sgroups { grid-template-columns: minmax(0, 1fr); }
+  .fmx-sgroup { padding: 0 14px 14px; border-left: 0; }
+  .fmx-sgroup:nth-child(even) { border-left: 0; }
+  .fmx-sgroup:nth-child(n + 2) { border-top: 1px solid #f5f5f5; }
+  .fmx-sgroup h3 { height: 56px; font-size: 16px; }
+  .fmx-srow { height: 44px; grid-template-columns: minmax(0, 1fr) 170px minmax(0, 1fr); }
+  .fmx-shot-player-row { gap: 8px; }
+  .fmx-shot-browse { width: 140px; }
+  .fmx-shot-player-name { font-size: 13px; }
+  .fmx-shot-detail { gap: 8px; }
+  .fmx-shot-meta > div { grid-template-columns: 82px minmax(0, 1fr); }
+  .fmx-shot-meta dt, .fmx-shot-meta dd { font-size: 13px; }
+  .fmx-shot-xg { width: 104px; }
+
+  .fmx-pitch { height: 1100px; display: block; position: relative; overflow: hidden; }
+  .fmx-pitch-art { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .fmx-pitch-art svg { display: block; width: 100%; height: 100%; }
+  .fmx-pitch-half { position: absolute; inset: 0; width: 100%; height: 100%; flex: none; }
+  .fmx-pitch-half + .fmx-pitch-half { border-top: 0; }
+  .fmx-pitch-mid, .fmx-pitch-goal, .fmx-pitch-half-label { display: none; }
+  .fmx-pitch-slot { width: 76px; transform: translate(-50%, -50%); }
+  .fmx-pitch-half.home .fmx-pitch-slot {
+    left: calc((1 - var(--my)) * 100%); top: calc(var(--mz) * 50%); }
+  .fmx-pitch-half.away .fmx-pitch-slot {
+    left: calc(var(--my) * 100%); top: calc((1 - var(--mz)) * 50% + 50%); }
 }

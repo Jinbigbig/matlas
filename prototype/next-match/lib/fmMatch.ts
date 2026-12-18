@@ -29,6 +29,28 @@ function readJson(rel: string): any {
 
 const str = (v: any): string => (v === null || v === undefined ? '' : String(v).trim());
 
+// 单场页右栏同轮赛程、积分榜、近期战绩等仍以 FotMob 英文队名落盘；
+// 显示前统一走 data/fotmob_team_zh.json（163 今日页核对 + MANUAL_EN 既有中英对应），查不到保留原名。
+let teamZhCache: Record<string, string> | null = null;
+function teamZh(name: string): string {
+  const raw = str(name);
+  if (!raw) return raw;
+  if (!teamZhCache) {
+    const rawMap = (readJson('fotmob_team_zh.json') || {}).names || {};
+    teamZhCache = {};
+    for (const [k, v] of Object.entries<string>(rawMap)) teamZhCache[k.toLowerCase()] = v;
+  }
+  const hit = teamZhCache[raw.toLowerCase()];
+  if (hit) return hit;
+  // 结果库部分球队带 FC / Football Club 后缀（如 Adelaide United FC），与 FM 队名表无后缀的键统一。
+  const bare = raw.replace(/\s+(?:FC|F\.C\.|Football Club)$/i, '').trim();
+  if (bare && bare !== raw) {
+    const bareHit = teamZhCache[bare.toLowerCase()];
+    if (bareHit) return bareHit;
+  }
+  return raw;
+}
+
 let matchIndexCache: Map<string, any> | null = null;
 function matchIndex(): Map<string, any> {
   if (matchIndexCache) return matchIndexCache;
@@ -501,7 +523,7 @@ function buildTeamForm(teamCn: string, featuredEn: string, beforeDay: string): T
     rows.push({
       date,
       row: {
-        home: homeEn, away: awayEn, score: `${sh} - ${sa}`, result,
+        home: teamZh(homeEn), away: teamZh(awayEn), score: `${sh} - ${sa}`, result,
         homeCrest: crestFor(v.home), awayCrest: crestFor(v.away),
       },
     });
@@ -539,8 +561,8 @@ function buildFixtures(
         .map((m) => {
           const score = str(m.score).replace(/\s*-\s*/, ' - ');
           return {
-            home: str(m.home?.name),
-            away: str(m.away?.name),
+            home: teamZh(str(m.home?.name)),
+            away: teamZh(str(m.away?.name)),
             score,
             finished: !!m.finished,
             date: str(m.utc).slice(0, 10),
@@ -568,7 +590,7 @@ function buildFixtures(
         if (m.competition !== competition) continue;
         const full = str((m.result || {}).full_score).replace('-', ' - ');
         out.push({
-          home: enName(str(m.home?.name)), away: enName(str(m.away?.name)),
+          home: teamZh(enName(str(m.home?.name))), away: teamZh(enName(str(m.away?.name))),
           score: full, finished: !!m.result, date: d,
           homeCrest: crestFor(str(m.home?.name)), awayCrest: crestFor(str(m.away?.name)),
           current: homeEn && awayEn
@@ -591,7 +613,7 @@ function buildLeagueTable(competition: string): FmMatchData['leagueTable'] {
     return {
       pos: Number(r.pos) || 0,
       id: str(r.id),
-      name: str(r.name) || str(r.short),
+      name: teamZh(str(r.name) || str(r.short)),
       crest: officialCrest(r.id),
       played: Number(r.played) || 0,
       wins: Number(r.wins) || 0,
@@ -631,8 +653,8 @@ function buildH2H(homeCn: string, awayCn: string, homeEn: string, awayEn: string
     const comp = str(v.league || v.competition);
     matches.push({
       date,
-      home: isHome ? homeEn : awayEn,
-      away: isHome ? awayEn : homeEn,
+      home: teamZh(isHome ? homeEn : awayEn),
+      away: teamZh(isHome ? awayEn : homeEn),
       score: `${isHome ? sh : sa} - ${isHome ? sa : sh}`,
       league: LEAGUE_EN[comp] || enName(comp) || comp,
     });
@@ -652,7 +674,7 @@ function buildNextMatch(extras: any): FmMatchData['nextMatch'] {
     if (!row) continue;
     const dateTxt = str(row.date).replace(/^(\d{2})-(\d{2})-(\d{2})$/, (_, y, mo, da) => fmtNextDateZh(y, mo, da));
     cols.push({
-      league: LEAGUE_EN[str(row.league)] || enName(str(row.league)), home: enName(str(row.home)), away: enName(str(row.away)), date: dateTxt,
+      league: LEAGUE_EN[str(row.league)] || enName(str(row.league)), home: teamZh(enName(str(row.home))), away: teamZh(enName(str(row.away))), date: dateTxt,
       homeCrest: crestFor(row.home), awayCrest: crestFor(row.away),
     });
   }

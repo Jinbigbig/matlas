@@ -3479,8 +3479,11 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 
 /* 功能页统一标题（数据统计 / 赔率数据 / 指标筛选 / 趋势共振 / Elo 评级 / 联赛横比 / 策略回测等） */
 main.wrap > h1.page-h1.page-h1-badge,
-main .wrap > h1.page-h1.page-h1-badge { font-weight: 800; font-size: 20px; letter-spacing: -0.015em;
+main .wrap > h1.page-h1.page-h1-badge { display: flex; align-items: center; font-weight: 800; font-size: 20px; letter-spacing: -0.015em;
   line-height: 1.3; gap: 10px; margin: 1.25rem 0 0.85rem; }
+main.wrap > h1.page-h1:not(.page-h1-badge),
+main .wrap > h1.page-h1:not(.page-h1-badge) { display: flex; align-items: center; gap: 8px; }
+h1.page-h1.page-h1-badge .ph-text { display: inline-flex; align-items: center; line-height: 1; }
 h1.page-h1.page-h1-badge .ph-badge { width: 32px; height: 32px; display: inline-flex;
   align-items: center; justify-content: center; flex: none; }
 h1.page-h1.page-h1-badge .ph-badge svg { display: block; width: 32px; height: 32px;
@@ -3493,6 +3496,8 @@ h1.page-h1.page-h1-badge .ph-badge svg { display: block; width: 32px; height: 32
 }
 /* 移动端首页日期框：透明 input[type=date] 只做数据载体，禁止接收指针/唤起系统日历，只保留自定义 fmcal 弹窗 */
 .fm-day .date-cal { pointer-events: none; }
+/* 竞彩灰头/非竞彩行统一开赛时间口径：次日场次在 HH:MM 前标 +1天 */
+.fm-card-head .fm-card-time .fm-next-day { font-size: 10.5px; font-weight: 500; color: inherit; margin-right: 3px; }
 """
 
 
@@ -4827,9 +4832,9 @@ function snapDate(arr, v) {{
   }});
   return prev || next || v;
 }}
-// 日期原地切换：不整页跳转、不改标签标题。fetch 目标归档页，取其中的
-// .fm-home 整块替换当前页的同名容器，再用 replaceState 更新地址栏（title 不动）。
-// 这样选日期后仍是同一个标签页，符合「标签页不要跟着变」。
+// 日期原地切换：不整页跳转、不改标签标题。始终留在首页（根路径），
+// 取目标日期的 .fm-home 整块替换当前页同名容器，地址栏只保留首页 + ?date=YYYY-MM-DD。
+// 归档页仍沿用原来的 /days/<date>/ 地址；只有首页用根路径 query 记录当前所选日期。
 // 日期页缓存：优先拉轻量片段 data/dayfrag/<date>.html（仅 .fm-home 整块，约 8KB gzip），
 // 片段缺失时回退整页 HTML。同一日期只发一次请求；预取并发 3、只取消排队不中断在途请求，
 // 当前日期前后各两天预取完成后，翻日/选日期直接命中缓存。
@@ -4842,6 +4847,14 @@ var fmJumpSeq = 0;
 function fmDateFromHref(href) {{
   var m = (href || "").match(/days\\/(\\d{{4}}-\\d{{2}}-\\d{{2}})/);
   return m ? m[1] : "";
+}}
+function fmHomeUrl(dateStr) {{
+  var nb = window.__SITE_BASE__;
+  if (typeof nb === "string") return nb.replace(/\\/$/, "") + "/?date=" + dateStr;
+  var p = location.pathname;
+  var di = p.indexOf("/days/");
+  p = di >= 0 ? p.slice(0, di + 1) : p.replace(/[^/]*$/, "");
+  return p + "?date=" + dateStr;
 }}
 function fmDayUrls(dateStr, pre) {{
   var nb = window.__SITE_BASE__;
@@ -4952,8 +4965,10 @@ function fmJumpToDate(dateStr, pre, fromChange) {{
   // /matlas/days/<date>/；Python 源站 / CF 站则是 /days/<date>.html。
   // 两种形态分别拼 URL，同一份脚本在两站都能原地切日，不再落到 404。
   var url = fmDayUrls(dateStr, pre).full;
+  var onHome = !/\\/days\\//.test(location.pathname);
+  var targetUrl = onHome ? fmHomeUrl(dateStr) : url;
   var cur = document.querySelector(".fm-home");
-  if (!cur) {{ window.location.href = url; return; }}
+  if (!cur) {{ window.location.href = targetUrl; return; }}
   var seq = ++fmJumpSeq;
   var oldFav = document.getElementById("fm-fav-filter");
   var favOn = !!(oldFav && oldFav.getAttribute("aria-pressed") === "true");
@@ -4967,13 +4982,13 @@ function fmJumpToDate(dateStr, pre, fromChange) {{
       var next = fmBuildNextNode(html);
       if (!next) {{ window.location.href = url; return; }}
       cur2.replaceWith(document.importNode(next, true));
-      // 地址栏同步到目标日期，但 document.title 保持不变（标签标题不随日期变）。
+      // 首页地址栏只更新根路径的同页 query（不进入 /days/ 归档页），document.title 保持不变。
       // 保留原 state 并标记 __NA：跳过 Next 路由补丁的整树重渲染。
       try {{
         var st = window.history.state;
         var ns = (st && typeof st === "object") ? Object.assign({{}}, st) : {{}};
         ns.__NA = true;
-        history.replaceState(ns, "", url);
+        history.replaceState(ns, "", targetUrl);
       }} catch (e) {{}}
       // 重跑替换后需要的初始化（均为幂等或事件委托）。
       var newFav = document.getElementById("fm-fav-filter");
@@ -5022,6 +5037,18 @@ document.addEventListener("change", function (e) {{
   }}
   // mode === "bets"：仅存值，点「加载比赛」时读取
 }});
+// 首页根路径的 ?date= 可直接回到所选的首页日期（仍由首页容器原地切日，不渲染 /days/ 页面）。
+(function fmInitDateFromQuery() {{
+  if (/\\/days\\//.test(location.pathname)) return;
+  var m = (location.search || "").match(/[?&]date=(\\d{{4}}-\\d{{2}}-\\d{{2}})/);
+  if (!m) return;
+  var cal = document.querySelector(".fm-home .date-cal");
+  if (!cal || cal.value === m[1]) return;
+  var dates = null;
+  try {{ dates = JSON.parse(cal.getAttribute("data-dates") || "null"); }} catch (e) {{}}
+  if (dates && dates.indexOf(m[1]) < 0) return;
+  setTimeout(function () {{ fmJumpToDate(m[1], cal.getAttribute("data-pre") || "", true); }}, 30);
+}})();
 // AI 预测卡 ‹› 箭头：基于隐藏 radio 序号步进，内容显隐仍走纯 CSS 规则
 function aiSyncArrows() {{
   var radios = document.querySelectorAll('#ai-pred-card input[name="aid"]');

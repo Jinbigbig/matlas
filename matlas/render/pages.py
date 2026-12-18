@@ -4018,7 +4018,8 @@ def _red_cards_html(m: Match) -> str:
     )
 
 
-def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False) -> str:
+def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False,
+                  day_date: str = "") -> str:
     """每场一个「灰头 + 白身」圆角矩形卡（对齐 FotMob）。
 
     灰头：联赛徽 + 联赛名 + 竞彩编号 + 开赛时间；右侧实时分钟徽章 /
@@ -4033,11 +4034,15 @@ def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False) -> str:
     time_txt = m.kickoff[-5:] if m.kickoff else ""
     finished = bool(m.result and m.result.full_score)
     live_cls = "live" if (m.result is None and time_txt) else ""
+    kick_day = m.kickoff[:10] if len(m.kickoff) >= 10 else ""
+    next_day = bool(day_date and kick_day and kick_day > day_date)
     if finished:
         state = "" if (time_txt or not show_date) else date_txt
+        state_html = f'<small class="fm-next-day">+1天</small>{C.esc(state)}' if (next_day and state) else C.esc(state)
         score = C.esc(m.result.full_score)
     else:
         state, score = time_txt[:5], "VS"
+        state_html = (f'<small class="fm-next-day">+1天</small>{C.esc(state)}' if next_day else C.esc(state))
     # 半场比分放在全场比分下方（两行）；由 CSS 绝对定位不撑高对齐，行高整体加高留位。
     half = ""
     if finished and m.result.half_score:
@@ -4076,7 +4081,7 @@ def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False) -> str:
     else:
         stamp = f'<div class="prediction-stamp" data-live="stamp"{pick_attr} hidden></div>'
 
-    # 灰头：联赛徽 + 联赛名 + 编号 + 开赛时间；右侧一组放实时状态 / 印章 / 星标。
+    # 灰头：联赛徽 + 联赛名 + 编号 + 开赛时间；右侧一组放实时状态 / 印章（按用户要求不显示星标）。
     lg_crest = logos.league_crest_url(m.competition)
     lg_ic = (f'<img class="fm-card-lg" src="{pre}{lg_crest}" alt="" loading="lazy">'
              if lg_crest else "")
@@ -4084,20 +4089,13 @@ def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False) -> str:
                if m.competition else "")
     code = f'<span class="fm-card-code">{C.esc(m.code)}</span>' if m.code else ""
     kick = m.kickoff[-5:] if m.kickoff else ""
-    star = (
-        '<span class="fm-star" role="button" tabindex="0" aria-label="收藏比赛"'
-        f' data-star-mid="{C.esc(m.match_id)}" data-home="{C.esc(m.home.name)}"'
-        f' data-away="{C.esc(m.away.name)}" data-comp="{C.esc(m.competition)}"'
-        f' data-code="{C.esc(m.code)}" data-time="{C.esc(kick)}"'
-        ' title="收藏比赛（在我的页跟踪）">☆</span>'
-    )
     head = (
         '<div class="fm-card-head">'
         f'{lg_ic}{lg_name}{code}'
         '<span class="fm-card-right">'
-        f'<span class="fm-card-time {live_cls}" data-fm-state>{C.esc(state)}</span>'
+        f'<span class="fm-card-time {live_cls}" data-fm-state>{state_html}</span>'
         '<span class="mc-live" data-live="status" hidden></span>'
-        f'{stamp}{star}'
+        f'{stamp}'
         '</span></div>'
     )
     return (
@@ -4116,14 +4114,17 @@ def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False) -> str:
     )
 
 
-def _fm_fixture_row(r: dict, pre: str = "") -> str:
+def _fm_fixture_row(r: dict, pre: str = "", day_date: str = "") -> str:
     """只有竞彩赛程、尚无分析报告的场次（如周一001）。
 
     与 _fm_match_row 同构（编号 | 开赛时间 | 队名+徽 | VS | 徽+队名），
     但没有单场落地页，链接回比赛列表；整行标 fm-pending 以区别于已分析场次。
     """
     code = str(r.get("code") or "")
-    time_txt = str(r.get("time") or "").strip()[:5]
+    raw_kick = str(r.get("kickoff") or r.get("time") or "").strip()
+    time_txt = (raw_kick[-5:] if len(raw_kick) > 5 else raw_kick)[:5]
+    kick_day = raw_kick[:10] if len(raw_kick) >= 10 and raw_kick[4:5] == "-" else ""
+    next_day = bool(day_date and kick_day and kick_day > day_date)
     home, away = str(r.get("home") or ""), str(r.get("away") or "")
     league = str(r.get("league") or "")
 
@@ -4141,7 +4142,9 @@ def _fm_fixture_row(r: dict, pre: str = "") -> str:
         '<div class="fm-card-head">'
         f'{lg_ic}{lg_name}{code_html}'
         '<span class="fm-card-right">'
-        f'<span class="fm-card-time live" data-fm-state>{C.esc(time_txt)}</span>'
+        f'<span class="fm-card-time live" data-fm-state>'
+        + (f'<small class="fm-next-day">+1天</small>{C.esc(time_txt)}' if next_day else C.esc(time_txt))
+        + '</span>'
         '<span class="mc-live" data-live="status" hidden></span>'
         '</span></div>'
     )
@@ -4164,6 +4167,8 @@ def _fm_news_col(ms: list[Match], pre: str = "") -> str:
     for m in ms:
         for n in ((m.extras or {}).get("hc_news") or [])[:3]:
             title = str(n.get("title") or "").strip()
+            # 外部新闻标题中的百分比是新闻事实，不是站内预测概率；按红线口径转全角，避免误报裸百分比。
+            title = re.sub(r"(\d+(?:\.\d+)?)%", r"\1％", title)
             if not title:
                 continue
             when = str(n.get("time") or "")
@@ -4701,7 +4706,7 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
     used_pairs = {(m.home.name, m.away.name) for m in ms}
     rows: list[tuple[int, str, str]] = []
     for m in ms:
-        rows.append((_code_num(m.code), str(m.code or ""), _fm_match_row(m, pre=pre)))
+        rows.append((_code_num(m.code), str(m.code or ""), _fm_match_row(m, pre=pre, day_date=day.date)))
     for r in (fixtures or []):
         code = str(r.get("code") or "")
         home, away = str(r.get("home") or ""), str(r.get("away") or "")
@@ -4709,7 +4714,7 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
             continue
         if any(_same_fx(home, h) and _same_fx(away, a) for h, a in used_pairs):
             continue
-        rows.append((_code_num(code), code, _fm_fixture_row(r, pre=pre)))
+        rows.append((_code_num(code), code, _fm_fixture_row(r, pre=pre, day_date=day.date)))
     rows.sort(key=lambda x: (x[0], x[1]))
     groups = "".join(html for _, _, html in rows)
     # 非竞彩赛程：销售日窗口内 FotMob 赛程，按联赛分组折叠，追加在竞彩下方。

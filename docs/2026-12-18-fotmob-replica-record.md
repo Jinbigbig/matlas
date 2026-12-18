@@ -457,3 +457,46 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - GH Pages：`2c1105cd0e4`（队名/标题/日期框）+ `5c445ad6ca0`（移动单场深排）已 push；等待传播后 390 手机回读最终态：match001 hasTouch 中两块球场 `364×1200`（每半364宽×600高），队头 `悉尼FC 4-2-3-1 7.4`、`珀斯 4-4-2 6.8`，事件助攻字体 11px，`scrollWidth=390`；首页三行示例 `全场 赛哈海湾 1 - 5 迪里耶`、`57' 布赖合作 2 - 0 哈马费萨`、`+1天 01:30 科特布斯 VS 基尔`，日期输入 `pointer-events:none`；赔率页 h1 徽章标题 19px / 图标30px。
 - CF Pages：wrangler 部署成功 **`0f149edf.matlas-ath.pages.dev`**（Uploaded 10765 files / 722.18s，含 Functions）。回读部署 HTML：首页含 `赛哈海湾` + `fm-xpill time`；match001 含 `fmx-pitch-half-label` + `fmx-pitch-half-name` + 新 CSS chunk `44dd4ecdc7f062ba.css`；赔率页含 `page-h1-badge`/赔率数据；`/matches/` 仍 `ml-jump=true / ml-timebox=false`。
 - 清理：本轮删除 deploy 生成的 `matlas-gh-trash-*` 2 个（3.55GB + 3.56GB = 7.12GB）、空 `matlas-gh-snap-*` 2 个；CF 临时副本 `.publish/matlas-site-cf` 3.39GB 部署后删除；旧 Next 构建两份移 D 临时并已删。收尾 C 可用 **54.32GB**、D 可用 **82.55GB**；`%TEMP%\matlas-next-*` 与 `D:\matlas\matlas-gh-*`、`.tmp\next-old-*` 均无残留。
+---
+
+## 十二、2026-12-19 凌晨第七轮（移动端单场对标细修 / 右栏中文名 / 标题对齐 / 竞彩去星与+1天 / 首页原地切日）
+
+> 用户提醒「每个任务结束记得更新 record」：本轮所有关键修改、验证、发布、清理均记在本节及下一节；后续任务继续遵循该约定。
+
+### 1. 移动端单场：标签、势头图、技术统计、竖版双队球场
+
+- 对照目标：继续用保存的 Edge profile 打开 `https://www.fotmob.com/match/1000017597` 390×844 移动端；截图保存 `.tmp/nav-menu-sandbox/target-r7-stats-*.png`、`target-r7-lineup-scroll-*.png`。目标 Stats tab 是单列全宽：顶部射门图 + 筛选胶囊，下面所有统计分组上下排列；目标 Lineup 是**一整块竖版球场，主队从上往下、客队从下往上相向**，背景 #01935c，场地线 #0d9f68，顶部/底部禁区线、中心线和中圈。
+- **标签**：`.fmx-tabs` 手机原 16px字 + gap40 + padding32，7项需要576px 只看到前4项。≤600 改 `height:52; padding:0 12; gap:0; justify-content:space-between; overflow-x:auto`，`.fmx-tab{font-size:13px;flex:none}`。390 实测7项 x=25/71/117/176/247/293/339 全部可见，不再裁切。
+- **势头图挤压**：根因 SVG `viewBox 463×248` + `preserveAspectRatio=none`，手机宽度348时被横向压成348×248。手机改 `.fmx-momentum-chart{height:auto}` + `svg{height:auto;aspect-ratio:463/248}`，实测352×189 比例1.867≈463/248=1.8669；重点数据组左右 padding 32→12、中心列199→170、字号13，数值/标签留出边距。
+- **技术统计挤压**：原手机仍留桌面 `.fmx-stats-top{grid-template-columns:480px 0}`（射门图/详情被右裁），`.fmx-sgroups` 仍两列，`.fmx-srow` 中列180px在182px窄列里把左右数值压成1px。手机 CSS：stats-top 单列 `minmax(0,1fr)`；shotmap-col padding12；stats-key 去左边框 padding16；sgroups 单列、sgroup去左边框上下分区；srow `1fr 170px 1fr`（实测83/170/83），stats-key-row同样；筛选三胶囊等宽、字号13。实测 top宽度364/sgroups宽度364/组行列宽83-170-83，`scrollWidth=390`；射门图、球员射门详情、重点数据、xG、射门、传球、防守、犯规、对抗等全部单列可读，风格与目标 Stats 对齐。
+- **阵容绿色背景与站位**：上一轮两半场上下各一块的临时方案仍不对。此轮 `FmCards.tsx::PitchHalf` 用 CSS 变量 `--mx/--my/--mz` 输出坐标；桌面仍用原横向左右半场，手机 `.fmx-pitch{height:1100px;display:block}`，两个 `.fmx-pitch-half` 叠在同一整块竖版球场内：主队 `left=(1-y)%;top=x*50%`，客队 `left=y*100%;top=(1-x)*50%+50%`（x为 FotMob 原始纵向、y为横向），主队门将/后卫/中场/前锋在顶部半场，客队前锋/中场/后卫/门将在底部半场，实测排序从主队 Devenish-Meares 到客队 Solsky。新增 `MobilePitchArt` 内联SVG（仅手机显示）：外框、半场线、中圈、上下禁区、小禁区、点球点、禁区弧，颜色精确取目标 #01935c底/#0d9f68线；桌面原 `.fmx-pitch-goal/.fmx-pitch-mid` 原样保留。截图 `.tmp/nav-menu-sandbox/r7b-mobile-pitch.png` 复验：无姓名/评分/角标重叠，背景与目标的绿色球场一致；桌面 `.fmx-pitch` 仍550px、手机队头标签display:none。
+
+### 2. 右栏比赛与单场其它英文队名 → 中文
+
+- `lib/fmMatch.ts` 新增 `teamZh()`：读取 `data/fotmob_team_zh.json`（不区分大小写），并对结果库的 `FC / Football Club` 后缀做去后缀回查；`fotmob_team_zh.json` 由278→282条（补 Adelaide United FC→阿德莱德、Central Coast Mariners FC→中央海岸、Wellington Phoenix FC→惠灵顿、Melbourne Victory FC→墨胜利）。
+- 显示层接入：`buildFixtures`（右栏同轮7场）、`buildLeagueTable`（积分榜）、`buildTeamForm`（近期战绩）、`buildH2H`（历史交锋显示名）、`buildNextMatch`（未来赛程）。匹配/ID/徽章/赛果计算仍用原名。
+- 桌面对 `/match/2026-12-18-001/` 回读：右栏同轮列表 `阿德莱德 布里斯班 0-1 全场 / 悉尼FC 珀斯 2-1 全场 / 惠灵顿 奥克兰FC / 墨尔本城 墨胜利 …`；积分榜12队全中文；近期战绩20行全中文（含刚补的中央海岸、阿德莱德）；右栏中文后列宽更宽松，无英文残留。
+
+### 3. 所有功能页标题图标与文字对齐
+
+- 根因：上一轮为 `page-h1-badge` 写了字号/gap/margin，但漏了 `display:flex; align-items:center`；实际DOM `main.wrap>h1`，旧 `main .wrap>h1`不匹配，结果 span 仍按 inline baseline 排：实测图标中心 y=128、文字中心y=137.5，低9.5px，gap也没生效。
+- 修复：标题规则补 `display:flex; align-items:center`，`.ph-text{display:inline-flex;align-items:center;line-height:1}`；并为 `.page-h1:not(.page-h1-badge)` 补真实DOM的flex对齐。复测数据统计/赔率数据/投注助手等13个菜单入口：icon中心与text中心均 y=128（桌面，图标32px/文字20px；手机19/30），截图 `r7-h1-data-aligned.png`；`/features` 的普通h1也 align center（图标中心=标题中心137.19）。
+- 另修构建阻断：跨到12-19后新抓的一条外部新闻标题含 `同比增38.5%`，被红线判裸百分比（index/days-12-19两页）。`_fm_news_col` 对外部新闻标题按既有第三方文本口径把半角%转全角％（不改语义），`build.py --strict` 恢复通过（100交易日/1318场/3592文件）。
+
+### 4. 竞彩卡片：去星标 + 统一 +1天格式
+
+- `_fm_match_row` 不再输出 `.fm-star` 收藏星（桌面/手机竞彩卡右上只留开赛时间或直播/结果印章）。首页回读 `.fm-match .fm-star`=0。
+- 新增 `day_date` 上下文（首页/归档首页调用传入 `day.date`）；竞彩灰头时间按 `kickoff` 与页面销售日比较，若跨到次日用 `<small class="fm-next-day">+1天</small>HH:MM`，与非竞彩行口径一致。`.fm-next-day` 10.5px/500/margin-right3。`_fm_fixture_row` 同样支持跨日。
+- 验证：首页JC times `13:00…23:00` 正常，跨日5张如 `周六015 +1天01:00 AC米兰 VS 科莫`、`+1天01:30`等；`nextDays` count=5；非竞彩仍是 `+1天 03:00`；截图 `.tmp/nav-menu-sandbox/r7-jc-nextday.png`。
+
+### 5. 切换日期必须留在首页（不进入 /days/ 页面）
+
+- 根因：上一轮虽用 dayfrag 原地替换 `.fm-home`，但 `history.replaceState` 把地址改成 `/days/<date>/`，刷新/感知成了跳归档页；用户明确「还没全放首页逻辑，选个日期等于跳对应页面，不对」。
+- 改 `layout.py::fmJumpToDate`：新增 `fmHomeUrl(dateStr)`；在根路径（pathname不含`/days/`）切日时 `targetUrl = 根路径 + "?date=YYYY-MM-DD"`，只 replaceState 到首页query，不再改到归档URL；只有 `/days/` 归档页本身维持原URL。新增 `fmInitDateFromQuery()`：根路径加载带 `?date=` 时按首页逻辑原地加载所选日期；首页 dayfrag 不存在时仍兜底到完整dayfrag/归档。
+- 实测（1440与390）：首页点前一天 → `pathname=/matlas/`, `search=?date=2026-12-19`（当时今天为12-19，前一天12-18）不变文档，window 上预置 `__keepSameHome=777` 仍在、document.title 不变、`.fm-home/.ml-timebox`仍在、日期变12-18、标题周五12-18、竞彩卡18→8；刷新带query仍停在首页并加载12-18。随后自定义日历 change 选12-16（不走页面跳转）→URL `?date=2026-12-16`、标题周三12-16、卡片7、path仍`/matlas/`、0 pageerror。期间修正了一个早期guard误用已被 fmcalPick 更新的 input.value 导致日历选择未触发切日的问题（已删除该guard并复测通过）。
+- 即：日期选择器/走势图/热区/导航都在同一首页DOM，只有首页内容原地切换；归档页仍可单独访问但不再是首页切日的落点。
+
+### 6. 本轮验证/发布记录
+
+- `build.py --strict`通过；Next build通过；`sync_next.ps1`输出10677页（100个dayfrag）；像素回归18/18通过（更新了跨日新数据与有意改版的 home/home-fav/home-cal/team-juve/team-ars/team-liv/matches/preview 基线，其余通过）。
+- GH最终站点提交 `25df733b6ee`（站点提交后自动快照 ed7d619dfcf）。main代码+文档提交见下一次提交。CF最终部署与清理见第十三节。

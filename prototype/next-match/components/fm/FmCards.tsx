@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { line, curveCatmullRom } from 'd3-shape';
 import type { FmMatchData, FmPlayer, FmEventRow, FmPlayerStatRow, FmUnavailable } from '../../lib/fmMatch';
 import { BASE } from '../../lib/fmBase';
@@ -418,14 +418,40 @@ function PitchHalf({
         // fotmob_details 的 x 为 0~1（对应本半场 0~0.5 全场），y 为纵向 0~1（自上而下）
         const x = p.x !== null ? p.x : (0.2 + (i % 4) * 0.2);
         const y = p.y !== null ? p.y : 0.2 + Math.floor(i / 4) * 0.2;
-        const leftPct = side === 'home' ? x * 100 : (1 - x) * 100;
         return (
-          <div key={p.id || i} className="fmx-pitch-slot" style={{ left: `${leftPct}%`, top: `${y * 100}%` }}>
+          <div key={p.id || i} className="fmx-pitch-slot"
+            style={{ '--mx': side === 'home' ? x : 1 - x, '--my': y, '--mz': x } as CSSProperties}>
             <PitchPlayer p={p} side={side} view={view} statVal={statOf(p)} onOpen={onOpen} />
           </div>
         );
       })}
       <span className="sr-only">{formation}</span>
+    </div>
+  );
+}
+
+/** 仅手机端显示：目标站移动端是一整块竖版球场，上方主队、下方客队，两队相向排布。 */
+function MobilePitchArt() {
+  return (
+    <div className="fmx-pitch-art" aria-hidden="true">
+      <svg viewBox="0 0 364 1100" preserveAspectRatio="none">
+        <g fill="none" stroke="#0d9f68" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="8" y="8" width="348" height="1084" rx="14" />
+          <line x1="8" y1="550" x2="356" y2="550" />
+          <circle cx="182" cy="550" r="54" />
+          <rect x="70" y="8" width="224" height="150" rx="2" />
+          <rect x="130" y="8" width="104" height="58" rx="2" />
+          <path d="M 141 158 A 54 54 0 0 0 223 158" />
+          <g transform="translate(0,1100) scale(1,-1)">
+            <rect x="70" y="8" width="224" height="150" rx="2" />
+            <rect x="130" y="8" width="104" height="58" rx="2" />
+            <path d="M 141 158 A 54 54 0 0 0 223 158" />
+          </g>
+        </g>
+        <circle cx="182" cy="550" r="3.5" fill="#0d9f68" />
+        <circle cx="182" cy="98" r="3" fill="#0d9f68" />
+        <circle cx="182" cy="1002" r="3" fill="#0d9f68" />
+      </svg>
     </div>
   );
 }
@@ -649,6 +675,7 @@ export function FmLineupCard({ d, full = false }: { d: FmMatchData; full?: boole
             <path fill="#0d9f68" d="M11.813 150.407h90.813a76.778 76.778 0 0 0 110.748 0h90.813A11.839 11.839 0 0 0 316 138.61V0h-5.906v138.61a5.92 5.92 0 0 1-5.907 5.9H11.813a5.92 5.92 0 0 1-5.907-5.9V0H0v138.61a11.84 11.84 0 0 0 11.813 11.797zm193 0a70.761 70.761 0 0 1-93.619 0z" />
           </svg>
         </span>
+        <MobilePitchArt />
         <PitchHalf players={homeStarters} side="home" formation={lu.home.formation} view={view} statOf={statOf} onOpen={openPlayer}
           label={<>
             {d.home.crest && <img className="fmx-pitch-half-crest" src={d.home.crest} alt="" width={20} height={20} loading="lazy" />}
