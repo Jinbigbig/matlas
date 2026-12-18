@@ -452,3 +452,13 @@
 - **今日（2026-12-17）报告缺失**：根因是当日 0 点时 `data/pred/2026-12-17.json` 为空（容器内 `python -m matlas.engine.run` 报 `ModuleNotFoundError: matlas`，引擎未出报），`import_data.py` 于是生成 0 场 `days`、无报告页。修复：`cloud_collector.py` 子进程统一注入 `PYTHONPATH=<仓库根>`；并本地重跑引擎生成 8 场欧协联预测快照 → `import_data.py` → `build.py --strict`。线上列表显示 `2026-12-17 / 周四 / 共 8 场 / 欧协联`（98 天报告），`/matlas/preview/2026-12-17/` 正常打开；`/matlas/days/2026-12-17/` 也返回 200。
 - **头部底线**：截图红框的导航下横线来自 `app/globals.css`（及 `home.css`）`.site{border-bottom:1px solid #e8e8e8}` 叠加；去掉该边线，保留旧站 `header.site` 原有的 1px 4% 阴影，线上计算样式 `border-bottom: 0px`。
 - **发布**：GH Pages 最新提交 `9f74a00025`（`/matlas/preview/` 三链接确认 `/matlas/preview/2026-12-17` 等，点击进今日报告，0 pageerror）。
+
+### Step 7 — 标签按赛果显示 / 关注逻辑 / 日期预取 / 比赛列表三档筛选 / 新闻兜底（2026-12-18）
+- **单场页标签按赛果显示**：`FmShell` 导出 `FM_TABS_PRE`（未开赛仅 对比/详情/情报）；`FmMatchPage` 用 `data.finished` 判定标签集与默认标签（未赛访问 `/match/<id>` 落到「对比」）；`FmRoute` 在未赛时把 compare 片段注入默认路由；`app/match/[id]/[tab]/page.tsx` 只为已完赛场次生成 lineup/table/stats 路由。当前带 fotmob_details 的 111 场均有赛果，未开赛场次走旧站兜底页。
+- **标签片段按路由注入（体积）**：`FmRoute` 仅注入当前路由那一段旧站内容，单场页从 715KB 回落到 520KB；compare/detail/intel 各自静态路由 200 且内容完整。
+- **关注逻辑**：单场页 `FmHero` 的「关注」按钮接通 `matlas_star_v1`（点击切换 关注/已关注、`matlas-star` 事件同步）；首页 `.fm-fav-filter`、`.fm-list-follow` 改为事件委托，切日替换 `.fm-home` 后仍可用，并保留关注筛选的按下状态。
+- **日期切换**：`fmJumpToDate` 增加内存缓存 `fmDayCache`，首屏空闲预取相邻日；箭头/日历命中缓存直接替换 `.fm-home`。
+- **比赛列表筛选**：`/matches` 顶部改为 全部 / 竞彩 / 非竞彩 三档，按行 `data-jc` 过滤，日头与汇总计数分档显示（`n-all / n-jc / n-njc`），无对应场次的日期整段隐藏。
+- **右栏新闻兜底**：`_fm_news_col` 在 hc_news 缺失时读取 `data/next/news.json` 按当日场次汇总（2026-12-14 与归档页一致；2026-12-17 当日 news.json 无 12-17 条目，暂为空）。
+- **实时比分格式**：`layout.py` 实时脚本对 `.fmx-hero` 按 `1 - 2` 回写，消除水合不一致（#425）导致的首次点击失效。
+- **发布**：gh-pages `351f9c03c9`（后接实时快照提交），main `fe95531b6a`；线上 `match/2026-12-14-002` 520044 字节、`compare` 含「核心数据对比」、`matches` 三档标签在位、首页含 `fmDayCache`/`syncFmListFollow`。
