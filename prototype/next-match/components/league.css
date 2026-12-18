@@ -203,3 +203,17 @@ main.wrap { max-width: 1400px; margin: 16px auto; padding: 0 24px; }
 .lg-page .lg-gtbl .c-team span { overflow: hidden; text-overflow: ellipsis; max-width: 84px; display: inline-block; vertical-align: middle; }
 .lg-page .lg-flag { width: 18px; height: 12px; object-fit: cover; border-radius: 2px; margin-right: 6px; vertical-align: middle; flex: none; background: #eee; }
 @media (max-width: 1100px) { .lg-page .lg-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 移动端：保留同一套表格/标签，只收紧留白；宽表在卡片内横向滑动，不再挤压列宽 */
+@media (max-width: 640px) {
+  .lg-page .lg-hero { padding: 16px; }
+  .lg-page .lg-tabbar { padding: 0 14px; gap: 0; }
+  .lg-page .lg-tabbar label { padding: 12px 14px 11px; font-size: 14px; }
+  .lg-page .lg-pane { padding: 14px 12px 18px; }
+  .lg-page .lg-card-tbl { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .lg-page .lg-card-tbl > .lg-tbl { width: 100%; min-width: 720px; }
+  .lg-page .lg-card-tbl > .lg-tbl.lg-tbl-ov { min-width: 760px; }
+  .lg-page .lg-pane > .lg-card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .lg-page .lg-dim { min-width: 720px; }
+  .lg-page .lg-groups { grid-template-columns: 1fr; }
+}

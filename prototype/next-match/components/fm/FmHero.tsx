@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { FmMatchData } from '../../lib/fmMatch';
 import { BASE } from '../../lib/fmBase';
 import { IconHeroGoal } from './FmIcons';
+import { fmLiveStatusText, type FmLiveMatch } from './useFmLiveMatch';
 
 const STAR_KEY = 'matlas_star_v1';
 
@@ -53,11 +54,19 @@ function TeamMarkup({ side, name, crest, href }: { side: 'home' | 'away'; name: 
   );
 }
 
-export default function FmHero({ d }: { d: FmMatchData }) {
+export default function FmHero({ d, live }: { d: FmMatchData; live?: FmLiveMatch | null }) {
   const leagueHref = `${BASE}/leagues/${encodeURIComponent(d.competition)}`;
   const homeHref = `${BASE}/team/${encodeURIComponent(d.home.nameCn)}`;
   const awayHref = `${BASE}/team/${encodeURIComponent(d.away.nameCn)}`;
   const [fav, setFav] = useState(false);
+  const homeDisplay = d.home.nameCn || d.home.name;
+  const awayDisplay = d.away.nameCn || d.away.name;
+  const scoreText = live?.score ? live.score.replace(/\s*-\s*/g, ' - ') : d.scoreText;
+  const statusText = fmLiveStatusText(live?.status, live?.minute, d.statusText);
+  const scorers = live?.goals && live.goals.length ? {
+    home: live.goals.filter((g) => g.side === 'home').map((g) => ({ name: g.name, minute: g.minute, own: !!g.own })),
+    away: live.goals.filter((g) => g.side === 'away').map((g) => ({ name: g.name, minute: g.minute, own: !!g.own })),
+  } : d.scorers;
 
   useEffect(() => {
     const sync = () => setFav(readStars().some((x) => x.id === d.id));
@@ -129,24 +138,24 @@ export default function FmHero({ d }: { d: FmMatchData }) {
       <div className="fmx-hero-scorebox">
         <header className="fmx-hero-scoregrid">
           <div className="fmx-team-side home">
-            <TeamMarkup side="home" name={d.home.name} crest={d.home.crest} href={homeHref} />
+            <TeamMarkup side="home" name={homeDisplay} crest={d.home.crest} href={homeHref} />
           </div>
           <div className="fmx-score-wrap">
-            <span className="fmx-score-num fm-mh-score-num" data-live="score" suppressHydrationWarning>{d.scoreText}</span>
-            <span className="fmx-score-status">{d.statusText}</span>
+            <span className="fmx-score-num fm-mh-score-num" data-live="score" suppressHydrationWarning>{scoreText}</span>
+            <span className="fmx-score-status" suppressHydrationWarning>{statusText}</span>
           </div>
           <div className="fmx-team-side away">
-            <TeamMarkup side="away" name={d.away.name} crest={d.away.crest} href={awayHref} />
+            <TeamMarkup side="away" name={awayDisplay} crest={d.away.crest} href={awayHref} />
           </div>
         </header>
       </div>
 
-      {(d.scorers.home.length > 0 || d.scorers.away.length > 0) && (
+      {(scorers.home.length > 0 || scorers.away.length > 0) && (
         <div className="fmx-hero-events">
           <span className="sr-only">进球</span>
           <div className="fmx-hero-events-inner">
             <ul className="fmx-scorers home">
-              {d.scorers.home.map((s, i) => (
+              {scorers.home.map((s, i) => (
                 <li key={i}>
                   <a href={`${BASE}/match/${encodeURIComponent(d.id)}#event-${s.minute.replace(/\D/g, '')}`} className="fm-goal-link" data-goal-min={s.minute.replace(/\D/g, '')}>
                     <span className="fmx-scorer-name">{s.name}</span>
@@ -160,7 +169,7 @@ export default function FmHero({ d }: { d: FmMatchData }) {
               <IconHeroGoal color="#222" />
             </span>
             <ul className="fmx-scorers away">
-              {d.scorers.away.map((s, i) => (
+              {scorers.away.map((s, i) => (
                 <li key={i}>
                   <a href={`${BASE}/match/${encodeURIComponent(d.id)}#event-${s.minute.replace(/\D/g, '')}`} className="fm-goal-link" data-goal-min={s.minute.replace(/\D/g, '')}>
                     <span className="fmx-scorer-name">{s.name}</span>

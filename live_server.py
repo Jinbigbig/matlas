@@ -41,6 +41,7 @@ LIVE_SCORES = DATA / "live_scores.json"  # 体彩官方比分直播
 FOTMOB_FIXTURES = DATA / "fotmob_fixtures.json"  # FotMob 各联赛整季赛程（非竞彩）
 FOTMOB_LIVE = DATA / "fotmob_live.json"  # FotMob 当日实时比分（非竞彩，宿主每分钟采集）
 FOTMOB_IDS = DATA / "fotmob_team_ids.json"
+MATCH_DETAILS = DATA / "match_details.json"  # ESPN 单场赛后详情（含进球时间线）
 
 CACHE: dict[str, tuple[float, object]] = {}
 
@@ -149,6 +150,51 @@ _SIDE_BY_LABEL = {"主胜": "主", "平": "平", "客胜": "客"}
 def _norm_status(raw: str, settled: bool) -> str:
     s = str(raw or "").strip()
     return "已结束" if settled or s in _DONE_WORDS else s
+
+
+def _goal_events(match_id: str) -> list[dict]:
+    """单场进球时间线：ESPN 赛后详情优先，FotMob 明细兜底。
+
+    只输出已经落盘的真实数据；供单场页在终场后即时切到「全场」并补齐进球者。
+    """
+    md = (_read(MATCH_DETAILS) or {}).get(match_id) or {}
+    espn_teams = md.get("espn_teams") or {}
+    home_en = str(espn_teams.get("home") or "")
+    away_en = str(espn_teams.get("away") or "")
+    out: list[dict] = []
+    for e in md.get("events") or []:
+        kind = str(e.get("type_key") or "").lower()
+        if not (e.get("scoring") or kind in ("goal", "own-goal", "penalty-goal")):
+            continue
+        team = str(e.get("team") or "")
+        side = "home" if team and team == home_en else ("away" if team and team == away_en else "")
+        name = str(e.get("player") or "").strip()
+        if not side or not name:
+            continue
+        minute = str(e.get("minute") or "").replace("'", "")
+        if minute and not minute.endswith("'"):
+            minute += "'"
+        out.append({"side": side, "name": name, "minute": minute, "own": kind == "own-goal"})
+    if out:
+        return out
+    try:
+        fm = json.loads((DATA / "fotmob_details" / f"{match_id}.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    for e in fm.get("events") or []:
+        if e.get("type") != "Goal":
+            continue
+        own = bool(e.get("own_goal"))
+        is_home = bool(e.get("is_home"))
+        side = ("home" if not is_home else "away") if own else ("home" if is_home else "away")
+        name = str(e.get("short") or e.get("player") or "").strip()
+        if not name:
+            continue
+        minute = str(e.get("minute") or "")
+        if minute and not minute.endswith("'"):
+            minute += "'"
+        out.append({"side": side, "name": name, "minute": minute, "own": own})
+    return out
 
 
 def _settle(day_m: dict | None, full: str, half: str) -> dict | None:
@@ -428,6 +474,9 @@ def live_for(date: str, *, light: bool = False) -> dict | None:
         if not light:
             item["odds_ticks"] = tk
             item["trend_html"] = _trend_html(tk)
+            goals = _goal_events(match_id)
+            if goals:
+                item["goals"] = goals
         matches.append(item)
 
     # 非竞彩场次（销售日窗口内 FotMob 赛程）：与竞彩同列实时数据，供首页赛程卡实时更新。

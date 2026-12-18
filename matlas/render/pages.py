@@ -4297,7 +4297,6 @@ def _fm_standings_carousel(boards: dict[str, dict[str, list[dict]]],
             '<table class="fm-st-tbl"><thead><tr>'
             '<th>#</th><th></th><th>场</th><th>净</th><th>分</th>'
             f'</tr></thead><tbody>{trs}</tbody></table>'
-            f'<a class="fm-st-more" href="{pre}standings/{C.esc(lg)}.html">完整积分榜 →</a>'
             "</div>"
         )
     if not cards:
@@ -5712,9 +5711,55 @@ def _ml_sort_key(t: str, code: str, kind: int) -> tuple:
 
 _ML_JUMP_JS = """<script>
 (function(){
-  var j=document.querySelector('.ml-jump'), t=document.querySelector('.ml-jump-a.today');
-  if(j && t && j.scrollWidth > j.clientWidth){
-    j.scrollLeft = t.offsetLeft - j.clientWidth/2 + t.offsetWidth/2;
+  var box=document.querySelector('.ml-timebox');
+  if(box){
+    var today=box.getAttribute('data-today')||'';
+    var radios=[].slice.call(document.querySelectorAll('input[name="mlday"]'));
+    var dates=radios.map(function(r){return r.id.slice(4);}).sort();
+    var title=box.querySelector('.ml-time-title');
+    var prev=box.querySelector('.ml-prev'), next=box.querySelector('.ml-next');
+    var details=box.querySelector('.ml-timepick');
+    var wk=['周日','周一','周二','周三','周四','周五','周六'];
+    function dayLabel(d){
+      if(d===today) return '今天';
+      var p=d.split('-');
+      var dt=new Date(+p[0],+p[1]-1,+p[2],12);
+      return wk[dt.getDay()]+' '+p[1]+'-'+p[2];
+    }
+    function setNav(el,target){
+      if(!el) return;
+      if(target){
+        el.setAttribute('for','day-'+target);
+        el.classList.remove('disabled');
+        el.removeAttribute('aria-disabled');
+      }else{
+        el.removeAttribute('for');
+        el.classList.add('disabled');
+        el.setAttribute('aria-disabled','true');
+      }
+    }
+    function sync(){
+      var cur=null;
+      radios.forEach(function(r){ if(r.checked) cur=r; });
+      if(!cur) return;
+      var d=cur.id.slice(4), i=dates.indexOf(d);
+      if(title) title.textContent=dayLabel(d);
+      setNav(prev,i>0?dates[i-1]:'');
+      setNav(next,i>=0&&i<dates.length-1?dates[i+1]:'');
+      var sec=document.querySelector('.ml-sec[data-day="'+d+'"]');
+      if(sec) setTimeout(function(){ eagerize(sec); },0);
+    }
+    radios.forEach(function(r){ r.addEventListener('change',sync); });
+    box.querySelectorAll('.ml-timedate').forEach(function(l){
+      l.addEventListener('click',function(){ setTimeout(function(){ if(details) details.open=false; },0); });
+    });
+    document.addEventListener('click',function(e){
+      if(details && details.open && !details.contains(e.target)) details.open=false;
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape' && details) details.open=false;
+    });
+    sync();
   }
   function eagerize(root){
     var h = innerHeight + 300;
@@ -5729,13 +5774,6 @@ _ML_JUMP_JS = """<script>
     });
   }
   eagerize(document);
-  document.querySelectorAll('.ml-jump-a').forEach(function(a){
-    a.addEventListener('click', function(){
-      var day = a.getAttribute('for').slice(4);
-      var sec = document.querySelector('.ml-sec[data-day="' + day + '"]');
-      if(sec) setTimeout(function(){ eagerize(sec); }, 0);
-    });
-  });
 })();
 </script>"""
 
@@ -5824,14 +5862,43 @@ def render_matches(cfg: Config, days: list[Day],
         )
 
     week = "一二三四五六日"
-    cells = []
-    for d in sorted(dates):
+    date_list = sorted(dates)
+    today_idx = date_list.index(today) if today in date_list else 0
+    prev_d = date_list[today_idx - 1] if today_idx > 0 else ""
+    next_d = date_list[today_idx + 1] if today_idx + 1 < len(date_list) else ""
+    chev_l = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
+              'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+              '<path d="M15 6l-6 6 6 6"></path></svg>')
+    chev_r = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
+              'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+              '<path d="M9 6l6 6-6 6"></path></svg>')
+
+    def _time_nav(d: str, cls: str, svg: str) -> str:
+        if d:
+            lab = "前一天" if cls == "ml-prev" else "后一天"
+            return f'<label class="ml-timenav {cls}" for="day-{d}" aria-label="{lab}">{svg}</label>'
+        return f'<span class="ml-timenav {cls} disabled" aria-disabled="true">{svg}</span>'
+
+    day_cells = []
+    for d in date_list:
         dow = "今天" if d == today else f"周{week[dt.date.fromisoformat(d).weekday()]}"
-        cls = "ml-jump-a today" if d == today else "ml-jump-a"
-        cells.append(f'<label class="{cls}" for="day-{d}">'
-                     f'<span class="dow">{dow}</span>'
-                     f'<span class="dm">{d[5:]}</span></label>')
-    jump = "".join(cells)
+        day_cells.append(f'<label class="ml-timedate" for="day-{d}">'
+                         f'<span>{dow}</span><b>{d[5:]}</b></label>')
+    timebox = (
+        f'<div class="ml-timebox" data-today="{today}">'
+        '<div class="ml-timehead">'
+        + _time_nav(prev_d, "ml-prev", chev_l)
+        + '<details class="ml-timepick"><summary class="ml-timelabel">'
+        + f'<span class="ml-time-title">{"今天" if today else "选择日期"}</span>'
+        + '<span class="ml-time-caret" aria-hidden="true">▾</span></summary>'
+        + f'<div class="ml-timemenu">{"".join(day_cells)}</div></details>'
+        + _time_nav(next_d, "ml-next", chev_r)
+        + '</div><div class="ml-timeopts">'
+        + '<label class="fp-opt" for="ml-all">全部</label>'
+        + '<label class="fp-opt" for="ml-jc">竞彩</label>'
+        + '<label class="fp-opt" for="ml-njc">其他</label>'
+        + '</div></div>'
+    )
     day_inputs = "".join(
         f'<input type="radio" name="mlday" id="day-{d}" class="fp-radio"'
         f'{" checked" if d == today else ""}>'
@@ -5841,12 +5908,8 @@ def render_matches(cfg: Config, days: list[Day],
     for d in sorted(dates):
         rules.append(
             f'#day-{d}:checked ~ .ml-panel .ml-sec[data-day="{d}"]{{display:block}}'
-            f'#day-{d}:checked ~ .ml-panel label[for="day-{d}"]'
-            f'{{background:#fff;border-color:#dbe6ff;'
-            f'box-shadow:0 3px 12px rgba(37,99,235,.13)}}'
-            f'#day-{d}:checked ~ .ml-panel label[for="day-{d}"] .dow,'
-            f'#day-{d}:checked ~ .ml-panel label[for="day-{d}"] .dm'
-            f'{{color:var(--accent)}}'
+            f'#day-{d}:checked ~ .ml-timebox label.ml-timedate[for="day-{d}"]'
+            f'{{background:#eff6ff;color:#2563eb}}'
             f'#day-{d}:checked ~ .ml-panel .sub-{d}{{display:inline}}'
         )
     day_css = ("<style>.ml-sec{display:none}.sub-day{display:none}"
@@ -5865,7 +5928,6 @@ def render_matches(cfg: Config, days: list[Day],
     )
     panel = (
         f'<p class="sub ml-sub">共 {sub_days}</p>'
-        + f'<div class="ml-jump">{jump}</div>'
         + legend
         + "".join(sections)
     )
@@ -5873,13 +5935,11 @@ def render_matches(cfg: Config, days: list[Day],
         head
         + '<div class="ml-tabs">'
         + '<input type="radio" name="mlscope" id="ml-all" class="fp-radio" checked>'
-        + '<label class="fp-opt" for="ml-all">全部</label>'
         + '<input type="radio" name="mlscope" id="ml-jc" class="fp-radio">'
-        + '<label class="fp-opt" for="ml-jc">竞彩</label>'
         + '<input type="radio" name="mlscope" id="ml-njc" class="fp-radio">'
-        + '<label class="fp-opt" for="ml-njc">非竞彩</label>'
         + day_inputs
         + day_css
+        + timebox
         + f'<div class="ml-panel">{panel}</div>'
         + '</div>'
         + _ML_JUMP_JS

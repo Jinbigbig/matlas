@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN">
       <head>
-        <link rel="stylesheet" href={`${base}/assets/style.css?v=20261218head`} />
+        <link rel="stylesheet" href={`${base}/assets/style.css?v=20261218mob`} />
         <link rel="icon" type="image/png" href={`${base}/assets/favicon.png?v=20261218b`} />
       </head>
       <body>{children}</body>

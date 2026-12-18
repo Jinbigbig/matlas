@@ -251,17 +251,33 @@ header.site .wrap { position: relative; z-index: 1;
 .nav-menu-btn svg { width: 22px; height: 22px; }
 .nav-menu-mask { display: none; position: fixed; inset: 0; z-index: 90; }
 .nav-menu-toggle:checked ~ .nav-menu-mask { display: block; }
-nav.site { display: none; position: absolute; top: calc(100% + 10px); right: 0; z-index: 120;
-  background: #fff; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.16);
-  padding: 8px; min-width: 188px; flex-direction: column; align-items: stretch; gap: 2px;
-  font-size: 15px; }
-.nav-menu-toggle:checked ~ nav.site { display: flex; }
-nav.site a { color: #222; padding: 10px 14px; border-radius: 10px; white-space: nowrap;
-  display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
-nav.site a svg { flex: none; color: #717171; width: 18px; height: 18px; }
-nav.site a:hover { color: #222; background: #f5f5f5; text-decoration: none; }
-nav.site a.is-btn, nav.site a.is-icon, nav.site label.is-icon { border: none; }
-nav.site label.is-icon { display: inline-flex; align-items: center; cursor: pointer; color: #4b5563; padding: 6px 9px; }
+nav.site { display: none; position: absolute; top: calc(100% + 12px); right: 0; z-index: 120;
+  background: #fff; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.16), 0 2px 8px rgba(0,0,0,0.04);
+  width: 380px; max-width: calc(100vw - 24px); font-size: 13px; color: #161616; }
+.nav-menu-toggle:checked ~ nav.site { display: block; }
+nav.site .nav-menu-head { display: flex; align-items: center; gap: 12px;
+  padding: 20px 20px 16px; border-bottom: 1px solid #ededed; }
+nav.site .nav-menu-greet { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+nav.site .nav-menu-greet strong { font-size: 16px; font-weight: 800; line-height: 1.35;
+  color: #111; letter-spacing: -0.01em; }
+nav.site .nav-menu-greet span { font-size: 12px; line-height: 1.35; color: #8c8c8c; }
+nav.site .nav-menu-all { margin-left: auto; flex: none; height: 38px; padding: 0 20px;
+  border-radius: 999px; background: #111; color: #fff; font-size: 14px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+nav.site .nav-menu-all:hover { background: #000; color: #fff; text-decoration: none; }
+nav.site .nav-menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px 4px; padding: 12px 12px 16px; }
+nav.site .nav-ci { display: flex; flex-direction: column; align-items: center; gap: 7px;
+  padding: 10px 4px 8px; border-radius: 16px; color: #161616; font-size: 13px;
+  font-weight: 600; line-height: 1.25; white-space: nowrap; text-decoration: none; }
+nav.site .nav-ci:hover { color: #111; background: #f5f5f5; text-decoration: none; }
+nav.site .nav-ci-ico { width: 38px; height: 38px; display: inline-flex; align-items: center;
+  justify-content: center; flex: none; }
+nav.site .nav-ci-ico svg { display: block; width: 38px; height: 38px; }
+nav.site .nav-ci-lbl { line-height: 1.3; }
+nav.site .nav-ci:last-child:nth-child(3n+1) { grid-column: 1 / -1; justify-self: center;
+  width: calc((100% - 8px) / 3); }
 /* 回顶部：滚过一屏后出现，右下角悬浮（对方同款交互） */
 .back-top { position: fixed; right: 22px; bottom: 90px; z-index: 90; width: 42px; height: 42px;
   border-radius: 50%; background: #fff; color: #4b5563; border: 1px solid var(--rule);
@@ -2208,14 +2224,8 @@ footer.site { background: var(--bg2); border-top: 1px solid var(--rule); padding
   .mc-tags { gap: 6px; }
   .mc-tag { font-size: 10px; padding: 3px 8px; }
   .mc-footer { padding: 8px 12px; margin: 0 -12px -12px; }
-  /* 移动端：顶部导航让位给底部固定导航，菜单按钮一并隐藏 */
-  header.site nav.site, .nav-menu-btn, .nav-menu-toggle, .nav-menu-mask { display: none; }
-  .v4-bottom-nav-global { display: flex; position: fixed; bottom: 0; left: 0; width: 100%;
-    background: #fff; border-top: 1px solid #e5e7eb; justify-content: space-around;
-    align-items: center; height: 60px; z-index: 9999;
-    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
-    padding-bottom: env(safe-area-inset-bottom); }
-  body { padding-bottom: 70px; }
+  /* 移动端：不再用底部四项导航；统一走顶部 ☰ 展开菜单（数据统计 + 功能 12 项）。 */
+  .v4-bottom-nav-global { display: none; }
 }
 
 /* 平板竖屏 / 大屏手机：四宫格降到两列，面板内边距收紧 */
@@ -3366,6 +3376,80 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 .mins-bar { flex: none; width: 3px; align-self: stretch; min-height: 26px; border-radius: 2px; }
 .mins-en { line-height: 1.5; }
 .ts-shot.goal { stroke: #111; stroke-width: 2; }
+
+/* ---------- 移动端适配（2026-12-18：首页/日页/积分榜/宽表；桌面版式不变） ---------- */
+@media (max-width: 760px) {
+  /* 首页/日页：单列网格不被工具栏的 min-content 撑宽，工具栏保持一行但紧凑一档 */
+  .fm-home { grid-template-columns: minmax(0, 1fr); }
+  .fm-home .fm-col-main { min-width: 0; width: 100%; }
+  .fm-home .fm-toolbar { gap: 4px; padding: 10px 8px; }
+  .fm-home .fm-arrow { width: 28px; height: 28px; }
+  .fm-home .fm-day { font-size: 15px; gap: 6px; min-width: 0; }
+  .fm-home .fm-fav-filter { padding: 6px 9px; font-size: 12px; margin-left: 0; }
+  /* 宽表：沿用原有滚动容器横滑，单元格不再被压到逐字折行 */
+  .tbl-wrap table th, .tbl-wrap table td,
+  .bets-twrap table th, .bets-twrap table td,
+  .tw table th, .tw table td { white-space: nowrap; }
+  .tbl-wrap, .bets-twrap, .tw { -webkit-overflow-scrolling: touch; }
+}
+@media (max-width: 480px) {
+  /* 积分榜：同一张表收紧字号/内边距，390 宽内完整显示 10 列 */
+  .lg-page .lg-card table.lg-tbl:not(.lg-tbl-ov):not(.lg-gtbl) { font-size: 12px; }
+  .lg-page .lg-card table.lg-tbl:not(.lg-tbl-ov):not(.lg-gtbl) th,
+  .lg-page .lg-card table.lg-tbl:not(.lg-tbl-ov):not(.lg-gtbl) td { padding-left: 2px; padding-right: 2px; }
+  .lg-page .lg-card table.lg-tbl:not(.lg-tbl-ov):not(.lg-gtbl) .c-team { min-width: 108px; }
+  .lg-page .lg-card table.lg-tbl:not(.lg-tbl-ov):not(.lg-gtbl) .c-team a { gap: 4px; }
+  .lg-page .lg-card table.lg-tbl:not(.lg-tbl-ov):not(.lg-gtbl) .c-team img { width: 18px; height: 18px; }
+}
+
+/* ---------- 比赛列表 · 时间选择框（FotMob 风格；按钮=全部/竞彩/其他） ---------- */
+.ml-timebox { position: relative; max-width: 760px; margin: 2px 0 12px; background: #fff;
+  border: 1px solid #ededed; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+.ml-timehead { display: flex; align-items: center; gap: 8px; padding: 14px 18px;
+  border-bottom: 1px solid #f0f0f0; min-height: 66px; }
+.ml-timenav { width: 34px; height: 34px; border-radius: 50%; background: #f3f3f3; color: #222;
+  display: inline-flex; align-items: center; justify-content: center; flex: none; cursor: pointer; }
+.ml-timenav:hover { background: #e9e9e9; }
+.ml-timenav.disabled { opacity: .35; pointer-events: none; }
+.ml-timenav svg { width: 18px; height: 18px; display: block; }
+.ml-timepick { position: relative; flex: 1; text-align: center; min-width: 0; }
+.ml-timelabel { list-style: none; display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer; padding: 5px 12px; border-radius: 10px; font-size: 18px; font-weight: 700;
+  color: #111; line-height: 1.4; user-select: none; }
+.ml-timelabel::-webkit-details-marker { display: none; }
+.ml-timelabel:hover { background: #f7f7f7; }
+.ml-time-caret { font-size: 16px; line-height: 1; color: #222; transition: transform .15s; }
+.ml-timepick[open] .ml-time-caret { transform: rotate(180deg); }
+.ml-timemenu { position: absolute; left: 50%; top: calc(100% + 12px); transform: translateX(-50%);
+  z-index: 140; width: 360px; max-width: calc(100vw - 44px); padding: 10px; background: #fff;
+  border-radius: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.03);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; text-align: center; }
+.ml-timedate { display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 4px; border-radius: 10px; cursor: pointer; color: #222; font-size: 12px;
+  line-height: 1.3; user-select: none; }
+.ml-timedate b { font-size: 13px; font-variant-numeric: tabular-nums; }
+.ml-timedate:hover { background: #f5f5f5; }
+.ml-timeopts { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 18px 14px; }
+.ml-timeopts .fp-opt { margin: 0; display: inline-flex; align-items: center; justify-content: center;
+  gap: 7px; min-height: 38px; padding: 0 20px; border: 1px solid #ededed; border-radius: 999px;
+  background: #fff; color: #222; font-size: 15px; font-weight: 600; white-space: nowrap;
+  line-height: 1; cursor: pointer; }
+.ml-timeopts .fp-opt:hover { background: #f7f7f7; border-color: #e3e3e3; color: #222; }
+#ml-all:checked ~ .ml-timebox label[for="ml-all"],
+#ml-jc:checked ~ .ml-timebox label[for="ml-jc"],
+#ml-njc:checked ~ .ml-timebox label[for="ml-njc"] { background: #f5f5f5; border-color: #e6e6e6; }
+#ml-all:checked ~ .ml-timebox label[for="ml-all"]::before,
+#ml-jc:checked ~ .ml-timebox label[for="ml-jc"]::before,
+#ml-njc:checked ~ .ml-timebox label[for="ml-njc"]::before { content: ""; width: 8px; height: 8px;
+  border-radius: 50%; background: #8f8f8f; flex: none; }
+@media (max-width: 640px) {
+  .ml-timebox { max-width: none; margin: 2px 0 10px; border-radius: 16px; }
+  .ml-timehead { padding: 12px 14px; min-height: 60px; }
+  .ml-timenav { width: 32px; height: 32px; }
+  .ml-timelabel { font-size: 17px; }
+  .ml-timeopts { padding: 10px 14px 12px; gap: 8px; }
+  .ml-timeopts .fp-opt { min-height: 36px; padding: 0 16px; font-size: 14px; }
+}
 """
 
 
@@ -3375,6 +3459,25 @@ _ICON_ATTRS = (
     'viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" '
     'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"'
 )
+def _nav_menu_html(pre: str) -> str:
+    # 展开菜单：头部问候 + 全部功能胶囊，下方 3 列徽章宫格（数据统计 + 功能页 12 项）。
+    from . import nav_icons as NI
+    head = (
+        '<div class="nav-menu-head">'
+        '<div class="nav-menu-greet"><strong>你的 Matlas</strong>'
+        '<span>足球赛事量化图谱</span></div>'
+        f'<a class="nav-menu-all" href="{pre}features.html">全部功能</a>'
+        '</div>'
+    )
+    cells = []
+    for _key, label, url, svg in NI.items():
+        cells.append(
+            f'<a class="nav-ci" href="{pre}{url}">'
+            f'<span class="nav-ci-ico" aria-hidden="true">{svg}</span>'
+            f'<span class="nav-ci-lbl">{C.esc(label)}</span></a>'
+        )
+    return head + '<div class="nav-menu-grid">' + "".join(cells) + "</div>"
+
 ICON_SEARCH = (
     f'<svg {_ICON_ATTRS}>'
     '<circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg>'
@@ -3723,6 +3826,21 @@ window.LIVE_MODE = "remote";
             sc.innerHTML = rcHtml + m.score + (m.half ? '<small class="fm-half">' + m.half + '</small>' : '');
           }
         }
+        // 比赛结束逻辑：终场 / 进行中同步状态文案，并把实时状态交给 React 单场页切换标签。
+        var stEl = card.querySelector(".fmx-score-status");
+        if (stEl && m.status) {
+          stEl.textContent = m.status === "已结束" ? "全场"
+            : (m.status === "未开赛" ? "未开始"
+              : (m.status === "进行中" && m.minute ? m.minute + " 进行中" : m.status));
+        }
+        try {
+          var liveDetail = {
+            matchId: mid, status: m.status || "", score: m.score || "",
+            half: m.half || "", minute: m.minute || "", goals: m.goals || null
+          };
+          window.__fmLastLive = liveDetail;
+          window.dispatchEvent(new CustomEvent("matlas:fm-live", { detail: liveDetail }));
+        } catch (e) {}
         var tr = card.querySelector("[data-live='trend']");
         if (tr && m.trend_html) tr.outerHTML = m.trend_html;
         // 比赛开始（进行中 / 已结束）后放开「实况/阵容/技术统计」等赛中标签。
@@ -4431,24 +4549,6 @@ def page(
     base = cfg.base_url.rstrip("/")
     pre = "../" * depth
     home = pre or "./"
-    # 底部导航与桌面同口径：赛事 / 数据 / 功能 / 我的（当前页高亮）
-    _path = canonical.split("?")[0].rstrip("/").rsplit("/", 1)[-1]
-    _tab = {"data.html": "数据", "features.html": "功能", "me.html": "我的"}.get(_path, "赛事")
-
-    def _tab_item(label: str, href: str, icon: str) -> str:
-        cls = " active" if label == _tab else ""
-        return (f'<a class="v4-nav-item{cls}" href="{href}">'
-                f'<span class="v4-nav-icon">{icon}</span>'
-                f'<span class="v4-nav-lbl">{label}</span></a>')
-
-    bottom_nav = (
-        '<nav class="v4-bottom-nav-global">'
-        + _tab_item("赛事", home, ICON_SPORTS)
-        + _tab_item("数据", f"{pre}data.html", ICON_DATA)
-        + _tab_item("功能", f"{pre}features.html", ICON_FUNCT)
-        + _tab_item("我的", f"{pre}me.html", ICON_USER)
-        + "</nav>"
-    )
     head_title = head or (
         title if title.endswith(cfg.site_name) else f"{title} - {cfg.site_name}"
     )
@@ -4493,12 +4593,7 @@ def page(
     <input type="checkbox" id="nav-menu-toggle" class="nav-menu-toggle" aria-label="菜单">
     <label for="nav-menu-toggle" class="nav-menu-btn" aria-label="菜单" title="菜单">{ICON_MENU}</label>
     <label for="nav-menu-toggle" class="nav-menu-mask" aria-hidden="true"></label>
-    <nav class="site">
-      <a href="{home}">{ICON_SPORTS}赛事</a>
-      <a href="{pre}data.html">{ICON_DATA}数据</a>
-      <a href="{pre}features.html">{ICON_FUNCT}功能</a>
-      <a href="{pre}me.html">{ICON_USER}我的</a>
-    </nav>
+    <nav class="site">{_nav_menu_html(pre)}</nav>
   </div>
 </div></header>
 <main class="wrap">
@@ -4508,7 +4603,6 @@ def page(
   <p>{C.esc(cfg.site_name)} · {C.esc(cfg.site_tagline)}</p>
 </div></footer>
 <a class="back-top" id="back-top" href="#" aria-label="回顶部">{ICON_TOP}</a>
-{bottom_nav}
 <script>
 // 注册 Service Worker：球员头像/队徽等图片 cache-first，刷新不再重复请求；
 // 失败不影响站点（本地 file:// 或不支持时静默跳过）。

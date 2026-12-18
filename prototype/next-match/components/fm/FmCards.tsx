@@ -585,7 +585,7 @@ export function FmLineupCard({ d, full = false }: { d: FmMatchData; full?: boole
             <span className="fmx-lu-rating" style={{ background: ratingBg(lu.home.rating) }}>{teamAgg('home') ?? lu.home.rating}</span>
             <a className="fmx-lu-team-link" href="#">
               {d.home.crest && <img className="fmx-lu-crest" src={d.home.crest} alt="" width={28} height={28} loading="lazy" />}
-              <h2><span>{d.home.name}</span></h2>
+              <h2><span>{d.home.nameCn || d.home.name}</span></h2>
             </a>
             <span className="fmx-lu-formation">{lu.home.formation}</span>
           </div>
@@ -594,7 +594,7 @@ export function FmLineupCard({ d, full = false }: { d: FmMatchData; full?: boole
             <span className="fmx-lu-rating" style={{ background: ratingBg(lu.away.rating) }}>{teamAgg('away') ?? lu.away.rating}</span>
             <a className="fmx-lu-team-link" href="#">
               {d.away.crest && <img className="fmx-lu-crest" src={d.away.crest} alt="" width={28} height={28} loading="lazy" />}
-              <h2><span>{d.away.name}</span></h2>
+              <h2><span>{d.away.nameCn || d.away.name}</span></h2>
             </a>
             <span className="fmx-lu-formation">{lu.away.formation}</span>
           </div>

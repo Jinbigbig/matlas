@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FmMatchData, FmH2H } from '../../lib/fmMatch';
 import FmShell, { type FmTabKey, fmHashKey, fmTabFromHash, fmTabHref, FM_TABS, FM_TABS_PRE } from './FmShell';
 import { FmTabContext } from './FmTabContext';
@@ -13,6 +13,7 @@ import FmSidebar from './FmSidebar';
 import FmStatsPanel from './FmStatsPanel';
 import { FmTableCard } from './FmTabCards';
 import type { FmLegacyTabs } from '../../lib/fmLegacyTabs';
+import { useFmLiveMatch } from './useFmLiveMatch';
 
 /**
  * 单场页 FotMob DOM 组件树（960+300 两列）。
@@ -23,18 +24,26 @@ import type { FmLegacyTabs } from '../../lib/fmLegacyTabs';
  * 当前页没有该段时改为跳到对应静态路由，避免把三段内容全塞进每页负载。
  */
 export default function FmMatchPage({ data, tab = 'facts', legacyTabs }: { data: FmMatchData; tab?: FmTabKey; legacyTabs?: FmLegacyTabs }) {
-  // 未开赛：只展示 对比 / 详情 / 情报；有赛果后才展示全部标签
-  const tabs = data.finished ? FM_TABS : FM_TABS_PRE;
+  // 实时单场状态：静态构建时可能还是「未开始」，客户端接管后按实时快照切到「全场」并放开赛后标签。
+  const live = useFmLiveMatch(data.id);
+  const started = data.finished || live?.status === '进行中' || live?.status === '已结束';
+  // 未开赛：只展示 对比 / 详情 / 情报；开赛或完赛后展示全部标签
+  const tabs = started ? FM_TABS : FM_TABS_PRE;
   const allowed = (key: FmTabKey) => tabs.some((t) => t.key === key);
-  const firstTab: FmTabKey = allowed(tab) ? tab : data.finished ? 'facts' : 'compare';
+  const firstTab: FmTabKey = allowed(tab) ? tab : started ? 'facts' : 'compare';
   const [active, setActive] = useState<FmTabKey>(firstTab);
+  const wasStarted = useRef(started);
+  useEffect(() => {
+    if (started && !wasStarted.current) setActive('facts');
+    wasStarted.current = started;
+  }, [started]);
   const legacy = legacyTabs || { compare: '', detail: '', intel: '' };
   const hasLegacy = (key: FmTabKey) =>
     (key === 'compare' || key === 'detail' || key === 'intel') ? !!legacy[key] : true;
 
   const goTab = useCallback((key: FmTabKey) => {
     if (typeof window === 'undefined') return;
-    if (!data.finished && !['compare', 'detail', 'intel'].includes(key)) return;
+    if (!started && !['compare', 'detail', 'intel'].includes(key)) return;
     if (!hasLegacy(key)) {
       // 当前页未注入该标签的旧站内容 → 走静态路由（各标签都有预渲染页）
       window.location.assign(fmTabHref(data.id, key));
@@ -45,13 +54,13 @@ export default function FmMatchPage({ data, tab = 'facts', legacyTabs }: { data:
     if (window.location.hash !== hash) {
       window.history.pushState(null, '', `${window.location.pathname}${window.location.search}${hash}`);
     }
-  }, [data.id, data.finished, legacy.compare, legacy.detail, legacy.intel]);
+  }, [data.id, started, legacy.compare, legacy.detail, legacy.intel]);
 
   useEffect(() => {
     const sync = () => {
       const fromHash = fmTabFromHash(window.location.hash, data.id);
       if (!fromHash) return;
-      if (!data.finished && !['compare', 'detail', 'intel'].includes(fromHash)) return;
+      if (!started && !['compare', 'detail', 'intel'].includes(fromHash)) return;
       if (!hasLegacy(fromHash)) {
         window.location.replace(fmTabHref(data.id, fromHash));
         return;
@@ -65,7 +74,7 @@ export default function FmMatchPage({ data, tab = 'facts', legacyTabs }: { data:
       window.removeEventListener('hashchange', sync);
       window.removeEventListener('popstate', sync);
     };
-  }, [data.id, data.finished, legacy.compare, legacy.detail, legacy.intel]);
+  }, [data.id, started, legacy.compare, legacy.detail, legacy.intel]);
 
   let content;
   if (active === 'stats') {
@@ -102,7 +111,7 @@ export default function FmMatchPage({ data, tab = 'facts', legacyTabs }: { data:
         activeTab={active}
         onTab={goTab}
         tabs={tabs}
-        hero={<FmHero d={data} />}
+        hero={<FmHero d={data} live={live} />}
         content={content}
         right={<FmSidebar d={data} />}
       />

@@ -37,7 +37,7 @@ DAILY_BUDGET = 900
 # 比分没变时，赔率最多回刷一次的间隔（秒），保证赔率不会长期停在旧值。
 REFRESH_SEC = 600
 # 参与「是否推送」判定的字段：只有比分与状态变化才触发写入。
-CORE_FIELDS = ("match_id", "status", "score", "half")
+CORE_FIELDS = ("match_id", "status", "score", "half", "goals")
 # 赔率类字段不进核心指纹：它们每分钟都在动，若参与判定会瞬间耗尽配额。
 SKIP_FIELDS = {"updated", "odds", "odds_ticks", "trend_html", "odds_full"}
 

@@ -85,7 +85,8 @@ function leagueCrest(competition: string): string {
   if (rel) {
     const full = `assets/logo/competitions/${rel}.png`;
     if ([path.join(ROOT, full), path.join(process.cwd(), 'public', full)].some((p) => fs.existsSync(p))) {
-      return `${BASE}/${full}`;
+      // 带版本参数，避免旧联赛徽标（同名文件）被浏览器长期缓存
+      return `${BASE}/${full}?v=20261218a`;
     }
   }
   return '';
@@ -699,7 +700,8 @@ export function getFmMatchData(id: string): FmMatchData | null {
   const homeColor = str(fm.teams?.home?.color) || '#000001';
   const awayColor = str(fm.teams?.away?.color) || '#e10032';
   const competition = str(match.competition);
-  const leagueName = LEAGUE_EN[competition] || competition;
+  // 页面展示中文联赛名（例如「澳超」），英文映射仅保留给数据里需要英文名的位置
+  const leagueName = competition;
   const result = match.result || {};
   const finished = !!result.full_score || !!str(result.settled_at);
   const roundRaw = str(match.round || extras.round || fm.round);
@@ -735,6 +737,24 @@ export function getFmMatchData(id: string): FmMatchData | null {
     // 乌龙球计入对方（进球受益方）；目标站标题行按受益球队归属
     const benefitHome = own ? !e.is_home : !!e.is_home;
     (benefitHome ? scorers.home : scorers.away).push({ name, minute: `${Number(e.minute)}'`, own });
+  }
+  // FotMob 明细可能是赛前抓的（events 为空）：有 ESPN 赛后详情时补进球时间线
+  if (!scorers.home.length && !scorers.away.length) {
+    const espnTeams = md?.espn_teams || {};
+    const espnHome = str(espnTeams.home);
+    const espnAway = str(espnTeams.away);
+    for (const e of md?.events || []) {
+      const kind = str(e.type_key).toLowerCase();
+      if (!(e.scoring || kind === 'goal' || kind === 'own-goal' || kind === 'penalty-goal')) continue;
+      const team = str(e.team);
+      const side = team && team === espnHome ? 'home' : (team && team === espnAway ? 'away' : '');
+      const name = str(e.player);
+      if (!side || !name) continue;
+      const minute = str(e.minute).replace(/'/g, '');
+      (side === 'home' ? scorers.home : scorers.away).push({
+        name, minute: minute ? `${minute}'` : '', own: kind === 'own-goal',
+      });
+    }
   }
 
   // 顶部统计：控球 + 3 行关键数据

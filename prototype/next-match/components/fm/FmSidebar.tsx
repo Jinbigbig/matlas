@@ -142,7 +142,7 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
           <div className="fmx-poll-grid">
             <div className="fmx-poll-col home">
               <span className="fmx-poll-circle">
-                {d.home.crest ? <img src={d.home.crest} alt="" width={36} height={36} /> : <span className="fmx-poll-x">{d.home.name.slice(0, 2)}</span>}
+                {d.home.crest ? <img src={d.home.crest} alt="" width={36} height={36} /> : <span className="fmx-poll-x">{(d.home.nameCn || d.home.name).slice(0, 2)}</span>}
               </span>
               <span className="fmx-poll-pct home" style={{ color: d.home.color }}>{d.poll.home}%</span>
             </div>
@@ -152,7 +152,7 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
             </div>
             <div className="fmx-poll-col away">
               <span className="fmx-poll-circle">
-                {d.away.crest ? <img src={d.away.crest} alt="" width={36} height={36} /> : <span className="fmx-poll-x">{d.away.name.slice(0, 2)}</span>}
+                {d.away.crest ? <img src={d.away.crest} alt="" width={36} height={36} /> : <span className="fmx-poll-x">{(d.away.nameCn || d.away.name).slice(0, 2)}</span>}
               </span>
               <span className="fmx-poll-pct away" style={{ color: d.away.color }}>{d.poll.away}%</span>
             </div>

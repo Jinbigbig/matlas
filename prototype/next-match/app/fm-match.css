@@ -823,3 +823,55 @@
 .fmx .fmx-legacy-pane .panel-hint { margin: 0.25rem 0 0.75rem; font-size: 0.8rem; color: #717171; }
 .fmx .fmx-legacy-pane ul { list-style: revert; margin: revert; padding: revert; }
 .fmx .fmx-legacy-pane .panel { margin-bottom: 1rem; }
+
+/* 移动端：单场页顶部与比分区收紧，队名不再被两侧裁掉；下方模块沿用现有流式布局 */
+@media (max-width: 600px) {
+  .fmx-topbanner { height: 0; margin-bottom: 0; }
+  .fmx-hero-top { grid-template-columns: auto minmax(0, 1fr) auto; padding: 0 12px; gap: 6px; height: 56px; }
+  .fmx-hero-left { padding-left: 0; }
+  .fmx-hero-right { padding-right: 0; }
+  .fmx-back { gap: 8px; }
+  .fmx-back-text { font-size: 15px; }
+  .fmx-league-link { font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
+  .fmx-league-link svg { display: none; }
+  .fmx-follow { height: 30px; padding: 0 12px; font-size: 13px; }
+  .fmx-hero-info { height: auto; padding: 10px 12px 2px; }
+  .fmx-info-list { flex-wrap: wrap; gap: 4px 12px; }
+  .fmx-info-item { font-size: 12px; }
+  .fmx-hero-scorebox { padding: 12px 10px 6px; }
+  .fmx-hero-scoregrid { grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr); column-gap: 4px; height: auto; min-height: 72px; }
+  .fmx-hero-team-link { max-width: 100%; min-width: 0; }
+  .fmx-team-markup { width: 100%; min-width: 0; }
+  .fmx-team-name { min-width: 0; overflow: hidden; }
+  .fmx-team-name-text { font-size: 15px; line-height: 18px; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .fmx-team-icon { width: 34px; height: 34px; }
+  .fmx-team-icon img { width: 34px; height: 34px; }
+  .fmx-team-markup.home .fmx-team-icon { margin-left: 8px; }
+  .fmx-team-markup.away .fmx-team-icon { margin-right: 8px; }
+  .fmx-score-num { font-size: 26px; line-height: 28px; height: 30px; }
+  .fmx-score-status { font-size: 14px; }
+}
+
+/* 终场后「数据」页首屏：进球者两列对齐，阵容头不挤压，筛选胶囊可横滑 */
+@media (max-width: 600px) {
+  .fmx-hero-events-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; padding: 0 12px 10px; }
+  .fmx-scorers.home { align-items: flex-end; }
+  .fmx-scorers.away { align-items: flex-start; }
+  .fmx-scorers.home li { justify-content: flex-end; }
+  .fmx-scorers.away li { justify-content: flex-start; }
+  .fmx-scorers li { font-size: 12px; line-height: 16px; }
+  .fmx-lu-title { height: auto; min-height: 52px; padding: 8px 10px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4px; }
+  .fmx-lu-title-mid { display: none; }
+  .fmx-lu-team { gap: 5px; min-width: 0; }
+  .fmx-lu-team.home, .fmx-lu-team.away { justify-content: space-between; }
+  .fmx-lu-team-link { gap: 4px; overflow: hidden; }
+  .fmx-lu-team h2 { font-size: 12px; line-height: 15px; overflow: hidden; text-overflow: ellipsis; }
+  .fmx-lu-team h2 span { display: block; overflow: hidden; text-overflow: ellipsis; }
+  .fmx-lu-rating { min-width: 24px; height: 17px; padding: 0 4px; font-size: 11px; line-height: 17px; }
+  .fmx-lu-formation { font-size: 11px; }
+  .fmx-lu-crest { width: 20px; height: 20px; }
+  .fmx-lu-filters { height: 52px; gap: 6px; padding: 0 10px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .fmx-lu-filters::-webkit-scrollbar { display: none; }
+  .fmx-lu-chip { height: 30px; padding: 0 13px; font-size: 13px; flex: none; }
+}

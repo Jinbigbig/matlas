@@ -308,3 +308,52 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 | `docs/2026-12-18-fotmob-replica-record.md` | 本记录 |
 
 发布记录：GH `gh-pages 6135f369d9f → 72c35bfc520`；`main a52c491a1fd → 02da276a908`；CF `5fc4b106.matlas-ath.pages.dev`（www.matlas.top，含 Functions）。像素回归 18/18 PASS。
+
+---
+
+## 八、2026-12-18 晚第三轮（顶栏宫格 / 移动端 / 单场终场逻辑 / 比赛列表时间选择框）
+
+### 1. 用户反馈与结果
+
+| 诉求 | 根因 / 口径 | 处理 | 实测 |
+|---|---|---|---|
+| 展开菜单按 FotMob 截图，图标要一致；把功能下的拿出来和「数据」一起展示；删掉赛事、我的 | 原 `.nav-tools` 下拉是 4 条文字链接；上一版中间态是 4 列线性/扁平符号宫格 | React `SiteHeader.tsx` 与 Python `layout.py::_nav_menu_html` 统一改成：白色 24px 圆角卡 + 头部「你的 Matlas / 足球赛事量化图谱」+ 黑色「全部功能」胶囊（链到功能页）+ 3 列彩色徽章宫格；**数据统计 + 功能页 12 项 = 13 项**，末项「赛事文章」居中；无赛事 / 我的。新图标模块 `lib/navIcons.ts`、`matlas/render/nav_icons.py` 同源 | 1440：card 380×512、3 列、13 徽章 + 1 胶囊；点遮罩关闭；浏览器无 pageerror；联赛 React 页与首页 legacy 一致 |
+| 移动端底部导航一起调；移动端还有很多地方要调 | ≤768 原为固定底部四项（赛事/数据/功能/我的），且首页/联赛/单场在 390 宽下溢出 | ≤768 隐藏底部四项导航，显示顶部 ☰，复用同一张展开菜单（宽度 `min(380px, 100vw-24px)`，390 宽 366、无溢出）。同时修：首页/日页网格 `minmax(0,1fr)` + 工具栏紧凑；联赛页宽表卡内横滑、标签/内边距收紧；单场 hero 队名/顶栏/比分区收紧；积分榜 390 内完整显示；宽表（趋势/elo/赔率/投注/数据排名）沿用 `.tbl-wrap/.bets-twrap/.tw` 横滑并 nowrap；终场后「数据」首屏的进球者两列对齐、阵容头与筛选条适配 | 1440 / 768 / 390 / 360 菜单不溢出；首页/日页 `scrollWidth` 470→390；`/matches` 宽 390；联赛表格卡可横滑；单场模拟终场后可切到 7 标签 |
+| 单场页应显示中文、联赛图标不一致 | `fmMatch.ts` 的 `leagueName` 取 `LEAGUE_EN` 得 A-League；hero 队名取 `homeEn/awayEn`；联赛图标 URL 无版本参数，同名文件可能命中旧缓存 | 联赛名改为 `competition`（澳超）；hero、阵容头、票数占位改用 `nameCn || name`；联赛图标 URL 加 `?v=20261218a`（本地/线上均为红底 A-League 新徽标）；图标文件仍取 `assets/logo/competitions/leagues/113.png` | 单场 001：`澳超 第9轮`、`悉尼FC`、`珀斯`，图标 `113.png?v=20261218a` |
+| 已结束仍显示未开始、无进球信息、下方不切到其他标签 | 单场 React 页的 `finished` 只读静态 `data/days` 的 `result`；构建时 001 尚未回填，`fotmob_details` 为赛前抓取（events=0）；`_LIVE_JS` 只改比分，不改状态/标签/进球者 | ① 数据补录：`data/days/2026-12-18.json` 的 001 写入 `result`（2-1 / 半 0-0 / 四项命中），`data/match_details.json` 写入 ESPN summary 401892122 解析的 27 条事件（含 3 个进球）；② `fmMatch.ts`：FotMob events 为空时回退 ESPN events 生成 scorers；③ `live_server.live_for(full)` 新增 `goals`（ESPN 优先、FotMob 兜底）；`cf_push.CORE_FIELDS` 加 `goals`；④ `_LIVE_JS` 单场轮询：`已结束→全场`、`进行中→分钟+进行中`，并派发 `matlas:fm-live` + `window.__fmLastLive`；⑤ 新 hook `useFmLiveMatch.ts`，`FmMatchPage` 的 `started = 静态finished || live进行中/已结束`，动态使用全量 `FM_TABS` 并自动切到「数据」；`FmHero` 用 live 的比分/状态/进球 | 静态 001：`2 - 1 全场`、进球 `Gabriel Popovic 86' / 90+9'`、`Henry Hore 61'`、标签 `数据/阵容/积分榜/技术统计/对比/详情/情报`；对 003 用 route 注入「已结束 1-0 + 测试进球」模拟：3.5s 内 `未开始→全场`、`VS→1 - 0`、标签 3→7、active=数据、进球行出现、0 pageerror |
+| `/matches` 时间选择框按目标截图改；按钮名称和功能都改为全部/竞彩/其他，筛选竞彩赛程，默认全部 | 原为独立 `.ml-tabs` 三颗蓝胶囊 + 横向 12 日蓝条；「非竞彩」命名不一致；无目标样式的箭头/下拉 | `render_matches` 重写顶部：`.ml-timebox` 白卡（圆角 16）→ 头部左右圆箭头 + 中间 `<details>`「今天 ▾」日期下拉（3 列日期）→ 分隔线 → 圆角描边胶囊 **全部 / 竞彩 / 其他**，active 前加灰点；保留 radio 纯 CSS 筛选与默认 `ml-all`；JS 更新标题、上一/下一天 `for`、边界禁用、选择后收起下拉、Esc/点外关闭、图片 eagerize；去掉旧 `.ml-jump` 横向日期条和旧标签 | 1440/390：标签文本 `[全部,竞彩,其他]`；可见行 36 / 8 / 28，切到竞彩全部 `data-jc=1`、其他全部 `data-jc=0`；next：今天→周六 12-19（选中 day-2026-12-19）；prev×2→周四 12-17；默认全部；页面无横向溢出 |
+
+### 2. 本轮变更文件
+
+| 文件 | 变更 |
+|---|---|
+| `matlas/render/layout.py` | 顶栏宫格菜单 markup/CSS；≤768 隐藏底部导航；移动端适配 CSS；`_CSS_VER` 动态；`_LIVE_JS` 终场状态与 `matlas:fm-live` 事件；旧 `.ml-tabs` 胶囊样式让位给 `.ml-timebox` |
+| `matlas/render/pages.py` | `render_matches` 新时间选择框 markup / radio 规则 / `_ML_JUMP_JS` 新逻辑；旧横向日期条移除 |
+| `matlas/render/nav_icons.py` / `prototype/next-match/lib/navIcons.ts` | 新增：13 枚菜单徽章图标（同源） |
+| `prototype/next-match/components/SiteHeader.tsx` | 使用徽章宫格菜单 + 头部/全部功能胶囊 |
+| `prototype/next-match/public/assets/style.css` | 顶栏菜单样式；移动端适配块；`.ml-timebox` 整块 |
+| `prototype/next-match/components/league.css` | ≤640：标签/留白/卡片横滑/总榜 min-width/世界杯分组 1 列 |
+| `prototype/next-match/app/fm-match.css` | ≤600：单场 hero 收紧/队名省略；终场进球者两列、阵容头、筛选条 |
+| `prototype/next-match/components/fm/FmMatchPage.tsx` / `FmHero.tsx` / `useFmLiveMatch.ts` | live 状态驱动 `started`/标签/active/比分/状态/进球者；中文队名显示 |
+| `prototype/next-match/components/fm/FmCards.tsx` / `FmSidebar.tsx` | 阵容头/无队徽占位用中文名 |
+| `prototype/next-match/lib/fmMatch.ts` | 中文联赛名；leagueIcon 版本参数；ESPN events 回退 scorers |
+| `prototype/next-match/app/layout.tsx` | style.css 版本 `20261218mob` |
+| `live_server.py` | `MATCH_DETAILS`、`_goal_events()`；`live_for()` 非 light 时附 `goals` |
+| `cf_push.py` | `CORE_FIELDS` 加 `goals`，进球变化会触发 KV 推送 |
+| `data/days/2026-12-18.json` | 001 `result` 回填（2-1，半 0-0） |
+| `data/match_details.json` | 001 追加 ESPN 赛后详情（27 事件，3 进球） |
+| `visual/regress-baseline/{home,home-cal,matches}.png`、`regress-last.json` | 有意改版/比赛数据变化后更新基线；18/18 PASS |
+| `docs/2026-12-18-fotmob-replica-record.md` | 追加本节 |
+
+### 3. 验证与发布
+
+- 构建：`python build.py --strict` 通过（0 违规）；Next `NEXT_BASE=matlas NEXT_DIST_DIR=.next-live-final NEXT_BUILD_CPUS=4 next build` 成功；`sync_next.ps1` 输出 **10651 页**。
+- 像素回归：`deploy_gh.py sync` 首轮 2 项失败（home 1.527%、matches 2.371%+高度变化），均为有意改版/实时比分变化；`regress.mjs --update --only home,home-cal,matches` 后复跑 **18/18 PASS**（home 0、home-cal 0、matches 0，match-facts 0.177%）。
+- 浏览器/接口：桌面顶栏、移动 390/360 首页、/matches、单场 001、模拟终场 003、联赛 8 标签、积分榜 390 宽、宽表横滑均 0 pageerror；`cf_push.py --once` 后 `.publish/data/live/2026-12-18.json` 中 001 已有 `goals`（3 条）。
+- GH Pages：提交 `dcfb079e71b`（含实时快照提交 HEAD `af99f3e0e6e`）；线上 `matches/index.html` 已含 `ml-timebox`。
+- CF Pages：wrangler `pages deploy .publish/matlas-site-cf --project-name matlas --branch main`（从头 `cf-deploy-final.out.log` 可查本轮部署 URL）。CF 目录 14675 文件：仅复制**被引用**的 229 张球员头像（未引用的 9786 张不随 CF 上传，规避 Pages 20,000 文件上限；GH 全量保留）；含 `data/live/*`（13 份）与 `_redirects`（`/matlas/*\t/:splat\t200\n` 字节校验一致）。
+
+### 4. 本轮边界 / 仍需继续
+
+- 移动端只做了首屏与最主要列表/表格/单场 hero；**单场「数据」页球场站位在 390 宽仍有部分球员姓名/评分互相挤压**，其它深层子页（转会行、深度数据图、世界杯横向对阵图的手势提示等）仍需继续逐页打磨；桌面版式未改。
+- `_fetch_fotmob_details.py` 默认 `skip existing`，赛前已抓的场次不会自动重抓赛后事件；本轮 001 的进球来自 ESPN `match_details` 回退。后续可考虑让赛后详情采集主动刷新已开赛/已结束场次（本轮未改采集频率）。

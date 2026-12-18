@@ -2,12 +2,9 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { NAV_BADGES } from '../lib/navIcons';
 
 const ICONS = {
-  match: <><circle cx="12" cy="12" r="9" /><path d="M12 7.2l4.6 3.3-1.8 5.4H9.2L7.4 10.5z" /><path d="M12 3v4.2M3.6 9.4l3.8 1.1M20.4 9.4l-3.8 1.1M8 20l1.2-4.1M16 20l-1.2-4.1" /></>,
-  data: <><path d="M5 20v-6M12 20V7M19 20v-9" /><path d="M3 20h18" /></>,
-  features: <><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" /></>,
-  me: <><circle cx="12" cy="8" r="4" /><path d="M4.5 21c0-3.9 3.4-6.2 7.5-6.2s7.5 2.3 7.5 6.2" /></>,
   search: <><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.2" y2="16.2" /></>,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
 };
@@ -81,11 +78,22 @@ export default function SiteHeader({ active }: { active?: string }) {
           checked={menuOpen} onChange={(e) => setMenuOpen(e.target.checked)} />
         <label htmlFor="nav-menu-toggle" className="nav-menu-btn" aria-label="菜单" title="菜单"><Svg>{ICONS.menu}</Svg></label>
         <label htmlFor="nav-menu-toggle" className="nav-menu-mask" aria-hidden="true"></label>
-        <nav className="site">
-          <Link href="/" className={active === 'match' ? 'active' : ''}><Svg>{ICONS.match}</Svg>赛事</Link>
-          <Link href="/data" className={active === 'data' ? 'active' : ''}><Svg>{ICONS.data}</Svg>数据</Link>
-          <Link href="/features" className={active === 'features' ? 'active' : ''}><Svg>{ICONS.features}</Svg>功能</Link>
-          <Link href="/me" className={active === 'me' ? 'active' : ''}><Svg>{ICONS.me}</Svg>我的</Link>
+        <nav className="site" aria-label="功能导航">
+          <div className="nav-menu-head">
+            <div className="nav-menu-greet">
+              <strong>你的 Matlas</strong>
+              <span>足球赛事量化图谱</span>
+            </div>
+            <Link className="nav-menu-all" href="/features">全部功能</Link>
+          </div>
+          <div className="nav-menu-grid">
+            {NAV_BADGES.map((b) => (
+              <Link key={b.key} className="nav-ci" href={b.href}>
+                <span className="nav-ci-ico" aria-hidden="true" dangerouslySetInnerHTML={{ __html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">${b.body}</svg>` }} />
+                <span className="nav-ci-lbl">{b.label}</span>
+              </Link>
+            ))}
+          </div>
         </nav>
       </div>
     </div></header>
