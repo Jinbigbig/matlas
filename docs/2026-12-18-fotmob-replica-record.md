@@ -642,3 +642,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 修复：`lib/leagueOverview.ts::teamZhName` id反查只接受含汉字的键 `/[\u4e00-\u9fff]/`；英文精确映射和 NFKD 去重音映射保持在前。
 - 补充7个仍无中文映射的积分榜球队（映射388→395）：Start→斯塔特、Vanraure Hachinohe→八户云罗里、Remo→雷莫、Egnatia→埃格纳蒂亚、Iberia 1999→伊比利亚1999、Inter Club d'Escaldes→埃斯卡尔德斯国际、FK Kauno Žalgiris→考纳斯萨尔基利斯。
 - 验证：对全部39个联赛页实际DOM逐行扫描 `.c-team span`，共 **442行，非中文0行**；挪超前16依次「博德闪耀/维京/罗森博格/利勒斯特/特罗姆瑟/莫尔德/布兰/腓特烈/桑纳菲/萨尔普斯堡/奥斯KFUM/瓦勒伦加/克里斯蒂/汉坎/奥勒松/斯塔特」。同份 helper 也用于统计卡、赛程、转会、赛季，其他联赛残留英文别名一并修复。截图 `.tmp/nav-menu-sandbox/r11-norway.png`。
+---
+
+## 二十一、第十一轮最终发布 / 验证 / 清理（2026-12-19 14:25）
+
+- main：**`a86644aef73`**（teamZhName id反查仅中文键、映射395、记录）。
+- GH Pages：站点提交 **`710056a0cac`** 已 push（其后定时快照自动叠加）。raw回读 GH `/leagues/挪超/`：含 博德闪耀/维京/罗森博格，旧 `Bodo/Glimt` 已不在页面。
+- CF Pages：wrangler 成功部署 **`https://e68a6db3.matlas-ath.pages.dev`**（Uploaded10743 files / 722.16s，含Functions）。raw回读 CF `/leagues/挪超/` 同样：612394字节，博德闪耀/维京/罗森博格=true，Bodo/Glimt=false。全部39联赛442行积分榜本地DOM扫描非中文0。
+- 清理：删除 CF staging 3.48GB、gh trash `matlas-gh-trash-ip5t5164` 3.63GB、空snap `matlas-gh-snap-_g0l0vp2`；旧Next临时已删。收尾 **C可用48.74GB、D可用81.41GB**；trash/snap、next-old、C TEMP matlas-next、CF staging 均0残留。文档提交见 main 最新一条。
