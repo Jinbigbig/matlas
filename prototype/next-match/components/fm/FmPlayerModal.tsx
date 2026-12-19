@@ -7,6 +7,7 @@ import { BASE } from '../../lib/fmBase';
 import { fmtMarketValue, zhPlayerStat, zhGroup, zhShotType, zhSituation, zhShotResult } from '../../lib/fmZh';
 import { GoalNetSvg, IconHeatArrows } from './FmIcons';
 import { PITCH_105_SVG, SHOT_PITCH_305_SVG } from '../../lib/fmSvg';
+import { playerImgFallback } from './fmImageFallback';
 
 export type FmModalPlayer = {
   id: string;
@@ -293,7 +294,7 @@ export default function FmPlayerModal({
           </button>
           <div className="fmx-pm-avatar-wrap">
             <span className="fmx-pm-avatar">
-              {player.img ? <img src={player.img} alt="" width={64} height={64} /> : <span>{player.name.slice(0, 1)}</span>}
+              {player.img ? <img src={player.img} alt="" width={64} height={64} onError={playerImgFallback} /> : <span>{player.name.slice(0, 1)}</span>}
             </span>
             {player.rating && <span className="fmx-pm-rating" style={{ background: ratingBg(player.rating) }}>{player.rating}</span>}
           </div>

@@ -5,6 +5,7 @@ import type { FmMatchData, FmPlayerStat, FmPlayerStatRow, FmShot } from '../../l
 import { zhPlayerStat, zhSituation } from '../../lib/fmZh';
 import { GoalNetSvg, IconEventGoal } from './FmIcons';
 import FmPlayerModal, { buildModalPlayerByName } from './FmPlayerModal';
+import { playerImgFallback } from './fmImageFallback';
 
 function ratingBg(r: string): string {
   const n = parseFloat(r);
@@ -42,7 +43,7 @@ function ShotPlayerIcon({ d, shot }: { d: FmMatchData; shot: FmShot }) {
   return (
     <span className="fmx-shot-player-icon">
       {player?.img
-        ? <img src={player.img} alt="" width={44} height={44} />
+        ? <img src={player.img} alt="" width={44} height={44} onError={playerImgFallback} />
         : <span className="fmx-shot-player-ph">{lastWord(shot.player).slice(0, 1)}</span>}
     </span>
   );
@@ -343,7 +344,7 @@ function PlayerTable({ players, onPlayerClick }: { players: FmPlayerStat[]; onPl
                 <td className="player">
                   <button type="button" className="fmx-pt-player" onClick={(e) => { e.stopPropagation(); onPlayerClick(p.name); }} aria-label={`查看 ${p.name} 详情`}>
                     <span className="fmx-pt-avatar">
-                      {p.img ? <img src={p.img} alt="" width={32} height={32} loading="lazy" /> : <span>{p.name.slice(0, 1)}</span>}
+                      {p.img ? <img src={p.img} alt="" width={32} height={32} loading="lazy" onError={playerImgFallback} /> : <span>{p.name.slice(0, 1)}</span>}
                     </span>
                     <span className="fmx-pt-name">{p.name}</span>
                   </button>

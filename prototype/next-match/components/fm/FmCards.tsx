@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type SyntheticEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { line, curveCatmullRom } from 'd3-shape';
 import type { FmMatchData, FmPlayer, FmEventRow, FmPlayerStatRow, FmUnavailable } from '../../lib/fmMatch';
 import { BASE } from '../../lib/fmBase';
@@ -7,6 +7,7 @@ import { fmTabHref } from './FmShell';
 import { useFmTab } from './FmTabContext';
 import { IconMomentumBall, IconEventCard, IconEventGoal, IconEventSub, IconCoachCard } from './FmIcons';
 import FmPlayerModal, { buildModalPlayer, type FmModalPlayer } from './FmPlayerModal';
+import { playerImgFallback } from './fmImageFallback';
 
 /* ---------------- 公共小图标 ---------------- */
 const IconChevron = ({ dir = 'down' }: { dir?: 'down' | 'right' }) => (
@@ -317,16 +318,6 @@ function ratingBg(r: string): string {
   return '#f08022';
 }
 
-// 个别边缘球员 FotMob 没有可用头像（图片地址返回 403）；失败时换成本地内联轮廓，避免破图/空圆。
-const PLAYER_FALLBACK = 'data:image/svg+xml,' + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="#e5e5e5"/><circle cx="24" cy="18" r="8" fill="#a8a8a8"/><path d="M7 48c0-11 7-18 17-18s17 7 17 18" fill="#a8a8a8"/></svg>'
-);
-function playerImgFallback(e: SyntheticEvent<HTMLImageElement>) {
-  const img = e.currentTarget;
-  if (img.dataset.fallback === '1') return;
-  img.dataset.fallback = '1';
-  img.src = PLAYER_FALLBACK;
-}
 
 function PitchBadge({ kind }: { kind: 'subOff' | 'subIn' | 'goal' | 'assist' | 'yellow' | 'red' }) {
   if (kind === 'goal') {
@@ -519,7 +510,7 @@ function UnavailableRow({ u }: { u: FmUnavailable }) {
   return (
     <li className="fmx-unavail-row">
       <span className="fmx-unavail-avatar">
-        {u.img ? <img src={u.img} alt="" width={32} height={32} loading="lazy" /> : (u.name.slice(0, 1) || '')}
+        {u.img ? <img src={u.img} alt="" width={32} height={32} loading="lazy" onError={playerImgFallback} /> : (u.name.slice(0, 1) || '')}
       </span>
       <div className="fmx-unavail-text">
         <span className="fmx-unavail-name">{u.name}</span>
@@ -717,7 +708,7 @@ export function FmLineupCard({ d, full = false }: { d: FmMatchData; full?: boole
       <div className="fmx-coach-row">
         <div className="fmx-coach home">
           <span className="fmx-coach-avatar">
-            {lu.home.coach.img ? <img src={lu.home.coach.img} alt="" width={50} height={50} loading="lazy" /> : (lu.home.coach.name.slice(0, 1) || '')}
+            {lu.home.coach.img ? <img src={lu.home.coach.img} alt="" width={50} height={50} loading="lazy" onError={playerImgFallback} /> : (lu.home.coach.name.slice(0, 1) || '')}
           </span>
           <span className="fmx-coach-name">{lu.home.coach.name}</span>
           {(lu.home.coach.yellow || lu.home.coach.red) && (
@@ -731,7 +722,7 @@ export function FmLineupCard({ d, full = false }: { d: FmMatchData; full?: boole
           )}
           <span className="fmx-coach-name">{lu.away.coach.name}</span>
           <span className="fmx-coach-avatar">
-            {lu.away.coach.img ? <img src={lu.away.coach.img} alt="" width={50} height={50} loading="lazy" /> : (lu.away.coach.name.slice(0, 1) || '')}
+            {lu.away.coach.img ? <img src={lu.away.coach.img} alt="" width={50} height={50} loading="lazy" onError={playerImgFallback} /> : (lu.away.coach.name.slice(0, 1) || '')}
           </span>
         </div>
       </div>

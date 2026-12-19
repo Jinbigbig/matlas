@@ -768,3 +768,20 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 用户指出天气状况仍偏。实测 `.fmx-weather`顶部159；温度计svg内容y167–183，右侧14°C文字y166–184（中心175），而「天气状况」文字y159–175（中心167），确实高8px；上一轮只校正了图标列x17，没有校正该文案的垂直padding。
 - 修复 `app/fm-match.css`：`.fmx-weather-label > span:last-child{padding-top:8px;font-weight:500;line-height:16px}`。重建后实测：文案盒y159 h24含pt8→内容y167–183；温度计图标y167–183；温度文字y166–184；三者中心均175。四个左侧图标x仍全部17，场地卡300×208，其他行未动。截图`.tmp/nav-menu-sandbox/r18-venue-before.png`（复测时覆盖为修复后）。
 - 视觉门17/17 PASS。GH站点提交`0c125941966`（自动快照之上）；CF见下一节。
+---
+
+## 三十四、2026-12-19 晚第十九轮（裁判头像再次空圆：同一403问题+水合时序漏触发）
+
+- 用户问裁判头像问题是否复现。实测001裁判`Takafumi Mikuriya`来自官方字段 id=1001078735、img=`https://images.fotmob.com/image_resources/playerimages/1001078735.png`；该URL与Suetani=2467205一样被浏览器拦截`net::ERR_BLOCKED_BY_ORB`，img naturalWidth=0。上一轮本地轮廓回退只接到首发/替补（FmCards `.fmx-face`和bench），裁判FmSidebar `<img>`没有onError/回退，所以是同一类上游缺头像问题的**另一个遗漏槽位**，不是同一位置再次坏掉。
+- 第一步补全：抽出共享`components/fm/fmImageFallback.ts`（PLAYER_FALLBACK本地SVG、applyPlayerFallback、playerImgFallback），FmCards原来本地实现迁入。为裁判FmSidebar、伤停u.img、教练、射门球员头像FmStatsPanel、球员统计表头像、FmPlayerModal大头像都加onError回退。实测本地裁判img.src变`data:image/svg+xml...`、naturalWidth150、fallback=1；首发badFaces仍0。截图`.tmp/nav-menu-sandbox/r19-referee-after.png`（灰色人物轮廓+名字/国旗正常）。
+- 进一步发现时序竞态：GitHub Pages上即便已部署带onError的新Chunk，裁判图片的ORB错误可能在React水合完成前就结束；此时React不会补发onError，所以仍空圆。CF/本地因图片失败较慢偶尔能触发，属于时有时无的根因。新增`usePortraitFallback()`并在FmMatchPage根组件调用：水合后立即扫描`complete && naturalWidth===0 && currentSrc/src含fotmob playerimages`的图并applyPlayerFallback，另在250/1000/3000ms和window load再扫，已在effect清理定时器。不依赖图片错误来得够晚，覆盖全部人物图槽位；有效头像不受影响。
+- 本地复测：请求失败仍记录ERR_BLOCKED_BY_ORB（上游原因），但裁判src已切本地svg、naturalWidth150、data-fallback=1，全部face bad=0；场地四图标x仍17，温度/标签中心对齐修复保持。视觉门17/17PASS。
+---
+
+## 三十五、第十九轮最终发布 / 验证 / 清理（2026-12-19 22:35）
+
+- main源码：本轮共享`fmImageFallback.ts`、onError覆盖及FmMatchPage `usePortraitFallback`待本条记录后提交；r18天气对齐源码已在前一提交`a6a9ff3ecaf`。
+- GH Pages：站点提交 **`21cc9ab7a0a`**（裁判/全部人物图onError+水合后补偿）已push；另推`.nojekyll`重置 **`b50ee0b311b`**。Pages传播期间一度仍返回旧`112-709...`chunk；最终回读新`112-c833...`。Playwright真实页面在load后等待（网络较慢，水合需数秒）：React hydrated=true，裁判img.src=data:image/svg+xml、data-fallback=1、naturalWidth=150；此前未水合时错误先发生也能被usePortraitFallback补回。
+- CF Pages：wrangler成功部署 **`https://a9eae20d.matlas-ath.pages.dev`**（Uploaded10769 files /717.26秒，含Functions）。Playwright实测CF HTTP200：裁判src=本地data SVG、naturalWidth150、fallback=1、首发坏图0；四场地图标x仍17。最初一个过渡部署628ad984只有onError版，已由a9eae20d（含水合补偿）取代。
+- 最终视觉门17/17 PASS。说明：上游裁判URL仍403/ORB，我们不伪造真人照片；当官方头像缺失时显示统一本地人物轮廓（与球员缺头像策略一致）。
+- 清理：删除CF staging3.46GB，清掉多轮累积gh trash3项（7.08+3.62+7.08=17.79GB）与空snap3项；旧Next临时已删、预览服务停止。收尾 **C可用45.57GB、D可用80.28GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。

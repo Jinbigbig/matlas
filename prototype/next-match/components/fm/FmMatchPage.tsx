@@ -14,6 +14,7 @@ import FmStatsPanel from './FmStatsPanel';
 import { FmTableCard } from './FmTabCards';
 import type { FmLegacyTabs } from '../../lib/fmLegacyTabs';
 import { useFmLiveMatch } from './useFmLiveMatch';
+import { usePortraitFallback } from './fmImageFallback';
 
 type LegacyKey = 'compare' | 'detail' | 'intel';
 const isLegacyKey = (key: FmTabKey): key is LegacyKey =>
@@ -29,6 +30,8 @@ const isLegacyKey = (key: FmTabKey): key is LegacyKey =>
  * 全程只用 history.pushState/hash，不再 window.location.assign/replace，因此点击不刷新、不丢状态。
  */
 export default function FmMatchPage({ data, tab = 'facts', legacyTabs }: { data: FmMatchData; tab?: FmTabKey; legacyTabs?: FmLegacyTabs }) {
+  // 水合前已失败的裁判/球员肖像也要回退；不能只依赖图片onError（错误可能早于React接管）。
+  usePortraitFallback();
   // 实时单场状态：静态构建时可能还是「未开始」，客户端接管后按实时快照切到「全场」并放开赛后标签。
   const live = useFmLiveMatch(data.id);
   const started = data.finished || live?.status === '进行中' || live?.status === '已结束';

@@ -1,5 +1,6 @@
 import type { FmMatchData } from '../../lib/fmMatch';
 import { IconPin, IconStadium, IconPeople, IconSurface, IconTemp, IconWeather } from './FmCards';
+import { playerImgFallback } from './fmImageFallback';
 
 export default function FmSidebar({ d }: { d: FmMatchData }) {
   return (
@@ -63,7 +64,7 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
             <h2>裁判</h2>
             <div className="fmx-ref-row">
               <span className="fmx-ref-avatar">
-                {d.referee.img ? <img src={d.referee.img} alt="" width={36} height={36} /> : d.referee.name.slice(0, 1)}
+                {d.referee.img ? <img src={d.referee.img} alt="" width={36} height={36} onError={playerImgFallback} /> : d.referee.name.slice(0, 1)}
               </span>
               <div className="fmx-ref-text">
                 <span className="fmx-ref-name">{d.referee.name}</span>
