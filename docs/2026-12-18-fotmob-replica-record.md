@@ -543,3 +543,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 本地证据：`data/.cf_push_state.json` 在今天UTC日重置后仅10分钟（北京08:10）已 `writes=14`；Windows 计划任务 `matlas-cf-push` 每分钟执行 `cf_push.py --once`。旧 `push_date/push_index` 有 `REFRESH_SEC=600`，即使指纹没变也强制重写：窗口3天×完整/轻量2份=6键 + index=1键，**每10分钟7写 × 144 = 1008写/天**，这还没算真实比分/状态变化和账户内其它KV操作，必然超过1000；旧DAILY_BUDGET=900只限制本脚本，不能防账户其它写入，也不保证不碰线。**本次告警不是部署Pages静态文件本身，也不是KV读取，根因是cf_push的定期无条件KV回写。**
 - 修复 `cf_push.py`：去掉 full/light/index 的 `stale` 强制刷新，只有核心指纹（date+每场 match_id/status/score/half/goals）变化或日期列表变化才写 KV；常态刷新赔率/updated继续由已有 `push_gh_snapshot` 每360秒写 GH 静态快照完成（前端按 updated 多源择新，能读到）；`DAILY_BUDGET` 900→800 留更大余量；删除未再使用的 REFRESH_SEC。
 - 验证：修后本地 dry-run（monkeypatch KV write，不碰CF）`writes_now=14 would_write=[]`；等待多个计划周期后 `writes` 仍14（state文件mtime更新但无新增KV写）。预计此后 KV 只在真实进球/状态变化时写，日常静态刷新流量由GH承担，不再靠近1000/天。
+---
+
+## 十五、第八轮最终发布 / 验证 / 清理（2026-12-19 08:47）
+
+- main：**`3301ba8968b`** 已 push（标签懒加载不刷新、已完赛隐藏时间/竞彩灰色、自动映射脚本+采集钩子、cf_push额度修复、8轮记录、更新后的回归基线）。
+- GH Pages：站点提交 **`393164c7055`** 已 push；传播后 raw 回读：首页 `大阪樱花/京都不死鸟` 已中文且不再含 `Cerezo Osaka`，周五归档含 `hideKick` 新脚本，赔率/首页等资源为最新；本地 `.publish` 同产物已验证无刷新标签、灰色时间/live红徽章、隐藏完赛时间。
+- CF Pages：wrangler 成功部署 **`a3b1f9d9.matlas-ath.pages.dev`**（Uploaded 10839 files / 712.14s，含 Functions）。回读部署HTML：首页含「大阪樱花」不含英文 Cerezo Osaka、含 `fm-next-day`；周五归档含 `hideKick`。
+- KV额度修复运行证据：`data/.cf_push_state.json` 在北京08:10已14写；修改代码后从08:27到08:47多个计划周期 `writes` 始终14（state文件更新时间变动但无新增写）；本地dry-run `would_write=[]`。说明取消定时强制重写已生效，之后只在真实比分/状态变化时耗KV写额度。
+- 清理：删除本轮 `matlas-gh-trash-*` 2个（3.60GB+3.59GB=7.19GB）、空 `matlas-gh-snap-*` 2个；删除CF临时副本 `.publish/matlas-site-cf` 3.45GB；旧Next构建移D临时后已删。收尾 **C可用53.81GB、D可用81.96GB**；无trash/snap/next-old/CF staging临时残留。本轮文档更新提交见main最新一条。
