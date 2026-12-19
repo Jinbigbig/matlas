@@ -811,3 +811,8 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - CF Pages：wrangler成功部署 **`https://901ddb07.matlas-ath.pages.dev`**（14916 files目录/2.8万级资源，含Functions）。首次CF请求超时重试后正常。
 - CF Playwright实测单场`/match/2026-12-19-006/` HTTP200：比分`1 - 4`、状态「全场」、头部红牌图标`redHeader=1`、事件红牌行`Kelleher 31'`。CF归档`/days/2026-12-19/` HTTP200（520563字节），HTML含`当场红牌 主 1 · 客 0`；本地浏览器该行实际`.fm-rc-side.home .fm-rc-bar`=1、away=0、title一致。首页/归档实时JS会在API返回`red_cards`时重建直立红牌块；live_server helper返回Kelleher31' home，FmHero显示红色比分前缀和红牌摘要与目标截图布局一致。
 - 视觉门最终17/17PASS。清理：删除CF staging3.52GB、gh trash3a147bdz3.62GB、空snap kkw6psgv；旧Next临时已删、预览服务停止。收尾 **C可用54.32GB、D可用90.15GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 三十八、第二十轮补充实测（CF归档实时轮询较慢）
+
+- CF归档`/days/2026-12-19/`用Playwright继续等待：约6s/16s时仍静态VS（红牌方块已正确显示），累计约31s后实时轮询完成，布伦特行比分更新为`1-4 1-1`（全场+半场），`.fm-redcards title="当场红牌 主 1 · 客 0"`保持，主侧红牌条1/客0。说明归档卡同样在`[data-live-card]`实时更新链内；CF Functions/KV响应慢，不是不更新。最终CF单场/归档均已实测带红牌信息。
