@@ -3948,8 +3948,14 @@ window.LIVE_MODE = "remote";
             + '<span class="fm-rc-side home">' + bars(rh) + '</span>'
             + '<span class="fm-rc-side away">' + bars(ra) + '</span></span>';
         } else if (rcEl) rcHtml = rcEl.outerHTML;
-        sc.innerHTML = rcHtml + m.score
-          + (m.half ? '<small class="fm-half">' + m.half + '</small>' : '');
+        if (sc.classList.contains("mc-score")) {
+          // 旧式 match-card：保留大号 .main 与下方 .sub 半场结构，不能拍平成一行。
+          sc.innerHTML = rcHtml + '<div class="main">' + String(m.score).replace(/\\s*-\\s*/g, "-") + '</div>'
+            + (m.half ? '<div class="sub">' + m.half + '</div>' : '');
+        } else {
+          sc.innerHTML = rcHtml + m.score
+            + (m.half ? '<small class="fm-half">' + m.half + '</small>' : '');
+        }
       }
       // 命中印章：终场才盖（与静态页同一份口径）；接口给的 result 优先，
       // 缺失时按比分现算。进行中比赛纵有比分也不盖，避免误导。

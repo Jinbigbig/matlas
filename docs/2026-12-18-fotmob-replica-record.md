@@ -824,3 +824,9 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 根因：`pages._mc_teams`和`_fm_match_header`各自复制了一套红牌读取，仍只认`m.extras['red_cards']`；本场该字段无值，而上一轮只把`_red_cards_html`（fm-row用）改成有FotMob回退。故新版单场/首页主卡已显示红牌，但旧式match-card仍然漏；实时API applyCard在成功poll后能补，但首屏/慢网络前没有。
 - 修复：`_mc_teams`和`_fm_match_header`删除重复读取，全部改用统一`_red_cards_html(m)`（ESPN extras优先，缺失→`_fotmob_red_counts`读官方Card/Red事件）。现在旧式match-card、首页fm-row、旧/新单场头部共用同一真实红牌来源。
 - 实测球队页`/team/纽卡斯尔/`的布伦特match-card：score区`VS (0-0)`静态时已有主侧红块1、客0，title=`当场红牌 主 1 · 客 0`；截图`.tmp/nav-menu-sandbox/r21-matchcard-after.png`可见直立红色小卡在VS上方。生产实时poll后比分替换为1-4/1-1同时红牌标记保留（applyCard逻辑已在前轮接入red_cards）。Python strict通过，视觉门17/17PASS。
+---
+
+## 四十、第二十一轮补充（旧match-card实时更新把比分/半场拍平，已修）
+
+- 红牌方块补齐后CF实测球队页截图同款卡：初始`VS (0-0)`+红块1；约17s后实时轮询变`1-41-1`一行、字号变小且主比分失去`.main`样式。根因：applyCard所有比分卡通用 `sc.innerHTML=rcHtml+m.score+'<small.fm-half>'+m.half`；旧`.mc-score`静态结构是`<div.main>1-4</div><div.sub>1-1</div>`，拍平后既无块级换行又丢CSS。
+- 修复layout.py实时JS：applyCard保留红牌后，若`sc.classList.contains('mc-score')`则重建 `<div class="main">1-4</div><div class="sub">1-1</div>`；其他列表卡仍走原一行比分/小字逻辑。用window.fetch mock返回本场官方完赛数据实测：`.main=1-4`、`.sub=1-1`，红块home1 away0 title「当场红牌主1·客0」，右上预测miss圈叉stamp-black正常，截图`.tmp/nav-menu-sandbox/r21-matchcard-live-after.png`与用户目标灰头卡结构一致（大号1-4、下方1-1、红牌直立小卡在比分上方）。Python strict通过（101交易日/1331场/3699文件），Next重建通过，视觉门17/17PASS。
