@@ -259,9 +259,7 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
             continue
         L.write(cfg, f"preview/{_d.date}.html", RP.render_report_day(cfg, _d, _prev))
         stats["files"] += 1
-    L.write(cfg, "depth/index.html", P.render_depth(cfg, ordered, board))
     L.write(cfg, "matches.html", P.render_matches(cfg, ordered, fixtures, board))
-    L.write(cfg, "features.html", P.render_features(cfg))
 
     # 世界杯专题：读 ESPN 采集的 data/worldcup.json，真实淘汰赛树 + 小组积分榜。
     # 数据由 cloud_collector 每小时重采，赛后自动刷新，无需手改页面。
@@ -282,16 +280,17 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
 
     _samples = AN.team_samples(ordered, hist)
     _elo = AN.elo_table(ordered, hist)
+    _elo_diff = AN.schedule_difficulty(_fx_all, _elo)
+    _trend_list = AN.trend_rows(ordered, _samples, _fx_all)
+    _trend_map = {r.match_id: r for r in _trend_list if r.match_id}
     L.write(cfg, "screen.html",
-            XP.render_screen(cfg, AN.screen_rows(ordered, _samples)))
-    L.write(cfg, "trends.html",
-            XP.render_trends(cfg, AN.trend_rows(ordered, _samples, _fx_all)))
+            XP.render_screen(cfg, AN.screen_rows(ordered, _samples), trends=_trend_map))
+    L.write(cfg, "depth/index.html",
+            P.render_depth(cfg, ordered, board,
+                           elo_html=XP.render_elo_body(cfg, _elo, _elo_diff, teams=set(tm_matches), pre="../")))
     L.write(cfg, "niche.html", XP.render_niche(cfg, AN.niche_rows(ordered)))
     L.write(cfg, "strategy.html",
             XP.render_strategy(cfg, AN.backtest(ordered), len(AN.settled(ordered))))
-    L.write(cfg, "elo.html",
-            XP.render_elo(cfg, _elo, AN.schedule_difficulty(_fx_all, _elo),
-                          teams=set(tm_matches)))
     L.write(cfg, "leagues/index.html",
             XP.render_league_index(cfg, AN.league_board(ordered),
                                    _standings_leagues, _standings_alias))
@@ -309,13 +308,6 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     _w.writerows(AN.export_rows(ordered))
     L.write(cfg, "data/csv/matches.csv", _buf.getvalue())
     stats["files"] += 7
-    _me_teams = sorted(tm_matches.keys())
-    _me_leagues = sorted(lg_matches.keys())
-    _me_matches = [
-        [d.date, m.code or "", m.competition or "", m.home.name, m.away.name, m.match_id]
-        for d in ordered for m in d.matches
-    ]
-    L.write(cfg, "me.html", P.render_me(cfg, _me_teams, _me_leagues, _me_matches))
     L.write(cfg, "search.html", P.render_search(cfg, ordered))
 
     # 顶部栏实时联想搜索索引：球队/联赛去重 + 最近比赛，供全站搜索下拉异步加载。
@@ -329,12 +321,14 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     from . import logos as _logos
     _team_ic = {n: _logos.crest_url(n) for n in _search_teams}
     _lg_ic = {n: _logos.league_crest_url(n) for n in _search_leagues}
+    _lg_search_names = sorted({("世界杯" if n == "国际赛" else n) for n in _search_leagues})
     _search_index = {
         "teams": [{"n": n, "u": f"teams/{n}.html", "ic": _team_ic.get(n, "")}
                   for n in _search_teams],
-        "leagues": [{"n": n, "u": f"leagues/{n}.html", "ic": _lg_ic.get(n, "")}
-                    for n in _search_leagues],
-        "matches": [{"d": r[0][5:].replace("-", "/"), "lg": r[1], "h": r[2], "a": r[3],
+        "leagues": [{"n": n, "u": "worldcup/" if n == "世界杯" else f"leagues/{n}.html",
+                     "ic": _lg_ic.get(n, "") or (_lg_ic.get("国际赛", "") if n == "世界杯" else "")}
+                    for n in _lg_search_names],
+        "matches": [{"d": r[0][5:].replace("-", "/"), "lg": "世界杯" if r[1] == "国际赛" else r[1], "h": r[2], "a": r[3],
                      "u": f"matches/{r[4]}.html"} for r in reversed(_search_matches)],
     }
     L.write(cfg, "data/search_index.json",

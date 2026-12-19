@@ -1,13 +1,9 @@
-import { legacyRoute } from '../../lib/legacy';
+import LegacyAliasRedirect from '../../components/LegacyAliasRedirect';
+import { BASE } from '../../lib/data';
 
 export const dynamic = 'force-static';
 
-export default function Page(props: { params: {} }) {
-  const seg = ['elo'];
-  const page = legacyRoute(seg);
-  if (!page) return <div style={{ padding: 40 }}>暂无数据 —</div>;
-  return (<>
-    <div dangerouslySetInnerHTML={{ __html: page.body }} />
-    {page.scripts.map((c, i) => <script key={i} dangerouslySetInnerHTML={{ __html: c }} />)}
-  </>);
+// Elo评级与赛程难度已并入深度数据页的 #elo 区块；旧地址自动跳转。
+export default function Page() {
+  return <LegacyAliasRedirect target={`${BASE}/depth/#elo`} label="深度数据 · Elo 评级" />;
 }

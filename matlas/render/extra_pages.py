@@ -100,8 +100,9 @@ SCREEN_KEYS = [
 ]
 
 
-def render_screen(cfg: Config, rows: list[A.ScreenRow], limit: int = 400) -> str:
-    """指标筛选器：顶部阈值滑块，前端按 data 属性过滤。"""
+def render_screen(cfg: Config, rows: list[A.ScreenRow], limit: int = 400,
+                  trends: dict[str, A.TrendRow] | None = None) -> str:
+    """指标筛选器：顶部阈值滑块 + 合并后的近5场趋势共振筛选，前端按 data 属性过滤。"""
     base = cfg.base_url.rstrip("/")
     rows = rows[:limit]
 
@@ -119,13 +120,17 @@ def render_screen(cfg: Config, rows: list[A.ScreenRow], limit: int = 400) -> str
     body_rows = []
     for r in rows:
         conv = max(r.home_conv, r.away_conv)
+        tr = (trends or {}).get(r.match_id)
+        tag = tr.tag if tr else ""
+        league_label = "世界杯" if r.league == "国际赛" else r.league
         body_rows.append(
             f'<tr data-hw="{r.home_win:.1f}" data-hg="{r.home_gf * 10:.0f}" '
             f'data-ag="{r.away_ga * 10:.0f}" data-goals="{r.goals_expect * 10:.0f}" '
-            f'data-big="{r.over3_rate:.1f}" data-conv="{conv * 10:.0f}" data-upset="{r.upset:.1f}">'
+            f'data-big="{r.over3_rate:.1f}" data-conv="{conv * 10:.0f}" data-upset="{r.upset:.1f}" '
+            f'data-trend="{_e(tag)}">'
             f'<td class="c-d">{_e(r.day)}</td>'
             f'<td class="c-c">{_e(r.code)}</td>'
-            f'<td class="c-l">{_e(r.league)}</td>'
+            f'<td class="c-l">{_e(league_label)}</td>'
             f'<td class="c-t"><a href="matches/{_e(r.match_id)}.html">'
             f'{_e(r.home)} <span class="c-vs">vs</span> {_e(r.away)}</a></td>'
             f"<td>{_pct(r.home_win)}</td><td>{_pct(r.away_win)}</td>"
@@ -136,21 +141,27 @@ def render_screen(cfg: Config, rows: list[A.ScreenRow], limit: int = 400) -> str
             f"<td>{_f(r.home_conv)}</td><td>{_f(r.away_conv)}</td>"
             f"<td>{_pct(r.over3_rate)}</td><td>{_pct(r.upset)}</td>"
             f'<td class="c-r">{_pct(r.home_poss, 0)}</td>'
+            f'<td>{_e(tag) or "—"}</td>'
             "</tr>"
         )
 
     table = _table(
         ["日期", "编号", "联赛", "对阵", "主胜", "客胜", "预期进球",
          "主均进", "客均进", "主均失", "客均失", "主射门", "客射门",
-         "主转换", "客转换", "大球率", "冷门", "主控球"],
+         "主转换", "客转换", "大球率", "冷门", "主控球", "趋势共振"],
         body_rows,
         cls="scr-tbl",
     )
 
+    trend_btns = "".join(
+        f'<button type="button" class="scr-tb{" on" if not t else ""}" data-trend="{t}">{t or "全部"}</button>'
+        for t in ["", "共振上行", "共振下行", "强弱分化", "均势"])
     js = """<script>
 (function(){
   var rs = document.querySelectorAll('.scr-r');
   var trs = document.querySelectorAll('.scr-tbl tbody tr');
+  var tabs = document.querySelectorAll('.scr-tb');
+  var trend = '';
   var cnt = document.getElementById('scr-cnt');
   function apply(){
     var th = {};
@@ -167,12 +178,18 @@ def render_screen(cfg: Config, rows: list[A.ScreenRow], limit: int = 400) -> str
       for (var k in th) {
         if ((parseFloat(tr.dataset[k]) || 0) < th[k]) { ok = false; break; }
       }
+      if (ok && trend && tr.dataset.trend !== trend) ok = false;
       tr.style.display = ok ? '' : 'none';
       if (ok) n++;
     });
     if (cnt) cnt.textContent = n;
   }
   rs.forEach(function(r){ r.addEventListener('input', apply); });
+  tabs.forEach(function(b){ b.addEventListener('click', function(){
+    trend = b.dataset.trend || '';
+    tabs.forEach(function(x){ x.classList.toggle('on', x === b); });
+    apply();
+  }); });
   apply();
 })();
 </script>"""
@@ -180,6 +197,9 @@ def render_screen(cfg: Config, rows: list[A.ScreenRow], limit: int = 400) -> str
     body = (
         L.page_title("screen", "指标筛选")
         + f'<div class="scr-panel">{sliders}</div>'
+        + '<style>.scr-tb{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;color:#444}.scr-tb.on{background:#111;color:#fff;border-color:#111}</style>'
+        + '<div class="scr-trends" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 14px">'
+        + '<span>趋势共振：</span>' + trend_btns + '</div>'
         f'<p class="scr-sum">匹配 <span class="pct" id="scr-cnt">{len(rows)}</span> 场'
         f'<a class="dl-btn" href="data/csv/matches.csv" download>下载 CSV</a></p>'
         + table
@@ -216,7 +236,7 @@ def render_trends(cfg: Config, rows: list[A.TrendRow]) -> str:
             "<tr>"
             f'<td class="c-d">{_e(r.day)}</td>'
             f'<td class="c-c">{_e(r.code)}</td>'
-            f'<td class="c-l">{_e(r.league)}</td>'
+            f'<td class="c-l">{_e("世界杯" if r.league == "国际赛" else r.league)}</td>'
             f'<td class="c-t">{pair}</td>'
             f'<td class="c-q">{_seq(r.home_seq)}</td><td>{_pct(r.home_mom * 100, 0)}</td>'
             f'<td class="c-q">{_seq(r.away_seq)}</td><td>{_pct(r.away_mom * 100, 0)}</td>'
@@ -333,17 +353,15 @@ def render_strategy(cfg: Config, tracks: list[A.Track], total: int) -> str:
 # ---------------------------------------------------------------- Elo 评级
 
 
-def render_elo(cfg: Config, elo: dict[str, A.EloRow],
-               diff: dict[str, A.FixtureDifficulty], top: int = 80,
-               teams: set[str] | None = None) -> str:
-    base = cfg.base_url.rstrip("/")
+def render_elo_body(cfg: Config, elo: dict[str, A.EloRow],
+                    diff: dict[str, A.FixtureDifficulty], top: int = 80,
+                    teams: set[str] | None = None, pre: str = "") -> str:
+    """Elo评级与赛程难度正文；可独立成页，也可直接嵌入深度数据页。"""
     teams = teams or set()
     rows = sorted(elo.values(), key=lambda r: -r.rating)
     rows = [r for r in rows if r.played >= 5][:top]
     if not rows:
-        body = L.page_title("elo", "Elo 评级") + _empty()
-        return L.page(cfg, title="Elo 评级", description="全量赛果迭代的球队实力评级",
-                      body=body, canonical=f"{base}/elo.html", depth=0)
+        return L.page_title("elo", "Elo 评级") + _empty()
 
     hi = rows[0].rating
     lo = rows[-1].rating
@@ -352,13 +370,13 @@ def render_elo(cfg: Config, elo: dict[str, A.EloRow],
     body_rows = []
     for i, r in enumerate(rows, 1):
         w = max(2.0, (r.rating - lo) / span * 100)
-        name = (f'<a href="teams/{_e(r.name)}.html">{_e(r.name)}</a>'
+        name = (f'<a href="{pre}teams/{_e(r.name)}.html">{_e(r.name)}</a>'
                 if r.name in teams else _e(r.name))
         body_rows.append(
             "<tr>"
             f"<td>{i}</td>"
             f'<td class="c-t">{name}</td>'
-            f'<td class="c-l">{_e(r.league)}</td>'
+            f'<td class="c-l">{_e("世界杯" if r.league == "国际赛" else r.league)}</td>'
             f'<td class="c-elo">{_f(r.rating, 0)}</td>'
             f'<td class="c-bar"><span class="ebar" style="width:{w:.1f}%"></span></td>'
             f"<td>{_f(r.peak, 0)}</td>"
@@ -383,13 +401,22 @@ def render_elo(cfg: Config, elo: dict[str, A.EloRow],
         )
     diff_tbl = _table(["球队", "未来场次", "对手均评级", "下一对手", "对手评级", "日期"], diff_rows)
 
-    body = (
-        L.page_title("elo", "Elo 评级")
+    return (
+        '<section id="elo">'
+        + L.page_title("elo", "Elo 评级")
         + elo_tbl
         + '<section class="ins-sec"><h2>赛程难度</h2>'
         + diff_tbl
         + "</section>"
+        + "</section>"
     )
+
+
+def render_elo(cfg: Config, elo: dict[str, A.EloRow],
+               diff: dict[str, A.FixtureDifficulty], top: int = 80,
+               teams: set[str] | None = None) -> str:
+    base = cfg.base_url.rstrip("/")
+    body = render_elo_body(cfg, elo, diff, top=top, teams=teams)
     return L.page(
         cfg, title="Elo 评级", description="全量赛果迭代的球队实力评级与未来赛程对手强度",
         body=body, canonical=f"{base}/elo.html", depth=0,

@@ -3038,7 +3038,7 @@ def _mc_header(m: Match, pre: str = "") -> str:
     return (
         '<div class="mc-header"><div class="mc-meta">'
         f'<span class="date">{C.esc(date_txt)}</span>'
-        f'<span class="league lg-link" data-goto="{pre}{_lg_href(m.competition)}">{C.esc(m.competition)}</span>'
+        f'<span class="league lg-link" data-goto="{pre}{_lg_href(m.competition)}">{C.esc(_lg_label(m.competition))}</span>'
         + (f'<span class="num">{C.esc(m.code)}</span>' if m.code else "")
         + f'<span class="time">{C.esc(time_txt)}</span>'
         '</div><div class="mc-status">'
@@ -3050,6 +3050,9 @@ def _mc_header(m: Match, pre: str = "") -> str:
 
 def _lg_href(league: str) -> str:
     """联赛名 → 联赛页相对路径（站点根下 leagues/{联赛名}.html，页深前缀由调用方补）。"""
+    # 「国际赛」是数据采集阶段给同一届世界杯留下的别名；两个键统一进唯一的 /worldcup/ 专题。
+    if league in ("国际赛", "世界杯"):
+        return "worldcup/"
     return f"leagues/{C.esc(league)}.html"
 
 
@@ -3462,7 +3465,7 @@ def _fm_league_card(m: Match, det: dict, pre: str) -> str:
                 '<span class="mlg-ft">全场</span></a>')
     if not rows:
         return ""
-    more = (f'<a class="fm-ms-more" href="{pre}leagues/{C.esc(m.competition)}.html">'
+    more = (f'<a class="fm-ms-more" href="{pre}{_lg_href(m.competition)}">'
             '联赛专题 →</a>')
     return '<div class="fm-ms card mlg">' + hd + rows + more + "</div>"
 
@@ -3818,7 +3821,7 @@ def _ranking_card(rows: list[tuple[str, int, int]], pre: str = "",
                 goto = f"{pre}teams/{C.esc(name)}.html"
             else:
                 logo, alt = logos.league_crest_url(name), "徽章"
-                goto = f"{pre}leagues/{C.esc(name)}.html"
+                goto = f"{pre}{_lg_href(name)}"
             img = (
                 f'<img src="{pre}{C.esc(logo)}" class="rank-logo" alt="{C.esc(name)}{alt}" loading="lazy">'
                 if logo
@@ -4586,7 +4589,7 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
         label = _lg_label(lg)
         ic = (f'<img src="{pre}{crest}" alt="" loading="lazy">') if crest else (
             '<span class="fm-lg-ph">' + C.esc(label[:1]) + '</span>')
-        nav += (f'<a class="fm-nav-item" href="{pre}leagues/{C.esc(lg)}.html">'
+        nav += (f'<a class="fm-nav-item" href="{pre}{_lg_href(lg)}">'
                 f'{ic}{C.esc(label)}</a>')
     nav += '</div>'
 
@@ -4594,7 +4597,12 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
     # 其下联赛；有本站数据的联赛可点进专题页，其余灰显「暂无收录」。
     all_lg = all_leagues or leagues
     by_country: dict[str, list[str]] = {}
+    seen_lg_labels: set[str] = set()
     for lg in all_lg:
+        label = _lg_label(lg)
+        if label in seen_lg_labels:
+            continue
+        seen_lg_labels.add(label)
         country = _LEAGUE_COUNTRY.get(_lg_label(lg), _LEAGUE_COUNTRY.get(lg, "International"))
         by_country.setdefault(country, []).append(lg)
 
@@ -4604,7 +4612,7 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
         ic = (f'<img src="{pre}{crest}" alt="" loading="lazy">' if crest
               else '<span class="fm-lg-ph"></span>')
         return (
-            f'<a class="fm-all-lg-item" href="{pre}leagues/{C.esc(lg)}.html" '
+            f'<a class="fm-all-lg-item" href="{pre}{_lg_href(lg)}" '
             f'data-lg-name="{C.esc(label.lower())}">{ic}<span>{C.esc(label)}</span></a>'
         )
 
@@ -4939,7 +4947,12 @@ def render_archive_index(cfg: Config, days: list[str],
         if not items:
             return ""
         cells = []
+        seen_names: set[str] = set()
         for name, n, dims in items:
+            disp = _lg_label(name) if kind == "leagues" else name
+            if disp in seen_names:
+                continue
+            seen_names.add(disp)
             parts = []
             for key, label in dim_labels:
                 hit, sample = (dims or {}).get(key, (0, 0))
@@ -4955,15 +4968,17 @@ def render_archive_index(cfg: Config, days: list[str],
             crest = crest_fn(name)
             badge = (
                 f'<img class="arch-crest" src="../{C.esc(crest)}" '
-                f'alt="{C.esc(name)}{alt}" loading="lazy" decoding="async">'
+                f'alt="{C.esc(disp)}{alt}" loading="lazy" decoding="async">'
                 if crest
                 else '<span class="arch-crest arch-crest-ph" aria-hidden="true">'
-                     f'{C.esc(name[:1])}</span>'
+                     f'{C.esc(disp[:1])}</span>'
             )
+            href = ("../worldcup/" if kind == "leagues" and name in ("国际赛", "世界杯")
+                    else f"../{kind}/{C.esc(name)}.html")
             cells.append(
-                f'<a class="arch-cell arch-lg" href="../{kind}/{C.esc(name)}.html">'
+                f'<a class="arch-cell arch-lg" href="{href}">'
                 f'<span class="arch-head">{badge}'
-                f'<span class="arch-name">{C.esc(name)}</span></span>'
+                f'<span class="arch-name">{C.esc(disp)}</span></span>'
                 f'<span class="arch-n">已收录 {n} 场</span>'
                 f'<span class="arch-dims">{dims_html}</span></a>'
             )
@@ -5239,7 +5254,7 @@ def render_stats(cfg: Config, days: list[Day]) -> str:
     for m in settled:
         if not m.competition or m.result.direction_hit is None:
             continue
-        a = lg_agg.setdefault(m.competition, {"n": 0, "h": 0})
+        a = lg_agg.setdefault(_lg_label(m.competition), {"n": 0, "h": 0})
         for name, _ in dims:
             v = getattr(m.result, f"{name}_hit")
             if v is not None:
@@ -5547,8 +5562,15 @@ def render_preview_index(cfg: Config, ordered: list[Day]) -> str:
             + "".join(month_blocks)
             + "</details>"
         )
+    report_tabs = (
+        '<nav aria-label="赛事报告" style="display:flex;gap:8px;margin:0 0 14px">'
+        '<a href="../preview/" style="padding:7px 15px;border-radius:999px;background:#111;color:#fff;text-decoration:none">赛前前瞻</a>'
+        '<a href="../review/" style="padding:7px 15px;border-radius:999px;background:#f3f4f6;color:#333;text-decoration:none">赛后复盘</a>'
+        '</nav>'
+    )
     body = (
-        L.page_title("preview", "赛事前瞻")
+        L.page_title("preview", "赛前前瞻")
+        + report_tabs
         + '<p class="pv-lead">每日 AI 报告列表。</p>'
         '<div class="pv-tree">' + "".join(year_blocks) + "</div>"
     )
@@ -7474,11 +7496,12 @@ def _team_depth_blocks(team_name: str, b: dict, matches: list[Match]) -> str:
     return "".join(out)
 
 
-def render_depth(cfg: Config, days: list[Day], board: dict[str, dict]) -> str:
+def render_depth(cfg: Config, days: list[Day], board: dict[str, dict], elo_html: str = "") -> str:
     """深度数据：各联赛各球队六维战力总览，点卡片进球队页看走势。"""
     base = cfg.base_url.rstrip("/")
     axes = [zh for _, zh in Metrics.AXES]
-    rows = [b for b in board.values() if b.get("metrics")]
+    rows = [dict(b, league=("世界杯" if b.get("league") == "国际赛" else b.get("league")))
+            for b in board.values() if b.get("metrics")]
     lg_count: dict[str, int] = {}
     for b in rows:
         lg_count[b["league"]] = lg_count.get(b["league"], 0) + 1
@@ -7532,6 +7555,7 @@ def render_depth(cfg: Config, days: list[Day], board: dict[str, dict]) -> str:
   apply();
 })();
 </script>"""
+        + elo_html
     )
     return L.page(
         cfg, title="深度数据",

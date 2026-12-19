@@ -3524,7 +3524,6 @@ def _nav_menu_html(pre: str) -> str:
         '<div class="nav-menu-head">'
         '<div class="nav-menu-greet"><strong>你的 Matlas</strong>'
         '<span>足球赛事量化图谱</span></div>'
-        f'<a class="nav-menu-all" href="{pre}features.html">全部功能</a>'
         '</div>'
     )
     cells = []

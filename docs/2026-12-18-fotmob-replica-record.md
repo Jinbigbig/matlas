@@ -716,3 +716,23 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 优先合并：`/trends` 近5场走势只是固定规则筛选，作为 `/screen` 的一个预设/标签即可；`/preview` 与 `/review` 都是逐场报告归档，与单场详情的情报/对比重叠，合并为一个「赛事报告」并在比赛页内查看；`/days` 日期列表与 `/matches` 日历选日重叠，若无独立历史检索价值可收纳进比赛列表；`/elo` 与 `/depth` 六维战力都是实力排序，Elo可放深度数据/球队页内，不必单列。
 - 保留但降级/先修数据：`/screen` 有真正多指标筛选价值，保留作为研究入口并吸收trends；`/leagues` 横比与联赛页面保留；`/depth`保留；`/data`可保留作模型透明度；`/odds`目前数据健康显示竞彩赔率库3条、全玩法4条、时序2条，覆盖太薄，先不要作为主功能，等数据完整或收进screen；`/health`是内部运维页，应放页脚/后台而不是用户功能目录。
 - 建议最终一级导航收敛为：比赛列表、联赛、数据/筛选、情报报告，最多4组；收藏/关注是比赛列表内的操作；投注、回测、Elo、健康、RSS/llms等放研究附录或页脚。先删「我的」独立页与投注/功能目录，其次合并趋势/前瞻复盘/Elo，能显著减少重复入口和维护面。
+---
+
+## 二十八、2026-12-19 晚第十五轮（世界杯/国际赛双入口彻底收敛，不只是去卡片）
+
+- 前一轮只处理了`/leagues/`横比的重复卡片；本轮把残留的别名链接、页面和技术入口一起清掉，规范体育专题唯一地址为 **`/worldcup/`**。
+- Python链接：`_lg_href`把`国际赛`/`世界杯`都返回`worldcup/`；首页顶级联赛、左栏所有联赛（按显示名去重）、每日比赛卡联赛名（显示世界杯，data-goto→worldcup）、右栏同轮联赛的「联赛专题」、数据页联赛排名、积分榜「赛事专题」全部走规范链接。`search_index.json` leagues只留`世界杯→worldcup/`，matches的lg也改世界杯；`standings/index`去掉国际赛卡，保留世界杯等53→52唯一卡。
+- 排行榜/聚合页：`screen`联赛列、`depth`六维分组/筛选/data-lg、Elo联赛列、`data`联赛命中排名把国际赛并入世界杯（不再一边国际赛23场一边世界杯104场）；`days`联赛归档去重、名称世界杯、链接worldcup。
+- 历史URL：Next `LeagueRoute`（`/leagues/[name]`与`/league/[name]`共用）对`世界杯/国际赛`渲染静态客户端`LegacyAliasRedirect`→`/worldcup/`；`app/standings/[league]`先decodeURIComponent再识别国际赛→`/worldcup/`。旧`/trends`→`/screen/`、`/elo`→`/depth/#elo`同样保留重定向页，不是404丢入口。
+- 实测：`/me`、`/features` HTTP404；上述世界杯/国际赛四类URL全部最终到`/worldcup/`；Playwright首页只有2个世界杯入口链接均`/matlas/worldcup/`，无国际赛链接；主页/leagues/screen/depth/data/standings可见文字均无国际赛、有世界杯。最终全量HTML扫描`/leagues/国际赛`、`leagues/国际赛.html`、`>国际赛<`等旧链接0残留（仅少数历史AI日报正文内仍引用当时源标签，未作为菜单/入口）。
+- 构建期间Next再次需限并发防内存峰值；最终CPUS2/旧生代3072MB成功，Python strict通过（1319场/3616文件），最终产品10738页。
+
+## 二十九、2026-12-19 晚第十六轮（按用户确认执行功能精简/合并）
+
+1. **删除「我的」独立页**：删除`app/me/page.tsx`，pipeline不再生成`me.html`；旧静态`_site/me.html`已删。`/me`实测404。收藏/关注原localStorage行为不再有独立页（本次按用户指令删，不再碰浏览器用户已有localStorage）。
+2. **删除「全部功能」目录**：删除`app/features/page.tsx`，pipeline不再写`features.html`，旧文件删除；React `SiteHeader`和Python `layout._nav_menu_html`都移除「全部功能」胶囊；`/features`实测404。回归样本移除features并删旧基线，样本18→17。
+3. **趋势共振并入指标筛选 `/screen/`**：`render_screen(...,trends=)`接入`AN.trend_rows`；表尾新增「趋势共振」列（共振上行/下行/强弱分化/均势/—）；顶部新增同款胶囊筛选按钮，可与原8项指标滑块同时生效。实测400场→点「共振上行」显示3场，全为共振上行。原`/trends`只保留跳转`/screen/`，不再生成独立html、不占菜单。
+4. **前瞻/复盘合并为赛事报告**：右上角只留一项「赛事报告」→`/review/`。复盘首页标题改赛事报告；复盘页与`/preview/`页顶部统一两个tab「赛前前瞻」「赛后复盘」可互切；两份归档都保留，不再占两个菜单入口。徽章预览定义保留供子页标题图标，但`nav_icons.items()`与React `NAV_BADGES`已移除preview与旧trends/elo入口。
+5. **Elo并入深度数据 `/depth/#elo`**：`XP.render_elo_body`可嵌正文，pipeline将其接在六维战力之后；`#elo`区包含Elo评级表+赛程难度，球队链接改`../teams/`相对路径。实测`#elo`存在、原文Elo评级/赛程难度均出现、表行140。旧`/elo/`跳`/depth/#elo`，不再写独立`elo.html`或占菜单。
+- 最终右上菜单10项（按实际渲染顺序）：数据统计、比赛列表、历史归档、深度数据、赔率数据、指标筛选、联赛横比、策略回测、投注助手、赛事报告。已实测点击菜单展开列表与「全部功能」文字不存在；原有我的页/趋势/Elo/前瞻独立徽章不再出现。
+- 有意改版后视觉门：去掉features样本、更新preview tab改版基线；league-epl因动态实时内容轻微波动刷新基线，最终17/17 PASS（页面错误0）。未改投注助手/策略回测/小众精选/赔率等其它功能，本次严格按用户批准范围执行。

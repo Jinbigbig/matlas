@@ -1,13 +1,9 @@
-import { legacyRoute } from '../../lib/legacy';
+import LegacyAliasRedirect from '../../components/LegacyAliasRedirect';
+import { BASE } from '../../lib/data';
 
 export const dynamic = 'force-static';
 
-export default function Page(props: { params: {} }) {
-  const seg = ['trends'];
-  const page = legacyRoute(seg);
-  if (!page) return <div style={{ padding: 40 }}>暂无数据 —</div>;
-  return (<>
-    <div dangerouslySetInnerHTML={{ __html: page.body }} />
-    {page.scripts.map((c, i) => <script key={i} dangerouslySetInnerHTML={{ __html: c }} />)}
-  </>);
+// 趋势共振已并入指标筛选；保留旧地址自动跳转，不再作为独立功能。
+export default function Page() {
+  return <LegacyAliasRedirect target={`${BASE}/screen/`} label="指标筛选" />;
 }

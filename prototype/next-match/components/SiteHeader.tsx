@@ -84,7 +84,6 @@ export default function SiteHeader({ active }: { active?: string }) {
               <strong>你的 Matlas</strong>
               <span>足球赛事量化图谱</span>
             </div>
-            <Link className="nav-menu-all" href="/features">全部功能</Link>
           </div>
           <div className="nav-menu-grid">
             {NAV_BADGES.map((b) => (

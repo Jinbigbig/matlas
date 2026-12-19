@@ -1,4 +1,6 @@
 import { legacyRoute } from '../../../lib/legacy';
+import LegacyAliasRedirect from '../../../components/LegacyAliasRedirect';
+import { BASE } from '../../../lib/data';
 
 export const dynamic = 'force-static';
 export function generateStaticParams() {
@@ -6,6 +8,9 @@ export function generateStaticParams() {
 }
 
 export default function Page(props: { params: { league: string } }) {
+  let league = props.params.league;
+  try { league = decodeURIComponent(league); } catch {}
+  if (league === '国际赛') return <LegacyAliasRedirect target={`${BASE}/worldcup/`} />;
   const seg = ['standings', props.params.league];
   const page = legacyRoute(seg);
   if (!page) return <div style={{ padding: 40 }}>暂无数据 —</div>;

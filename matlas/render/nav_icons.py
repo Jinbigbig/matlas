@@ -35,5 +35,17 @@ def badge(key: str, uid: str = "") -> str:
 
 
 def items() -> list[tuple[str, str, str, str]]:
-    """(key, label, legacy href, svg html) — 供 layout._nav_menu_html 使用。"""
-    return [(k, label, href, badge(k)) for k, label, href, _body in _BADGES]
+    """(key, label, legacy href, svg html) — 供 layout._nav_menu_html 使用。
+
+    趋势共振已并入指标筛选、Elo已并入深度数据、前瞻/复盘共用赛事报告入口，
+    这三个旧入口不再出现在展开菜单；徽章定义保留给合并后页面的标题图标。
+    """
+    merged = {"preview", "trends", "elo"}
+    out = []
+    for k, label, href, _body in _BADGES:
+        if k in merged:
+            continue
+        if k == "review":
+            label = "赛事报告"
+        out.append((k, label, href, badge(k)))
+    return out

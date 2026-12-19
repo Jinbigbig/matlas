@@ -772,13 +772,20 @@ def render_review_index(cfg: Config, days: list[Day]) -> str:
             f'<div class="review-grid">{links}</div></details>'
         )
     n = sum(len(d.matches) for d in days)
+    report_tabs = (
+        '<nav aria-label="赛事报告" style="display:flex;gap:8px;margin:0 0 14px">'
+        '<a href="../preview/" style="padding:7px 15px;border-radius:999px;background:#f3f4f6;color:#333;text-decoration:none">赛前前瞻</a>'
+        '<a href="../review/" style="padding:7px 15px;border-radius:999px;background:#111;color:#fff;text-decoration:none">赛后复盘</a>'
+        '</nav>'
+    )
     body = (
-        L.page_title("review", "赛事文章")
+        L.page_title("review", "赛事报告")
+        + report_tabs
         + f'<div class="stat-card"><div class="stat-num">{n}</div><div class="stat-lbl">文章总数</div></div>'
         + "".join(groups)
     )
     return L.page(
-        cfg, title="赛事文章", description="逐场赛前前瞻与赛后复盘，可索引的赛事文章列表",
+        cfg, title="赛事报告", description="逐场赛前前瞻与赛后复盘，可索引的赛事文章列表",
         body=body, canonical=f"{base}/review/", depth=1,
     )
 

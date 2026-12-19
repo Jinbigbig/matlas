@@ -271,7 +271,8 @@ def _table(group: str, rows: list[dict]) -> str:
 
 def render_standings_index(cfg: Config, boards: dict[str, dict[str, list[dict]]]) -> str:
     base = cfg.base_url.rstrip("/")
-    leagues = sorted(boards)
+    # 「国际赛」与「世界杯」是同一赛事的采集别名/正式名，积分榜只保留世界杯一张入口。
+    leagues = sorted(x for x in boards if x != "国际赛")
     if not leagues:
         body = "<h1 class='page-h1'>积分榜</h1>" + '<p class="lg-empty">暂无数据</p>'
         return L.page(cfg, title="积分榜", description="各联赛完整积分榜",
@@ -312,7 +313,7 @@ def render_standings_league(cfg: Config, league: str, groups: dict[str, list[dic
         f'<div class="lg-hero-sub">赛事积分 · {n} 支球队</div></div>'
         '<div class="lg-hero-actions">'
         f'<a class="lg-pill" href="index.html">全部积分榜</a>'
-        f'<a class="lg-pill lg-follow" href="../leagues/{_esc(league)}.html">赛事专题</a>'
+        f'<a class="lg-pill lg-follow" href="{"../worldcup/" if league in ("国际赛", "世界杯") else f"../leagues/{_esc(league)}.html"}">赛事专题</a>'
         "</div></div></div>"
     )
     # 去重合并：多源常产生 '' 与 'Regular Season' 两个重复组，统一并成一张榜；
