@@ -681,6 +681,12 @@ def main() -> int:
             espn = {}
     fx_idx = _fixture_index()
     tids = _team_id_index()
+    # 实时快照可能先于 days.result 标记完赛；用它补全“终场后重抓”，避免赛前空评分被永久跳过。
+    try:
+        _live = json.loads((ROOT / "data" / "fotmob_live.json").read_text(encoding="utf-8"))
+        _live_matches = _live.get("matches") or {}
+    except (ValueError, OSError):
+        _live_matches = {}
     # 本站日期索引 + 队名（赛程库匹配用）
     date_of: dict[str, str] = {}
     names: dict[str, tuple[str, str]] = {}
@@ -702,6 +708,8 @@ def main() -> int:
             kickoffs[mid] = str(m.get("kickoff") or "")
             if str((m.get("result") or {}).get("full_score") or ""):
                 finished_of.add(mid)
+            elif (_live_matches.get(str((existing.get(mid) or {}).get("match_id") or "")) or {}).get("finished"):
+                finished_of.add(mid)
             names[mid] = (str((m.get("home") or {}).get("name") or ""),
                           str((m.get("away") or {}).get("name") or ""))
 
@@ -712,7 +720,8 @@ def main() -> int:
     for mid, day in date_of.items():
         if not ns.force and mid in existing:
             # 赛前抓过的明细（events/all_stats/momentum 为空）在终场后要主动重抓一次；
-            # 以开球时间+3h 作为“已过终场”的保守估计，刷新后 fetched_at 晚于该时刻即不再重复。
+            # 以开球时间+2h 作为“正常比赛已结束”的估计；只要实时快照已 finished，
+            # 这个时刻后抓到的明细即为赛后版，不再因为原3h边界内反复重抓。
             stale = False
             fin = espn.get(mid) or {}
             if mid in finished_of or (fin and (fin.get("score") or fin.get("events"))):
@@ -729,7 +738,7 @@ def main() -> int:
                     fdt = dt.datetime.fromisoformat(ft[:19])
                 except ValueError:
                     fdt = None
-                if kt is not None and (fdt is None or fdt < kt + dt.timedelta(hours=3)):
+                if kt is not None and (fdt is None or fdt < kt + dt.timedelta(hours=2)):
                     stale = True
             if not stale:
                 continue

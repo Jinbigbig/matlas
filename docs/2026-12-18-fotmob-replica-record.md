@@ -687,3 +687,14 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - GH Pages：站点最终构建提交 **`93409802e56`** 已 push（随后实时快照自动叠加）。回读 `/match/2026-12-19-001/lineup/` HTTP200、340361字节、官方评分7.9/8.1/Suetani均在；前置短暂404为Pages构建传播未完成，稍后重试正常。
 - CF Pages：wrangler 成功部署 **`https://c052de94.matlas-ath.pages.dev`**（Uploaded10869 files / 741.65s，含Functions）。raw回读：`/match/.../lineup/`340KB，rating7.9/8.1/Suetani=true，fmx-venue=true；facts页373KB，新云朵SVG路径存在、旧歪斜people描边路径已无；`/leagues/`卡片39、世界杯1、国际赛0。首次CF fetch失败重试后正常。
 - 清理：删除 CF staging3.50GB、本轮trash2个（3.66+3.64=7.29GB）、空snap `matlas-gh-snap-l8b0jk14`；旧Next临时已删。收尾 **C可用46.94GB、D可用80.93GB**；trash/snap、next-old、C TEMP matlas-next、CF staging 全0残留。文档提交见 main 最新一条。
+---
+
+## 二十五、2026-12-19 傍晚第十四轮（不是单场：批量审计已完赛评分/阵容并禁止伪0.0）
+
+- 用户指出「不止这一场有问题」。重新审计1209份 `data/fotmob_details`：其中按 days/live 判断已完赛1177份；发现 **56条**有评分缺口（34场22名首发全无 rating；22场21/22缺1人），另有部分 `player_stats` 为空；当前刚结束的001/002/003都还是00:43赛前抓的。
+- 已刷新：今天已结束三场全部强制重抓，001上轮已做；本轮 `5803717→2026-12-19-002`、`5803716→2026-12-19-003` 重抓（16:28），现在两场 events17/19、player_stats各40、22/22首发全部有官方评分（002范围6.2–8.4、003范围5.6–8.8）。live finished 18场现在17场22/22，另1场 Ajax-Getafe 21/22（Leny Yoro官方未给评分）；历史 Espen Garnås同样官方null。
+- 试验证实「没评分」有两种原因：①赛前详情陈旧（001/002/003，赛后刷新即恢复）；②FotMob本就不覆盖评分（日职乙例如2026-12-05-002即使force重抓仍0/22；日联赛杯例如2026-11-15-004抓后events26、player_stats0、rating全null）。不是每场都能强造评分。
+- 前端根因：`fmMatch.ts::mapPlayers` `Number(p.rating)` 把 null/空值变0并 `toFixed(1)` 成"0.0"，PitchPlayer/BenchRow把"0.0"当truthy渲染橙色0.0徽章。修复：rating/season_rating仅在非null/undefined/''且数值>0时输出，否则空字符串→不渲染评分徽章；无评分联赛/个别官方无评分球员保持空白，不显示假的0.0。22场部分缺口里的null也一并正确隐藏。
+- 防回归：`_fetch_fotmob_details.py` 的终场重抓判断原来只看days.result，现并入 `fotmob_live.json.matches[fm_id].finished`；并把终场边界3h降为2h避免刚完赛已抓到正确评分仍反复拉取。实测 `--date 2026-12-19` 首次刷新3场→第二次2场→调边界后待采0场。
+- 页面验证：001/002/003 `/lineup/`均HTTP200，各22个评分徽章、0个0.0、0个破图；002范围6.2–8.4，003范围5.6–8.8。日职乙2026-12-05-002页面200，评分徽章0个、无0.0；2026-11-22-012只有21个徽章（官方缺Leny Yoro）而非22个含假0。等待图片加载后所有现有头像naturalWidth正常，Suetani等403头像走本地轮廓。
+- 构建：Python strict通过（100交易日/1319场/3616文件）。Next首次构建在用户运行其他大型程序、剩余内存约2.2GB时 V8 `Zone Allocation failed`崩溃(exit134)，sync曾短暂把.publish覆盖为116页；立刻删除失败构建并以 `NEXT_BUILD_CPUS=2`、`NODE_OPTIONS=--max-old-space-size=3072` 重跑成功，重新sync恢复 **10734页**（新增002/003阵容等路由），未把半成品留在Git/CF。最终像素回归18/18 PASS。

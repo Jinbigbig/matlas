@@ -358,7 +358,9 @@ function mapPlayers(
   return (players || []).map((p) => {
     const name = str(p.name);
     const pid = str(p.id);
-    const ratingNum = Number(p.rating);
+    // null / '' 是官方未给评分（日职乙、日联赛杯等覆盖范围本就没有），不能 Number(null)=0 伪造成0.0分。
+    const ratingNum = p.rating !== null && p.rating !== undefined && p.rating !== '' ? Number(p.rating) : NaN;
+    const seasonNum = p.season_rating !== null && p.season_rating !== undefined && p.season_rating !== '' ? Number(p.season_rating) : NaN;
     const goal = (rawEvents || []).some((e) => str(e.type) === 'Goal' && !e.own_goal && samePlayer(name, str(e.player)));
     const assist = (rawEvents || []).some((e) => str(e.type) === 'Goal' && str(e.assist) !== '' && samePlayer(name, str(e.assist)));
     const yellow = (rawEvents || []).some((e) => str(e.type) === 'Card' && !/red/i.test(str(e.card)) && samePlayer(name, str(e.player)));
@@ -369,8 +371,8 @@ function mapPlayers(
       name,
       short: lastWord(name),
       shirt: str(p.shirt),
-      rating: Number.isFinite(ratingNum) ? ratingNum.toFixed(1) : '',
-      seasonRating: Number.isFinite(Number(p.season_rating)) ? Number(p.season_rating).toFixed(2) : '',
+      rating: Number.isFinite(ratingNum) && ratingNum > 0 ? ratingNum.toFixed(1) : '',
+      seasonRating: Number.isFinite(seasonNum) && seasonNum > 0 ? seasonNum.toFixed(2) : '',
       position: positionFromXY(p.x, p.y),
       subIn: p.sub_in !== null && p.sub_in !== undefined ? Number(p.sub_in) : null,
       subOff: subOffMap.get(name) ?? null,
