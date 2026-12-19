@@ -753,3 +753,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 修复`app/fm-match.css`：`.fmx-venue-line.surface{margin-left:-32px}`；表面行从x49左移32到x17，图标宽16、gap16后标签从x49开始，与其他行文字同列。实测4个svg：x全部17；y依次27/86/118/167（与目标测量相同），宽高16；卡片外框仍300×208，未改高度。截图`.tmp/nav-menu-sandbox/r17-venue-aligned.png`。
 - 「关于比赛」展开无反应：`FmCards.tsx::FmAboutCard` 的按钮原来无onClick、无state。新增`aboutOpen`state：按钮`aria-expanded`，默认展开文字，点击切收起；`.fmx-about-clip`增加`.expanded{max-height:none;overflow:visible}`且隐藏底部渐变。
 - Playwright实测：初始按钮「展开」aria-expanded=false，clip高160/scrollHeight508/渐变存在；点击后按钮「收起」true，clip高508/overflow visible/无渐变；再点恢复「展开」false。截图`.tmp/nav-menu-sandbox/r17-about-open.png`。其余交互和场地卡尺寸未回归，视觉门17/17 PASS。
+---
+
+## 三十二、第十七轮最终发布 / 验证 / 清理（2026-12-19 20:35）
+
+- main：**`9718e8360b3`** 已 push（场地四图标同列CSS、FmAboutCard展开state/ARIA、记录）。
+- GH Pages：站点提交 **`23cc6a5d6c9`** 已 push；首次CDN短时仍返回旧Chunk行为，另推`.nojekyll`重置提交 **`38b0c42a741`**。最终Playwright网络稳定后实测：四图标x=[17,17,17,17]；关于比赛点击展开「展开」→「收起」，aria-expanded=true，clip160→534。诊断中远程chunk哈希与本地一致，初测失败是Pages传播/资源加载时点，不是代码回归。
+- CF Pages：wrangler成功部署 **`https://cded4ecd.matlas-ath.pages.dev`**（Uploaded10770 files / 730.54秒，含Functions）。Playwright实测HTTP200、四图标x=[17,17,17,17]、button展开→收起、clip160→508；视觉门17/17PASS。
+- 清理：删除CF staging3.46GB、trash3l9qbjoo3.62GB、空snap kfvvyi8p；旧Next临时已删、预览服务停止。收尾 **C可用48.51GB、D可用80.73GB**；trash/snap、next-old、C TEMP matlas-next、CF staging均0残留。文档提交见main最新一条。
