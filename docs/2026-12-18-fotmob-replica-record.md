@@ -625,3 +625,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - `matlas/render/pages.py`：旧联赛概览删除两处「方向命中…赛果回填后自动更新 / 命中率基于…自动更新」lg-note；旧赛事占位「ESPN尚未采集…自动补齐…不做臆造」「数据源尚未接入…」统一改成「暂无数据/暂无相关数据」。
 - `matlas/render/news_pages.py`：删除正文底部「正文来源：网易红彩资讯流…」来源说明；无正文仅保留「暂无正文」。
 - 代码检索确认仅剩内部注释/docstring中出现「不臆造/同源」，不再输出到页面；Playwright对意甲/日联赛杯/英超/亚运女足/世界杯文字检测 `数据源：|不做臆造|无真实数据源|赛后自动更新|赛后采集自动更新|正文来源` 全false。数据健康功能的「数据源状态」属于功能本身保留。
+---
+
+## 十九、第十轮最终发布 / 验证 / 清理（2026-12-19 10:46）
+
+- main：**`6388d0d4a60`** 已 push（实际 `/leagues/[name]` re-export、`teamZhName/countryNameZh`、LeaguePage全显示改中文、映射388条、各 Python renderer 移除数据源说明、第十轮记录）。
+- GH Pages：站点提交 **`d5261c944b0`**（实际路由+去说明）后补 **`d51bdd169d5`**（补充低级别球队映射/重音归一并重建）已 push。实际 `/matlas/leagues/意甲/`、`日联赛杯` Linux/Next build产物已实测为中文新8标签页。
+- CF Pages：wrangler 成功部署 **`https://4fa75bdb.matlas-ath.pages.dev`**（Uploaded 10740 files / 716.23s，含 Functions）。raw 回读：CF `/leagues/意甲/` 737KB含拉齐奥/国际米兰/新标签/topstrip/disclaimer=false；`/leagues/日联赛杯/` 217KB含町田泽维亚/横滨水手/新标签/topstrip/disclaimer=false。世界杯CF文字请求当时超时未取到，但本地产物已实测无旧说明且Next build来源同份。
+- 清理：删除 CF staging 3.48GB、本轮 trash 2个（3.62+3.63=7.25GB）、空snap2个；旧Next构建移D临时后已删。收尾 **C可用53.71GB、D可用81.54GB**；trash/snap、next-old、C TEMP matlas-next、CF staging 全0残留。文档更新提交见 main 最新一条。
