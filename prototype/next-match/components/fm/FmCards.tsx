@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type SyntheticEvent } from 'react';
 import { line, curveCatmullRom } from 'd3-shape';
 import type { FmMatchData, FmPlayer, FmEventRow, FmPlayerStatRow, FmUnavailable } from '../../lib/fmMatch';
 import { BASE } from '../../lib/fmBase';
@@ -15,8 +15,8 @@ const IconChevron = ({ dir = 'down' }: { dir?: 'down' | 'right' }) => (
   </svg>
 );
 const IconPin = () => (
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z" /><circle cx="12" cy="10" r="2.4" />
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M7.99984 1.33344C5.15395 1.33344 2.5791 3.51528 2.5791 6.8897C2.5791 9.04444 4.2392 11.5786 7.55263 14.4991C7.81012 14.7227 8.19635 14.7227 8.45383 14.4991C11.7605 11.5786 13.4206 9.04444 13.4206 6.8897C13.4206 3.51528 10.8457 1.33344 7.99984 1.33344ZM7.99984 8.10936C7.25449 8.10936 6.64466 7.49953 6.64466 6.75418C6.64466 6.00883 7.25449 5.39899 7.99984 5.39899C8.7452 5.39899 9.35503 6.00883 9.35503 6.75418C9.35503 7.49953 8.7452 8.10936 7.99984 8.10936Z" fill="#222222" />
   </svg>
 );
 const IconStadium = () => (
@@ -25,18 +25,30 @@ const IconStadium = () => (
   </svg>
 );
 const IconPeople = () => (
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <circle cx="9" cy="8" r="3" /><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5" /><path d="M16 7a3 3 0 010 6M18 20c0-2.2-1-4-3-4.8" />
+  <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+    <g><g>
+      <path fill="#333" d="M820.944 534.676a2.48 2.48 0 0 0 2.527 0 2.606 2.606 0 0 0 .9-.914 2.385 2.385 0 0 0 .335-1.244 2.445 2.445 0 0 0-.335-1.261 2.581 2.581 0 0 0-.9-.914 2.481 2.481 0 0 0-2.527 0 2.623 2.623 0 0 0-.9.914 2.447 2.447 0 0 0-.335 1.261 2.422 2.422 0 0 0 .335 1.255 2.578 2.578 0 0 0 .9.903z" transform="translate(-809.8 -529.997)" />
+      <path fill="#333" d="M828.388 545.461v-6.994q0-.436.357-.436t.356.436v5.121a1.143 1.143 0 0 0 .3.842 1.106 1.106 0 0 0 1.5 0 1.141 1.141 0 0 0 .3-.842v-5.255a3.851 3.851 0 0 0-1.429-3.229 8.255 8.255 0 0 0-8.307 0 3.85 3.85 0 0 0-1.441 3.231v4.832l-3.29-1.93a2.006 2.006 0 0 1 .205-.463 3.476 3.476 0 0 1 .46-.631q.249-.267.512-.506t.51-.5a3.161 3.161 0 0 0 .448-.6 2.7 2.7 0 0 0 .235-.489 1.856 1.856 0 0 0 .079-.375.625.625 0 0 0-.053-.32.577.577 0 0 0-.25-.251l-2.638-1.523a.261.261 0 0 0-.235-.023.363.363 0 0 0-.19.169 1.4 1.4 0 0 0-.119.328 2.326 2.326 0 0 1-.247.547 3.152 3.152 0 0 1-.445.6q-.247.26-.509.5c-.175.161-.346.33-.513.509a3.406 3.406 0 0 0-.46.629 2.745 2.745 0 0 0-.234.486 1.852 1.852 0 0 0-.078.375.637.637 0 0 0 .043.315.545.545 0 0 0 .242.248l6.612 3.817a1.144 1.144 0 0 0 .2.35 1.117 1.117 0 0 0 1.514 0 1.142 1.142 0 0 0 .3-.842v-5.121q0-.436.357-.436t.356.436v6.994z" transform="translate(-813.204 -527.92)" />
+    </g></g>
   </svg>
 );
 const IconSurface = () => (
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M4 7l16-3M4 13l16-3M4 19l16-3M7 4v16M12 3v16M17 2v16" />
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M13.0535 2.05333L2.10021 13.0067C2.16021 13.2333 2.28021 13.44 2.44021 13.6067C2.60688 13.7667 2.81354 13.8867 3.04021 13.9467L14.0002 2.99333C13.8735 2.53333 13.5135 2.17333 13.0535 2.05333ZM7.96688 2L2.04688 7.92V9.80667L9.85354 2H7.96688ZM3.38021 2C2.64688 2 2.04688 2.6 2.04688 3.33333V4.66667L4.71354 2H3.38021ZM12.7135 14C13.0802 14 13.4135 13.8533 13.6535 13.6067C13.9002 13.3667 14.0469 13.0333 14.0469 12.6667V11.3333L11.3802 14H12.7135ZM6.24021 14H8.12687L14.0469 8.08V6.19333L6.24021 14Z" fill="#222222" />
   </svg>
 );
 const IconTemp = () => (
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M14 14.5V5a2 2 0 10-4 0v9.5a4 4 0 104 0z" />
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M8.01021 16C5.79064 16 4 14.2107 4 11.9636C4 10.847 4.41532 9.85522 5.23915 9.09233C5.38213 8.96055 5.40255 8.88427 5.40255 8.69701V2.84352C5.40255 1.14434 6.45787 0 8.01021 0C9.54894 0 10.5974 1.14434 10.5974 2.84352V8.69701C10.5974 8.88427 10.6247 8.95362 10.7609 9.09233C11.5711 9.87603 12 10.847 12 11.9636C12 14.2107 10.2094 16 8.01021 16ZM8.01021 14.495C9.39234 14.495 10.5157 13.3437 10.5157 11.922C10.5157 11.0273 10.1072 10.2852 9.39234 9.80668C9.18809 9.66797 9.10638 9.54313 9.10638 9.26571V2.89207C9.10638 2.06675 8.65702 1.51192 8.01021 1.51192C7.34979 1.51192 6.89362 2.06675 6.89362 2.89207V9.26571C6.89362 9.54313 6.81872 9.66797 6.60766 9.80668C5.89957 10.2852 5.48426 11.0273 5.48426 11.922C5.48426 13.3437 6.61447 14.495 8.01021 14.495ZM8.0034 3.35674C7.75149 3.35674 7.54723 3.14868 7.54723 2.89207C7.54723 2.63546 7.75149 2.42739 8.0034 2.42739C8.25532 2.42739 8.45957 2.63546 8.45957 2.89207C8.45957 3.14868 8.25532 3.35674 8.0034 3.35674ZM8.0034 4.9935C7.75149 4.9935 7.54723 4.78544 7.54723 4.52883C7.54723 4.27222 7.75149 4.06415 8.0034 4.06415C8.25532 4.06415 8.45957 4.27222 8.45957 4.52883C8.45957 4.78544 8.25532 4.9935 8.0034 4.9935ZM8.0034 6.63026C7.75149 6.63026 7.54723 6.42219 7.54723 6.16558C7.54723 5.90897 7.75149 5.70091 8.0034 5.70091C8.25532 5.70091 8.45957 5.90897 8.45957 6.16558C8.45957 6.42219 8.25532 6.63026 8.0034 6.63026ZM8.0034 13.5587C7.1183 13.5587 6.4034 12.8305 6.4034 11.922C6.4034 11.2909 6.75064 10.7707 7.26128 10.4863C7.47234 10.3684 7.54723 10.2852 7.54723 9.95925V7.80234C7.54723 7.55267 7.75149 7.33767 8.0034 7.33767C8.25532 7.33767 8.45957 7.55267 8.45957 7.80234V9.95925C8.45957 10.2852 8.52766 10.3684 8.74553 10.4863C9.25617 10.7707 9.6034 11.2909 9.6034 11.922C9.6034 12.8305 8.88851 13.5587 8.0034 13.5587Z" fill="#333333" />
+  </svg>
+);
+const IconWeather = ({ kind }: { kind?: string }) => kind === 'cloud' ? (
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path d="M5.20898 19.9746C3.37207 18.9326 2.56641 17.332 2.56641 15.5811C2.56641 13.3789 4.02734 11.4883 6.11133 10.8867C6.46582 8.1582 8.80762 6.03125 11.6113 6.03125C13.3623 6.03125 14.877 6.77246 15.9619 8.2334C16.4023 8.09375 16.8428 8.01855 17.3262 8.01855C18.9053 8.01855 20.1729 8.75977 20.71 9.80176C18.5508 9.64062 16.7354 10.3496 15.6719 12.0146C15.3604 11.9824 15.0381 11.9395 14.7051 11.9395C12.2129 11.9395 9.97852 13.3682 9.18359 15.8818C7.23926 16.2148 5.63867 17.708 5.20898 19.9746ZM11.0635 25.9688C8.36719 25.9688 6.46582 24.0244 6.46582 21.4893C6.46582 19.2441 8.15234 17.375 10.3975 17.0957C10.8809 15.0762 12.7393 13.5938 14.8662 13.5938C15.2852 13.5938 15.6719 13.6475 16.0693 13.7441C17.0684 12.3477 18.6475 11.5312 20.4092 11.5312C23.2129 11.5312 25.5332 13.6582 25.8877 16.3867C27.9609 16.9883 29.4326 18.8896 29.4326 21.0918C29.4326 23.8525 27.3271 25.9688 24.3301 25.9688H11.0635Z" fill="#dedede" />
+  </svg>
+) : (
+  <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" fill="#dedede" />
   </svg>
 );
 
@@ -305,6 +317,17 @@ function ratingBg(r: string): string {
   return '#f08022';
 }
 
+// 个别边缘球员 FotMob 没有可用头像（图片地址返回 403）；失败时换成本地内联轮廓，避免破图/空圆。
+const PLAYER_FALLBACK = 'data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="#e5e5e5"/><circle cx="24" cy="18" r="8" fill="#a8a8a8"/><path d="M7 48c0-11 7-18 17-18s17 7 17 18" fill="#a8a8a8"/></svg>'
+);
+function playerImgFallback(e: SyntheticEvent<HTMLImageElement>) {
+  const img = e.currentTarget;
+  if (img.dataset.fallback === '1') return;
+  img.dataset.fallback = '1';
+  img.src = PLAYER_FALLBACK;
+}
+
 function PitchBadge({ kind }: { kind: 'subOff' | 'subIn' | 'goal' | 'assist' | 'yellow' | 'red' }) {
   if (kind === 'goal') {
     return (
@@ -373,7 +396,7 @@ function PitchPlayer({
       <button type="button" className="fmx-pitch-player-link" onClick={() => onOpen(p)} aria-label={`查看 ${p.name} 详情`}>
         <div className="fmx-pitch-head">
           <span className="fmx-shirt">
-            {p.img && <img className="fmx-face" src={p.img} alt="" width={40} height={40} loading="lazy" />}
+            {p.img && <img className="fmx-face" src={p.img} alt="" width={40} height={40} loading="lazy" onError={playerImgFallback} />}
             <span className="fmx-shirt-num">{p.shirt || '–'}</span>
           </span>
           {showRating && <span className="fmx-pitch-rating" style={{ background: ratingBg(p.rating) }}><span>{p.rating}</span></span>}
@@ -467,7 +490,7 @@ function BenchRow({
       <button type="button" className="fmx-bench-btn" onClick={() => onOpen(p)} aria-label={`查看 ${p.name} 详情`}>
         <div className="fmx-bench-left">
           <span className="fmx-bench-avatar">
-            {p.img ? <img src={p.img} alt="" width={32} height={32} loading="lazy" /> : (p.name.slice(0, 1) || '')}
+            {p.img ? <img src={p.img} alt="" width={32} height={32} loading="lazy" onError={playerImgFallback} /> : (p.name.slice(0, 1) || '')}
           </span>
           {view === 'country' && p.countryFlag && (
             <span className="fmx-bench-flag" title={p.country}><img src={p.countryFlag} alt="" width={14} height={14} loading="lazy" /></span>
@@ -931,5 +954,5 @@ export function FmAboutCard({ d }: { d: FmMatchData }) {
   );
 }
 
-export { IconPin, IconStadium, IconPeople, IconSurface, IconTemp };
+export { IconPin, IconStadium, IconPeople, IconSurface, IconTemp, IconWeather };
 export { BASE };

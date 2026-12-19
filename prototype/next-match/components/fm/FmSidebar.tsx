@@ -1,5 +1,5 @@
 import type { FmMatchData } from '../../lib/fmMatch';
-import { IconPin, IconStadium, IconPeople, IconSurface, IconTemp } from './FmCards';
+import { IconPin, IconStadium, IconPeople, IconSurface, IconTemp, IconWeather } from './FmCards';
 
 export default function FmSidebar({ d }: { d: FmMatchData }) {
   return (
@@ -15,7 +15,7 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
                 {d.city && <span className="fmx-venue-loc">{d.city}</span>}
               </div>
             </a>
-            <div className="fmx-venue-stats">
+            <div className={`fmx-venue-stats${d.attendance > 0 ? ' has-att' : ''}`}>
               <span className="fmx-venue-icon"><IconPeople /></span>
               <div className="fmx-venue-rows">
                 {d.capacity > 0 && (
@@ -44,13 +44,11 @@ export default function FmSidebar({ d }: { d: FmMatchData }) {
               <div className="fmx-weather">
                 <div className="fmx-weather-label">
                   <span className="fmx-venue-icon"><IconTemp /></span>
-                  <span>天气</span>
+                  <span>天气状况</span>
                 </div>
                 <div className="fmx-weather-val">
                   <b>{d.weatherTemp}</b>
-                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                    <path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" fill="#e5e5e5" />
-                  </svg>
+                  <IconWeather kind={d.weatherIcon} />
                 </div>
               </div>
             )}

@@ -340,12 +340,15 @@
 /* ---------------- Sidebar ---------------- */
 .fmx-side-card { padding: 0; }
 .fmx-venue-inner { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
-.fmx-venue-head { display: flex; align-items: center; gap: 16px; padding-bottom: 16px; color: #222; }
+.fmx-venue-head { display: flex; align-items: center; gap: 16px; padding-bottom: 16px; color: #222; border-bottom: 1px solid #f5f5f5; }
 .fmx-venue-pin { width: 16px; height: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: #222; }
 .fmx-venue-title { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .fmx-venue-name { font-size: 14px; font-weight: 500; line-height: 18px; color: #222; }
 .fmx-venue-loc { font-size: 14px; line-height: 14px; color: #717171; }
-.fmx-venue-stats { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 16px; }
+.fmx-venue-stats { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid #f5f5f5; }
+.fmx-venue-stats > .fmx-venue-icon { margin-top: 8px; }
+.fmx-venue-stats > .fmx-venue-icon > svg { width: 16px; height: 16px; }
+.fmx-venue-stats:not(.has-att) .fmx-venue-rows > .fmx-venue-line:first-child { margin-bottom: 10px; }
 .fmx-venue-icon { width: 16px; height: 16px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: #222; }
 .fmx-venue-rows { flex: 1; min-width: 0; }
 .fmx-venue-line { display: flex; align-items: center; gap: 12px; padding-top: 8px; font-size: 14px; line-height: 14px; color: #222; }
@@ -358,6 +361,7 @@
 .fmx-venue-line.surface b { margin-left: -4px; font-weight: 400; }
 .fmx-weather { display: flex; align-items: flex-start; justify-content: space-between; font-size: 14px; line-height: 16px; color: #222; height: 32px; }
 .fmx-weather-label { display: flex; align-items: flex-start; gap: 16px; }
+.fmx-weather-label > span:last-child { font-weight: 500; line-height: 16px; }
 .fmx-weather-label .fmx-venue-icon { padding-top: 8px; height: 24px; }
 .fmx-weather-val { display: flex; align-items: center; gap: 8px; height: 32px; }
 .fmx-weather-val b { font-weight: 400; font-size: 14px; line-height: 18px; }

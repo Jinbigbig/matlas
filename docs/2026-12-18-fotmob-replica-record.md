@@ -661,3 +661,21 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
   2. `LeaguePage` 将入口别名 `国际赛` 规范化为 `世界杯`：hero标题显示世界杯，fixtures/xi/news/WC视图都用规范名；实际首页链接 `/leagues/国际赛` 现在展示世界杯专属小组/淘汰赛视图，而非普通联赛视图。
 - 验证：`/leagues/` 卡片总数 40→**39**，世界杯=**1**、国际赛=**0**；世界杯卡链接 `/matlas/worldcup/`。`/leagues/国际赛/` 实际渲染 h1=世界杯、sub=国际·2026、`.lg-wcwrap=true`、24个小组卡、非普通topstrip。截图 `.tmp/nav-menu-sandbox/r12-leagues.png`。
 - 构建：Python strict通过（100交易日/1319场/3616文件）。视觉门首次因实时快照推进导致 home/matches 高度变化，刷新 home/home-fav/home-cal/matches 4个动态基线后 18/18 PASS；其余 league-epl/seriea/ucl 等全部通过。
+---
+
+## 二十三、2026-12-19 下午第十三轮（场地卡1:1修正 / 001赛后评分与阵容刷新 / 缺头像回退）
+
+### 1. 场地卡按目标照片测量重做（FmSidebar/FmCards/app fm-match.css）
+
+- 目标站真实页面（FotMob 5803714，Kasamatsu Stadium）：右栏卡外框 **300×208**、内边距16、圆角16、边框#f0f0f0；原先我们的实心图标全是24线框描边图标，卡高196，容量图标顶部没对齐，表面图标像歪斜的井字，天气是18px灰月牙。
+- 从目标实际DOM提取并替换为同款SVG：定位实心Pin(16×16，#222)；容量/上座率实心图标(18×18，双路径#333，父容器限制16×16)；场地表面实心斜纹图标(16×16，#222)；温度计实心图标(16×16，#333)。
+- 样式补齐：场馆头部和容量区下方各加1px #f5f5f5分隔线；容量图标下移8px；无观众数据时容量行与表面行间补10px，使内容总高从194→206（外框300×208）；表面行按目标保留图标在行内缩进；天气行图标/标签顶部对齐、标签改「天气状况」font-weight500/line-height16。
+- 天气图标：`fmMatch.ts` 读取当天 extras.weather.wx，晴天moon、其余cloud（001实际wx=阴）。`FmCards.tsx` 新 `IconWeather`：cloud用目标32×32双云路径、颜色#dedede；月亮也放大到32×32同灰。此前FmSidebar写死18px月牙导致「阴天却月牙」且偏小。截图更新为300×208，云端/温度/分隔线与目标实测一致（只保留中文文案）。
+- 说明：目标实时天气后来为11°C Cloudy，我们的天气源快照是14°C 阴；此次只把「状态→图标」对应修对，不篡改温度源值。
+
+### 2. 001水户蜀葵0-0东京FC：评分全0与官方阵容过期
+
+- 数据 `data/fotmob_details/2026-12-19-001.json` 是00:43开赛前抓的：`lineup.*.rating=null`、events=0、player_stats={}，所以前端所有评分Number(null)=0 → 显示0.0橙色；而部分球员的头像url `2467205`(Seigo Suetani) 返回403。
+- 用 `_fetch_fotmob_details.py --match 5803714 --id 2026-12-19-001 --force` 按官方最新重抓：fetched_at=2026-12-19T15:36:25，events12、player_stats40；两队首发评分恢复（主队7.9/7.6/7.6/7.7/7.4/6.2/7.6/6.4/5.8/7.1/6.2，客队7.5/7.9/8.1/7.8/8.1/7.1/7.4/7.3/6.5/6.1/6.2）；首发也换成官方实际阵容（Suetani成为替补上场59'评分6.3）。
+- 另修 `fmMatch.ts` 完赛判断：仅看 days.result.full_score/settled_at 会在「实时快照先完赛、days赛果尚未回写」时把比赛误判未赛，导致只生成compare/detail/intel，阵容/评分页404。现在用 `fotmob_live.json.matches[fm.match_id].finished/score` 兜底，本次live已标已结束0-0。重建后 Next页数10725→10731，`/match/2026-12-19-001/lineup/` 实际HTTP200，22名首发评分正确，22张首发头像naturalWidth=192，badFaces=0。
+- 缺头像：Suetani的FotMob图片URL 403（目标站也有ImageWithFallback）。FmCards新增内联本地SVG轮廓`PLAYER_FALLBACK`及onError（pitch和bench两处），仅原本就无球员id/无头像时仍用首字母。实测替补Suetani显示本地轮廓（data:image/svg+xml，naturalWidth150）且评分6.3正常，不再破图/空圆。

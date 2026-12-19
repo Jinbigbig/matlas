@@ -744,14 +744,16 @@ export function getFmMatchData(id: string): FmMatchData | null {
   // 页面展示中文联赛名（例如「澳超」），英文映射仅保留给数据里需要英文名的位置
   const leagueName = competition;
   const result = match.result || {};
-  const finished = !!result.full_score || !!str(result.settled_at);
+  // 实时快照先于赛果回写到 days 的情况：以 FotMob 官方 finished/score 兜底，保证赛后阵容、评分与标签页可见。
+  const liveEntry = (((readJson('fotmob_live.json') || {}).matches || {}) as Record<string, any>)[str(fm.match_id)] || {};
+  const finished = !!result.full_score || !!str(result.settled_at) || !!liveEntry.finished;
   const roundRaw = str(match.round || extras.round || fm.round);
   const roundDigits = roundRaw.replace(/\D/g, '');
   // 数据源无显式轮次时，用积分榜已赛场次推导（已赛=本轮，未赛=下一轮）
   const playedN = Number(match.home?.played);
   const roundFromPlayed = Number.isFinite(playedN) && playedN > 0 ? String(finished ? playedN : playedN + 1) : '';
   const roundText = roundDigits ? `第${roundDigits}轮` : roundFromPlayed ? `第${roundFromPlayed}轮` : '';
-  const scoreFromResult = str(result.full_score).replace('-', ' - ');
+  const scoreFromResult = (str(result.full_score) || (finished ? str(liveEntry.score) : '')).replace('-', ' - ');
   const scoreText = scoreFromResult || 'VS';
 
   const { rows: events, subOff } = buildEvents(fm, homeColor, awayColor);
@@ -1071,7 +1073,7 @@ export function getFmMatchData(id: string): FmMatchData | null {
     attendancePct,
     surface: str(venueObj.surface) ? zhSurface(str(venueObj.surface)) : '',
     weatherTemp: temp,
-    weatherIcon: temp ? 'moon' : '',
+    weatherIcon: temp ? (/晴/.test(str(weather.wx)) ? 'moon' : 'cloud') : '',
     statusText: finished ? '全场' : '未开始',
     finished,
     scoreText,
