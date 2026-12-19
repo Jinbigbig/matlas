@@ -589,3 +589,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 ### 4. 本轮追加发现：KV额度修复稳定
 
 - `cf_push.py` 修改后从08:10到09:26（跨1小时+多个计划周期）`data/.cf_push_state.json` 的今日 `writes` 始终14，说明定时强制重写已完全停止；本轮所有构建/发布不再额外写KV。
+---
+
+## 十七、第九轮最终发布 / GH 缓存强制重置 / 清理（2026-12-19 09:46）
+
+- main：**`3fa05023ad2`** 已 push（左栏国家中英双语、LeaguePage 全套扩展、league.css、leagueOverview、菜单动效CSS、3张联赛回归基线、记录）。  
+- GH Pages：站点提交 **`3eb837bfc7d`** 已 push；传播后 raw 回读首页含 `中国（China）`/`德国（Germany）`，英超页面含 `lg-topstrip`/`lg-news-card`/`lg-statcard2`/`lg-trrow-rich`/`lg-seasoncard`，为新一轮完整产物。  
+- 用户反馈 GH 站缓存不自动清：GitHub Pages 没有可调用的手动清 CDN 接口，已做强制重新部署：给 `.publish/.nojekyll` 写入 cache-reset 标记（09:45:30），提交并推送 **`bc0cfc5f618` `site: 强制重新部署并刷新 GitHub Pages 缓存 (09:45)`** 到 gh-pages，触发新的 Pages build；之后自动快照提交可能叠加在其上。浏览器端若仍保留旧 HTML，建议一次 Ctrl+F5 或加 ?v= 再访问。
+- CF Pages：wrangler 成功部署 **`https://41972c5b.matlas-ath.pages.dev`**（Uploaded 10838 files / 723.79s，含 Functions）。raw 回读：首页含「中国（China）」；英超含 topstrip/news/stat2/trrich/seasoncard；无本地新闻稿的亚运女足页也含新闻回退与赛季卡。KV写入计数仍为14无新增。
+- 清理：删除 `.publish/matlas-site-cf` 临时副本3.47GB、`matlas-gh-trash-e06oyb9n` 3.61GB、空 `matlas-gh-snap-7ab5nk94`；旧Next构建移D临时后已删。收尾 **C可用53.74GB、D可用81.80GB**；trash/snap、next-old、C TEMP matlas-next、CF staging 均0残留。本轮文档更新提交见main最新一条。
