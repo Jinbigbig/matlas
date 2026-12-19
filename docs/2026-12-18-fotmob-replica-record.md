@@ -830,3 +830,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 
 - 红牌方块补齐后CF实测球队页截图同款卡：初始`VS (0-0)`+红块1；约17s后实时轮询变`1-41-1`一行、字号变小且主比分失去`.main`样式。根因：applyCard所有比分卡通用 `sc.innerHTML=rcHtml+m.score+'<small.fm-half>'+m.half`；旧`.mc-score`静态结构是`<div.main>1-4</div><div.sub>1-1</div>`，拍平后既无块级换行又丢CSS。
 - 修复layout.py实时JS：applyCard保留红牌后，若`sc.classList.contains('mc-score')`则重建 `<div class="main">1-4</div><div class="sub">1-1</div>`；其他列表卡仍走原一行比分/小字逻辑。用window.fetch mock返回本场官方完赛数据实测：`.main=1-4`、`.sub=1-1`，红块home1 away0 title「当场红牌主1·客0」，右上预测miss圈叉stamp-black正常，截图`.tmp/nav-menu-sandbox/r21-matchcard-live-after.png`与用户目标灰头卡结构一致（大号1-4、下方1-1、红牌直立小卡在比分上方）。Python strict通过（101交易日/1331场/3699文件），Next重建通过，视觉门17/17PASS。
+---
+
+## 四十一、第二十一轮最终发布 / 验证 / 清理（2026-12-20 02:46）
+
+- main：**`401b668eebe`** 已push（旧match-card红牌来源统一+实时比分main/sub结构修复、记录）；前序红牌提交`e95e7b5f931`。
+- GH Pages：站点提交 **`e38d61350fd`**（旧match-card红牌回退）→ **`f4aa9e45730`**（实时main/sub修复）已push，后续快照自动叠加。
+- CF Pages：wrangler成功部署 **`https://aa4a9939.matlas-ath.pages.dev`**（含Functions，14920 files级）。
+- 最终CF Playwright截图同款球队页`/team/纽卡斯尔/`：初始200时match-card显示`VS (0-0)`且红牌直立小卡已显示、title「当场红牌 主1·客0」；实时轮询后（约17s）变为大号`1-4`一行、下方`1-1`一行，不再拍平成1-41-1；红块home1/away0和title保持。截图`.tmp/nav-menu-sandbox/r21-cf-matchcard-after.png`与目标灰头比赛卡布局一致，红牌在比分上方。单场页上一轮已验证redHeader1+Kelleher31'事件。
+- 视觉门17/17PASS。清理CF staging3.53GB、本轮前后累积trash2项(7.20+3.67=10.87GB)、空snap2项；旧Next临时已删、预览服务停止。收尾 **C可用54.22GB、D可用89.86GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
