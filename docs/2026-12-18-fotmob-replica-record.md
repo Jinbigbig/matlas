@@ -761,3 +761,10 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - GH Pages：站点提交 **`23cc6a5d6c9`** 已 push；首次CDN短时仍返回旧Chunk行为，另推`.nojekyll`重置提交 **`38b0c42a741`**。最终Playwright网络稳定后实测：四图标x=[17,17,17,17]；关于比赛点击展开「展开」→「收起」，aria-expanded=true，clip160→534。诊断中远程chunk哈希与本地一致，初测失败是Pages传播/资源加载时点，不是代码回归。
 - CF Pages：wrangler成功部署 **`https://cded4ecd.matlas-ath.pages.dev`**（Uploaded10770 files / 730.54秒，含Functions）。Playwright实测HTTP200、四图标x=[17,17,17,17]、button展开→收起、clip160→508；视觉门17/17PASS。
 - 清理：删除CF staging3.46GB、trash3l9qbjoo3.62GB、空snap kfvvyi8p；旧Next临时已删、预览服务停止。收尾 **C可用48.51GB、D可用80.73GB**；trash/snap、next-old、C TEMP matlas-next、CF staging均0残留。文档提交见main最新一条。
+---
+
+## 三十三、2026-12-19 晚第十八轮（天气状况标签与温度计/温度同中线）
+
+- 用户指出天气状况仍偏。实测 `.fmx-weather`顶部159；温度计svg内容y167–183，右侧14°C文字y166–184（中心175），而「天气状况」文字y159–175（中心167），确实高8px；上一轮只校正了图标列x17，没有校正该文案的垂直padding。
+- 修复 `app/fm-match.css`：`.fmx-weather-label > span:last-child{padding-top:8px;font-weight:500;line-height:16px}`。重建后实测：文案盒y159 h24含pt8→内容y167–183；温度计图标y167–183；温度文字y166–184；三者中心均175。四个左侧图标x仍全部17，场地卡300×208，其他行未动。截图`.tmp/nav-menu-sandbox/r18-venue-before.png`（复测时覆盖为修复后）。
+- 视觉门17/17 PASS。GH站点提交`0c125941966`（自动快照之上）；CF见下一节。
