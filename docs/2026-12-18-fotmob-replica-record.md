@@ -785,3 +785,10 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - CF Pages：wrangler成功部署 **`https://a9eae20d.matlas-ath.pages.dev`**（Uploaded10769 files /717.26秒，含Functions）。Playwright实测CF HTTP200：裁判src=本地data SVG、naturalWidth150、fallback=1、首发坏图0；四场地图标x仍17。最初一个过渡部署628ad984只有onError版，已由a9eae20d（含水合补偿）取代。
 - 最终视觉门17/17 PASS。说明：上游裁判URL仍403/ORB，我们不伪造真人照片；当官方头像缺失时显示统一本地人物轮廓（与球员缺头像策略一致）。
 - 清理：删除CF staging3.46GB，清掉多轮累积gh trash3项（7.08+3.62+7.08=17.79GB）与空snap3项；旧Next临时已删、预览服务停止。收尾 **C可用45.57GB、D可用80.28GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 三十六、2026-12-20 00:10 约定补充（执行任务前先读 record）
+
+- 用户指令原文：「后续执行任务前，先读一遍record」。
+- 已将其写入项目长期记忆 `.workbuddy/memory/MEMORY.md` 项目约定首条：每次执行任务前先完整读一遍本文档再动手。
+- 本轮无页面改动、无发布、无清理释放空间。
