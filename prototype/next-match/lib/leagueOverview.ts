@@ -226,7 +226,10 @@ export function teamZhName(name: string, id?: any): string {
   const ids = readJson<Record<string, string>>('fotmob_team_ids.json', {});
   const tid = String(id || getTeamIdForName(raw) || '');
   if (tid) {
-    for (const [cn, v] of Object.entries(ids)) if (String(v) === tid) return cn;
+    // fotmob_team_ids 同时收录英文别名和中文名（如 Bodo/Glimt、博德闪耀），反查必须只取中文键。
+    for (const [cn, v] of Object.entries(ids)) {
+      if (String(v) === tid && /[\u4e00-\u9fff]/.test(cn)) return cn;
+    }
   }
   return raw;
 }

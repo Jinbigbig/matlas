@@ -633,3 +633,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - GH Pages：站点提交 **`d5261c944b0`**（实际路由+去说明）后补 **`d51bdd169d5`**（补充低级别球队映射/重音归一并重建）已 push。实际 `/matlas/leagues/意甲/`、`日联赛杯` Linux/Next build产物已实测为中文新8标签页。
 - CF Pages：wrangler 成功部署 **`https://4fa75bdb.matlas-ath.pages.dev`**（Uploaded 10740 files / 716.23s，含 Functions）。raw 回读：CF `/leagues/意甲/` 737KB含拉齐奥/国际米兰/新标签/topstrip/disclaimer=false；`/leagues/日联赛杯/` 217KB含町田泽维亚/横滨水手/新标签/topstrip/disclaimer=false。世界杯CF文字请求当时超时未取到，但本地产物已实测无旧说明且Next build来源同份。
 - 清理：删除 CF staging 3.48GB、本轮 trash 2个（3.62+3.63=7.25GB）、空snap2个；旧Next构建移D临时后已删。收尾 **C可用53.71GB、D可用81.54GB**；trash/snap、next-old、C TEMP matlas-next、CF staging 全0残留。文档更新提交见 main 最新一条。
+---
+
+## 二十、2026-12-19 下午第十一轮（修复部分联赛球队仍英文：id反查取了英文别名）
+
+- 用户截图挪超：Bodo/Glimt、Viking FK、Rosenborg、Lillestrom…仍英文，虽然标题/标签/统计已是中文新版。
+- 根因：`fotmob_team_ids.json` 里同一 FotMob id 同时有英文别名和中文键，例如 8402 → `Bodo/Glimt`、`博德闪耀`；`teamZhName(name,id)` 末级反查 `for entries if String(v)===tid return cn` 取到先出现的英文键，导致英文映射表没有的联赛原样显示英文。此前「全部覆盖」的审计也用了覆盖式反向字典，误把英文别名当译文，结论错误。
+- 修复：`lib/leagueOverview.ts::teamZhName` id反查只接受含汉字的键 `/[\u4e00-\u9fff]/`；英文精确映射和 NFKD 去重音映射保持在前。
+- 补充7个仍无中文映射的积分榜球队（映射388→395）：Start→斯塔特、Vanraure Hachinohe→八户云罗里、Remo→雷莫、Egnatia→埃格纳蒂亚、Iberia 1999→伊比利亚1999、Inter Club d'Escaldes→埃斯卡尔德斯国际、FK Kauno Žalgiris→考纳斯萨尔基利斯。
+- 验证：对全部39个联赛页实际DOM逐行扫描 `.c-team span`，共 **442行，非中文0行**；挪超前16依次「博德闪耀/维京/罗森博格/利勒斯特/特罗姆瑟/莫尔德/布兰/腓特烈/桑纳菲/萨尔普斯堡/奥斯KFUM/瓦勒伦加/克里斯蒂/汉坎/奥勒松/斯塔特」。同份 helper 也用于统计卡、赛程、转会、赛季，其他联赛残留英文别名一并修复。截图 `.tmp/nav-menu-sandbox/r11-norway.png`。
