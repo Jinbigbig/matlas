@@ -289,6 +289,7 @@ export type FmMatchData = {
   home: { name: string; nameCn: string; crest: string; color: string; formation: string; rating: string };
   away: { name: string; nameCn: string; crest: string; color: string; formation: string; rating: string };
   scorers: { home: { name: string; minute: string; own: boolean }[]; away: { name: string; minute: string; own: boolean }[] };
+  redCards: { home: { name: string; minute: string }[]; away: { name: string; minute: string }[] };
   momentum: { minute: number; value: number }[];
   possession: [number, number];
   topRows: { title: string; rawTitle: string; stats: [string, string] }[];
@@ -784,6 +785,14 @@ export function getFmMatchData(id: string): FmMatchData | null {
     const minute = eventClock(e).label || `${Number(e.minute) || 0}'`;
     (benefitHome ? scorers.home : scorers.away).push({ name, minute, own });
   }
+  // 当场红牌（含两黄变红）：比分上方与进球摘要下方都要展示；只读官方 Card/Red 事件。
+  const redCards = { home: [] as FmMatchData['redCards']['home'], away: [] as FmMatchData['redCards']['away'] };
+  for (const e of fm.events || []) {
+    if (e.type !== 'Card' || !/red/i.test(str(e.card))) continue;
+    const name = str(e.short) || lastWord(str(e.player));
+    const minute = eventClock(e).label || `${Number(e.minute) || 0}'`;
+    if (name) (e.is_home ? redCards.home : redCards.away).push({ name, minute });
+  }
   // FotMob 明细可能是赛前抓的（events 为空）：有 ESPN 赛后详情时补进球时间线
   if (!scorers.home.length && !scorers.away.length) {
     const espnTeams = md?.espn_teams || {};
@@ -1088,6 +1097,7 @@ export function getFmMatchData(id: string): FmMatchData | null {
       color: awayColor, formation: str(fm.teams?.away?.formation), rating: Number(fm.teams?.away?.rating) ? Number(fm.teams.away.rating).toFixed(1) : '',
     },
     scorers,
+    redCards,
     momentum: (fm.momentum || []).map((p: any) => ({ minute: Number(p.minute) || 0, value: Number(p.value) || 0 })),
     possession,
     topRows,

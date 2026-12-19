@@ -41,6 +41,12 @@ const IconPin = () => (
   </svg>
 );
 
+const IconRedCard = () => (
+  <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none">
+    <path d="M6.81836 0.605469H3.182C2.42888 0.605469 1.81836 1.21599 1.81836 1.96911V8.02956C1.81836 8.78268 2.42888 9.3932 3.182 9.3932H6.81836C7.57148 9.3932 8.182 8.78268 8.182 8.02956V1.96911C8.182 1.21599 7.57148 0.605469 6.81836 0.605469Z" fill="#DD3636" />
+  </svg>
+);
+
 function TeamMarkup({ side, name, crest, href }: { side: 'home' | 'away'; name: string; crest: string; href: string }) {
   return (
     <a href={href} className={`fmx-hero-team-link ${side}`}>
@@ -67,6 +73,13 @@ export default function FmHero({ d, live }: { d: FmMatchData; live?: FmLiveMatch
     home: live.goals.filter((g) => g.side === 'home').map((g) => ({ name: g.name, minute: g.minute, own: !!g.own })),
     away: live.goals.filter((g) => g.side === 'away').map((g) => ({ name: g.name, minute: g.minute, own: !!g.own })),
   } : d.scorers;
+  const redCardEvents = live?.red_events && live.red_events.length ? {
+    home: live.red_events.filter((e) => e.side === 'home').map((e) => ({ name: e.name, minute: e.minute })),
+    away: live.red_events.filter((e) => e.side === 'away').map((e) => ({ name: e.name, minute: e.minute })),
+  } : d.redCards;
+  const redHome = live?.red_cards ? Number(live.red_cards.home) || 0 : redCardEvents.home.length;
+  const redAway = live?.red_cards ? Number(live.red_cards.away) || 0 : redCardEvents.away.length;
+  const redTotal = Math.min(5, redHome + redAway);
 
   useEffect(() => {
     const sync = () => setFav(readStars().some((x) => x.id === d.id));
@@ -141,7 +154,10 @@ export default function FmHero({ d, live }: { d: FmMatchData; live?: FmLiveMatch
             <TeamMarkup side="home" name={homeDisplay} crest={d.home.crest} href={homeHref} />
           </div>
           <div className="fmx-score-wrap">
-            <span className="fmx-score-num fm-mh-score-num" data-live="score" suppressHydrationWarning>{scoreText}</span>
+            <span className="fmx-score-line">
+              {Array.from({ length: redTotal }).map((_, i) => <span className="fmx-header-redcard" key={i} title="红牌"><IconRedCard /></span>)}
+              <span className="fmx-score-num fm-mh-score-num" data-live="score" suppressHydrationWarning>{scoreText}</span>
+            </span>
             <span className="fmx-score-status" suppressHydrationWarning>{statusText}</span>
           </div>
           <div className="fmx-team-side away">
@@ -150,8 +166,9 @@ export default function FmHero({ d, live }: { d: FmMatchData; live?: FmLiveMatch
         </header>
       </div>
 
-      {(scorers.home.length > 0 || scorers.away.length > 0) && (
+      {(scorers.home.length > 0 || scorers.away.length > 0 || redCardEvents.home.length > 0 || redCardEvents.away.length > 0) && (
         <div className="fmx-hero-events">
+          {(scorers.home.length > 0 || scorers.away.length > 0) && (<>
           <span className="sr-only">进球</span>
           <div className="fmx-hero-events-inner">
             <ul className="fmx-scorers home">
@@ -180,6 +197,23 @@ export default function FmHero({ d, live }: { d: FmMatchData; live?: FmLiveMatch
               ))}
             </ul>
           </div>
+          </>)}
+          {(redCardEvents.home.length > 0 || redCardEvents.away.length > 0) && (<>
+          <span className="sr-only">红牌</span>
+          <div className="fmx-hero-events-inner fmx-red-events">
+            <ul className="fmx-scorers home">
+              {redCardEvents.home.map((e, i) => (
+                <li key={i}><span className="fmx-red-scorer"><span className="fmx-scorer-name">{e.name}</span><span className="fmx-scorer-time">{e.minute}</span></span></li>
+              ))}
+            </ul>
+            <span className="fmx-events-mid" aria-hidden="true"><IconRedCard /></span>
+            <ul className="fmx-scorers away">
+              {redCardEvents.away.map((e, i) => (
+                <li key={i}><span className="fmx-red-scorer"><span className="fmx-scorer-name">{e.name}</span><span className="fmx-scorer-time">{e.minute}</span></span></li>
+              ))}
+            </ul>
+          </div>
+          </>)}
         </div>
       )}
     </div>

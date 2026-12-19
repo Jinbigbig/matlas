@@ -792,3 +792,13 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 用户指令原文：「后续执行任务前，先读一遍record」。
 - 已将其写入项目长期记忆 `.workbuddy/memory/MEMORY.md` 项目约定首条：每次执行任务前先完整读一遍本文档再动手。
 - 本轮无页面改动、无发布、无清理释放空间。
+
+---
+
+## 三十六、2026-12-20 凌晨第二十轮（红牌信息：首页结果上方与单场页头部/事件摘要）
+
+- 用户给出布伦特1-4纽卡斯尔两图：首页结果只有比分/难辨认红牌信息，单场页应有明显红牌信息。查`data/fotmob_details/2026-12-19-006.json`（FotMob5795567，fetched23:35:47）已有官方事件：Card/Red，Caoimhín Kelleher，31'，is_home=true；旧`data/days`的result/extras.red_cards为空，原首页`_red_cards_html`只读ESPN extras，故英超这场无明确红牌；新FmHero只做进球摘要，完全没读红牌事件。
+- 首页静态：`pages.py::_fotmob_red_counts(match_id)`从FotMob events统计Card含red的主客张数（缓存）；`_red_cards_html`先读ESPN extras，缺失则回退该函数。日期归档2026-12-19实际DOM中布伦特行现在`fm-redcards title="当场红牌 主1·客0"`，主侧1个红牌块、客侧0。红牌块CSS由歪斜4×9红条改为目标同款直立6×10圆角1.5px、颜色#DD3636（app/legacy.css和layout.py）。
+- 首页实时：`live_server._red_card_events(match_id)`提取官方红牌时间线（side/name/minute）；API item新增`red_cards:{home,away}`和`red_events`。`layout.py` pollSingle的liveDetail带这两字段给React；首页/归档applyCard在每次live返回时重建`.fm-redcards`，可把后续出现的红牌实时补进比分上方并保留（旧只保留静态已有红牌）。已调用helper验证返回`[{home,Kelleher,31'}]`。
+- 单场React：`FmMatchData`新增`redCards{home[],away[]}`，`fmMatch.ts`从官方events生成（含两黄变红）；`useFmLiveMatch`类型接受red_cards/red_events。`FmHero`比分行新增红牌小卡图标（目标精确SVG10×10 #DD3636，放在比分左侧、总张数；实测本场1个），进球摘要下方新增红牌事件行：主侧`Kelleher 31'`，中列红色卡图标，客侧空；有进球时仍保留原进球摘要。实测单场DOM score=1-4、redHeader=1、redEvents="Kelleher31'"、allEvents含进球Ouattara4'/Barnes34',51'/Joelinton47'/Fernandez-Pardo57'与红牌Kelleher31'。目标截图对齐：红牌小卡在1-4左侧、底部Kelleher31'对应中列红卡。
+- 构建合规：Python strict首次因新外稿新闻正文中摩纳哥地名「蒙特卡洛」与推演禁词同形被拦截；`news_pages._disp`仅对新闻显示将地名转写为同义「蒙特卡罗」，不改原始采集数据，重跑strict通过（101交易日/1331场/3698文件，0红线）。Next build/CPUS2内存参数通过。视觉门因新增比赛日数据动态波动更新home/home-fav/home-cal/matches/team-ars5个基线，最终17/17PASS。

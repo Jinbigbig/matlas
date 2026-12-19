@@ -2006,8 +2006,8 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   align-items: center; transform: translateX(-50%); }
 .fm-rc-side.home { left: 38%; }
 .fm-rc-side.away { left: 62%; }
-.fm-rc-bar { display: block; width: 4px; height: 9px; border-radius: 1px;
-  background: #e5352b; transform: rotate(-8deg); box-shadow: 0 0 0 .5px rgba(0,0,0,.06); }
+.fm-rc-bar { display: block; width: 6px; height: 10px; border-radius: 1.5px;
+  background: #DD3636; box-shadow: none; }
 /* 有红牌方块时比分行略下移，避免重叠 */
 .fm-row .fm-score:has(.fm-redcards) { padding-top: 5px; }
 /* 星标：真实收藏按钮，落在灰头右侧；关注后变金色实心（复用 matlas_star_v1） */
@@ -3902,7 +3902,8 @@ window.LIVE_MODE = "remote";
         try {
           var liveDetail = {
             matchId: mid, status: m.status || "", score: m.score || "",
-            half: m.half || "", minute: m.minute || "", goals: m.goals || null
+            half: m.half || "", minute: m.minute || "", goals: m.goals || null,
+            red_cards: m.red_cards || null, red_events: m.red_events || null
           };
           window.__fmLastLive = liveDetail;
           window.dispatchEvent(new CustomEvent("matlas:fm-live", { detail: liveDetail }));
@@ -3934,7 +3935,19 @@ window.LIVE_MODE = "remote";
         // 列表卡比分与队名同一行；半场比分收成同行小字，不再用 .sub 撑高整行。
         var rcHtml = "";
         var rcEl = sc.querySelector(".fm-redcards");
-        if (rcEl) rcHtml = rcEl.outerHTML;
+        var red = m.red_cards || {};
+        var rh = Math.min(Math.max(Number(red.home) || 0, 0), 5);
+        var ra = Math.min(Math.max(Number(red.away) || 0, 0), 5);
+        if (rh || ra) {
+          var bars = function (n) {
+            var s = "";
+            for (var k = 0; k < n; k++) s += '<i class="fm-rc-bar"></i>';
+            return s;
+          };
+          rcHtml = '<span class="fm-redcards" title="当场红牌 主 ' + rh + ' · 客 ' + ra + '">'
+            + '<span class="fm-rc-side home">' + bars(rh) + '</span>'
+            + '<span class="fm-rc-side away">' + bars(ra) + '</span></span>';
+        } else if (rcEl) rcHtml = rcEl.outerHTML;
         sc.innerHTML = rcHtml + m.score
           + (m.half ? '<small class="fm-half">' + m.half + '</small>' : '');
       }

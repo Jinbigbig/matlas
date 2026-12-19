@@ -3996,6 +3996,29 @@ def _ai_card(digest: list[tuple], pre: str = "") -> str:
     )
 
 
+_FM_RED_CACHE: dict[str, tuple[int, int]] = {}
+
+
+def _fotmob_red_counts(match_id: str) -> tuple[int, int]:
+    """FotMob 明细里的当场红牌张数（主,客）；旧 ESPN extras 尚未回填时兜底。"""
+    if match_id in _FM_RED_CACHE:
+        return _FM_RED_CACHE[match_id]
+    home = away = 0
+    try:
+        p = Path(__file__).resolve().parents[2] / "data" / "fotmob_details" / f"{match_id}.json"
+        events = json.loads(p.read_text(encoding="utf-8")).get("events") or []
+        for e in events:
+            if e.get("type") == "Card" and "red" in str(e.get("card") or "").lower():
+                if e.get("is_home"):
+                    home += 1
+                else:
+                    away += 1
+    except (OSError, ValueError, TypeError):
+        pass
+    _FM_RED_CACHE[match_id] = (home, away)
+    return home, away
+
+
 def _red_cards_html(m: Match) -> str:
     """历史比分上方的当场红牌方块（FotMob 样式）。
 
@@ -4008,6 +4031,8 @@ def _red_cards_html(m: Match) -> str:
         h, a = int(rc.get("home") or 0), int(rc.get("away") or 0)
     except (TypeError, ValueError):
         return ""
+    if h <= 0 and a <= 0:
+        h, a = _fotmob_red_counts(str(getattr(m, "match_id", "") or ""))
     if h <= 0 and a <= 0:
         return ""
     def bars(n: int) -> str:

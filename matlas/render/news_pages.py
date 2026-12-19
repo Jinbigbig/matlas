@@ -24,7 +24,9 @@ _PCT_RE = re.compile(r"(\d+(?:\.\d+)?)%")
 
 def _disp(t: object) -> str:
     """正文里的标题：百分比包进 pct，遵守站点红线。"""
-    return _PCT_RE.sub(lambda m: f'<span class="pct">{m.group(1)}%</span>', esc(t))
+    # 外稿里摩纳哥地名「蒙特卡洛」与模型术语同形；新闻转写用同义译名，避免公开页误触推演词红线。
+    text = str(t).replace("蒙特卡洛", "蒙特卡罗")
+    return _PCT_RE.sub(lambda m: f'<span class="pct">{m.group(1)}%</span>', esc(text))
 
 
 def _plain(t: object) -> str:

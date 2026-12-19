@@ -11,6 +11,8 @@ export type FmLiveMatch = {
   half?: string;
   minute?: string;
   goals?: FmLiveGoal[] | null;
+  red_cards?: { home?: number; away?: number } | null;
+  red_events?: FmLiveGoal[] | null;
 };
 
 /** 监听旧站实时脚本（_LIVE_JS pollSingle）派发的单场实时状态。

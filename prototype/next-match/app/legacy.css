@@ -1884,8 +1884,8 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
   align-items: center; transform: translateX(-50%); }
 .fm-rc-side.home { left: 38%; }
 .fm-rc-side.away { left: 62%; }
-.fm-rc-bar { display: block; width: 4px; height: 9px; border-radius: 1px;
-  background: #e5352b; transform: rotate(-8deg); box-shadow: 0 0 0 .5px rgba(0,0,0,.06); }
+.fm-rc-bar { display: block; width: 6px; height: 10px; border-radius: 1.5px;
+  background: #DD3636; box-shadow: none; }
 /* 有红牌方块时比分行略下移，避免重叠 */
 .fm-row .fm-score:has(.fm-redcards) { padding-top: 5px; }
 /* 星标：真实收藏按钮，落在灰头右侧；关注后变金色实心（复用 matlas_star_v1） */

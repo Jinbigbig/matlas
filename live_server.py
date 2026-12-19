@@ -199,6 +199,28 @@ def _goal_events(match_id: str) -> list[dict]:
     return out
 
 
+def _red_card_events(match_id: str) -> list[dict]:
+    """当场红牌时间线：直接来自 FotMob matchDetails 的 Card/Red 事件（真实数据，无则空）。"""
+    out: list[dict] = []
+    try:
+        fm = json.loads((DATA / "fotmob_details" / f"{match_id}.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        fm = {}
+    for e in fm.get("events") or []:
+        if e.get("type") != "Card" or "red" not in str(e.get("card") or "").lower():
+            continue
+        name = str(e.get("short") or e.get("player") or "").strip()
+        if not name:
+            continue
+        raw_minute = str(e.get("timeStr") if e.get("timeStr") not in (None, "") else (e.get("minute") or ""))
+        if re.fullmatch(r"\d+\s*\+\s*\d+", raw_minute.strip()):
+            raw_minute = re.sub(r"\s*\+\s*", "+", raw_minute.strip())
+        if raw_minute and not raw_minute.endswith("'"):
+            raw_minute += "'"
+        out.append({"side": "home" if e.get("is_home") else "away", "name": name, "minute": raw_minute})
+    return out
+
+
 def _settle(day_m: dict | None, full: str, half: str) -> dict | None:
     """赛果与四维命中。
 
@@ -479,6 +501,13 @@ def live_for(date: str, *, light: bool = False) -> dict | None:
             goals = _goal_events(match_id)
             if goals:
                 item["goals"] = goals
+            reds = _red_card_events(match_id)
+            if reds:
+                item["red_events"] = reds
+                item["red_cards"] = {
+                    "home": sum(1 for r in reds if r["side"] == "home"),
+                    "away": sum(1 for r in reds if r["side"] == "away"),
+                }
         matches.append(item)
 
     # 非竞彩场次（销售日窗口内 FotMob 赛程）：与竞彩同列实时数据，供首页赛程卡实时更新。

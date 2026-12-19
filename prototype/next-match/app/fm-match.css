@@ -119,10 +119,14 @@
   display: inline-flex; align-items: center; justify-content: center; font-weight: 600;
 }
 .fmx-score-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 62px; }
+.fmx-score-line { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 34px; }
+.fmx-header-redcard { width: 10px; height: 10px; flex: none; display: inline-flex; align-items: center; justify-content: center; }
 .fmx-score-num { font-size: 30px; font-weight: 500; line-height: 30px; height: 34px; display: inline-flex; align-items: center; color: #000; white-space: nowrap; }
 .fmx-score-status { font-size: 16px; font-weight: 500; line-height: 18px; height: 24px; display: inline-flex; align-items: center; color: #717171; }
 .fmx-hero-events { padding: 0 0 16px; }
 .fmx-hero-events-inner { display: grid; grid-template-columns: 368px 12px 368px; column-gap: 89px; padding: 0 16px; min-height: 35px; }
+.fmx-hero-events-inner.fmx-red-events { min-height: 22px; margin-top: 1px; }
+.fmx-red-scorer { display: inline-flex; align-items: center; line-height: 17.5px; }
 .fmx-scorers { display: flex; flex-direction: column; }
 .fmx-scorers.home li { display: flex; justify-content: flex-end; }
 .fmx-scorers.away li { display: flex; justify-content: flex-start; }
@@ -856,6 +860,7 @@
   .fmx-team-markup.home .fmx-team-icon { margin-left: 8px; }
   .fmx-team-markup.away .fmx-team-icon { margin-right: 8px; }
   .fmx-score-num { font-size: 26px; line-height: 28px; height: 30px; }
+  .fmx-score-line { height: 30px; }
   .fmx-score-status { font-size: 14px; }
 }
 
