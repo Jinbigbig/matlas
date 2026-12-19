@@ -745,3 +745,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - CF Pages：wrangler成功部署 **`https://1bcea837.matlas-ath.pages.dev`**（Uploaded10877 files / 719.45秒，含Functions）。与GH同样live回读全部通过：me/features404、screen趋势控件true、depth elo true、review/preview tabs true、leagues世界杯1国际赛0、首页oldIntl0。中间曾一次CF fetch超时由重试覆盖，最终全部200/404符合预期。
 - 视觉门：删features样本及旧基线（18→17），预览页tab改版更新preview基线，league-epl动态实时波动刷新基线，最终 **17/17 PASS**。所有用户要求的删除/合并已真正执行，不是仅给建议。
 - 清理：删除CF staging3.46GB、trash `matlas-gh-trash-licnlhbq`3.66GB、空snap ck6m4vjf；旧Next临时已删、_site旧me/features/trends/elo html已删、旧features基线已删，预览服务停止。收尾 **C可用47.95GB、D可用80.83GB**；trash/snap、next-old、C TEMP matlas-next、CF staging均0残留。文档提交见main最新一条。
+---
+
+## 三十一、2026-12-19 晚第十七轮（场地卡四个图标同列对齐 / 关于比赛展开按钮可点击）
+
+- 用户红框指出场地卡图标没对齐。实测相对卡片左上：定位图标x17、容量图标x17、温度计x17，但场地表面图标x49；原因是表面行嵌在 `.fmx-venue-rows` 内（该列从x49开始），其余图标在x17左侧独立列，4个图标列没有一条垂直基线。
+- 修复`app/fm-match.css`：`.fmx-venue-line.surface{margin-left:-32px}`；表面行从x49左移32到x17，图标宽16、gap16后标签从x49开始，与其他行文字同列。实测4个svg：x全部17；y依次27/86/118/167（与目标测量相同），宽高16；卡片外框仍300×208，未改高度。截图`.tmp/nav-menu-sandbox/r17-venue-aligned.png`。
+- 「关于比赛」展开无反应：`FmCards.tsx::FmAboutCard` 的按钮原来无onClick、无state。新增`aboutOpen`state：按钮`aria-expanded`，默认展开文字，点击切收起；`.fmx-about-clip`增加`.expanded{max-height:none;overflow:visible}`且隐藏底部渐变。
+- Playwright实测：初始按钮「展开」aria-expanded=false，clip高160/scrollHeight508/渐变存在；点击后按钮「收起」true，clip高508/overflow visible/无渐变；再点恢复「展开」false。截图`.tmp/nav-menu-sandbox/r17-about-open.png`。其余交互和场地卡尺寸未回归，视觉门17/17 PASS。

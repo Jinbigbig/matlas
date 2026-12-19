@@ -327,6 +327,8 @@
 .fmx-about .fmx-title-row { padding: 0 24px; }
 .fmx-about-clip { position: relative; max-height: 160px; overflow: hidden; margin: 0 24px; }
 .fmx-about-clip::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff); pointer-events: none; }
+.fmx-about-clip.expanded { max-height: none; overflow: visible; }
+.fmx-about-clip.expanded::after { display: none; }
 .fmx-about-body { display: flex; flex-direction: column; gap: 8px; }
 .fmx-about-body p { font-size: 15px; line-height: 26.25px; color: #000; }
 .fmx .fmx-about-link { color: #00985f; }
@@ -356,7 +358,7 @@
 .fmx-att-track { height: 4px; border-radius: 2px; background: #ededed; margin: 16px 0 8px; position: relative; }
 .fmx-att-fill { height: 4px; border-radius: 2px; background: #00985f; position: relative; }
 .fmx-att-badge { position: absolute; right: -14px; top: -8px; height: 20px; padding: 0 6px; border-radius: 11px; background: #00985f; color: #fff; font-size: 12px; font-weight: 700; line-height: 20px; }
-.fmx-venue-line.surface { justify-content: flex-start; gap: 16px; padding-top: 8px; }
+.fmx-venue-line.surface { justify-content: flex-start; gap: 16px; padding-top: 8px; margin-left: -32px; }
 .fmx-venue-line.surface .fmx-venue-label { margin-right: 0; }
 .fmx-venue-line.surface b { margin-left: -4px; font-weight: 400; }
 .fmx-weather { display: flex; align-items: flex-start; justify-content: space-between; font-size: 14px; line-height: 16px; color: #222; height: 32px; }

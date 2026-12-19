@@ -887,6 +887,7 @@ export function FmNewsCard({ d }: { d: FmMatchData }) {
 
 /* ---------------- 关于比赛 About the match ---------------- */
 export function FmAboutCard({ d }: { d: FmMatchData }) {
+  const [aboutOpen, setAboutOpen] = useState(false);
   const dateLong = (() => {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d.day || '');
     if (!m) return d.dateText || '';
@@ -936,7 +937,7 @@ export function FmAboutCard({ d }: { d: FmMatchData }) {
   return (
     <section className="fmx-card fmx-about">
       <div className="fmx-title-row"><h2 className="fmx-title">关于比赛</h2></div>
-      <div className="fmx-about-clip">
+      <div className={`fmx-about-clip${aboutOpen ? ' expanded' : ''}`}>
         <div className="fmx-about-body">
           <p>{renderLinks(intro)}</p>
           <ul className="fmx-about-bullets">
@@ -948,7 +949,8 @@ export function FmAboutCard({ d }: { d: FmMatchData }) {
         </div>
       </div>
       <div className="fmx-about-btn-wrap">
-        <button type="button" className="fmx-about-btn">展开</button>
+        <button type="button" className="fmx-about-btn" aria-expanded={aboutOpen}
+          onClick={() => setAboutOpen((v) => !v)}>{aboutOpen ? '收起' : '展开'}</button>
       </div>
     </section>
   );
