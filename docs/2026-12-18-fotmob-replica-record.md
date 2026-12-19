@@ -679,3 +679,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 用 `_fetch_fotmob_details.py --match 5803714 --id 2026-12-19-001 --force` 按官方最新重抓：fetched_at=2026-12-19T15:36:25，events12、player_stats40；两队首发评分恢复（主队7.9/7.6/7.6/7.7/7.4/6.2/7.6/6.4/5.8/7.1/6.2，客队7.5/7.9/8.1/7.8/8.1/7.1/7.4/7.3/6.5/6.1/6.2）；首发也换成官方实际阵容（Suetani成为替补上场59'评分6.3）。
 - 另修 `fmMatch.ts` 完赛判断：仅看 days.result.full_score/settled_at 会在「实时快照先完赛、days赛果尚未回写」时把比赛误判未赛，导致只生成compare/detail/intel，阵容/评分页404。现在用 `fotmob_live.json.matches[fm.match_id].finished/score` 兜底，本次live已标已结束0-0。重建后 Next页数10725→10731，`/match/2026-12-19-001/lineup/` 实际HTTP200，22名首发评分正确，22张首发头像naturalWidth=192，badFaces=0。
 - 缺头像：Suetani的FotMob图片URL 403（目标站也有ImageWithFallback）。FmCards新增内联本地SVG轮廓`PLAYER_FALLBACK`及onError（pitch和bench两处），仅原本就无球员id/无头像时仍用首字母。实测替补Suetani显示本地轮廓（data:image/svg+xml，naturalWidth150）且评分6.3正常，不再破图/空圆。
+---
+
+## 二十四、第十三轮最终发布 / 验证 / 清理（2026-12-19 16:23）
+
+- main：**`1c422d3232d`** 已 push（FmCards/FmSidebar/fm-match.css/fmMatch.ts、刷新后的001详情、记录）。第十二轮的去重修复已在 `c1869955cf6`，其CF临时部署689cd978已被本轮最终版覆盖。
+- GH Pages：站点最终构建提交 **`93409802e56`** 已 push（随后实时快照自动叠加）。回读 `/match/2026-12-19-001/lineup/` HTTP200、340361字节、官方评分7.9/8.1/Suetani均在；前置短暂404为Pages构建传播未完成，稍后重试正常。
+- CF Pages：wrangler 成功部署 **`https://c052de94.matlas-ath.pages.dev`**（Uploaded10869 files / 741.65s，含Functions）。raw回读：`/match/.../lineup/`340KB，rating7.9/8.1/Suetani=true，fmx-venue=true；facts页373KB，新云朵SVG路径存在、旧歪斜people描边路径已无；`/leagues/`卡片39、世界杯1、国际赛0。首次CF fetch失败重试后正常。
+- 清理：删除 CF staging3.50GB、本轮trash2个（3.66+3.64=7.29GB）、空snap `matlas-gh-snap-l8b0jk14`；旧Next临时已删。收尾 **C可用46.94GB、D可用80.93GB**；trash/snap、next-old、C TEMP matlas-next、CF staging 全0残留。文档提交见 main 最新一条。
