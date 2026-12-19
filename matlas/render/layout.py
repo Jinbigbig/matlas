@@ -1969,7 +1969,7 @@ a.lg-link:hover { color: var(--accent); text-decoration: none; }
 .fm-card-head .fm-card-code { font-size: 12.5px; color: #4b4b4b; font-weight: 600; }
 .fm-card-head .fm-card-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .fm-card-head .fm-card-time { font-size: 12.5px; font-weight: 600; color: #9f9f9f; }
-.fm-card-head .fm-card-time.live { color: #dd3636; }
+.fm-card-head .fm-card-time.live { color: #9f9f9f; }
 .fm-card-head .mc-live { padding: 2px 6px; font-size: 11px; }
 /* 实时徽章出现时隐藏灰头里的静态开赛时间 */
 .fm-card-head:has(.mc-live:not([hidden])) .fm-card-time { display: none; }
@@ -3969,6 +3969,12 @@ window.LIVE_MODE = "remote";
           // 未开赛/未知状态：隐藏徽章，静态开赛时间照常显示
           badge.hidden = true;
         }
+      }
+      // 右上角开赛时间：已结束/进行中不再显示静态开赛时间；未开赛恢复显示。
+      var timeEl = c.querySelector("[data-fm-state]");
+      if (timeEl) {
+        var hideKick = m.status === "进行中" || m.status === "已结束";
+        timeEl.hidden = hideKick;
       }
       // 逐项标记：接口给了该维度的判定就直接用，未给才按实际赛果现算。
       if (m.status === "已结束" && m.score) {

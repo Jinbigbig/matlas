@@ -8,8 +8,8 @@ import type { FmTabKey } from './FmShell';
  * 有 fotmob_details 的场次：SSR 直接输出新组件树，复用旧站 header/footer 外壳与实时脚本。
  * 一级标签各自独立页面（facts / lineup / table / stats / compare / detail / intel）。
  *
- * 旧站内容（对比/详情/情报）只注入当前路由那一段：三段全塞进 RSC 负载会让每个单场页
- * 从约 515KB 涨到 715KB，拖慢首屏与水合。缺片段的标签改为跳到自己的静态路由。
+ * 旧站内容（对比/详情/情报）服务端只注入当前路由那一段，控制首屏负载；
+ * 其余两段由客户端点击时 fetch 对应静态路由、抽取 .fmx-legacy-pane 并缓存，不再跳页。
  */
 export function renderFmRoute(id: string, tab: FmTabKey) {
   const fmData = getFmMatchData(id);

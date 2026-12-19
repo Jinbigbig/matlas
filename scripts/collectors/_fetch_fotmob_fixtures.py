@@ -24,6 +24,11 @@ spec = importlib.util.spec_from_file_location("fdc", _pathlib.Path(__file__).wit
 fdc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fdc)
 
+spec_zh = importlib.util.spec_from_file_location(
+    "team_zh", _pathlib.Path(__file__).with_name("_update_team_zh.py"))
+team_zh = importlib.util.module_from_spec(spec_zh)
+spec_zh.loader.exec_module(team_zh)
+
 
 def _cookie() -> str:
     try:
@@ -124,6 +129,13 @@ def main():
     if ok:
         OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         sync_crests(payload)
+        # 接入规则：新赛程若出现未映射英文队名，立即用 163 今日页补齐映射（无缺口零网络）。
+        try:
+            zh = team_zh.update_mapping(payload)
+            if zh.get("missing"):
+                print(f"[team-zh] missing={zh['missing']} added={zh['added']}")
+        except Exception as ex:  # noqa: BLE001
+            print(f"[team-zh] 映射更新失败（保留旧映射）：{type(ex).__name__}: {ex}")
     else:
         print("[!] 全部联赛拉取失败，保留旧文件不覆盖")
     print(f"[ok] leagues={ok}/{len(items)} matches={sum(len(v['matches']) for v in out.values())} fail={fail}")

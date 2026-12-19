@@ -15,13 +15,18 @@ import { FmTableCard } from './FmTabCards';
 import type { FmLegacyTabs } from '../../lib/fmLegacyTabs';
 import { useFmLiveMatch } from './useFmLiveMatch';
 
+type LegacyKey = 'compare' | 'detail' | 'intel';
+const isLegacyKey = (key: FmTabKey): key is LegacyKey =>
+  key === 'compare' || key === 'detail' || key === 'intel';
+
 /**
  * 单场页 FotMob DOM 组件树（960+300 两列）。
  * 一级标签点击为同页客户端切换（不整页刷新，URL 更新为目标站同款 hash `#<id>:tab=key`）；
  * 同时保留 /match/<id>/<tab> 静态路由，支持直接访问与刷新。
  *
- * 「对比 / 详情 / 情报」用旧站已渲染的内容（服务端按当前路由注入该段），
- * 当前页没有该段时改为跳到对应静态路由，避免把三段内容全塞进每页负载。
+ * 「对比 / 详情 / 情报」用旧站已渲染的内容：当前路由那一段由服务端注入；
+ * 其余两段在首次点击时 fetch 对应静态路由并取出 .fmx-legacy-pane，缓存到当前页状态。
+ * 全程只用 history.pushState/hash，不再 window.location.assign/replace，因此点击不刷新、不丢状态。
  */
 export default function FmMatchPage({ data, tab = 'facts', legacyTabs }: { data: FmMatchData; tab?: FmTabKey; legacyTabs?: FmLegacyTabs }) {
   // 实时单场状态：静态构建时可能还是「未开始」，客户端接管后按实时快照切到「全场」并放开赛后标签。
@@ -37,35 +42,61 @@ export default function FmMatchPage({ data, tab = 'facts', legacyTabs }: { data:
     if (started && !wasStarted.current) setActive('facts');
     wasStarted.current = started;
   }, [started]);
-  const legacy = legacyTabs || { compare: '', detail: '', intel: '' };
-  const hasLegacy = (key: FmTabKey) =>
-    (key === 'compare' || key === 'detail' || key === 'intel') ? !!legacy[key] : true;
+  const initialLegacy = legacyTabs || { compare: '', detail: '', intel: '' };
+  const [legacy, setLegacy] = useState<FmLegacyTabs>(initialLegacy);
+  const legacyRef = useRef<FmLegacyTabs>(initialLegacy);
+  const [legacyLoading, setLegacyLoading] = useState<LegacyKey | null>(null);
+  const pendingLegacyRef = useRef<Map<LegacyKey, Promise<string>>>(new Map());
+
+  const fillLegacy = useCallback((key: LegacyKey): Promise<string> => {
+    if (legacyRef.current[key]) return Promise.resolve(legacyRef.current[key]);
+    const pending = pendingLegacyRef.current.get(key);
+    if (pending) return pending;
+    setLegacyLoading(key);
+    const req = fetch(fmTabHref(data.id, key), {
+      credentials: 'same-origin', headers: { Accept: 'text/html' },
+    })
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.text();
+      })
+      .then((txt) => {
+        const doc = new DOMParser().parseFromString(txt, 'text/html');
+        const pane = doc.querySelector('.fmx-legacy-pane');
+        const html = pane ? pane.innerHTML : '';
+        legacyRef.current = { ...legacyRef.current, [key]: html };
+        setLegacy(legacyRef.current);
+        pendingLegacyRef.current.delete(key);
+        setLegacyLoading((prev) => (prev === key ? null : prev));
+        return html;
+      })
+      .catch(() => {
+        pendingLegacyRef.current.delete(key);
+        setLegacyLoading((prev) => (prev === key ? null : prev));
+        return '';
+      });
+    pendingLegacyRef.current.set(key, req);
+    return req;
+  }, [data.id]);
 
   const goTab = useCallback((key: FmTabKey) => {
     if (typeof window === 'undefined') return;
     if (!started && !['compare', 'detail', 'intel'].includes(key)) return;
-    if (!hasLegacy(key)) {
-      // 当前页未注入该标签的旧站内容 → 走静态路由（各标签都有预渲染页）
-      window.location.assign(fmTabHref(data.id, key));
-      return;
-    }
     setActive(key);
     const hash = `#${data.id}:tab=${fmHashKey(key)}`;
     if (window.location.hash !== hash) {
       window.history.pushState(null, '', `${window.location.pathname}${window.location.search}${hash}`);
     }
-  }, [data.id, started, legacy.compare, legacy.detail, legacy.intel]);
+    if (isLegacyKey(key) && !legacyRef.current[key]) void fillLegacy(key);
+  }, [data.id, started, fillLegacy]);
 
   useEffect(() => {
     const sync = () => {
       const fromHash = fmTabFromHash(window.location.hash, data.id);
       if (!fromHash) return;
       if (!started && !['compare', 'detail', 'intel'].includes(fromHash)) return;
-      if (!hasLegacy(fromHash)) {
-        window.location.replace(fmTabHref(data.id, fromHash));
-        return;
-      }
       setActive(fromHash);
+      if (isLegacyKey(fromHash) && !legacyRef.current[fromHash]) void fillLegacy(fromHash);
     };
     sync();
     window.addEventListener('hashchange', sync);
@@ -74,7 +105,7 @@ export default function FmMatchPage({ data, tab = 'facts', legacyTabs }: { data:
       window.removeEventListener('hashchange', sync);
       window.removeEventListener('popstate', sync);
     };
-  }, [data.id, started, legacy.compare, legacy.detail, legacy.intel]);
+  }, [data.id, started, fillLegacy]);
 
   let content;
   if (active === 'stats') {
@@ -84,11 +115,12 @@ export default function FmMatchPage({ data, tab = 'facts', legacyTabs }: { data:
   } else if (active === 'table') {
     content = <FmTableCard d={data} />;
   } else if (active === 'compare' || active === 'detail' || active === 'intel') {
-    const legacy: FmLegacyTabs = legacyTabs || { compare: '', detail: '', intel: '' };
-    const html = active === 'compare' ? legacy.compare : active === 'detail' ? legacy.detail : legacy.intel;
+    const html = legacy[active];
     const emptyText = active === 'compare' ? '暂无对比数据' : active === 'detail' ? '暂无详情数据' : '暂无情报数据';
     content = html
       ? <div className="fmx-legacy-pane" dangerouslySetInnerHTML={{ __html: html }} />
+      : legacyLoading === active
+        ? <section className="fmx-legacy-pane"><section className="panel"><p className="panel-empty">加载中…</p></section></section>
       : <section className="fmx-legacy-pane"><section className="panel"><p className="panel-empty">{emptyText}</p></section></section>;
   } else {
     content = (

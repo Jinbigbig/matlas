@@ -32,10 +32,11 @@ import live_server  # noqa: E402
 
 CF_API = "https://api.cloudflare.com/client/v4"
 
-# CF 免费版 KV 每日写入上限 1000 次，留出余量避免打穿后整轮 429。
-DAILY_BUDGET = 900
-# 比分没变时，赔率最多回刷一次的间隔（秒），保证赔率不会长期停在旧值。
-REFRESH_SEC = 600
+# CF 免费版 KV 每日写入上限 1000 次，留出较多余量给账户内其它操作。
+DAILY_BUDGET = 800
+# 注意：KV 的 full/light 不再按固定时间无条件回刷。免费额度下「3天×2份 + index」
+# 每10分钟重写一次就是 7×144=1008 写/天，必然撞1000上限；赔率/时间的常规刷新由
+# push_gh_snapshot 每360秒写 GH 静态快照负责，KV 只在比分/状态等核心指纹变化时写。
 # 参与「是否推送」判定的字段：只有比分与状态变化才触发写入。
 CORE_FIELDS = ("match_id", "status", "score", "half", "goals")
 # 赔率类字段不进核心指纹：它们每分钟都在动，若参与判定会瞬间耗尽配额。
@@ -148,7 +149,7 @@ def _fingerprint(obj, *, core: bool = True) -> str:
 
 
 def push_date(date: str, st: dict) -> bool:
-    """推送某日数据：比分/状态变了才写，否则每 REFRESH_SEC 回刷一次赔率。"""
+    """推送某日数据：只在核心指纹（比分/状态/半场/进球）变化时写 KV，不再定时重写。"""
     full = live_server.live_for(date, light=False)
     if not full:
         print(f"[push] {date} 无数据，跳过")
@@ -162,8 +163,7 @@ def push_date(date: str, st: dict) -> bool:
             continue
         key = f"{suffix}/{date}.json"
         fp = _fingerprint(obj)
-        stale = now - int(st["ts"].get(key, 0)) >= REFRESH_SEC
-        if st["fp"].get(key) == fp and not stale:
+        if st["fp"].get(key) == fp:
             continue
         if st["writes"] >= DAILY_BUDGET:
             raise Quota(f"已达每日写入预算 {DAILY_BUDGET}")
@@ -182,13 +182,12 @@ def push_date(date: str, st: dict) -> bool:
 
 
 def push_index(st: dict, *, force: bool = False) -> bool:
-    """日期列表变了才推；否则每 REFRESH_SEC 回刷一次 updated 时间。"""
+    """日期列表变了才推 index.json；日期不变不写，避免白耗免费 KV 写入额度。"""
     dates = live_server.available_dates()
     idx = {"updated": dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "dates": dates}
     fp = hashlib.md5(json.dumps(dates, ensure_ascii=False).encode("utf-8")).hexdigest()
     now = int(time.time())
-    stale = now - int(st.get("index_ts", 0)) >= REFRESH_SEC
-    if not force and st["fp"].get("index.json") == fp and not stale:
+    if not force and st["fp"].get("index.json") == fp:
         return True
     if st["writes"] >= DAILY_BUDGET:
         raise Quota(f"已达每日写入预算 {DAILY_BUDGET}")

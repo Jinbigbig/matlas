@@ -508,3 +508,38 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - GH Pages：站点提交 **`25df733b6ee`** 已 push（随后自动快照 ed7d619dfcf）。传播后 raw 回读：match HTML 含 `fmx-pitch-art`，home HTML 含 `fm-next-day`/`fmHomeUrl`/`fmInitDateFromQuery`，odds 含 `page-h1-badge`；本地 `.publish` 同产物 Playwright 390 已完整验证标签7项、势头比例、stats单列、竖版球场及日期原地切换。
 - CF Pages：wrangler 成功部署 **`bb59dbbf.matlas-ath.pages.dev`**（Uploaded 10824 files / 743.89s，含 Functions）。回读部署 HTML：首页含 `fm-next-day`、`fmHomeUrl`、`fmInitDateFromQuery`；match001 含 `fmx-pitch-art` 与 `阿德莱德`；赔率页含 `page-h1-badge`。
 - 清理：删除本轮 deploy 生成的 `matlas-gh-trash-*` 2 个（3.57GB+3.55GB=7.12GB）与空 `matlas-gh-snap-*` 2 个；删除 CF 临时副本 `.publish/matlas-site-cf` 3.44GB；旧 Next 构建目录均移到 D 临时并立即删除。收尾 **C 可用54.16GB、D 可用82.28GB**；无 `%TEMP%\\matlas-next-*`、`matlas-gh-*`、`.tmp/next-old-*`、CF staging 残留。文档更新提交见 main 最新一条。
+---
+
+## 十四、2026-12-19 上午第八轮（单场标签无刷新 / 已完赛去时间 / 非竞彩自动补映射 / CF 每日写入额度）
+
+### 1. 点击「对比 / 详情 / 情报」重新加载页面
+
+- 根因：`FmRoute.tsx` 为控制首屏RSC体积只给当前路由注入那一段 legacy HTML；`FmMatchPage.tsx::goTab` 遇到 `hasLegacy=false` 直接 `window.location.assign(fmTabHref(...))`，hash/popstate同步也 `window.location.replace(...)`。因此从数据页点这三项都是整页导航，页面状态重置，看起来重新加载。
+- 修复：删除全部 assign/replace；`FmMatchPage` 增加 `legacy` state/ref缓存与 pending Promise：
+  - 当前路由自带的那段照常首屏直出；其余两段第一次点击时 `fetch(fmTabHref(id,key))` 取同源静态路由HTML，用 `DOMParser` 只抽取 `.fmx-legacy-pane` 内HTML，写入当前页state并缓存；再次点同一项直接命中。
+  - 点标签先 `setActive` + `history.pushState` hash（`#<id>:tab=key`），内容区短暂显示「加载中…」后替换；hashchange/popstate/后退同样走缓存或懒加载，不再离开页面。
+  - 首屏负载不增加（对比/详情/情报三段仍不全部塞入每张单场页）；只有实际点击的页面才多取一次静态HTML。
+- 验证（.publish 1440/390，真实点击）：加载后 `window.__keepTabDoc=98765`；依次点 对比→详情→情报→技术统计→数据→对比，全部 hash 正确、active正确、页面 document load 总数始终1、window变量始终98765、`performance.navigation`始终1、0 pageerror；首次懒加载约190–280ms，之后再次点对比命中缓存约140ms；三个面板文本长度分别912/4098~4339/800~918且不是「加载中」。
+
+### 2. 已结束比赛不再显示开赛时间；竞彩开赛时间统一灰色
+
+- 根因：静态已完赛卡 state 为空，但开球时是「未开赛」的卡在客户端被 live 改为已结束后，`applyCard` 只隐藏状态徽章并盖结果印章，没有隐藏右上静态时间，导致周五已完赛卡仍留 `+1天xx:xx`。同时 `.fm-card-time.live` 旧样式把所有未开赛竞彩时间染成 `#dd3636` 红色。
+- 修复：`layout.py::applyCard` 增加 `timeEl=c.querySelector("[data-fm-state]")`，`m.status` 为「进行中」「已结束」时 `timeEl.hidden=true`；未开赛恢复false。`.fm-card-head .fm-card-time.live` 颜色改 `#9f9f9f`（与普通开赛时间一致）；实时分钟徽章 `.mc-live.live` 仍红底白字 `#dc2626`，非竞彩 `.fm-xpill.live` 也仍红色。
+- 验证：周五归档真实 live 快照下 001–007 已完赛卡右上时间文本为空，只留红/黑结果印章和比分；合成状态切换测试：已结束→时间 hidden/display:none、比分2-0、印章✔；进行中→时间隐藏、分钟徽章`55'`可见红色rgb(220,38,38)；未开赛→显示灰色时间rgb(159,159,159)。竞彩 `+1天`文本仍是同日灰、次日 `+1天HH:MM`。
+
+### 3. 非竞彩英文队名自动补映射（接入规则）
+
+- 根因：映射是静态快照，只覆盖建立时核对的24队+既有MANUAL_EN；今天新的日职/德乙/英冠等队名不在表中，而且即使手动补，后续新赛程仍会再次漏。
+- 新增 **`scripts/collectors/_update_team_zh.py`**：`update_mapping(payload=None, dry_run=False, timeout=50)`。
+  1. 先只检查当前北京销售日窗口（昨天12:00~明天12:00）的 `fotmob_fixtures.json` 英文队名；已有映射（不区分大小写）或纯中文名跳过。**缺口为0直接返回，不联网**。
+  2. 有缺口才抓 `https://sports.163.com/caipiao/match/football/today`（本次原始HTML约7.68MB，解出1047条对阵），按开赛 UTC 时间戳匹配；用已有 `data/fotmob_team_ids.json` 的中文名→FotMob id 对双方做锚点，同时间多场只取唯一最高命中；两队中文别名都不在id表时，仅「同时间+163同联赛唯一一场」兜底。
+  3. 只新增缺失英文键，不覆盖既有映射；写回 `fotmob_team_zh.json` 的 `names`，并记录 `auto_update{at,source,rule,added,last_added}`。
+- 接入点：`_fetch_fotmob_fixtures.py` 写盘/sync_crests后调用 `team_zh.update_mapping(payload)`；`_fetch_fotmob_live.py` 写盘后调用 `team_zh.update_mapping()`；异常只告警不阻断采集。后续每日采到新队名即自动补表，站点重新构建即可显示中文。
+- 首次实跑：`missing=80 added=80 records=1047`，映射表282→362条；例：Cerezo Osaka→大阪樱花、Kyoto Sanga FC→京都不死鸟、Nagoya Grampus→名古屋鲸、Sanfrecce Hiroshima→广岛三箭、Karlsruher SC→卡尔斯鲁厄、St. Pauli→圣保利、Wolfsburg→沃尔夫斯堡、Birmingham City→伯明翰、Sassuolo→萨索洛、VVV-Venlo→芬洛、Alverca→阿维卡、Gil Vicente→吉尔维森特。重建后首页非竞彩68个队名span中只剩「奥克兰FC」含拉丁字母，但它是既定中文名（非漏映射）；其余全中文。再次运行 `missing=0 added=0`，不读163网络。
+
+### 4. Cloudflare「超过每日上限」：原因与避免
+
+- 官方免费额度（2026-12-19查询）：Workers KV **写不同键 1,000次/天**，UTC 00:00 重置（北京时间08:00）；Pages Direct Upload 不走构建、不消耗每月500次构建，也没有每日部署次数上限。见 https://developers.cloudflare.com/kv/platform/pricing/ 与 https://developers.cloudflare.com/kv/platform/limits/ 。
+- 本地证据：`data/.cf_push_state.json` 在今天UTC日重置后仅10分钟（北京08:10）已 `writes=14`；Windows 计划任务 `matlas-cf-push` 每分钟执行 `cf_push.py --once`。旧 `push_date/push_index` 有 `REFRESH_SEC=600`，即使指纹没变也强制重写：窗口3天×完整/轻量2份=6键 + index=1键，**每10分钟7写 × 144 = 1008写/天**，这还没算真实比分/状态变化和账户内其它KV操作，必然超过1000；旧DAILY_BUDGET=900只限制本脚本，不能防账户其它写入，也不保证不碰线。**本次告警不是部署Pages静态文件本身，也不是KV读取，根因是cf_push的定期无条件KV回写。**
+- 修复 `cf_push.py`：去掉 full/light/index 的 `stale` 强制刷新，只有核心指纹（date+每场 match_id/status/score/half/goals）变化或日期列表变化才写 KV；常态刷新赔率/updated继续由已有 `push_gh_snapshot` 每360秒写 GH 静态快照完成（前端按 updated 多源择新，能读到）；`DAILY_BUDGET` 900→800 留更大余量；删除未再使用的 REFRESH_SEC。
+- 验证：修后本地 dry-run（monkeypatch KV write，不碰CF）`writes_now=14 would_write=[]`；等待多个计划周期后 `writes` 仍14（state文件mtime更新但无新增KV写）。预计此后 KV 只在真实进球/状态变化时写，日常静态刷新流量由GH承担，不再靠近1000/天。

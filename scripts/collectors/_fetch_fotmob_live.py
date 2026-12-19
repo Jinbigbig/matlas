@@ -31,6 +31,11 @@ spec = importlib.util.spec_from_file_location(
 fdc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fdc)
 
+spec_zh = importlib.util.spec_from_file_location(
+    "team_zh", _pathlib.Path(__file__).with_name("_update_team_zh.py"))
+team_zh = importlib.util.module_from_spec(spec_zh)
+spec_zh.loader.exec_module(team_zh)
+
 
 def _minute(st: dict) -> str:
     lt = st.get("liveTime") or {}
@@ -156,6 +161,13 @@ def main() -> int:
     payload = {"updated": dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                "matches": out}
     write_text_safe(OUT, json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
+    # 接入规则：当日赛程出现未映射英文队名时自动补齐（无缺口直接返回、不发网络请求）。
+    try:
+        zh = team_zh.update_mapping()
+        if zh.get("missing"):
+            print(f"[team-zh] missing={zh['missing']} added={zh['added']}")
+    except Exception as ex:  # noqa: BLE001
+        print(f"[team-zh] 映射更新失败（保留旧映射）：{type(ex).__name__}: {ex}")
     live_n = sum(1 for v in out.values() if v.get("status") == "进行中")
     new_c = sync_crests(out)
     print(f"[fm-live] days={ok}/{len(days)} matches={len(out)} live={live_n}"
