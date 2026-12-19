@@ -736,3 +736,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 5. **Elo并入深度数据 `/depth/#elo`**：`XP.render_elo_body`可嵌正文，pipeline将其接在六维战力之后；`#elo`区包含Elo评级表+赛程难度，球队链接改`../teams/`相对路径。实测`#elo`存在、原文Elo评级/赛程难度均出现、表行140。旧`/elo/`跳`/depth/#elo`，不再写独立`elo.html`或占菜单。
 - 最终右上菜单10项（按实际渲染顺序）：数据统计、比赛列表、历史归档、深度数据、赔率数据、指标筛选、联赛横比、策略回测、投注助手、赛事报告。已实测点击菜单展开列表与「全部功能」文字不存在；原有我的页/趋势/Elo/前瞻独立徽章不再出现。
 - 有意改版后视觉门：去掉features样本、更新preview tab改版基线；league-epl因动态实时内容轻微波动刷新基线，最终17/17 PASS（页面错误0）。未改投注助手/策略回测/小众精选/赔率等其它功能，本次严格按用户批准范围执行。
+---
+
+## 三十、第十五/十六轮最终发布 / 验证 / 清理（2026-12-19 19:28）
+
+- main：**`402f07452ab`** 已 push（功能精简、趋势/Elo嵌入、前瞻复盘统一导航、世界杯链接全面规范化、归档/排名/搜索去重、记录）。
+- GH Pages：站点提交 **`0cb8560cdd4`**；上线后发现Pages仍短暂返回旧`/me`200，又写`.nojekyll`缓存标记推 **`55cf2ce8f34`** 强制重部署。最终live回读：`/me/`、`/features/`均404；`/screen/`有scr-tb与趋势共振；`/depth/`有id="elo"；`/review/`、`/preview/`均有赛事报告+两tab；`/leagues/`世界杯卡1国际赛卡0；首页旧国际赛链接0、worldcup链接4、菜单含赛事报告。
+- CF Pages：wrangler成功部署 **`https://1bcea837.matlas-ath.pages.dev`**（Uploaded10877 files / 719.45秒，含Functions）。与GH同样live回读全部通过：me/features404、screen趋势控件true、depth elo true、review/preview tabs true、leagues世界杯1国际赛0、首页oldIntl0。中间曾一次CF fetch超时由重试覆盖，最终全部200/404符合预期。
+- 视觉门：删features样本及旧基线（18→17），预览页tab改版更新preview基线，league-epl动态实时波动刷新基线，最终 **17/17 PASS**。所有用户要求的删除/合并已真正执行，不是仅给建议。
+- 清理：删除CF staging3.46GB、trash `matlas-gh-trash-licnlhbq`3.66GB、空snap ck6m4vjf；旧Next临时已删、_site旧me/features/trends/elo html已删、旧features基线已删，预览服务停止。收尾 **C可用47.95GB、D可用80.83GB**；trash/snap、next-old、C TEMP matlas-next、CF staging均0残留。文档提交见main最新一条。
