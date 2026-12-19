@@ -802,3 +802,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 首页实时：`live_server._red_card_events(match_id)`提取官方红牌时间线（side/name/minute）；API item新增`red_cards:{home,away}`和`red_events`。`layout.py` pollSingle的liveDetail带这两字段给React；首页/归档applyCard在每次live返回时重建`.fm-redcards`，可把后续出现的红牌实时补进比分上方并保留（旧只保留静态已有红牌）。已调用helper验证返回`[{home,Kelleher,31'}]`。
 - 单场React：`FmMatchData`新增`redCards{home[],away[]}`，`fmMatch.ts`从官方events生成（含两黄变红）；`useFmLiveMatch`类型接受red_cards/red_events。`FmHero`比分行新增红牌小卡图标（目标精确SVG10×10 #DD3636，放在比分左侧、总张数；实测本场1个），进球摘要下方新增红牌事件行：主侧`Kelleher 31'`，中列红色卡图标，客侧空；有进球时仍保留原进球摘要。实测单场DOM score=1-4、redHeader=1、redEvents="Kelleher31'"、allEvents含进球Ouattara4'/Barnes34',51'/Joelinton47'/Fernandez-Pardo57'与红牌Kelleher31'。目标截图对齐：红牌小卡在1-4左侧、底部Kelleher31'对应中列红卡。
 - 构建合规：Python strict首次因新外稿新闻正文中摩纳哥地名「蒙特卡洛」与推演禁词同形被拦截；`news_pages._disp`仅对新闻显示将地名转写为同义「蒙特卡罗」，不改原始采集数据，重跑strict通过（101交易日/1331场/3698文件，0红线）。Next build/CPUS2内存参数通过。视觉门因新增比赛日数据动态波动更新home/home-fav/home-cal/matches/team-ars5个基线，最终17/17PASS。
+---
+
+## 三十七、第二十轮最终发布 / 验证 / 清理（2026-12-20 01:37）
+
+- main：**`e95e7b5f931`** 已 push（红牌静态/实时数据链、首页/归档样式、单场FmHero、新闻地名合规、动态基线、记录）。
+- GH Pages：站点构建提交 **`800fa5e192e`** 已push（其后快照自动叠加）。 
+- CF Pages：wrangler成功部署 **`https://901ddb07.matlas-ath.pages.dev`**（14916 files目录/2.8万级资源，含Functions）。首次CF请求超时重试后正常。
+- CF Playwright实测单场`/match/2026-12-19-006/` HTTP200：比分`1 - 4`、状态「全场」、头部红牌图标`redHeader=1`、事件红牌行`Kelleher 31'`。CF归档`/days/2026-12-19/` HTTP200（520563字节），HTML含`当场红牌 主 1 · 客 0`；本地浏览器该行实际`.fm-rc-side.home .fm-rc-bar`=1、away=0、title一致。首页/归档实时JS会在API返回`red_cards`时重建直立红牌块；live_server helper返回Kelleher31' home，FmHero显示红色比分前缀和红牌摘要与目标截图布局一致。
+- 视觉门最终17/17PASS。清理：删除CF staging3.52GB、gh trash3a147bdz3.62GB、空snap kkw6psgv；旧Next临时已删、预览服务停止。收尾 **C可用54.32GB、D可用90.15GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
