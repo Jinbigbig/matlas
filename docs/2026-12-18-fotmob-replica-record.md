@@ -816,3 +816,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 ## 三十八、第二十轮补充实测（CF归档实时轮询较慢）
 
 - CF归档`/days/2026-12-19/`用Playwright继续等待：约6s/16s时仍静态VS（红牌方块已正确显示），累计约31s后实时轮询完成，布伦特行比分更新为`1-4 1-1`（全场+半场），`.fm-redcards title="当场红牌 主 1 · 客 0"`保持，主侧红牌条1/客0。说明归档卡同样在`[data-live-card]`实时更新链内；CF Functions/KV响应慢，不是不更新。最终CF单场/归档均已实测带红牌信息。
+---
+
+## 三十九、2026-12-20 凌晨第二十一轮（截图所示旧式 match-card 遗漏红牌：统一到头部的同一光取）
+
+- 用户再给截图：灰头「英超 周六006」、右上圈叉、预测胶囊（主胜×/#2-1×/2球×/主/客×）、底提示「纽卡斯尔·近10场客场赢球6场占比60%」。定位这是旧式 `.match-card`（team页/球队相关旧列表，`_mc_teams`），不是上一轮修的 `.fm-row`，也不是新版FmHero/FmSidebar。其比分仍是VS时表明截图取自静态/早期poll，红牌方块未在静态出现。
+- 根因：`pages._mc_teams`和`_fm_match_header`各自复制了一套红牌读取，仍只认`m.extras['red_cards']`；本场该字段无值，而上一轮只把`_red_cards_html`（fm-row用）改成有FotMob回退。故新版单场/首页主卡已显示红牌，但旧式match-card仍然漏；实时API applyCard在成功poll后能补，但首屏/慢网络前没有。
+- 修复：`_mc_teams`和`_fm_match_header`删除重复读取，全部改用统一`_red_cards_html(m)`（ESPN extras优先，缺失→`_fotmob_red_counts`读官方Card/Red事件）。现在旧式match-card、首页fm-row、旧/新单场头部共用同一真实红牌来源。
+- 实测球队页`/team/纽卡斯尔/`的布伦特match-card：score区`VS (0-0)`静态时已有主侧红块1、客0，title=`当场红牌 主 1 · 客 0`；截图`.tmp/nav-menu-sandbox/r21-matchcard-after.png`可见直立红色小卡在VS上方。生产实时poll后比分替换为1-4/1-1同时红牌标记保留（applyCard逻辑已在前轮接入red_cards）。Python strict通过，视觉门17/17PASS。

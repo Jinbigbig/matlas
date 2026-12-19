@@ -3075,19 +3075,8 @@ def _mc_teams(m: Match, pre: str = "") -> str:
     else:
         top = '<div class="vs">VS</div>'
         sub = "0-0"
-    # 当场红牌方块（比分上方，主左客右）；在 mc-score 里复用同一套红牌标记
-    rc = (m.extras or {}).get("red_cards") or {}
-    red_html = ""
-    try:
-        rh_, ra_ = int(rc.get("home") or 0), int(rc.get("away") or 0)
-    except (TypeError, ValueError):
-        rh_ = ra_ = 0
-    if rh_ > 0 or ra_ > 0:
-        def _bar(n: int) -> str:
-            return "".join('<i class="fm-rc-bar"></i>' for _ in range(min(n, 5)))
-        red_html = ('<span class="fm-redcards" title="当场红牌">'
-                    f'<span class="fm-rc-side home">{_bar(rh_)}</span>'
-                    f'<span class="fm-rc-side away">{_bar(ra_)}</span></span>')
+    # 当场红牌方块（比分上方，主左客右）；旧式 match-card 与首页 fm-row 共用同一读取逻辑。
+    red_html = _red_cards_html(m)
     score = (
         '<div class="mc-score" data-live="score">'
         + red_html
@@ -3195,19 +3184,8 @@ def _fm_match_hero(m: Match, pre: str = "") -> str:
         return f'<span class="fm-mh-crest fm-mh-crest-fb">{c}</span>'
     finished = bool(m.result and m.result.full_score)
     score_top = C.esc(m.result.full_score) if finished else "VS"
-    # 复用 _mc_teams 的红牌标记口径（当场红牌方块，真实数据）
-    rc = ex.get("red_cards") or {}
-    try:
-        rh_, ra_ = int(rc.get("home") or 0), int(rc.get("away") or 0)
-    except (TypeError, ValueError):
-        rh_ = ra_ = 0
-    def _bar(n: int) -> str:
-        return "".join('<i class="fm-rc-bar"></i>' for _ in range(min(n, 5)))
-    red_html = ""
-    if rh_ or ra_:
-        red_html = ('<span class="fm-redcards">'
-                    f'<span class="fm-rc-side home">{_bar(rh_)}</span>'
-                    f'<span class="fm-rc-side away">{_bar(ra_)}</span></span>')
+    # 复用同一红牌读取逻辑（ESPN extras 优先，缺失回退 FotMob 官方 Card/Red 事件）。
+    red_html = _red_cards_html(m)
     score_area = (
         '<div class="fm-mh-score">'
         f'<span class="fm-mh-team home"><span class="fm-mh-tname">{C.esc(m.home.name)}</span>{side_img("home", m.home.name)}</span>'
