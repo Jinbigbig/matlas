@@ -598,3 +598,30 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 用户反馈 GH 站缓存不自动清：GitHub Pages 没有可调用的手动清 CDN 接口，已做强制重新部署：给 `.publish/.nojekyll` 写入 cache-reset 标记（09:45:30），提交并推送 **`bc0cfc5f618` `site: 强制重新部署并刷新 GitHub Pages 缓存 (09:45)`** 到 gh-pages，触发新的 Pages build；之后自动快照提交可能叠加在其上。浏览器端若仍保留旧 HTML，建议一次 Ctrl+F5 或加 ?v= 再访问。
 - CF Pages：wrangler 成功部署 **`https://41972c5b.matlas-ath.pages.dev`**（Uploaded 10838 files / 723.79s，含 Functions）。raw 回读：首页含「中国（China）」；英超含 topstrip/news/stat2/trrich/seasoncard；无本地新闻稿的亚运女足页也含新闻回退与赛季卡。KV写入计数仍为14无新增。
 - 清理：删除 `.publish/matlas-site-cf` 临时副本3.47GB、`matlas-gh-trash-e06oyb9n` 3.61GB、空 `matlas-gh-snap-7ab5nk94`；旧Next构建移D临时后已删。收尾 **C可用53.74GB、D可用81.80GB**；trash/snap、next-old、C TEMP matlas-next、CF staging 均0残留。本轮文档更新提交见main最新一条。
+---
+
+## 十八、2026-12-19 上午第十轮（修正实际 /leagues 路由 / 联赛与球队中文 / 全站移除数据源说明）
+
+### 1. 根因：上一轮改的是未被首页使用的 `/league/<name>`，实际 `/leagues/<name>` 仍在放旧 Python 页
+
+- 用户截图里的 Serie A/J.League Cup 仍是旧六标签页（概览/积分榜/赛程/数据/转会/赛季），说明 `app/leagues/[name]/page.tsx` 仍 `legacyRoute(['leagues', name])`，而上一轮扩展的是 `app/league/[name]/page.tsx`；首页左栏、功能页链接实际是 `/leagues/<name>`，所以看不到新页面。
+- 修复：`app/leagues/[name]/page.tsx` 改为直接 re-export `../../league/[name]/page` 的 `dynamic/generateStaticParams/default`，使首页/功能页实际入口与 `/league/<name>` 共用同一个完整 `LeaguePage`。Next build通过，10701页产物。
+- 实际 `/matlas/leagues/意甲/`、`/leagues/日联赛杯/`、`/leagues/英超/`、`/leagues/亚运女足/` 实测：标题分别为「意甲/日联赛杯/英超/亚运女足」，副标题「意大利·2026/2027」等，8标签为 总览/积分榜/赛程/球员数据/球队数据/转会/赛季/新闻，0 pageerror。
+
+### 2. 联赛名/球队名全面走中文映射
+
+- `leagueOverview.ts` 新增 `countryNameZh(code)`（30+国家代码中文）和 `teamZhName(name,id)`：
+  1. 先查 `fotmob_team_zh.json` 的英文→中文；
+  2. 支持 NFKD 去重音/去标点英文归一（Bodo/Glimt↔Bodø/Glimt、Turkiye↔Türkiye 等）；
+  3. 仍无则按 `fotmob_team_ids.json` 的球队 id 反向查中文名（不依赖英文拼写，39个联赛所有积分榜球队名覆盖100%）。
+- `LeaguePage` 接入点：hero标题改用中文路由名 `name`，副标题国家中文+赛季；OverviewTable/FullTable球队、TopPlayersStrip球队、Schudule aside、FixturesPane home/away、StatCards球队统计/球员所属球队、TransfersList 转出/转入俱乐部、SeasonCards历届冠军，全改中文显示；英文原名仍用于 id/头像/映射键，说明数据仍同源。
+- 映射补充：`fotmob_team_zh.json` 362→388条，新增日联赛杯20队（爱媛FC/FC岐阜/FC大阪/FC琉球/福岛联/鸟取飞翔/北九州向日葵/鹿儿岛联/赞岐釜玉/高知联/松本山雅/AC长野/奈良俱乐部/滋贺湖王/山口雷诺法/熊本深红/SC相模原/群马草津温泉/栃木SC/金泽共进）+意大利杯2队（克雷莫纳/维罗纳）+最后4队（湘南海洋/磐田喜悦/大分三神/桑普多利亚）。杯赛早期极低级别球队若既无映射又无 id 对应仍保留原名，不编造。
+- 回读截图：意甲积分榜 `拉齐奥/国际米兰/AC米兰/罗马/科莫/弗洛西诺/尤文图斯/博洛尼亚/亚特兰大/那不勒斯/热那亚/卡利亚里`，日联赛杯 `町田泽维亚/京都不死鸟/柏太阳神/大阪钢巴/大阪钢巴/大阪樱花/名古屋鲸/浦和红钻/川崎前锋/横滨水手/广岛三箭…`；对意甲/日联赛杯可见 fixname/table/top league等名字扫描 latinCount=0。
+
+### 3. 全站移除「数据源 / 同源 / 自动更新 / 不做臆造」类说明
+
+- `matlas/render/league_page.py`：删除 `note` 变量和渲染，description移除「赛后自动更新」。
+- `matlas/render/worldcup_page.py`：删除 `wc-note` 整段，description移除「赛后自动更新」。
+- `matlas/render/pages.py`：旧联赛概览删除两处「方向命中…赛果回填后自动更新 / 命中率基于…自动更新」lg-note；旧赛事占位「ESPN尚未采集…自动补齐…不做臆造」「数据源尚未接入…」统一改成「暂无数据/暂无相关数据」。
+- `matlas/render/news_pages.py`：删除正文底部「正文来源：网易红彩资讯流…」来源说明；无正文仅保留「暂无正文」。
+- 代码检索确认仅剩内部注释/docstring中出现「不臆造/同源」，不再输出到页面；Playwright对意甲/日联赛杯/英超/亚运女足/世界杯文字检测 `数据源：|不做臆造|无真实数据源|赛后自动更新|赛后采集自动更新|正文来源` 全false。数据健康功能的「数据源状态」属于功能本身保留。

@@ -146,9 +146,7 @@ def render_news_page(cfg: Config, m: Match, n: dict, others: list[dict]) -> str:
         f'<p class="nw-meta">{esc(_meta(m, n))}</p>'
         + _cover(n)
         + _body(n)
-        + ('<p class="nw-src">正文来源：网易红彩资讯流（与红彩 App 资讯详情页同源）</p>'
-           if n.get("content") else
-           '<p class="nw-note">本条资讯红彩暂未提供正文，可查看本场可核对的数据。</p>')
+        + ('' if n.get("content") else '<p class="nw-note">暂无正文。</p>')
         + f'<div class="nw-actions"><a class="nw-btn" href="../matches/{esc(m.match_id)}.html">'
           f'赛事数据 →</a><a class="nw-btn ghost" href="{esc(search)}" '
           f'target="_blank" rel="noopener">搜索相关报道 ↗</a></div>'

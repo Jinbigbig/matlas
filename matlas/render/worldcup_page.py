@@ -93,7 +93,6 @@ def render_worldcup(cfg: Config, data: dict) -> str:
     ko = data.get("knockout", {})
     champion = data.get("champion") or "—"
     runner = data.get("runner_up") or "—"
-    fetched = data.get("fetched_at", "")
 
     hero = (
         '<div class="wc-hero"><div class="wc-hero-glow"></div>'
@@ -122,12 +121,10 @@ def render_worldcup(cfg: Config, data: dict) -> str:
         f'<div class="wc-bracket">{cols}</div></div>'
         '<div class="wc-pane p2">' + _standings(data.get("groups", {}), pre) + '</div>'
         '</div>'
-        f'<p class="wc-note">数据源：ESPN fifa.world · 赛后采集自动更新（最近更新 {_e(fetched)}）。'
-        '逐分钟事件与球员评分当前数据源未提供，不做臆造。</p>'
         '</div>'
     )
     return L.page(
         cfg, title="世界杯 · 2026 淘汰赛与积分榜",
-        description="2026 世界杯淘汰赛对阵图、小组积分榜与冠军，赛后自动更新",
+        description="2026 世界杯淘汰赛对阵图、小组积分榜与冠军",
         body=body, canonical=f"{base}/worldcup/index.html", depth=1,
     )

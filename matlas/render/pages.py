@@ -403,7 +403,7 @@ def _form_panel(m: Match) -> str:
         return C.panel("近期战绩", body)
     return C.panel(
         "近期战绩",
-        '<p class="panel-empty">近期战绩数据源尚未接入，框架已预留，数据补齐后自动展示。</p>',
+        '<p class="panel-empty">暂无数据。</p>',
     )
 
 
@@ -1123,7 +1123,7 @@ def _compare_panel(m: Match) -> str:
     if not body and not radar:
         return C.panel(
             "核心数据对比",
-            '<p class="panel-empty">两队量化指标数据源尚未接入，框架已预留。</p>',
+            '<p class="panel-empty">暂无数据。</p>',
         )
     return C.panel("核心数据对比", body + radar)
 
@@ -2945,7 +2945,7 @@ def render_match(cfg: Config, m: Match, standings_leagues: set[str] | None = Non
     _lineup_real = _detail_lineup_panel(det, m) if det else ""
     _stats_real = _detail_stats_panel(det, m) if det else ""
     _pending_note = ('<div class="fm-live-note panel"><p class="panel-hint">'
-                     '该场次赛后数据（ESPN）尚未采集；比赛结束后自动补齐，本站不做臆造。</p></div>')
+                     '暂无相关数据。</p></div>')
     tab_live = _live_real or _pending_note
     tab_lineup = (_lineup_real + grp(_injury_panel(m))) if _lineup_real else grp(
         _lineup_panel(m), _squad_panel(m), _injury_panel(m))
@@ -7348,8 +7348,7 @@ def render_league(cfg: Config, league: str, matches: list[Match],
         f'<div class="lg-stat"><b>{len(upcoming)}</b><span>待开赛场次</span></div>'
         f'<div class="lg-stat"><b><span class="pct">{acc:.1f}%</span></b><span>方向命中率</span></div>'
         "</div>"
-        '<div class="lg-note">方向命中率为已结算场次中模型首选方向与实际赛果一致的占比；'
-        "赛果回填后自动更新。</div></div>"
+        "</div>"
     )
     if table:
         overview = (
@@ -7361,7 +7360,6 @@ def render_league(cfg: Config, league: str, matches: list[Match],
             f'<div class="lg-stat"><b><span class="pct">{acc:.1f}%</span></b><span>方向命中</span></div>'
             f'<div class="lg-stat"><b>{len(matches)}</b><span>总场次</span></div>'
             "</div>"
-            '<div class="lg-note">命中率基于已结算场次，赛果回填后自动更新。</div>'
             "</div></div>"
         )
     else:

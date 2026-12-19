@@ -87,6 +87,19 @@ export function countryName(code: string): string {
   return COUNTRY_EN[String(code || '').toUpperCase()] || String(code || '');
 }
 
+const COUNTRY_ZH: Record<string, string> = {
+  ENG: '英格兰', ESP: '西班牙', ITA: '意大利', GER: '德国', FRA: '法国', NED: '荷兰',
+  POR: '葡萄牙', BRA: '巴西', ARG: '阿根廷', USA: '美国', KSA: '沙特', JPN: '日本',
+  KOR: '韩国', AUS: '澳大利亚', NOR: '挪威', SWE: '瑞典', INT: '国际', SCO: '苏格兰',
+  BEL: '比利时', TUR: '土耳其', GRE: '希腊', MEX: '墨西哥', DEN: '丹麦', SUI: '瑞士',
+  AUT: '奥地利', POL: '波兰', CHN: '中国', QAT: '卡塔尔', UAE: '阿联酋', IRN: '伊朗',
+};
+
+export function countryNameZh(code: string): string {
+  const c = String(code || '').toUpperCase();
+  return COUNTRY_ZH[c] || countryName(c);
+}
+
 export function beijingTime(utc: string | undefined): string {
   if (!utc) return '';
   const d = new Date(utc);
@@ -189,6 +202,33 @@ export function getTeamIdForName(name: string): string {
   const zh = readJson<Record<string, Record<string, string>>>('fotmob_team_zh.json', {});
   const cn = zh?.names?.[raw] || raw;
   return String(ids[cn] || ids[raw] || '');
+}
+
+let teamNormCache: Record<string, string> | null = null;
+const normTeam = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** 英文队名 → 中文：先查英文映射表（含去重音/标点归一），再按 FotMob 球队 id 反查既有中文队名表。 */
+export function teamZhName(name: string, id?: any): string {
+  const raw = String(name || '').trim();
+  if (!raw) return '';
+  const zh = readJson<Record<string, Record<string, string>>>('fotmob_team_zh.json', {});
+  const hit = zh?.names?.[raw];
+  if (hit) return hit;
+  if (!teamNormCache) {
+    teamNormCache = {};
+    for (const [en, cn] of Object.entries(zh?.names || {})) {
+      const key = normTeam(en);
+      if (key && !teamNormCache[key]) teamNormCache[key] = cn;
+    }
+  }
+  const normHit = teamNormCache[normTeam(raw)];
+  if (normHit) return normHit;
+  const ids = readJson<Record<string, string>>('fotmob_team_ids.json', {});
+  const tid = String(id || getTeamIdForName(raw) || '');
+  if (tid) {
+    for (const [cn, v] of Object.entries(ids)) if (String(v) === tid) return cn;
+  }
+  return raw;
 }
 
 // 世界杯总览：ESPN 采集的小组积分榜（data/worldcup.json），按 A-L 组返回。

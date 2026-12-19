@@ -2,7 +2,7 @@ import Link from 'next/link';
 import SiteHeader from './SiteHeader';
 import { BASE, leagueCrestUrl } from '../lib/data';
 import {
-  getLeagueFixtures, getLeagueXi, getLeagueNews, teamFormAndNext, countryName, beijingTime, statLabel, getTeamIdForName,
+  getLeagueFixtures, getLeagueXi, getLeagueNews, teamFormAndNext, countryNameZh, beijingTime, statLabel, getTeamIdForName, teamZhName,
   getWorldCupInfo, type Fixture, type TeamForm, type WorldCupInfo,
 } from '../lib/leagueOverview';
 import './league.css';
@@ -89,7 +89,7 @@ function OverviewTable({ rows, forms, legend }: { rows: any[]; forms: Record<str
               <td className="c-rk">{pos}{zone ? <i className={`lg-zone ${zone}`} style={zcolor ? { background: zcolor } : undefined} /> : null}</td>
               <td className="c-team">
                 {r.id ? <img className="lg-crest" src={teamCrest(r.id)} alt="" loading="lazy" /> : null}
-                <span>{val(r.name || r.short)}</span>
+                <span>{val(teamZhName(String(r.name || r.short || ''), r.id))}</span>
               </td>
               <td>{val(r.played)}</td><td>{val(r.wins)}</td><td>{val(r.draws)}</td><td>{val(r.losses)}</td>
               <td className="c-gf">{val(r.gf)}</td><td className="c-gd">{gd}</td><td className="c-pts">{val(r.pts)}</td>
@@ -126,7 +126,7 @@ function FullTable({ rows, forms, legend }: { rows: any[]; forms: Record<string,
               <td className="c-rk">{val(r.pos ?? i + 1)}{zcolor ? <i className="lg-zone" style={{ background: zcolor }} /> : null}</td>
               <td className="c-team">
                 {r.id ? <img className="lg-crest" src={teamCrest(r.id)} alt="" loading="lazy" /> : null}
-                <span>{val(r.name || r.short)}</span>
+                <span>{val(teamZhName(String(r.name || r.short || ''), r.id))}</span>
               </td>
               <td>{val(r.played)}</td><td>{val(r.wins)}</td><td>{val(r.draws)}</td><td>{val(r.losses)}</td>
               <td className="c-gf">{val(r.gf)}</td><td className="c-gd">{gd}</td><td className="c-pts">{val(r.pts)}</td>
@@ -284,7 +284,7 @@ function TopPlayersStrip({ top }: { top: any }) {
               return (
                 <div className="lg-topplayer" key={i}>
                   <span className="lg-topplayer-av">{img ? <img src={img} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <i>{String(p.name || '?').slice(0, 1)}</i>}</span>
-                  <span className="lg-topplayer-txt"><b>{val(p.name)}</b><small>{p.team_id ? <img className="lg-top-crest" src={teamCrest(p.team_id)} alt="" loading="lazy" /> : null}{val(p.team)}</small></span>
+                  <span className="lg-topplayer-txt"><b>{val(p.name)}</b><small>{p.team_id ? <img className="lg-top-crest" src={teamCrest(p.team_id)} alt="" loading="lazy" /> : null}{val(teamZhName(String(p.team || ''), p.team_id))}</small></span>
                   <span className="lg-topplayer-val" style={{ background: bg, color: fg }}>{text}</span>
                 </div>
               );
@@ -349,11 +349,11 @@ function LeagueScheduleAside({ fixtures, recent }: { fixtures: Fixture[]; recent
           <div className="lg-sched-day">{head}</div>
           {arr.map((m, i) => (
             <div className="lg-sched-row" key={m.id || i}>
-              <span className="lg-sched-home">{val(m.home?.name)}</span>
+              <span className="lg-sched-home">{val(teamZhName(String(m.home?.name || ''), m.home?.id))}</span>
               {m.home?.id ? <img className="lg-crest" src={teamCrest(m.home.id)} alt="" loading="lazy" /> : null}
               <span className={`lg-sched-time${isRecent ? ' score' : ''}`}>{isRecent ? val(m.score) : beijingTime(m.utc).slice(-5)}</span>
               {m.away?.id ? <img className="lg-crest" src={teamCrest(m.away.id)} alt="" loading="lazy" /> : null}
-              <span className="lg-sched-away">{val(m.away?.name)}</span>
+              <span className="lg-sched-away">{val(teamZhName(String(m.away?.name || ''), m.away?.id))}</span>
             </div>
           ))}
         </div>
@@ -390,7 +390,7 @@ function StatCards({ items, kind, playerMeta, teamIdByName }: {
                 <span className="lg-sc2-av">
                   {img ? <img src={img} alt="" loading="lazy" referrerPolicy="no-referrer" /> : tid ? <img src={teamCrest(tid)} alt="" loading="lazy" /> : <i>{String(t.name || '?').slice(0, 1)}</i>}
                 </span>
-                <span className="lg-sc2-name"><b>{val(t.name)}</b>{kind === 'players' && (t.team || meta?.team) ? <small>{val(t.team || meta?.team)}</small> : null}</span>
+                <span className="lg-sc2-name"><b>{val(kind === 'teams' ? teamZhName(String(t.name || ''), tid) : t.name)}</b>{kind === 'players' && (t.team || meta?.team) ? <small>{val(teamZhName(String(t.team || meta?.team || ''), tid))}</small> : null}</span>
                 <span className="lg-sc2-val" style={{ background: bg, color: fg }}>{statFmt(s, t.value)}</span>
               </div>
             );
@@ -426,13 +426,13 @@ function FixturesPane({ fixtures }: { fixtures: Fixture[] }) {
             <div className="lg-fixrow" key={m.id || i}>
               <span className="lg-fixt">{m.finished ? '全场' : beijingTime(m.utc)}</span>
               <span className="lg-fixh">
-                <span className="lg-fixname">{val(m.home?.name)}</span>
+                <span className="lg-fixname">{val(teamZhName(String(m.home?.name || ''), m.home?.id))}</span>
                 {m.home?.id ? <img className="lg-crest" src={teamCrest(m.home.id)} alt="" loading="lazy" /> : null}
               </span>
               <span className={`lg-fixscore${m.finished ? '' : ' up'}`}>{m.finished ? val(m.score) : 'VS'}</span>
               <span className="lg-fixa">
                 {m.away?.id ? <img className="lg-crest" src={teamCrest(m.away.id)} alt="" loading="lazy" /> : null}
-                <span className="lg-fixname">{val(m.away?.name)}</span>
+                <span className="lg-fixname">{val(teamZhName(String(m.away?.name || ''), m.away?.id))}</span>
               </span>
             </div>
           ))}
@@ -475,8 +475,8 @@ function TransfersList({ transfers }: { transfers: any[] }) {
         const img = t.playerId ? `https://images.fotmob.com/image_resources/playerimages/${t.playerId}.png` : '';
         return (
           <div className="lg-trrow lg-trrow-rich" key={t.playerId || i}>
-            <span className="lg-trclub">{t.fromClubId ? <img className="lg-crest" src={teamCrest(t.fromClubId)} alt="" loading="lazy" /> : null}<span>{val(t.fromClubFullName || t.fromClub || t.fromTeam)}</span></span>
-            <span className="lg-trclub"><i className="lg-trarrow">→</i>{t.toClubId ? <img className="lg-crest" src={teamCrest(t.toClubId)} alt="" loading="lazy" /> : null}<span>{val(t.toClubFullName || t.toClub || t.toTeam)}</span></span>
+            <span className="lg-trclub">{t.fromClubId ? <img className="lg-crest" src={teamCrest(t.fromClubId)} alt="" loading="lazy" /> : null}<span>{val(teamZhName(String(t.fromClubFullName || t.fromClub || t.fromTeam || ''), t.fromClubId))}</span></span>
+            <span className="lg-trclub"><i className="lg-trarrow">→</i>{t.toClubId ? <img className="lg-crest" src={teamCrest(t.toClubId)} alt="" loading="lazy" /> : null}<span>{val(teamZhName(String(t.toClubFullName || t.toClub || t.toTeam || ''), t.toClubId))}</span></span>
             <span className="lg-trplayer"><span className="lg-trplayer-av">{img ? <img src={img} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <i>{(t.playerName || t.name || '?').slice(0, 1)}</i>}</span><span className="lg-trplayer-txt"><b>{val(t.playerName || t.name)}</b>{pos ? <small>{val(pos)}</small> : null}</span></span>
             <span className="lg-trfee">{feeText(t)}</span>
             <span className="lg-trdate">{transferDate(t.transferDate)}</span>
@@ -498,7 +498,7 @@ function SeasonCards({ seasons, teamIdByName }: { seasons: any[]; teamIdByName: 
         return (
           <div className="lg-seasoncard" key={name || i}>
             <div className="lg-seasoncard-name">{val(name)}</div>
-            {champ ? <div className="lg-seasonteam">{tid ? <img className="lg-seasonteam-crest" src={teamCrest(tid)} alt="" loading="lazy" /> : null}<span><b>{val(champ)}</b><small>冠军</small></span></div> : <div className="lg-none">暂无冠军数据</div>}
+            {champ ? <div className="lg-seasonteam">{tid ? <img className="lg-seasonteam-crest" src={teamCrest(tid)} alt="" loading="lazy" /> : null}<span><b>{val(teamZhName(champ, tid))}</b><small>冠军</small></span></div> : <div className="lg-none">暂无冠军数据</div>}
           </div>
         );
       })}
@@ -556,8 +556,8 @@ export default function LeaguePage({ league, name }: Props) {
               <div className="lg-hero-id">
                 {crest ? <img className="lg-hero-logo" src={crest} alt="" /> : <span className="lg-hero-ph">◉</span>}
                 <div className="lg-hero-txt">
-                  <h1 className="lg-hero-name">{val(league?.name || name)}</h1>
-                  <div className="lg-hero-country">{countryName(league?.country)}</div>
+                  <h1 className="lg-hero-name">{val(name || league?.name)}</h1>
+                  <div className="lg-hero-country">{countryNameZh(league?.country)}{league?.season ? ` · ${league.season}` : ''}</div>
                 </div>
               </div>
               <div className="lg-hero-acts">

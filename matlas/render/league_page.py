@@ -371,10 +371,6 @@ def render_league_fotmob(cfg: Config, league_cn: str, lg: dict,
         acc = stats[0] / stats[1] * 100
     crest = logos.league_crest_url(league_cn) or ""
     hero = _hero(lg, league_cn, crest, acc)
-    fetched = lg.get("fetched_at") or ""
-    note = (f'<p class="lg6-note">数据源：FotMob 官方接口（与网页版同源）· 赛后自动更新'
-            f'（最近更新 {_e(fetched)}）。无真实数据源的字段显示「—」，不做臆造。</p>')
-
     tabs = ["概览", "积分榜", "赛程", "数据", "转会", "赛季"]
     radios = "".join(
         f'<input type="radio" name="lg6-tab" class="lg6-focus" id="lg6-t{i}"'
@@ -400,10 +396,10 @@ def render_league_fotmob(cfg: Config, league_cn: str, lg: dict,
         + '<div class="lg6-root">' + radios + f'<style>{sel}</style>'
         + '<div class="lg6-tabbar">' + bar + '</div>'
         + '<div class="lg6-panes">' + panes + '</div>'
-        + '</div>' + note + '</div>'
+        + '</div></div>'
     )
     return L.page(
         cfg, title=f"{_e(lg.get('name') or league_cn)} 赛事专题 · {_e(lg.get('season') or '')}",
-        description=f"{league_cn} 积分榜、射手榜、评分榜、赛程与转会，赛后自动更新",
+        description=f"{league_cn} 积分榜、射手榜、评分榜、赛程与转会",
         body=body, canonical=f"{base}/leagues/{league_cn}.html", depth=1,
     )
