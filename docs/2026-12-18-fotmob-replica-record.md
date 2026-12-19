@@ -698,3 +698,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 防回归：`_fetch_fotmob_details.py` 的终场重抓判断原来只看days.result，现并入 `fotmob_live.json.matches[fm_id].finished`；并把终场边界3h降为2h避免刚完赛已抓到正确评分仍反复拉取。实测 `--date 2026-12-19` 首次刷新3场→第二次2场→调边界后待采0场。
 - 页面验证：001/002/003 `/lineup/`均HTTP200，各22个评分徽章、0个0.0、0个破图；002范围6.2–8.4，003范围5.6–8.8。日职乙2026-12-05-002页面200，评分徽章0个、无0.0；2026-11-22-012只有21个徽章（官方缺Leny Yoro）而非22个含假0。等待图片加载后所有现有头像naturalWidth正常，Suetani等403头像走本地轮廓。
 - 构建：Python strict通过（100交易日/1319场/3616文件）。Next首次构建在用户运行其他大型程序、剩余内存约2.2GB时 V8 `Zone Allocation failed`崩溃(exit134)，sync曾短暂把.publish覆盖为116页；立刻删除失败构建并以 `NEXT_BUILD_CPUS=2`、`NODE_OPTIONS=--max-old-space-size=3072` 重跑成功，重新sync恢复 **10734页**（新增002/003阵容等路由），未把半成品留在Git/CF。最终像素回归18/18 PASS。
+---
+
+## 二十六、第十四轮最终发布 / 验证 / 清理（2026-12-19 17:10）
+
+- main：**`9ea7df42e45`** 已 push（mapPlayers评分null处理、详情collector live.finished终场重抓/2h边界、001/002/003刷新数据、记录）。
+- GH Pages：站点构建提交 **`b998303241e`** 已 push（实时快照自动叠加）。raw回读002 lineup：358083字节，8.4官方评分存在、`>0.0<`假徽章=false；003 lineup363228字节，8.8存在、0.0=false。
+- CF Pages：wrangler成功部署 **`https://897e4f43.matlas-ath.pages.dev`**（Uploaded10771 files / 747.53秒，含Functions）。raw回读002/003同上且0.0假徽章false；日职乙2026-12-05-002 lineup315250字节，无`>0.0<`伪评分。配合本地实际浏览器：001/002/003各22个评分徽章且0个0.0/0破图；日职乙0徽章；Leny Yoro官方无评分那场21徽章。
+- 清理：删除CF staging3.50GB、gh trash w7jmhs17 3.66GB、空snap6igbt6on；旧Next临时已删。收尾 **C可用46.89GB、D可用80.83GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
