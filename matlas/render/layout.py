@@ -251,11 +251,21 @@ header.site .wrap { position: relative; z-index: 1;
 .nav-menu-btn svg { width: 22px; height: 22px; }
 .nav-menu-mask { display: none; position: fixed; inset: 0; z-index: 90; }
 .nav-menu-toggle:checked ~ .nav-menu-mask { display: block; }
-nav.site { display: none; position: absolute; top: calc(100% + 12px); right: 0; z-index: 120;
-  background: #fff; border-radius: 24px; overflow: hidden;
+nav.site { display: block; visibility: hidden; opacity: 0; pointer-events: none; transform: translateY(-10px) scale(.955);
+  transform-origin: 88% 0; transition: opacity .15s ease, transform .22s cubic-bezier(.2,.8,.2,1), visibility 0s linear .22s;
+  position: absolute; top: calc(100% + 12px); right: 0; z-index: 120;
+  background: #fff; border-radius: 20px; overflow: hidden;
   box-shadow: 0 12px 40px rgba(0,0,0,0.16), 0 2px 8px rgba(0,0,0,0.04);
-  width: 380px; max-width: calc(100vw - 24px); font-size: 13px; color: #161616; }
-.nav-menu-toggle:checked ~ nav.site { display: block; }
+  width: 356px; max-width: calc(100vw - 24px); font-size: 13px; color: #161616; }
+.nav-menu-toggle:checked ~ nav.site { visibility: visible; opacity: 1; pointer-events: auto; transform: translateY(0) scale(1);
+  transition: opacity .15s ease, transform .24s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+.nav-menu-toggle:checked ~ .nav-menu-btn { background: #f3f4f5; transform: scale(.94); }
+.nav-menu-btn { transition: background .18s ease, transform .18s ease; }
+nav.site .nav-ci { transition: background .16s ease, color .16s ease, transform .2s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+  opacity: 0; transform: translateY(5px) scale(.96); }
+.nav-menu-toggle:checked ~ nav.site .nav-ci { opacity: 1; transform: translateY(0) scale(1); }
+.nav-menu-toggle:checked ~ nav.site .nav-ci:nth-child(3n+2) { transition-delay: .025s; }
+.nav-menu-toggle:checked ~ nav.site .nav-ci:nth-child(3n+3) { transition-delay: .05s; }
 nav.site .nav-menu-head { display: flex; align-items: center; gap: 12px;
   padding: 20px 20px 16px; border-bottom: 1px solid #ededed; }
 nav.site .nav-menu-greet { display: flex; flex-direction: column; gap: 2px; min-width: 0; }

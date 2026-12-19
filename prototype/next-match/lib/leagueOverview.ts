@@ -64,10 +64,13 @@ export function getLeagueXi(leagueName: string): { round: string; label: string;
   return Array.isArray(all?.[leagueName]) ? all[leagueName] : [];
 }
 
-export function getLeagueNews(leagueName: string): any[] {
+export function getLeagueNews(leagueName: string, fallbackAll = false): any[] {
   const all = readJson<any[]>('next/news.json', []);
   if (!Array.isArray(all)) return [];
-  return all.filter((n) => String(n?.competition || '') === leagueName).slice(0, 20);
+  const own = all.filter((n) => String(n?.competition || '') === leagueName);
+  // 目标站联赛页的 News 入口是通用足球新闻流；本联赛无单独稿件时回退到全站最新新闻，不留空页。
+  if (own.length || !fallbackAll) return own.slice(0, 20);
+  return all.slice(0, 20);
 }
 
 // 仅用于展示：ISO 国家代码 → 英文国家名（与 FotMob 标题行一致）
@@ -176,6 +179,16 @@ const STAT_LABEL: Record<string, string> = {
 export function statLabel(h: string | undefined): string {
   const k = String(h || '');
   return STAT_LABEL[k] || k;
+}
+
+/** 赛季冠军/球队统计里的队名 → FotMob 队徽 id（先走英文→中文→官方 id 表，再按原名查）。 */
+export function getTeamIdForName(name: string): string {
+  const raw = String(name || '').trim();
+  if (!raw) return '';
+  const ids = readJson<Record<string, string>>('fotmob_team_ids.json', {});
+  const zh = readJson<Record<string, Record<string, string>>>('fotmob_team_zh.json', {});
+  const cn = zh?.names?.[raw] || raw;
+  return String(ids[cn] || ids[raw] || '');
 }
 
 // 世界杯总览：ESPN 采集的小组积分榜（data/worldcup.json），按 A-L 组返回。

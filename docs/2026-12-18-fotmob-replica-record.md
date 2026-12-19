@@ -552,3 +552,40 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - CF Pages：wrangler 成功部署 **`a3b1f9d9.matlas-ath.pages.dev`**（Uploaded 10839 files / 712.14s，含 Functions）。回读部署HTML：首页含「大阪樱花」不含英文 Cerezo Osaka、含 `fm-next-day`；周五归档含 `hideKick`。
 - KV额度修复运行证据：`data/.cf_push_state.json` 在北京08:10已14写；修改代码后从08:27到08:47多个计划周期 `writes` 始终14（state文件更新时间变动但无新增写）；本地dry-run `would_write=[]`。说明取消定时强制重写已生效，之后只在真实比分/状态变化时耗KV写额度。
 - 清理：删除本轮 `matlas-gh-trash-*` 2个（3.60GB+3.59GB=7.19GB）、空 `matlas-gh-snap-*` 2个；删除CF临时副本 `.publish/matlas-site-cf` 3.45GB；旧Next构建移D临时后已删。收尾 **C可用53.81GB、D可用81.96GB**；无trash/snap/next-old/CF staging临时残留。本轮文档更新提交见main最新一条。
+---
+
+## 十六、2026-12-19 上午第九轮（左栏国家中英双语 / 全联赛页补齐 / 右上菜单目标式动效）
+
+### 1. 首页左侧「所有联赛」国家名称一次性改中英双语
+
+- `pages.py::_fm_home_body` 的 `_COUNTRIES` 组标签由纯英文改为 `{中文}（{English}）`，全53组：如 `中国（China）`、`德国（Germany）`、`国际（International）`、`沙特（Saudi Arabia）`。只改展示文本和 title，`data-country`/`data-zh` 与筛选逻辑不变，纯中文搜索仍命中。
+- 回读首页 `.fm-all-c-name` 53项全部含中文+括号英文，无纯英文残留；左栏原有宽度+ellipsis仍适配，桌面截图国家全部可见，未造成页面横向溢出。
+- 这里只改一次性展示数据，不引入运行期翻译。
+
+### 2. 全部联赛页按 FotMob 补齐（World Cup 既有样式保留）
+
+- 现状：`components/LeaguePage.tsx` 只有概览表格+TOTW，下面缺 Top players/News/右栏赛程，Table缺Form/Next，Player/Team stats只是文字汇总，Transfers是旧文本行，Seasons是旧列表，部分联赛新闻空。
+- 已升级（全部39个联赛共用同一套真实数据，缺失不臆造）：
+  1. **概览**：保留积分榜与右栏TOTW；新增真实 legend 色例（从 `table.legend` 的 indices/color/title 生成，行首色条改用 legend 实际颜色）；下方 `TopPlayersStrip` 三列评分最高/射手榜/助攻榜，球员头像、队徽、彩色数值胶囊；`LeagueNewsGrid` 新闻卡（标题/时间/有图才显示缩略图），可跳转 t8 全部；右栏 TOTW 下方新增 `LeagueScheduleAside`，按北京时间日期分组列未开赛16场，若赛季已结束/无未来赛程则回退 `league.recent` 近期赛果12场。
+  2. **积分榜 tab**：维度标签改为 全部/主场/客场/近5场/xG；每张维度表补「近5场」WDL 与「之后」对手队徽，补齐真实 legend。
+  3. **球员数据/球队数据 tab**：改为目标式三列统计卡（`.lg-statgrid2/.lg-statcard2`），每卡标题中文（沿用 `statLabel`）、领跑值彩色胶囊、Top3排名+头像/队徽+姓名/球队/数值；球员/球队分别使用 `stats.players/teams` 全量数据（英超球员48项、球队32项）。头像优先 `top` 列表里的球员id，其他排名缺头像时用队徽/首字占位。
+  4. **转会 tab**：`TransfersList` 新表头 转出/转入/球员/费用/日期；俱乐部/球员id映射队徽头像、中文位置、费用金额缩写（€689K/€12M/租借/自由转会/续约），日期转中文月日。
+  5. **赛季 tab**：3列赛季卡，历届冠军名字+真实队徽，缺 runner-up 的源字段不编造。
+  6. **新闻 tab**：使用统一新闻卡网格；`getLeagueNews(name, true)` 当本联赛无独立稿时回退全站最新足球新闻，避免空页（标题显示足球新闻）。
+  7. **无积分榜的杯赛**（英联杯/德国杯/欧冠等）：概览和积分榜 tab 回退真实 FixturesPane，不再显示空表；有 top 数据仍显示三榜/新闻。
+  8. **2026世界杯**：原有专属小组/冠军/赛制样式不动，只共享新赛季/统计/转会样式修复。
+- 全量静态产物核查39/39页：39页都有 tabbar、新闻卡、赛季卡、统计卡资源（原文匹配），38页有赛程/近期赛果；世界杯保持专属TOTW无可选赛程。4个上游 `stats` 数据本身为空的联赛（亚运女足/巴西杯/杯赛/解放者杯）仍显示空态，不伪造。抽样欧冠/英联杯/日职联/亚运女足均 HTTP200、0页面错误、1440无横向溢出；英超桌面滚动可见三榜、新闻、右栏赛程，tab点击仅显示对应一个 pane。
+- 像素回归更新 league-epl/seriea/ucl三个有意改版基线后 **18/18 PASS**；`build.py --strict`通过（100交易日/1318场/3597文件，0红线）。
+
+### 3. 首页右上角菜单展开动效（目标站 popover 风格）
+
+- 旧实现 `nav.site{display:none}` / `:checked{display:block}` 是硬切，没有过渡。目标站为右上锚定白色圆角浮层，从菜单按钮方向轻微缩放/淡入并带阴影。
+- `.nav-menu-btn` 和 `nav.site` 新动效（同时写入 `public/assets/style.css` 与 `layout.py` legacy CSS）：
+  - 关闭：`visibility:hidden; opacity:0; pointer-events:none; transform:translateY(-10px) scale(.955); transform-origin:88% 0;` 用 visibility 延迟 .22s 允许淡出；
+  - 打开：`opacity:1; transform:none; visibility:visible;` transition `opacity .15s ease, transform .24s cubic-bezier(.2,.8,.2,1)`；按钮 active 浅灰底+scale(.94)。
+  - 13个功能格 `nav-ci` 做轻微 translateY/scale 淡入并按列 stagger .025/.05s；hover仍浅灰。浮层宽度380→356、圆角24→20，更接近目标弹层比例。
+- 实测：初始 hidden/op0/matrix scale.955,-10px；点击后35ms时 opacity .576、scale .986、translate -3px；350ms后 opacity1、matrix identity、visible，浮层356宽/13项全部可见；点外部 checked=false、隐藏回到op0。截图 `.tmp/nav-menu-sandbox/r9-our-menu-open.png`。
+
+### 4. 本轮追加发现：KV额度修复稳定
+
+- `cf_push.py` 修改后从08:10到09:26（跨1小时+多个计划周期）`data/.cf_push_state.json` 的今日 `writes` 始终14，说明定时强制重写已完全停止；本轮所有构建/发布不再额外写KV。

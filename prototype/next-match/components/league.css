@@ -217,3 +217,131 @@ main.wrap { max-width: 1400px; margin: 16px auto; padding: 0 24px; }
   .lg-page .lg-dim { min-width: 720px; }
   .lg-page .lg-groups { grid-template-columns: 1fr; }
 }
+
+/* ===== 2026-12-19 全联赛页补齐：概览下钻、三榜、新闻、右栏赛程、统计卡、转会、赛季 ===== */
+.lg-page .lg-zones { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 12px 18px 11px;
+  border-top: 1px solid #f5f5f5; font-size: 12px; color: #717171; }
+.lg-page .lg-zones span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.lg-page .lg-zones i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+
+.lg-page .lg-topstrip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px;
+  background: #fff; border: 1px solid #f0f0f0; border-radius: 14px; overflow: hidden; }
+.lg-page .lg-topcol { padding: 14px 16px 2px; min-width: 0; }
+.lg-page .lg-topcol + .lg-topcol { border-left: 1px solid #f5f5f5; }
+.lg-page .lg-topcol-h { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 6px; }
+.lg-page .lg-topplayer { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 6px 0;
+  border-bottom: 1px solid #f5f5f5; }
+.lg-page .lg-topplayer-av { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; flex: none;
+  background: #f0f1f2; display: inline-flex; align-items: center; justify-content: center;
+  color: #9f9f9f; font-size: 14px; font-weight: 700; }
+.lg-page .lg-topplayer-av img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.lg-page .lg-topplayer-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lg-page .lg-topplayer-txt b { font-size: 14px; font-weight: 600; color: #1f1f1f; line-height: 1.35;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lg-page .lg-topplayer-txt small { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #717171;
+  line-height: 1.3; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lg-page .lg-top-crest { width: 15px; height: 15px; object-fit: contain; flex: none; }
+.lg-page .lg-topplayer-val { flex: none; min-width: 34px; padding: 4px 8px; border-radius: 16px; text-align: center;
+  font-size: 13px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.lg-page .lg-topall { display: block; text-align: center; padding: 12px 0 11px; font-size: 13px; font-weight: 600;
+  color: #111; cursor: pointer; user-select: none; }
+
+.lg-page .lg-newsblock { margin-top: 12px; background: #fff; border: 1px solid #f0f0f0; border-radius: 14px;
+  padding: 14px 18px 4px; }
+.lg-page .lg-newsblock-h { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 4px; }
+.lg-page .lg-newsgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 26px; }
+.lg-page .lg-news-card { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; min-width: 0;
+  border-bottom: 1px solid #f5f5f5; color: #1f1f1f; text-decoration: none; }
+.lg-page .lg-news-card:hover { color: #111; text-decoration: none; }
+.lg-page .lg-news-card-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.lg-page .lg-news-card-txt b { font-size: 14px; font-weight: 600; line-height: 1.5; color: inherit; }
+.lg-page .lg-news-card-txt small { font-size: 12px; color: #717171; line-height: 1.4; }
+.lg-page .lg-news-card img { width: 112px; height: 72px; object-fit: cover; border-radius: 7px; flex: none; }
+.lg-page .lg-news-more { display: block; text-align: center; padding: 13px 0 12px; font-size: 13px;
+  font-weight: 600; color: #111; cursor: pointer; }
+
+.lg-page .lg-sched { padding: 0 0 8px; }
+.lg-page .lg-sched-h { text-align: center; font-size: 15px; font-weight: 700; color: #111; padding: 15px 0 8px; }
+.lg-page .lg-sched-day { margin: 4px 12px 2px; padding: 9px 12px; border-radius: 8px; background: #f5f5f5;
+  font-size: 13px; font-weight: 600; color: #1f1f1f; }
+.lg-page .lg-sched-row { display: grid; grid-template-columns: minmax(0, 1fr) 20px 46px 20px minmax(0, 1fr);
+  align-items: center; gap: 5px; padding: 11px 14px; border-bottom: 1px solid #f5f5f5; font-size: 12.5px; }
+.lg-page .lg-sched-home { text-align: right; color: #1f1f1f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lg-page .lg-sched-away { text-align: left; color: #1f1f1f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lg-page .lg-sched-time { text-align: center; color: #4b5563; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lg-page .lg-sched-row .lg-crest { width: 20px; height: 20px; }
+
+.lg-page .lg-stats-heading { font-size: 18px; font-weight: 700; color: #111; margin: 4px 0 14px; line-height: 1.3; }
+.lg-page .lg-statgrid.lg-statgrid2 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 0; }
+.lg-page .lg-statcard.lg-statcard2 { padding: 0 16px 4px; border-radius: 14px; border: 1px solid #f0f0f0; background: #fff; }
+.lg-page .lg-statcard2 .lg-sc-h { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 14px 0 6px; margin: 0; font-size: 15px; font-weight: 700; color: #111; line-height: 1.35; }
+.lg-page .lg-sc-chev { color: #9f9f9f; font-size: 19px; font-weight: 400; line-height: 1; flex: none; }
+.lg-page .lg-sc2-row { display: flex; align-items: center; gap: 9px; min-height: 58px; padding: 6px 0;
+  border-bottom: 1px solid #f5f5f5; }
+.lg-page .lg-sc2-row:last-child { border-bottom: none; }
+.lg-page .lg-sc2-rank { width: 16px; flex: none; text-align: center; font-size: 13px; font-weight: 600; color: #111; }
+.lg-page .lg-sc2-av { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; flex: none; background: #f0f1f2;
+  display: inline-flex; align-items: center; justify-content: center; color: #9f9f9f; font-size: 12px; font-weight: 700; }
+.lg-page .lg-sc2-av img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.lg-page .lg-sc2-name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.lg-page .lg-sc2-name b { font-size: 13.5px; font-weight: 600; color: #1f1f1f; line-height: 1.4;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lg-page .lg-sc2-name small { font-size: 11px; color: #717171; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lg-page .lg-sc2-val { min-width: 32px; flex: none; text-align: center; padding: 4px 8px; border-radius: 15px;
+  font-size: 13px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.lg-page .lg-trwrap { padding: 0 16px 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.lg-page .lg-trhead { display: flex; align-items: center; justify-content: space-between; padding: 16px 2px 12px; }
+.lg-page .lg-trhead b { font-size: 18px; font-weight: 700; color: #111; }
+.lg-page .lg-trhead span { font-size: 12px; color: #717171; }
+.lg-page .lg-trcols { display: grid; grid-template-columns: minmax(140px, 1.2fr) minmax(140px, 1.2fr) minmax(170px, 1.3fr) 96px 64px;
+  gap: 8px; padding: 10px 6px; border-top: 1px solid #f0f0f0; border-bottom: 1px solid #f5f5f5; font-size: 12px; color: #717171; }
+.lg-page .lg-trrow.lg-trrow-rich { display: grid; grid-template-columns: minmax(140px, 1.2fr) minmax(140px, 1.2fr) minmax(170px, 1.3fr) 96px 64px;
+  gap: 8px; align-items: center; padding: 10px 6px; min-height: 58px; border-bottom: 1px solid #f5f5f5; font-size: 13px; }
+.lg-page .lg-trrow-rich .lg-trclub { display: flex; align-items: center; gap: 7px; min-width: 0; color: #1f1f1f; }
+.lg-page .lg-trrow-rich .lg-trclub > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lg-page .lg-trrow-rich .lg-trarrow { color: #111; font-weight: 400; font-size: 17px; }
+.lg-page .lg-trrow-rich .lg-crest { width: 24px; height: 24px; }
+.lg-page .lg-trplayer { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.lg-page .lg-trplayer-av { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: none; background: #f0f1f2;
+  display: inline-flex; align-items: center; justify-content: center; color: #9f9f9f; font-weight: 700; }
+.lg-page .lg-trplayer-av img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.lg-page .lg-trplayer-txt { display: flex; flex-direction: column; min-width: 0; }
+.lg-page .lg-trplayer-txt b { font-size: 13.5px; font-weight: 600; color: #1f1f1f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lg-page .lg-trplayer-txt small { font-size: 11px; color: #717171; margin-top: 1px; }
+.lg-page .lg-trrow-rich .lg-trfee { font-size: 13px; font-weight: 500; color: #111; }
+.lg-page .lg-trdate { font-size: 12px; color: #717171; white-space: nowrap; }
+
+.lg-page .lg-seasoncards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.lg-page .lg-seasoncard { background: #fff; border: 1px solid #f0f0f0; border-radius: 14px; padding: 16px 16px 18px; min-height: 122px; }
+.lg-page .lg-seasoncard-name { font-size: 17px; font-weight: 700; color: #111; line-height: 1.3; margin-bottom: 18px; }
+.lg-page .lg-seasonteam { display: flex; align-items: center; gap: 10px; }
+.lg-page .lg-seasonteam-crest { width: 34px; height: 34px; object-fit: contain; flex: none; }
+.lg-page .lg-seasonteam span { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.lg-page .lg-seasonteam b { font-size: 15px; font-weight: 600; color: #1f1f1f; line-height: 1.35; }
+.lg-page .lg-seasonteam small { font-size: 12px; color: #717171; line-height: 1.3; }
+
+@media (max-width: 1100px) {
+  .lg-page .lg-statgrid.lg-statgrid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg-page .lg-seasoncards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .lg-page .lg-topstrip { grid-template-columns: minmax(0, 1fr); }
+  .lg-page .lg-topcol + .lg-topcol { border-left: 0; border-top: 1px solid #f5f5f5; }
+  .lg-page .lg-newsgrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .lg-page .lg-topstrip { margin-top: 10px; border-radius: 12px; }
+  .lg-page .lg-topcol { padding: 12px 12px 2px; }
+  .lg-page .lg-newsblock { padding: 12px 12px 4px; border-radius: 12px; }
+  .lg-page .lg-news-card img { width: 92px; height: 62px; }
+  .lg-page .lg-statgrid.lg-statgrid2 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .lg-page .lg-statcard.lg-statcard2 { padding: 0 12px 4px; }
+  .lg-page .lg-seasoncards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .lg-page .lg-seasoncard { min-height: 0; padding: 14px; }
+  .lg-page .lg-seasoncard-name { margin-bottom: 12px; }
+  .lg-page .lg-trwrap { margin: 0 -12px; padding: 0 12px 6px; }
+  .lg-page .lg-trhead, .lg-page .lg-trcols { min-width: 760px; }
+  .lg-page .lg-sched-row { padding: 10px 12px; }
+}

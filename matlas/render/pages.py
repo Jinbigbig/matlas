@@ -4620,7 +4620,7 @@ def _fm_home_body(cfg: Config, day: Day, ms: list[Match], *,
             f'<input type="checkbox" id="fm-lg-c{ci}" class="fm-all-c-toggle fm-focus">'
             f'<label for="fm-lg-c{ci}" class="fm-all-c-head">'
             f'<span class="fm-all-c-flag">{_flag_img(country, pre) or flag}</span>'
-            f'<span class="fm-all-c-name">{C.esc(country)}</span>'
+            f'<span class="fm-all-c-name" title="{C.esc(zh)}（{C.esc(country)}）">{C.esc(zh)}（{C.esc(country)}）</span>'
             f'<span class="fm-all-c-n">{len(subs) if subs else ""}</span>'
             f'<span class="fm-all-c-arrow">›</span></label>'
             f'<div class="fm-all-c-body">{rows}</div>'
