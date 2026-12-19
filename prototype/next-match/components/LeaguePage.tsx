@@ -509,11 +509,13 @@ function SeasonCards({ seasons, teamIdByName }: { seasons: any[]; teamIdByName: 
 type Props = { league: any; name: string };
 
 export default function LeaguePage({ league, name }: Props) {
+  // 首页「世界杯」的数据键是历史别名「国际赛」；展示和专属世界杯视图统一按正式名处理。
+  const canonicalName = name === '国际赛' ? '世界杯' : name;
   const crest = leagueCrestUrl(name);
-  const fixtures = getLeagueFixtures(name);
+  const fixtures = getLeagueFixtures(canonicalName);
   const forms = teamFormAndNext(fixtures);
-  const xi = getLeagueXi(name);
-  const news = getLeagueNews(name, true);
+  const xi = getLeagueXi(canonicalName);
+  const news = getLeagueNews(canonicalName, true);
   const top = league?.top || {};
   const stats = league?.stats || {};
   const transfers = league?.transfers || [];
@@ -545,7 +547,7 @@ export default function LeaguePage({ league, name }: Props) {
       }
     }
   }
-  const wc = name === '世界杯' ? getWorldCupInfo() : null;
+  const wc = canonicalName === '世界杯' ? getWorldCupInfo() : null;
   return (
     <>
       <SiteHeader active="match" />
@@ -556,7 +558,7 @@ export default function LeaguePage({ league, name }: Props) {
               <div className="lg-hero-id">
                 {crest ? <img className="lg-hero-logo" src={crest} alt="" /> : <span className="lg-hero-ph">◉</span>}
                 <div className="lg-hero-txt">
-                  <h1 className="lg-hero-name">{val(name || league?.name)}</h1>
+                  <h1 className="lg-hero-name">{val(canonicalName || league?.name)}</h1>
                   <div className="lg-hero-country">{countryNameZh(league?.country)}{league?.season ? ` · ${league.season}` : ''}</div>
                 </div>
               </div>
@@ -594,7 +596,7 @@ export default function LeaguePage({ league, name }: Props) {
                         {rows.length ? <OverviewTable rows={rows} forms={forms} legend={legend} /> : <FixturesPane fixtures={fixtures} />}
                       </div>
                       {hasTop ? <TopPlayersStrip top={top} /> : null}
-                      <LeagueNewsGrid items={news} limit={6} title={news[0]?.competition === name ? '新闻' : '足球新闻'} />
+                      <LeagueNewsGrid items={news} limit={6} title={news[0]?.competition === canonicalName ? '新闻' : '足球新闻'} />
                     </div>
                     <aside className="lg-sidecol">
                       <TeamOfWeek rounds={xi} />

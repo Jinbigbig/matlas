@@ -403,6 +403,9 @@ def render_league_index(cfg: Config, rows: list[A.LeagueRow],
                         standings: set[str] | None = None,
                         alias: dict[str, str] | None = None) -> str:
     base = cfg.base_url.rstrip("/")
+    # 「国际赛」是数据采集时给同一届世界杯起的别名，不是另一项赛事；
+    # 旧赛果行和下方 worldcup.json 的完整世界杯卡只能保留后者，避免重复计数/重复卡片。
+    rows = [r for r in rows if r.name not in ("国际赛", "世界杯")]
     if not rows:
         body = L.page_title("leagues", "联赛横比") + _empty()
         return L.page(cfg, title="联赛横比", description="各联赛进球、胜负分布与攻防节奏对比",

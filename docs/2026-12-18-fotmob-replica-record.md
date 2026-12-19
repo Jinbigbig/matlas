@@ -650,3 +650,14 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - GH Pages：站点提交 **`710056a0cac`** 已 push（其后定时快照自动叠加）。raw回读 GH `/leagues/挪超/`：含 博德闪耀/维京/罗森博格，旧 `Bodo/Glimt` 已不在页面。
 - CF Pages：wrangler 成功部署 **`https://e68a6db3.matlas-ath.pages.dev`**（Uploaded10743 files / 722.16s，含Functions）。raw回读 CF `/leagues/挪超/` 同样：612394字节，博德闪耀/维京/罗森博格=true，Bodo/Glimt=false。全部39联赛442行积分榜本地DOM扫描非中文0。
 - 清理：删除 CF staging 3.48GB、gh trash `matlas-gh-trash-ip5t5164` 3.63GB、空snap `matlas-gh-snap-_g0l0vp2`；旧Next临时已删。收尾 **C可用48.74GB、D可用81.41GB**；trash/snap、next-old、C TEMP matlas-next、CF staging 均0残留。文档提交见 main 最新一条。
+---
+
+## 二十二、2026-12-19 下午第十二轮（所有联赛重复「世界杯/国际赛」卡片合并）
+
+- 用户截图 `/leagues/` 横比网格同时出现「世界杯」（104场/2.96球/35%）和「国际赛」（23场/3.26球/65%），且两卡都是同一奖杯徽章。
+- 根因：`fotmob_leagues.json` 同时保存历史别名 `国际赛` 与 `世界杯`，两者内容完全一致（name=World Cup、country=INT、season=2026）；首页等 `_LG_LABEL` 已把国际赛显示为世界杯，但 `extra_pages.render_league_index` 直接使用 `AN.league_board(ordered)` 的原名，并且又用 `worldcup.json` 的真实赛果手工插入了104场世界杯卡，于是「国际赛」旧赛果行和正式世界杯卡同页并存。两者并非两项赛事，不应重复展示。
+- 修复：
+  1. `extra_pages.render_league_index` 在插入正式世界杯卡前过滤原 rows 中 `name in ("国际赛","世界杯")` 的旧行，只保留下方由 worldcup.json 注入的唯一世界杯卡（104场，数据口径与其它联赛一致）。不改采集数据键，避免影响引用。
+  2. `LeaguePage` 将入口别名 `国际赛` 规范化为 `世界杯`：hero标题显示世界杯，fixtures/xi/news/WC视图都用规范名；实际首页链接 `/leagues/国际赛` 现在展示世界杯专属小组/淘汰赛视图，而非普通联赛视图。
+- 验证：`/leagues/` 卡片总数 40→**39**，世界杯=**1**、国际赛=**0**；世界杯卡链接 `/matlas/worldcup/`。`/leagues/国际赛/` 实际渲染 h1=世界杯、sub=国际·2026、`.lg-wcwrap=true`、24个小组卡、非普通topstrip。截图 `.tmp/nav-menu-sandbox/r12-leagues.png`。
+- 构建：Python strict通过（100交易日/1319场/3616文件）。视觉门首次因实时快照推进导致 home/matches 高度变化，刷新 home/home-fav/home-cal/matches 4个动态基线后 18/18 PASS；其余 league-epl/seriea/ucl 等全部通过。
