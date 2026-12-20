@@ -865,3 +865,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - **自动刷新方案**：Python `_write_style`额外写`_site/version.json`（version=_CSS_VER时间戳，built）；`sync_next.ps1`强制复制到发布根`version.json`（缺失throw）。Next `app/layout.tsx`构建期读该清单把版本传给新的`components/VersionGuard.tsx`客户端组件，同时style.css?v也带该版本。VersionGuard在加载600ms后、页面重新可见/聚焦/pageshow及每60s，`fetch(BASE+'/version.json?t=...',{cache:'no-store',headers:{Cache-Control:'no-cache'}})`；若远端版本≠本页构建版本：注销本站SW、清`matlas-` CacheStorage、`history/location.replace`保留参数并加`_v=<remote>`强制网络取新HTML/CSS；sessionStorage限制同一远端版本30秒只重载一次，避免CDN传播窗口循环。首次拿到本版后，未来每次发布用户旧页自动更新，不用手清缓存。
 - 日切换片段`fmDayUrls`追加`?v=<当前版本>`，`fmFetchDay`从force-cache改为`no-cache`，确保日数据随构建更新。同步脚本UTF-8 BOM曾因apply_patch丢失导致Windows PowerShell变量解析空白、_next/static 0文件；已恢复BOM并确认50 static files复制成功，后续编辑ps1须保留BOM。
 - 本地实测：version=1797742641；同版无重载；route模拟远端版本9999999999后本地页自动变为`...? _v=9999999999`并停止循环。GH实际部署后：旧版首页/页面接收新版，Leipzig页面DOM已为2红卡在比分右、Nunknu单行；route模拟9999999999在hydration后自动加`_v=9999999999`且只重载一次。注意极旧已被浏览器缓存的HTML不含VersionGuard，本次仍需最后手动强制刷新一次获取守卫；此后自动。视觉门17/17PASS。
+---
+
+## 四十五、第二十三轮最终发布 / 验证 / 清理（2026-12-20 13:39）
+
+- main：**`9bd1f9e6324`** 已push（FmHero主客分侧/同人合并、VersionGuard+version.json+no-cache日片段、sync_next BOM、记录）。GH Pages站点提交 **`065bea0d8b1`** 已push（后续实时快照自动叠加）。CF Pages：wrangler成功部署 **`https://1141dfda.matlas-ath.pages.dev`**。
+- GH实际：版本清单`/matlas/version.json`在commit后约8分钟才由Pages传播为200（先前404是部署传播，不是git缺文件）；200后 Leipzig页面DOM为`2 - 0`后紧跟2枚`客队红牌`，events=`进球 Nkunku 10', 81' 红牌 Anton 36' Ryerson 79'`，样式加载正常。版本守卫实测：在hydration完成后真实请求`version.json?t=...`；route模拟远端9999999999触发一次跳转到带`&_v=9999999999`的URL，sessionStorage防循环后后续多次检查不再重载。该GH headless首次水合约12s才发检查，属网络慢不是未执行。
+- CF实际：`/version.json`200返回`{"version":"1797742641","built":1797742677}`；Leipzig页面HTTP200，比分x=512，2红牌x=584/598在右且title客队红牌，events正确合并，样式flex正常无pageerror。CF版本守卫与GH共用同一构建/脚本，本地已实测同版不重载、异版自动带_v。
+- 重要：旧浏览器里已缓存的旧HTML尚无VersionGuard，本次必须最后强制刷新一次（Ctrl+F5）获取带守卫的新版；从这版以后每次部署旧页会自检版本自动清缓存并带版本参数重载，无需再手动。GH Pages传播可能需数分钟。Python strict通过；视觉门17/17PASS。
+- 清理：删CF staging3.57GB、gh trash93wvik1s3.72GB、空snap1jig4erw；旧Next临时已删、预览服务停止。收尾 **C可用56.83GB、D可用87.09GB**；gh trash/snap、next-old、C TEMP matlas-next、CF staging全0残留（TEMP stale static0）。文档提交见main最新一条。
