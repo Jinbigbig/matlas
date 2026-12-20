@@ -839,3 +839,10 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - CF Pages：wrangler成功部署 **`https://aa4a9939.matlas-ath.pages.dev`**（含Functions，14920 files级）。
 - 最终CF Playwright截图同款球队页`/team/纽卡斯尔/`：初始200时match-card显示`VS (0-0)`且红牌直立小卡已显示、title「当场红牌 主1·客0」；实时轮询后（约17s）变为大号`1-4`一行、下方`1-1`一行，不再拍平成1-41-1；红块home1/away0和title保持。截图`.tmp/nav-menu-sandbox/r21-cf-matchcard-after.png`与目标灰头比赛卡布局一致，红牌在比分上方。单场页上一轮已验证redHeader1+Kelleher31'事件。
 - 视觉门17/17PASS。清理CF staging3.53GB、本轮前后累积trash2项(7.20+3.67=10.87GB)、空snap2项；旧Next临时已删、预览服务停止。收尾 **C可用54.22GB、D可用89.86GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 四十二、2026-12-20 中午第二十二轮（首页选前一天时旧日内容滞留：切日反馈与慢网兜底）
+
+- 用户截图：GH首页根路径默认今天正常；选前日后地址栏已是`?date=2026-12-19`，但标题仍「今天」、卡片仍12-20。复核最新GH：直接打开`?date=2026-12-19`能正确显示周六12-19；先在根路径打开今天再触发`.date-cal`change，本地约500ms更新，但GH约2.5–3s才替换，期间日历input已变19而标题/卡片仍旧日；在GH hydration前过早选日曾见旧日滞留更久。因此不是日期数据错误，而是原地切日等待dayfrag期间没有即时反馈/无超时，慢网或旧缓存时看起来“选了还是今天”。
+- 修复`layout.py`内联JS `fmJumpToDate`：一触发就立刻把`.ml-time-title`改成目标星期+月日（用UTC正午计算避免时区跨日）、所有`.fm-home .date-cal`同步目标值、`aria-busy=true`、旧区块opacity0.42并pointer-events:none；同时提前`history.replaceState`写首页`?date=目标日`且保留`__NA`跳Next整树重渲染。网络返回后再用目标日`.fm-home`整块替换，新节点无loading内联样式，正常交互。新增3.2秒兜底：若片段仍未取到，直接`window.location.href=url`整页进入该日归档，不再停留旧日卡片；成功/失败都清理timer/防重入。
+- 本地验证change后30ms即：`?date=2026-12-19`、标题`周六 12-19`、date-cal=2026-12-19、首场`日职联周六00113:00`（缓存命中极快），无pageerror。慢网时先显示目标日和淡出加载态；超时则整页归档。视觉门因当日实时数据变化更新home/home-fav/home-cal/league-epl/league-seriea/team-juve/team-liv7个动态基线，最终17/17PASS。源码`matlas/render/layout.py`，同步重建Pythonstrict/Next并推送GH+CF。

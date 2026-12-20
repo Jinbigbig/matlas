@@ -4993,7 +4993,7 @@ function fmBuildNextNode(html) {{
   var doc = new DOMParser().parseFromString(html, "text/html");
   return doc.querySelector(".fm-home");
 }}
-function fmJumpToDate(dateStr, pre, fromChange) {{
+function fmJumpToDate(dateStr, pre, fromChange) {{  
   // 用 location.pathname 判断站点形态（此 script 块内没有 ROOT 变量）：
   // GH Pages 挂在 /matlas/ 子路径下，页面是 clean URL（无 .html），归档页形如
   // /matlas/days/<date>/；Python 源站 / CF 站则是 /days/<date>.html。
@@ -5004,13 +5004,41 @@ function fmJumpToDate(dateStr, pre, fromChange) {{
   var cur = document.querySelector(".fm-home");
   if (!cur) {{ window.location.href = targetUrl; return; }}
   var seq = ++fmJumpSeq;
+  var finished = false;
+  // 选中后立刻反馈：标题/日历先切到目标日，旧赛程淡出并锁定，避免慢网络时仍像“今天”。
+  var titleEl = cur.querySelector(".ml-time-title");
+  if (titleEl) {{
+    try {{
+      var dp = dateStr.split("-");
+      var dd = new Date(Date.UTC(Number(dp[0]), Number(dp[1]) - 1, Number(dp[2]), 12));
+      var wd = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][dd.getUTCDay()];
+      titleEl.textContent = wd + " " + dp[1] + "-" + dp[2];
+    }} catch (e) {{}}
+  }}
+  var cals = cur.querySelectorAll(".date-cal");
+  for (var ci = 0; ci < cals.length; ci++) cals[ci].value = dateStr;
+  cur.setAttribute("aria-busy", "true");
+  cur.style.transition = "opacity .12s ease";
+  cur.style.opacity = "0.42";
+  cur.style.pointerEvents = "none";
+  try {{
+    var early = window.history.state;
+    var ens = (early && typeof early === "object") ? Object.assign({{}}, early) : {{}};
+    ens.__NA = true;
+    history.replaceState(ens, "", targetUrl);
+  }} catch (e) {{}}
+  // 慢网兜底：3.2秒仍未拿到片段就直接整页进入该日归档，绝不停在旧日数据上。
+  var jumpTimer = setTimeout(function () {{
+    if (!finished && seq === fmJumpSeq) {{ finished = true; window.location.href = url; }}
+  }}, 3200);
   var oldFav = document.getElementById("fm-fav-filter");
   var favOn = !!(oldFav && oldFav.getAttribute("aria-pressed") === "true");
   // 只取消排队中的预取，在途请求继续完成并落缓存（下次切到该日直接命中）
   fmCancelQueued();
   fmFetchDay(dateStr, pre).then(function (html) {{
-      if (seq !== fmJumpSeq) return;
-      if (!html) {{ window.location.href = url; return; }}
+      if (finished || seq !== fmJumpSeq) return;
+      if (!html) {{ finished = true; clearTimeout(jumpTimer); window.location.href = url; return; }}
+      finished = true; clearTimeout(jumpTimer);
       var cur2 = document.querySelector(".fm-home");
       if (!cur2) {{ window.location.href = url; return; }}
       var next = fmBuildNextNode(html);
@@ -5038,7 +5066,7 @@ function fmJumpToDate(dateStr, pre, fromChange) {{
       setTimeout(function () {{ if (seq === fmJumpSeq) fmPrefetchAround(dateStr, pre); }}, 300);
     }})
     .catch(function () {{
-      if (seq === fmJumpSeq) window.location.href = url;
+      if (!finished && seq === fmJumpSeq) {{ finished = true; clearTimeout(jumpTimer); window.location.href = url; }}
     }});
 }}
 // 前后翻日箭头：拦截为原地切换（首页 .fm-arrow / 归档页 .v4-day-arrow 都是 <a href=days/...>）。
