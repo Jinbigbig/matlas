@@ -4230,10 +4230,10 @@ def _fm_standings_carousel(boards: dict[str, dict[str, list[dict]]],
     每卡展示完整联赛榜（全部球队：名次/队徽/队名/场次/净胜球/积分），点击进联赛积分榜页。
     """
     featured = [
-        ("英超", "England"), ("西甲", "Spain"), ("意甲", "Italy"),
-        ("德甲", "Germany"), ("法甲", "France"),
+        ("英超", "England"), ("欧冠", "International"), ("西甲", "Spain"),
+        ("德甲", "Germany"), ("意甲", "Italy"),
     ]
-    cards, dots, radios = [], [], []
+    cards, dots = [], []
     idx = 0
     for lg, country in featured:
         groups = boards.get(lg) or {}
@@ -4279,9 +4279,10 @@ def _fm_standings_carousel(boards: dict[str, dict[str, list[dict]]],
         if not rows:
             continue
         idx += 1
-        radios.append(f'<input type="radio" name="fm-st" id="fm-st-{idx}"'
-                      f'{" checked" if idx == 1 else ""} class="fm-st-radio">')
-        dots.append(f'<label for="fm-st-{idx}" class="fm-st-dot" aria-label="{C.esc(lg)}"></label>')
+        dots.append(
+            f'<button type="button" class="fm-st-dot{" is-active" if idx == 1 else ""}" '
+            f'data-st-index="{idx}" aria-label="{C.esc(lg)}" aria-pressed="{"true" if idx == 1 else "false"}"></button>'
+        )
         crest = logos.league_crest_url(lg)
         ic = (f'<img src="{pre}{crest}" alt="" loading="lazy">' if crest else "")
         trs = ""
@@ -4302,9 +4303,9 @@ def _fm_standings_carousel(boards: dict[str, dict[str, list[dict]]],
                 "</tr>"
             )
         cards.append(
-            f'<div class="fm-st-card p{idx}">'
+            f'<div class="fm-st-card p{idx}{" is-active" if idx == 1 else ""}" data-st-card="{idx}">'
             f'<div class="fm-st-head"><div><b>{C.esc(lg)}</b><small>{C.esc(country)}</small></div>'
-            f'{ic}</div>'
+            f'<span class="fm-st-logo">{ic}</span></div>'
             '<table class="fm-st-tbl"><thead><tr>'
             '<th>#</th><th></th><th>场</th><th>净</th><th>分</th>'
             f'</tr></thead><tbody>{trs}</tbody></table>'
@@ -4313,13 +4314,20 @@ def _fm_standings_carousel(boards: dict[str, dict[str, list[dict]]],
     if not cards:
         return ""
     n = len(cards)
+    chev_left = ('<svg width="25" height="25" viewBox="0 0 25 25" aria-hidden="true">'
+                 '<circle cx="12.5" cy="12.5" r="12.5" fill="#f5f5f5"/>'
+                 '<path d="M14.1 7.1 8.7 12.5l5.4 5.4" fill="none" stroke="#222" '
+                 'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    chev_right = ('<svg width="25" height="25" viewBox="0 0 25 25" aria-hidden="true">'
+                  '<circle cx="12.5" cy="12.5" r="12.5" fill="#f5f5f5"/>'
+                  '<path d="M10.9 7.1l5.4 5.4-5.4 5.4" fill="none" stroke="#222" '
+                  'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
     return (
-        '<div class="fm-st-carousel" style="--fm-st-n:' + str(n) + '">'
-        + "".join(radios)
+        '<div class="fm-st-carousel" style="--fm-st-n:' + str(n) + '" aria-label="主流联赛积分榜轮播">'
         + '<div class="fm-st-nav">'
-        + f'<label for="fm-st-{n}" class="fm-st-arrow fm-st-prev" aria-label="上一个">‹</label>'
+        + f'<button type="button" class="fm-st-arrow fm-st-prev" aria-label="上一个联赛">{chev_left}</button>'
         + '<div class="fm-st-dots">' + "".join(dots) + "</div>"
-        + '<label for="fm-st-1" class="fm-st-arrow fm-st-next" aria-label="下一个">›</label>'
+        + f'<button type="button" class="fm-st-arrow fm-st-next" aria-label="下一个联赛">{chev_right}</button>'
         + "</div>"
         + '<div class="fm-st-panes">' + "".join(cards) + "</div>"
         "</div>"

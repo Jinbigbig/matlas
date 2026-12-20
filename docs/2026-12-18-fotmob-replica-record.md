@@ -874,3 +874,13 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - CF实际：`/version.json`200返回`{"version":"1797742641","built":1797742677}`；Leipzig页面HTTP200，比分x=512，2红牌x=584/598在右且title客队红牌，events正确合并，样式flex正常无pageerror。CF版本守卫与GH共用同一构建/脚本，本地已实测同版不重载、异版自动带_v。
 - 重要：旧浏览器里已缓存的旧HTML尚无VersionGuard，本次必须最后强制刷新一次（Ctrl+F5）获取带守卫的新版；从这版以后每次部署旧页会自检版本自动清缓存并带版本参数重载，无需再手动。GH Pages传播可能需数分钟。Python strict通过；视觉门17/17PASS。
 - 清理：删CF staging3.57GB、gh trash93wvik1s3.72GB、空snap1jig4erw；旧Next临时已删、预览服务停止。收尾 **C可用56.83GB、D可用87.09GB**；gh trash/snap、next-old、C TEMP matlas-next、CF staging全0残留（TEMP stale static0）。文档提交见main最新一条。
+---
+
+## 四十六、2026-12-20 下午第二十四轮（首页右栏积分榜轮播：真实按钮、目标样式、同队排名变化FLIP动画）
+
+- 用户反馈箭头失效、样式与目标有差异、目标翻页排名变化有动态效果。定位真实组件为Python `_fm_standings_carousel`生成的`.fm-st-carousel`（主页Next legacy嵌入），旧实现用隐藏radio+label[:for]，内联JS每次change改箭头for。全新浏览器本地/GH旧版实测可切，但该结构依赖radio状态、React hydration/旧缓存时易看似无效；改为真实原生button事件委托彻底去依赖。
+- 对照目标FotMob首页右栏League of the Week实测：顺序 Premier League→Champions League→LaLiga→Bundesliga→Serie A（原我们错为英超→西甲→意甲→德甲→法甲，已改英超→欧冠→西甲→德甲→意甲，欧冠榜36队取自boards）。目标卡片宽306；箭头25/26圆内实心浅灰#f5f5f5+粗线chevron；点径10/选中放大1.1绿色#00985f，未选黑#222透明度.2；标题16/500，国家14/#717；联赛圆徽48直径+1px#e8e8e8边框内图24；表头/正文13，行高36，积分500；排名左条2×28圆角1。已按此改layout.py CSS。
+- 排名条对齐目标：英超等国内联赛前4绿色#2ad572、第5深蓝#0046a7、末3红色#ff4646；欧冠前8绿、9–24亮蓝#0294f0、其余无条。不再所有前4蓝。
+- DOM重构：隐藏radio全删；箭头为`<button type=button class=fm-st-arrow ... aria-label=上一个/下一个联赛>`内嵌目标式SVG，圆点为真实button aria-label联赛名/aria-pressed；卡片与圆点用`.is-active`状态，CSS仅`.fm-st-card.is-active{display:block}`。JS用document级委托点击箭头/圆点，首尾循环，兼容日期切换替换`.fm-home`后的新节点；键盘可聚焦Enter/Space原生触发。
+- 动态效果：`stMove`在切前测旧活动表所有行的队名→top，再显示新表；新表中同名球队按旧/新top差做WAAPI FLIP位移动画430ms cubic-bezier(.22,.75,.25,1)，opacity.92→1、移动行z-index提高白底；新出现球队从translateY(9px)+opacity0淡入上移330ms，前10行依次延迟14ms；无变化/新队名无匹配时仅相应处理，prefers-reduced-motion跳过动画。实测本地英超→欧冠120ms时：利物浦/阿森纳/曼城/阿斯顿维拉等旧英超球队带负向位移(如阿森纳约-92px)正在430ms动画，新队皇家马德里等330ms淡入，约700ms后animation全部0、欧冠36行显示；圆点第二颗绿色。截图`.tmp/nav-menu-sandbox/r24-carousel-after-styled.png`与动画帧`r24-carousel-anim120.png`。
+- strict通过、Next重建通过；视觉门home/home-fav/home-cal为有意外观改版更新3基线，最终17/17PASS。版本清单已随构建变新，带上一轮VersionGuard的浏览器会自动刷新本版。

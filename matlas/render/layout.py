@@ -2090,58 +2090,68 @@ body .fm-list-title, body .lg-hero-title, body .mc-team span {
 .fm-news-item .fm-nt small { display: block; margin-top: 5px; color: #9f9f9f; font-size: 12px; }
 .fm-news-item img { width: 84px; height: 60px; object-fit: cover; border-radius: 8px; flex: none; }
 /* 右栏底部：联赛积分榜轮播卡（对齐 FotMob 的分页点 + 左右箭头） */
-.fm-st-carousel { border-top: 8px solid #fafafa; padding: 14px 0 6px; }
-.fm-st-radio { position: absolute; opacity: 0; pointer-events: none; }
+.fm-st-carousel { border-top: 8px solid #fafafa; padding: 10px 0 0; }
 .fm-st-nav { display: flex; align-items: center; justify-content: space-between;
-  padding: 0 14px 12px; }
-.fm-st-arrow { width: 28px; height: 28px; border-radius: 50%; background: #f5f5f5;
-  display: flex; align-items: center; justify-content: center; font-size: 18px;
-  color: #717171; cursor: pointer; user-select: none; }
-.fm-st-arrow:hover { background: #eaeaea; color: #222; }
-.fm-st-dots { display: flex; gap: 6px; }
-.fm-st-dot { width: 7px; height: 7px; border-radius: 50%; background: #d5d5d5; cursor: pointer; }
+  padding: 0 16px 5px; }
+.fm-st-arrow { width: 25px; height: 25px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; user-select: none; line-height: 0; }
+.fm-st-arrow svg { display: block; }
+.fm-st-arrow:hover svg circle { fill: #e9e9e9; }
+.fm-st-arrow:focus-visible, .fm-st-dot:focus-visible { outline: 2px solid #00985f; outline-offset: 2px; }
+.fm-st-dots { display: flex; align-items: center; gap: 9px; }
+.fm-st-dot { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%;
+  background: #222; opacity: .2; cursor: pointer; transition: background .2s ease, opacity .2s ease, transform .2s ease; }
+.fm-st-dot.is-active { background: #00985f; opacity: 1; transform: scale(1.1); }
 .fm-st-panes { position: relative; }
-.fm-st-card { display: none; padding: 0 14px 14px; }
+.fm-st-card { display: none; padding: 0 0 16px; }
+.fm-st-card.is-active { display: block; }
 .fm-st-head { display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 10px; }
-.fm-st-head b { display: block; font-size: 15px; color: #222; }
-.fm-st-head small { display: block; color: #9f9f9f; font-size: 12px; margin-top: 2px; }
-.fm-st-head img { width: 28px; height: 28px; object-fit: contain; }
-.fm-st-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
-.fm-st-tbl th { color: #9f9f9f; font-weight: 500; font-size: 12px; padding: 4px 2px;
-  border-bottom: 1px solid #f0f0f0; text-align: right; }
-.fm-st-tbl th:nth-child(1), .fm-st-tbl th:nth-child(2) { text-align: left; }
-.fm-st-tbl td { padding: 6px 2px; border-bottom: 1px solid #f7f7f7; text-align: right;
-  color: #383838; }
-.fm-st-tbl td.fm-st-rk { text-align: left; width: 20px; color: #9f9f9f; font-weight: 600;
+  height: 80px; padding: 0 16px; border-bottom: 1px solid #f0f0f0; }
+.fm-st-head b { display: block; font-size: 16px; line-height: 16px; font-weight: 500; color: #222; }
+.fm-st-head small { display: block; color: #717171; font-size: 14px; line-height: 16px; margin-top: 8px; }
+.fm-st-logo { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #e8e8e8;
+  background: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.fm-st-logo img { width: 24px; height: 24px; object-fit: contain; display: block; }
+.fm-st-tbl { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: auto; }
+.fm-st-tbl th { color: #717171; font-weight: 500; font-size: 12px; padding: 8px 4px 6px;
+  border-bottom: 0; text-align: right; }
+.fm-st-tbl th:nth-child(1) { width: 28px; padding-left: 16px; text-align: left; }
+.fm-st-tbl th:nth-child(2) { text-align: left; }
+.fm-st-tbl th:last-child { padding-right: 16px; }
+.fm-st-tbl td { height: 36px; padding: 0 4px; border-bottom: 0; text-align: right;
+  color: #222; font-size: 13px; font-weight: 500; line-height: 18px; }
+.fm-st-tbl td.fm-st-rk { text-align: left; width: 28px; padding-left: 16px; color: #222; font-weight: 500;
   position: relative; }
-.fm-st-tbl tr:nth-child(-n+4) td.fm-st-rk::before { content: ''; position: absolute;
-  left: -6px; top: 5px; bottom: 5px; width: 2px; border-radius: 2px; background: #2563eb; }
-.fm-st-tbl tr:nth-child(5) td.fm-st-rk::before { content: ''; position: absolute;
-  left: -6px; top: 5px; bottom: 5px; width: 2px; border-radius: 2px; background: #4a90d9; }
+.fm-st-tbl td.fm-st-rk::before { content: ''; position: absolute; display: block;
+  left: 0; top: 4px; width: 2px; height: 28px; border-radius: 1px; background: transparent; }
+.fm-st-card.p1 tbody tr:nth-child(-n+4) td.fm-st-rk::before,
+.fm-st-card.p3 tbody tr:nth-child(-n+4) td.fm-st-rk::before,
+.fm-st-card.p4 tbody tr:nth-child(-n+4) td.fm-st-rk::before,
+.fm-st-card.p5 tbody tr:nth-child(-n+4) td.fm-st-rk::before { background: #2ad572; }
+.fm-st-card.p1 tbody tr:nth-child(5) td.fm-st-rk::before,
+.fm-st-card.p3 tbody tr:nth-child(5) td.fm-st-rk::before,
+.fm-st-card.p4 tbody tr:nth-child(5) td.fm-st-rk::before,
+.fm-st-card.p5 tbody tr:nth-child(5) td.fm-st-rk::before { background: #0046a7; }
+.fm-st-card.p1 tbody tr:nth-last-child(-n+3) td.fm-st-rk::before,
+.fm-st-card.p3 tbody tr:nth-last-child(-n+3) td.fm-st-rk::before,
+.fm-st-card.p4 tbody tr:nth-last-child(-n+3) td.fm-st-rk::before,
+.fm-st-card.p5 tbody tr:nth-last-child(-n+3) td.fm-st-rk::before { background: #ff4646; }
+.fm-st-card.p2 tbody tr:nth-child(-n+8) td.fm-st-rk::before { background: #2ad572; }
+.fm-st-card.p2 tbody tr:nth-child(n+9):nth-child(-n+24) td.fm-st-rk::before { background: #0294f0; }
 .fm-st-tbl td.fm-st-tm { text-align: left; white-space: nowrap; }
 .fm-st-tbl td.fm-st-tm .fm-st-wrap { display: inline-flex; align-items: center; gap: 6px;
   max-width: 100%; }
 .fm-st-tbl td.fm-st-tm img, .fm-st-ph { width: 18px; height: 18px; object-fit: contain; flex: none; }
 .fm-st-ph { display: inline-flex; align-items: center; justify-content: center;
   background: #f0f0f0; border-radius: 50%; font-size: 10px; color: #717171; }
-.fm-st-tbl td.fm-st-tm span { white-space: nowrap; font-size: 12px; }
-.fm-st-tbl td.fm-st-pts { font-weight: 700; color: #222; }
+.fm-st-tbl td.fm-st-tm span { white-space: nowrap; font-size: 13px; font-weight: 400; color: #222; }
+.fm-st-tbl td.fm-st-gd, .fm-st-tbl td.fm-st-p { font-weight: 400; }
+.fm-st-tbl td.fm-st-pts { font-weight: 500; padding-right: 16px; color: #222; }
+.fm-st-tbl tr.fm-st-moving { position: relative; z-index: 4; background: #fff; will-change: transform; }
 .fm-st-more { display: inline-block; margin-top: 10px; font-size: 13px; color: #2563eb;
   text-decoration: none; }
 .fm-st-more:hover { text-decoration: none; color: #007a4d; }
-/* radio 选中态：显示对应卡 + 高亮对应圆点 */
-.fm-st-radio:nth-of-type(1):checked ~ .fm-st-panes .fm-st-card.p1,
-.fm-st-radio:nth-of-type(2):checked ~ .fm-st-panes .fm-st-card.p2,
-.fm-st-radio:nth-of-type(3):checked ~ .fm-st-panes .fm-st-card.p3,
-.fm-st-radio:nth-of-type(4):checked ~ .fm-st-panes .fm-st-card.p4,
-.fm-st-radio:nth-of-type(5):checked ~ .fm-st-panes .fm-st-card.p5 { display: block; }
-.fm-st-radio:nth-of-type(1):checked ~ .fm-st-nav .fm-st-dot:nth-child(1),
-.fm-st-radio:nth-of-type(2):checked ~ .fm-st-nav .fm-st-dot:nth-child(2),
-.fm-st-radio:nth-of-type(3):checked ~ .fm-st-nav .fm-st-dot:nth-child(3),
-.fm-st-radio:nth-of-type(4):checked ~ .fm-st-nav .fm-st-dot:nth-child(4),
-.fm-st-radio:nth-of-type(5):checked ~ .fm-st-nav .fm-st-dot:nth-child(5) {
-  background: #2563eb; transform: scale(1.3); }
 @media (max-width: 1100px) { .fm-home { grid-template-columns: 280px minmax(0,1fr); }
   .fm-home .fm-col-news { display: none; } }
 @media (max-width: 760px) { .fm-home { grid-template-columns: 1fr; }
@@ -5432,25 +5442,92 @@ document.addEventListener("click", function (e) {{
 }});
 syncFmListFollow();
 window.addEventListener("storage", syncFmListFollow);
-// 积分榜轮播：左右箭头根据当前选中项动态指向上/下一张（首尾循环）
+// 积分榜轮播：真实 button + 事件委托，切换联赛时同队名按名次变化做 FLIP 位移动画。
 (function () {{
-  [].slice.call(document.querySelectorAll(".fm-st-carousel")).forEach(function (box) {{
-    var radios = [].slice.call(box.querySelectorAll(".fm-st-radio"));
-    var prev = box.querySelector(".fm-st-prev");
-    var next = box.querySelector(".fm-st-next");
-    if (radios.length < 2 || !prev || !next) return;
-    function current() {{
-      for (var i = 0; i < radios.length; i++) if (radios[i].checked) return i;
-      return 0;
+  function stCurrent(box) {{
+    var a = box.querySelector(".fm-st-card.is-active");
+    return a ? parseInt(a.getAttribute("data-st-card") || "1", 10) - 1 : 0;
+  }}
+  function stTeam(row) {{
+    var s = row.querySelector(".fm-st-tm .fm-st-wrap > span:last-child");
+    return s ? (s.textContent || "").trim() : "";
+  }}
+  function stMove(box, next, animate) {{
+    var cards = [].slice.call(box.querySelectorAll(".fm-st-card"));
+    var dots = [].slice.call(box.querySelectorAll(".fm-st-dot"));
+    var n = cards.length;
+    if (n < 2) return;
+    next = ((next % n) + n) % n;
+    var old = stCurrent(box);
+    if (next === old) return;
+    var oldCard = cards[old], newCard = cards[next];
+    var before = {{}};
+    if (animate) {{
+      [].slice.call(oldCard.querySelectorAll("tbody tr")).forEach(function (row) {{
+        var nm = stTeam(row);
+        if (nm) before[nm] = row.getBoundingClientRect().top;
+      }});
     }}
-    function sync() {{
-      var i = current(), n = radios.length;
-      prev.setAttribute("for", radios[(i - 1 + n) % n].id);
-      next.setAttribute("for", radios[(i + 1) % n].id);
+    oldCard.classList.remove("is-active");
+    newCard.classList.add("is-active");
+    dots.forEach(function (dot, i) {{
+      dot.classList.toggle("is-active", i === next);
+      dot.setAttribute("aria-pressed", i === next ? "true" : "false");
+    }});
+    if (!animate || !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var rows = [].slice.call(newCard.querySelectorAll("tbody tr"));
+    rows.forEach(function (row, i) {{
+      var nm = stTeam(row), oldTop = before[nm];
+      var rect = row.getBoundingClientRect();
+      var anim = null;
+      if (oldTop !== undefined) {{
+        var dy = oldTop - rect.top;
+        if (Math.abs(dy) < 1) return;
+        row.classList.add("fm-st-moving");
+        try {{
+          anim = row.animate(
+            [{{ transform: "translateY(" + dy + "px)", opacity: 0.92 }}, {{ transform: "translateY(0)", opacity: 1 }}],
+            {{ duration: 430, easing: "cubic-bezier(.22,.75,.25,1)", fill: "both" }}
+          );
+        }} catch (e) {{ row.classList.remove("fm-st-moving"); }}
+        setTimeout(function () {{
+          try {{ if (anim) anim.cancel(); }} catch (e) {{}}
+          row.classList.remove("fm-st-moving");
+        }}, 450);
+      }} else if (nm) {{
+        var delay = Math.min(i, 9) * 14;
+        var dur = 330;
+        try {{
+          anim = row.animate(
+            [{{ transform: "translateY(9px)", opacity: 0 }}, {{ transform: "translateY(0)", opacity: 1 }}],
+            {{ duration: dur, delay: delay, easing: "ease-out", fill: "both" }}
+          );
+        }} catch (e) {{}}
+        setTimeout(function () {{
+          try {{ if (anim) anim.cancel(); }} catch (e) {{}}
+        }}, delay + dur + 30);
+      }}
+    }});
+  }}
+  document.addEventListener("click", function (e) {{
+    var arrow = e.target.closest ? e.target.closest(".fm-st-arrow") : null;
+    if (arrow) {{
+      var box = arrow.closest(".fm-st-carousel");
+      if (!box) return;
+      e.preventDefault();
+      var step = arrow.classList.contains("fm-st-next") ? 1 : -1;
+      stMove(box, stCurrent(box) + step, true);
+      return;
     }}
-    radios.forEach(function (r) {{ r.addEventListener("change", sync); }});
-    sync();
+    var dot = e.target.closest ? e.target.closest(".fm-st-dot") : null;
+    if (dot) {{
+      var box2 = dot.closest(".fm-st-carousel");
+      if (!box2) return;
+      e.preventDefault();
+      stMove(box2, parseInt(dot.getAttribute("data-st-index") || "1", 10) - 1, true);
+    }}
   }});
+  window.__fmStMove = stMove;
 }})();
 // 浏览历史：单场页自动记录（仅存本机）
 try {{
