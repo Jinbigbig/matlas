@@ -884,3 +884,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - DOM重构：隐藏radio全删；箭头为`<button type=button class=fm-st-arrow ... aria-label=上一个/下一个联赛>`内嵌目标式SVG，圆点为真实button aria-label联赛名/aria-pressed；卡片与圆点用`.is-active`状态，CSS仅`.fm-st-card.is-active{display:block}`。JS用document级委托点击箭头/圆点，首尾循环，兼容日期切换替换`.fm-home`后的新节点；键盘可聚焦Enter/Space原生触发。
 - 动态效果：`stMove`在切前测旧活动表所有行的队名→top，再显示新表；新表中同名球队按旧/新top差做WAAPI FLIP位移动画430ms cubic-bezier(.22,.75,.25,1)，opacity.92→1、移动行z-index提高白底；新出现球队从translateY(9px)+opacity0淡入上移330ms，前10行依次延迟14ms；无变化/新队名无匹配时仅相应处理，prefers-reduced-motion跳过动画。实测本地英超→欧冠120ms时：利物浦/阿森纳/曼城/阿斯顿维拉等旧英超球队带负向位移(如阿森纳约-92px)正在430ms动画，新队皇家马德里等330ms淡入，约700ms后animation全部0、欧冠36行显示；圆点第二颗绿色。截图`.tmp/nav-menu-sandbox/r24-carousel-after-styled.png`与动画帧`r24-carousel-anim120.png`。
 - strict通过、Next重建通过；视觉门home/home-fav/home-cal为有意外观改版更新3基线，最终17/17PASS。版本清单已随构建变新，带上一轮VersionGuard的浏览器会自动刷新本版。
+---
+
+## 四十七、第二十四轮最终发布 / 验证 / 清理（2026-12-20 14:46）
+
+- main：**`0298e901b34`** 已push（积分榜轮播真实按钮/样式/FLIP、3个有意home基线、记录）。GH Pages站点提交 **`8c6ddc35008`** 已push（后续实时快照叠加）。CF Pages：wrangler成功部署 **`https://841754b3.matlas-ath.pages.dev`**。新构建版本清单1797746890。
+- GH Pages传播后（14:37新版version.json 200）实测：`.fm-st-carousel` inputs0、buttons7（左右2+圆点5），初始英超、选中点rgb(0,152,95)、行高36、首行条rgb(42,213,114)、logo48。点击下一箭头后120ms正在动画：新进欧冠球队（皇马等）330ms上移淡入，共通旧英超球队如利物浦/阿森纳/曼城/阿斯顿维拉等带负向位移430ms FLIP；约820ms后活动欧冠、第二点active、36行、剩余animations0、无pageerror。用户可见箭头/圆点均真实可点，GH实际正常。
+- CF实测：version.json返回1797746890/1797746950；首页200，inputs0/buttons7/英超/绿点/行高36/logo48；点下一后120ms 36行均有WAAPI动画（共通队FLIP+新队进入），约820ms后欧冠、第二点active、36行、animations0。本地和CF/GH截图/动画帧见`.tmp/nav-menu-sandbox/r24-carousel-after-styled.png`、`r24-carousel-anim120.png`。
+- Python strict通过，Next rebuild通过；视觉门home/home-fav/home-cal按有意外观改版更新基线后17/17PASS。带VersionGuard的客户端可在GH传播后自动带`_v`重载新版。
+- 清理：删CF staging3.63GB、gh trash1cdt3qqo3.73GB、空snapc3pqu8ou；old Next已删、预览服务停止。收尾 **C可用55.20GB、D可用86.76GB**；gh trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
