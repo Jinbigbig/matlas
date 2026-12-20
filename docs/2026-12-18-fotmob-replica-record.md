@@ -846,3 +846,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 用户截图：GH首页根路径默认今天正常；选前日后地址栏已是`?date=2026-12-19`，但标题仍「今天」、卡片仍12-20。复核最新GH：直接打开`?date=2026-12-19`能正确显示周六12-19；先在根路径打开今天再触发`.date-cal`change，本地约500ms更新，但GH约2.5–3s才替换，期间日历input已变19而标题/卡片仍旧日；在GH hydration前过早选日曾见旧日滞留更久。因此不是日期数据错误，而是原地切日等待dayfrag期间没有即时反馈/无超时，慢网或旧缓存时看起来“选了还是今天”。
 - 修复`layout.py`内联JS `fmJumpToDate`：一触发就立刻把`.ml-time-title`改成目标星期+月日（用UTC正午计算避免时区跨日）、所有`.fm-home .date-cal`同步目标值、`aria-busy=true`、旧区块opacity0.42并pointer-events:none；同时提前`history.replaceState`写首页`?date=目标日`且保留`__NA`跳Next整树重渲染。网络返回后再用目标日`.fm-home`整块替换，新节点无loading内联样式，正常交互。新增3.2秒兜底：若片段仍未取到，直接`window.location.href=url`整页进入该日归档，不再停留旧日卡片；成功/失败都清理timer/防重入。
 - 本地验证change后30ms即：`?date=2026-12-19`、标题`周六 12-19`、date-cal=2026-12-19、首场`日职联周六00113:00`（缓存命中极快），无pageerror。慢网时先显示目标日和淡出加载态；超时则整页归档。视觉门因当日实时数据变化更新home/home-fav/home-cal/league-epl/league-seriea/team-juve/team-liv7个动态基线，最终17/17PASS。源码`matlas/render/layout.py`，同步重建Pythonstrict/Next并推送GH+CF。
+---
+
+## 四十三、第二十二轮最终发布 / 验证 / 清理（2026-12-20 12:16）
+
+- main：**`81c9e81cabb`** 已push（首页切日即时反馈+3.2秒兜底、7动态基线、记录）。GH Pages：站点提交 **`529fdded278`** 已push，另刷`.nojekyll`复位标记提交 **`8ede7740521`**。CF Pages：wrangler成功部署 **`https://20339b4b.matlas-ath.pages.dev`**。
+- GH Playwright复现并验证：根路径初始今天12-20→触发date-cal选2026-12-19；35ms内即`?date=2026-12-19`、标题`周六12-19`、date-cal=19、aria-busy=true、opacity0.42（旧内容明确加载态，不再冒充今天）；约5.2s后busy清空、首场`日职联周六001`、行`水户蜀葵/东京FC`等正确为前日12-19，pageerror0。
+- CF实测同一交互：35ms即时q=date19、标题周六12-19、busy=true、opacity0.42；CF慢网下触发3.2s兜底整页导航（page evaluate遇“Execution context destroyed”属预期导航）。CF该日归档`/matlas/days/2026-12-19/` HTTP200、535972字节且含水户蜀葵/前日内容；说明兜底落点正确，不会停留今天。CF的`/data/dayfrag/...html`返回308、慢网会走归档兜底是预期路径。
+- Python strict通过，Next build通过；视觉门更新home/home-fav/home-cal/league-epl/league-seriea/team-juve/team-liv7动态基线后17/17PASS。
+- 清理：删CF staging3.57GB、gh trash00j1onyu3.69GB、空snap ta_wbi4r；旧Next已删、本地预览已停止。收尾 **C可用56.61GB、D可用87.24GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
