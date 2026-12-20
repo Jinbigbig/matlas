@@ -3707,6 +3707,9 @@ self.addEventListener('fetch', e => {
     }
     write_text_safe(cfg.out_dir / "manifest.webmanifest",
                     json.dumps(manifest, ensure_ascii=False))
+    # 单文件站点版本清单：新页面/脚本发现远端版本变化后自动清缓存并带版本参数重载。
+    write_text_safe(cfg.out_dir / "version.json",
+                    json.dumps({"version": _CSS_VER, "built": int(time.time())}, separators=(",", ":")))
 
 
 def _jsonld(blocks: list[dict[str, Any]]) -> str:
@@ -4893,19 +4896,19 @@ function fmHomeUrl(dateStr) {{
 function fmDayUrls(dateStr, pre) {{
   var nb = window.__SITE_BASE__;
   if (typeof nb === "string") {{
-    return {{ frag: nb + "/data/dayfrag/" + dateStr + ".html",
+    return {{ frag: nb + "/data/dayfrag/" + dateStr + ".html?v={_CSS_VER}",
              full: nb + "/days/" + dateStr + "/" }};
   }}
-  return {{ frag: (pre || "") + "data/dayfrag/" + dateStr + ".html",
+  return {{ frag: (pre || "") + "data/dayfrag/" + dateStr + ".html?v={_CSS_VER}",
            full: (pre || "") + "days/" + dateStr + ".html" }};
 }}
 function fmFetchDay(dateStr, pre) {{
   if (fmDayCache[dateStr]) return Promise.resolve(fmDayCache[dateStr]);
   if (fmDayPending[dateStr]) return fmDayPending[dateStr];
   var u = fmDayUrls(dateStr, pre);
-  var p = fetch(u.frag, {{ cache: "force-cache" }}).then(function (r) {{
+  var p = fetch(u.frag, {{ cache: "no-cache" }}).then(function (r) {{
     if (r.ok) return r.text();
-    return fetch(u.full, {{ cache: "force-cache" }}).then(function (r2) {{
+    return fetch(u.full, {{ cache: "no-cache" }}).then(function (r2) {{
       return r2.ok ? r2.text() : null;
     }});
   }}).then(function (t) {{

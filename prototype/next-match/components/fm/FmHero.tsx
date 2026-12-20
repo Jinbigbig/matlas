@@ -47,6 +47,27 @@ const IconRedCard = () => (
   </svg>
 );
 
+type HeroPersonEvent = { name: string; minute: string; own?: boolean };
+
+/** 头部摘要按人合并：同一人多次进球/多次红牌只占一行，分钟逗号分隔。 */
+function groupPersonEvents(rows: HeroPersonEvent[]): HeroPersonEvent[] {
+  const out: HeroPersonEvent[] = [];
+  const byName = new Map<string, HeroPersonEvent>();
+  for (const row of rows) {
+    const key = row.name.trim();
+    const prev = byName.get(key);
+    if (prev) {
+      prev.minute += `, ${row.minute}`;
+      if (row.own) prev.own = true;
+    } else {
+      const next = { ...row };
+      byName.set(key, next);
+      out.push(next);
+    }
+  }
+  return out;
+}
+
 function TeamMarkup({ side, name, crest, href }: { side: 'home' | 'away'; name: string; crest: string; href: string }) {
   return (
     <a href={href} className={`fmx-hero-team-link ${side}`}>
@@ -69,17 +90,24 @@ export default function FmHero({ d, live }: { d: FmMatchData; live?: FmLiveMatch
   const awayDisplay = d.away.nameCn || d.away.name;
   const scoreText = live?.score ? live.score.replace(/\s*-\s*/g, ' - ') : d.scoreText;
   const statusText = fmLiveStatusText(live?.status, live?.minute, d.statusText);
-  const scorers = live?.goals && live.goals.length ? {
+  const rawScorers = live?.goals && live.goals.length ? {
     home: live.goals.filter((g) => g.side === 'home').map((g) => ({ name: g.name, minute: g.minute, own: !!g.own })),
     away: live.goals.filter((g) => g.side === 'away').map((g) => ({ name: g.name, minute: g.minute, own: !!g.own })),
   } : d.scorers;
-  const redCardEvents = live?.red_events && live.red_events.length ? {
+  const scorers = {
+    home: groupPersonEvents(rawScorers.home),
+    away: groupPersonEvents(rawScorers.away),
+  };
+  const rawRedEvents = live?.red_events && live.red_events.length ? {
     home: live.red_events.filter((e) => e.side === 'home').map((e) => ({ name: e.name, minute: e.minute })),
     away: live.red_events.filter((e) => e.side === 'away').map((e) => ({ name: e.name, minute: e.minute })),
   } : d.redCards;
-  const redHome = live?.red_cards ? Number(live.red_cards.home) || 0 : redCardEvents.home.length;
-  const redAway = live?.red_cards ? Number(live.red_cards.away) || 0 : redCardEvents.away.length;
-  const redTotal = Math.min(5, redHome + redAway);
+  const redHome = live?.red_cards ? Number(live.red_cards.home) || 0 : rawRedEvents.home.length;
+  const redAway = live?.red_cards ? Number(live.red_cards.away) || 0 : rawRedEvents.away.length;
+  const redCardEvents = {
+    home: groupPersonEvents(rawRedEvents.home),
+    away: groupPersonEvents(rawRedEvents.away),
+  };
 
   useEffect(() => {
     const sync = () => setFav(readStars().some((x) => x.id === d.id));
@@ -155,8 +183,9 @@ export default function FmHero({ d, live }: { d: FmMatchData; live?: FmLiveMatch
           </div>
           <div className="fmx-score-wrap">
             <span className="fmx-score-line">
-              {Array.from({ length: redTotal }).map((_, i) => <span className="fmx-header-redcard" key={i} title="红牌"><IconRedCard /></span>)}
+              {Array.from({ length: Math.min(5, redHome) }).map((_, i) => <span className="fmx-header-redcard" key={`h${i}`} title="主队红牌"><IconRedCard /></span>)}
               <span className="fmx-score-num fm-mh-score-num" data-live="score" suppressHydrationWarning>{scoreText}</span>
+              {Array.from({ length: Math.min(5, redAway) }).map((_, i) => <span className="fmx-header-redcard" key={`a${i}`} title="客队红牌"><IconRedCard /></span>)}
             </span>
             <span className="fmx-score-status" suppressHydrationWarning>{statusText}</span>
           </div>

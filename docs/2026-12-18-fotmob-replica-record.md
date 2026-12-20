@@ -855,3 +855,13 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - CF实测同一交互：35ms即时q=date19、标题周六12-19、busy=true、opacity0.42；CF慢网下触发3.2s兜底整页导航（page evaluate遇“Execution context destroyed”属预期导航）。CF该日归档`/matlas/days/2026-12-19/` HTTP200、535972字节且含水户蜀葵/前日内容；说明兜底落点正确，不会停留今天。CF的`/data/dayfrag/...html`返回308、慢网会走归档兜底是预期路径。
 - Python strict通过，Next build通过；视觉门更新home/home-fav/home-cal/league-epl/league-seriea/team-juve/team-liv7动态基线后17/17PASS。
 - 清理：删CF staging3.57GB、gh trash00j1onyu3.69GB、空snap ta_wbi4r；旧Next已删、本地预览已停止。收尾 **C可用56.61GB、D可用87.24GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 四十四、2026-12-20 下午第二十三轮（红牌按主客分侧、人员同人合并且分钟逗号分隔；根治静态缓存陈旧）
+
+- 用户截图为德甲2026-12-19-017莱红牛2-0多特蒙德：官方events为Nkunku主队进球10'、81'两次；Anton客队直红36'；Ryerson客队两黄变红(YellowRed)79'（此前另有Yellow65'不重复计数）。旧FmHero头部只显示一个总红牌数且总放在比分左侧→2张客队红牌误挂到莱红牛；进球汇总按事件逐行→Nkunku两行。
+- 修复`components/fm/FmHero.tsx`：新增`groupPersonEvents`按trim后的球员名在同侧合并，minutes用`, `串联，乌龙标记合并保留；scorers与redCardEvents显示前均分组。头部重排：主队红牌图标在比分左侧、客队红牌图标在比分右侧（各队真实events计数，最多5枚）；本场无主队红牌，2枚客队红牌在2-0右边，Nkunku合并一行`10', 81'`，Anton/Ryerson因不同人各占一行。DOM实测比分x=64(relative hero)，红卡x=133/143均在右侧；events=`进球 Nkunku10', 81'  红牌 Anton36' Ryerson79'`。截图`.tmp/nav-menu-sandbox/r23-leipzig-after.png`对齐目标；此前Brentford主场红牌仍会显示在比分左侧。
+- **缓存问题根因**：GH Pages响应头固定`Cache-Control: max-age=600`（HTML、data/dayfrag、style.css、_next chunks皆然），且无可用SW（`/matlas/sw.js` 404）；`fmFetchDay`还用`cache:"force-cache"`，旧HTML/data会持续10分钟或更久，用户每次要看旧版或手动刷新。
+- **自动刷新方案**：Python `_write_style`额外写`_site/version.json`（version=_CSS_VER时间戳，built）；`sync_next.ps1`强制复制到发布根`version.json`（缺失throw）。Next `app/layout.tsx`构建期读该清单把版本传给新的`components/VersionGuard.tsx`客户端组件，同时style.css?v也带该版本。VersionGuard在加载600ms后、页面重新可见/聚焦/pageshow及每60s，`fetch(BASE+'/version.json?t=...',{cache:'no-store',headers:{Cache-Control:'no-cache'}})`；若远端版本≠本页构建版本：注销本站SW、清`matlas-` CacheStorage、`history/location.replace`保留参数并加`_v=<remote>`强制网络取新HTML/CSS；sessionStorage限制同一远端版本30秒只重载一次，避免CDN传播窗口循环。首次拿到本版后，未来每次发布用户旧页自动更新，不用手清缓存。
+- 日切换片段`fmDayUrls`追加`?v=<当前版本>`，`fmFetchDay`从force-cache改为`no-cache`，确保日数据随构建更新。同步脚本UTF-8 BOM曾因apply_patch丢失导致Windows PowerShell变量解析空白、_next/static 0文件；已恢复BOM并确认50 static files复制成功，后续编辑ps1须保留BOM。
+- 本地实测：version=1797742641；同版无重载；route模拟远端版本9999999999后本地页自动变为`...? _v=9999999999`并停止循环。GH实际部署后：旧版首页/页面接收新版，Leipzig页面DOM已为2红卡在比分右、Nunknu单行；route模拟9999999999在hydration后自动加`_v=9999999999`且只重载一次。注意极旧已被浏览器缓存的HTML不含VersionGuard，本次仍需最后手动强制刷新一次获取守卫；此后自动。视觉门17/17PASS。
