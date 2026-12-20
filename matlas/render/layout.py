@@ -4083,10 +4083,29 @@ window.LIVE_MODE = "remote";
         }
       }
       if (sc) {
+        var rcElX = sc.querySelector(".fm-redcards");
+        var redX = m.red_cards || null;
+        var rcHtmlX = "";
+        if (redX) {
+          var rhX = Math.min(Math.max(Number(redX.home) || 0, 0), 5);
+          var raX = Math.min(Math.max(Number(redX.away) || 0, 0), 5);
+          if (rhX || raX) {
+            var barsX = function (n) {
+              var s = "";
+              for (var k = 0; k < n; k++) s += '<i class="fm-rc-bar"></i>';
+              return s;
+            };
+            rcHtmlX = '<span class="fm-redcards" title="当场红牌 主 ' + rhX + ' · 客 ' + raX + '">'
+              + '<span class="fm-rc-side home">' + barsX(rhX) + '</span>'
+              + '<span class="fm-rc-side away">' + barsX(raX) + '</span></span>';
+          }
+        } else if (rcElX) {
+          rcHtmlX = rcElX.outerHTML;
+        }
         if (m.score && (m.status === "进行中" || m.status === "已结束")) {
-          sc.textContent = String(m.score).replace(/\\s*-\\s*/g, " - ");
+          sc.innerHTML = rcHtmlX + String(m.score).replace(/\\s*-\\s*/g, " - ");
         } else if (m.status && m.status !== "进行中" && m.status !== "已结束") {
-          sc.textContent = "VS";
+          sc.innerHTML = rcHtmlX + "VS";
         }
       }
     }

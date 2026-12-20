@@ -97,6 +97,11 @@ def _fetch_day(day: dt.date, known: set[str]) -> dict[str, dict]:
                 "away": str((m.get("away") or {}).get("name") or ""),
                 "home_id": str((m.get("home") or {}).get("id") or ""),
                 "away_id": str((m.get("away") or {}).get("id") or ""),
+                # FotMob 当日接口直接给出真实红牌张数（无红牌时字段缺省）。
+                "red_cards": {
+                    "home": int(st.get("numberOfHomeRedCards") or 0),
+                    "away": int(st.get("numberOfAwayRedCards") or 0),
+                },
             }
     return out
 

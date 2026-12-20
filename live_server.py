@@ -381,6 +381,12 @@ def _nonjc_items(date: str, day: dict | None, fx_rows: list[dict]) -> list[dict]
                 "odds": {},
                 "nonjc": True,
             }
+            rc = lv.get("red_cards") if isinstance(lv, dict) else None
+            if isinstance(rc, dict):
+                item["red_cards"] = {
+                    "home": int(rc.get("home") or 0),
+                    "away": int(rc.get("away") or 0),
+                }
             if status == "进行中" and minute:
                 item["minute"] = minute
             out.append(item)

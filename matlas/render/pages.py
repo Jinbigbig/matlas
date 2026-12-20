@@ -3997,6 +3997,25 @@ def _fotmob_red_counts(match_id: str) -> tuple[int, int]:
     return home, away
 
 
+def _red_cards_count_html(home: object, away: object) -> str:
+    """按主/客红牌张数渲染比分上方的小红卡；0-0 返回空串。"""
+    try:
+        h, a = int(home or 0), int(away or 0)
+    except (TypeError, ValueError):
+        return ""
+    if h <= 0 and a <= 0:
+        return ""
+    def bars(n: int) -> str:
+        return "".join('<i class="fm-rc-bar"></i>' for _ in range(min(n, 5)))
+    return (
+        '<span class="fm-redcards" title="当场红牌 主 '
+        f'{h} · 客 {a}">'
+        f'<span class="fm-rc-side home">{bars(h)}</span>'
+        f'<span class="fm-rc-side away">{bars(a)}</span>'
+        "</span>"
+    )
+
+
 def _red_cards_html(m: Match) -> str:
     """历史比分上方的当场红牌方块（FotMob 样式）。
 
@@ -4011,17 +4030,7 @@ def _red_cards_html(m: Match) -> str:
         return ""
     if h <= 0 and a <= 0:
         h, a = _fotmob_red_counts(str(getattr(m, "match_id", "") or ""))
-    if h <= 0 and a <= 0:
-        return ""
-    def bars(n: int) -> str:
-        return "".join('<i class="fm-rc-bar"></i>' for _ in range(min(n, 5)))
-    return (
-        '<span class="fm-redcards" title="当场红牌 主 '
-        f'{h} · 客 {a}">'
-        f'<span class="fm-rc-side home">{bars(h)}</span>'
-        f'<span class="fm-rc-side away">{bars(a)}</span>'
-        "</span>"
-    )
+    return _red_cards_count_html(h, a)
 
 
 def _fm_match_row(m: Match, pre: str = "", *, show_date: bool = False,
@@ -4472,6 +4481,8 @@ def _fm_extra_groups(day_date: str, ms: list[Match],
                 if lv.get("score") and (row["finished"] or row["started"]):
                     row["score"] = str(lv["score"])
                 row["minute"] = str(lv.get("minute") or "")
+                if isinstance(lv.get("red_cards"), dict):
+                    row["red_cards"] = lv["red_cards"]
             out.setdefault(lg, []).append(row)
 
     groups: list[tuple[str, str, dict, list[dict]]] = []
@@ -4546,6 +4557,8 @@ def _fm_extra_card(idx: int, lg: str, league: dict, matches: list[dict],
             pill = (f'<small>+1天</small>{C.esc(hhmm)}' if next_day else C.esc(hhmm))
             pill_cls, mid = " time", "VS"
         mid_id = str(m.get("id") or "")
+        rc0 = m.get("red_cards") or {}
+        red_html = _red_cards_count_html(rc0.get("home") or 0, rc0.get("away") or 0)
         rows_html.append(
             f'<div class="fm-row fm-xrow" data-fx-live="fx-fm-{C.esc(mid_id)}"'
             f' data-fx-date="{C.esc(day_date)}" data-fx-kick="{C.esc(hhmm)}"'
@@ -4553,7 +4566,7 @@ def _fm_extra_card(idx: int, lg: str, league: dict, matches: list[dict],
             f'<span class="fm-xpill{pill_cls}" data-fx="pill">{pill}</span>'
             f'<span class="fm-side"><span>{C.esc(hname)}</span>'
             f'{crest_img(str(hm.get("id") or ""), hname)}</span>'
-            f'<span class="fm-score" data-fx="score">{C.esc(mid)}</span>'
+            f'<span class="fm-score" data-fx="score">{red_html}{C.esc(mid)}</span>'
             f'<span class="fm-side away">{crest_img(str(am.get("id") or ""), aname)}'
             f'<span>{C.esc(aname)}</span></span>'
             "</div>"

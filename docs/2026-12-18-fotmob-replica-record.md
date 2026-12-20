@@ -893,3 +893,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - CF实测：version.json返回1797746890/1797746950；首页200，inputs0/buttons7/英超/绿点/行高36/logo48；点下一后120ms 36行均有WAAPI动画（共通队FLIP+新队进入），约820ms后欧冠、第二点active、36行、animations0。本地和CF/GH截图/动画帧见`.tmp/nav-menu-sandbox/r24-carousel-after-styled.png`、`r24-carousel-anim120.png`。
 - Python strict通过，Next rebuild通过；视觉门home/home-fav/home-cal按有意外观改版更新基线后17/17PASS。带VersionGuard的客户端可在GH传播后自动带`_v`重载新版。
 - 清理：删CF staging3.63GB、gh trash1cdt3qqo3.73GB、空snapc3pqu8ou；old Next已删、预览服务停止。收尾 **C可用55.20GB、D可用86.76GB**；gh trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 四十八、2026-12-20 下午第二十五轮（非竞彩比赛比分上方显示红牌数）
+
+- 用户要求非竞彩卡也显示红牌数。检查FotMob当日接口原始`/api/data/matches?date=YYYYMMDD&timezone=Asia/Shanghai`的`leagues[].matches[].status`：已直接提供`numberOfHomeRedCards`/`numberOfAwayRedCards`（无红牌时字段缺省或0），不需要额外逐场详情。查原3天raw80 leagues，多场有真实字段：如5868177奥萨苏纳1、5868175巴萨1、RB莱比锡0-2多特蒙德客场2等。
+- 采集：`scripts/collectors/_fetch_fotmob_live.py`写`fotmob_live.json`时每场新增`red_cards:{home:int(numberOfHomeRedCards||0),away:int(numberOfAwayRedCards||0)}`。实跑刷新（updated2026-12-20 15:06:08，days3/3 matches99），其中12场有红牌（含已属竞彩的Brentford等，也含非竞彩）。未改来源，仍是FotMob。
+- 静态：`pages._fm_extra_groups`合并lv时把`red_cards`带进`row`；`_fm_extra_card`在中间`.fm-score[data-fx=score]`最前插入红牌标记。新增通用`_red_cards_count_html(home,away)`（沿用6×10圆角直立红块，主队侧在比分左上、客队侧在右上，最多5张/侧，title=当场红牌主X·客Y）；原`_red_cards_html(Match)`改调同一helper，行为不变。旧行CSS `.fm-row .fm-score`已有`position:relative`、红块absolute inset0/top-4及有红牌时padding-top5，直接适用`.fm-row.fm-xrow`。
+- 实测`.publish`日期存档`/days/2026-12-19/`静态33条非竞彩行，其中7条带红牌：米尔沃尔1-1查尔顿(客1)、沃特福德3-2博尔顿(客1)、诺维奇3-1狼队(主2)、南安普顿3-2布莱克本(客1)、奥格斯堡3-2帕德博恩(客1)、勒沃库森4-1法兰克福(客1)、巴塞罗那3-0皇家社会(主1)；12-18瓦尔韦克6-1阿贾克斯青年(客1)。当前12-20首页15条全未开赛无红牌，正常不显示。DOM诺维奇主侧2条fm-rc-bar、away0，title正确；bars y=5537比scoreBox y=5541上方4px；截图`.tmp/nav-menu-sandbox/r25-nonjc-red-card.png`可见红块在对应比分上方。
+- 实时：`live_server._nonjc_items`新API item带`red_cards`；`layout.py::applyXRow`更新比分为innerHTML时先重建/保留`.fm-redcards`，若m.red_cards有值按主客张数重建，无字段则保留静态已有，防止轮询把红牌擦掉。用fetch mock将诺维奇改score4-1、red_cards主1客2，实测score显示4-1且title/主1客2红条同步更新、无pageerror。Python strict通过，Next build通过，视觉门17/17PASS（无需更新基线）。
