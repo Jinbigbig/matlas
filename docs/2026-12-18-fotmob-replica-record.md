@@ -902,3 +902,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 静态：`pages._fm_extra_groups`合并lv时把`red_cards`带进`row`；`_fm_extra_card`在中间`.fm-score[data-fx=score]`最前插入红牌标记。新增通用`_red_cards_count_html(home,away)`（沿用6×10圆角直立红块，主队侧在比分左上、客队侧在右上，最多5张/侧，title=当场红牌主X·客Y）；原`_red_cards_html(Match)`改调同一helper，行为不变。旧行CSS `.fm-row .fm-score`已有`position:relative`、红块absolute inset0/top-4及有红牌时padding-top5，直接适用`.fm-row.fm-xrow`。
 - 实测`.publish`日期存档`/days/2026-12-19/`静态33条非竞彩行，其中7条带红牌：米尔沃尔1-1查尔顿(客1)、沃特福德3-2博尔顿(客1)、诺维奇3-1狼队(主2)、南安普顿3-2布莱克本(客1)、奥格斯堡3-2帕德博恩(客1)、勒沃库森4-1法兰克福(客1)、巴塞罗那3-0皇家社会(主1)；12-18瓦尔韦克6-1阿贾克斯青年(客1)。当前12-20首页15条全未开赛无红牌，正常不显示。DOM诺维奇主侧2条fm-rc-bar、away0，title正确；bars y=5537比scoreBox y=5541上方4px；截图`.tmp/nav-menu-sandbox/r25-nonjc-red-card.png`可见红块在对应比分上方。
 - 实时：`live_server._nonjc_items`新API item带`red_cards`；`layout.py::applyXRow`更新比分为innerHTML时先重建/保留`.fm-redcards`，若m.red_cards有值按主客张数重建，无字段则保留静态已有，防止轮询把红牌擦掉。用fetch mock将诺维奇改score4-1、red_cards主1客2，实测score显示4-1且title/主1客2红条同步更新、无pageerror。Python strict通过，Next build通过，视觉门17/17PASS（无需更新基线）。
+---
+
+## 四十九、第二十五轮最终发布 / 验证 / 清理（2026-12-20 15:45）
+
+- main：**`f7c1c5063f3`** 已push（FotMob live采集官方红牌数、data/fotmob_live.json刷新99场、live_server透传、非竞彩静态行渲染、applyXRow保留/更新、记录）。GH Pages站点提交 **`0b1a16c9840`** 已push（后续快照自动叠加）。CF Pages：wrangler成功部署 **`https://f7607f3e.matlas-ath.pages.dev`**。新构建版本1797750372。
+- GH Pages传播后version.json1797750372（约15:32）；实测`/matlas/days/2026-12-19/` HTTP200有7条非竞彩红牌行：米尔沃尔1-1查尔顿客1、沃特福德3-2博尔顿客1、诺维奇3-1狼队主2、南安普顿3-2布莱克本客1、奥格斯堡3-2帕德博恩客1、勒沃库森4-1法兰克福客1、巴萨3-0皇家社会主1；每条title主客正确，bar顶点在score区上边缘上方4px，红条数主客正确。
+- CF实测version.json1797750372/1797750429；`/days/2026-12-19/` HTTP200同样7条红牌行与主客数量/title/above4px完全一致。当前12-20首页15条非竞彩均为未开赛，官方无红牌字段故不显示；已完赛非竞彩历史sales-day页正常显示。应用实时轮询mock在本地把诺维奇改为score4-1/red_cards主1客2，实测更新后title「主1·客2」红条1/2与比分4-1同显、无pageerror；live_server接口非竞彩item已带red_cards供CF/GH轮询。
+- Python strict通过、Next build通过、视觉门17/17PASS（无需更新基线）。清理：CF staging3.65GB、gh trashwv3v_hpg3.78GB；旧Next已删、预览停止。收尾 **C可用56.43GB、D可用86.55GB**；gh trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
