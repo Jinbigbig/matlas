@@ -3496,6 +3496,10 @@ a.mline:hover { background: rgba(0, 0, 0, 0.025); }
 .fm-xrow .fm-xpill.live { color: #fff; background: #dc2626; border-radius: 4px; font-size: 11px;
   font-weight: 700; padding: 2px 7px; }
 .fm-xrow .fm-score { width: 62px; display: flex; align-items: center; justify-content: center; }
+/* 非竞彩比分格式为「主 - 客」：红牌组中心须正对左右比分数字。按实测数字墨迹中心，
+   主队约在 62px 比分框的 19.8px 处（32%），客队约在 42.8px 处（69%）。 */
+.fm-xrow .fm-rc-side.home { left: 32%; }
+.fm-xrow .fm-rc-side.away { left: 69%; }
 
 /* 功能页统一标题（数据统计 / 赔率数据 / 指标筛选 / 趋势共振 / Elo 评级 / 联赛横比 / 策略回测等） */
 main.wrap > h1.page-h1.page-h1-badge,

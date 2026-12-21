@@ -24,6 +24,7 @@ from matlas.config import write_text_safe  # noqa: E402
 
 LEAGUES = ROOT / "data" / "fotmob_leagues.json"
 OUT = ROOT / "data" / "fotmob_live.json"
+OUT_RED = ROOT / "data" / "fotmob_red_cards.json"
 TEAM_DIR = ROOT / "assets" / "logo" / "fmteams"
 
 spec = importlib.util.spec_from_file_location(
@@ -144,6 +145,38 @@ def sync_crests(matches: dict[str, dict]) -> int:
     return done
 
 
+def update_red_history(out: dict[str, dict]) -> int:
+    """把当日接口的官方红牌数并入长期映射；滚动快照过期后历史归档仍能显示。"""
+    try:
+        old = json.loads(OUT_RED.read_text(encoding="utf-8")).get("matches") or {}
+    except (OSError, ValueError, AttributeError):
+        old = {}
+    red: dict[str, dict] = {}
+    for mid, v in old.items():
+        try:
+            h, a = int((v or {}).get("home") or 0), int((v or {}).get("away") or 0)
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if str(mid).isdigit() and (h > 0 or a > 0):
+            red[str(mid)] = {"home": h, "away": a}
+    for mid, v in out.items():
+        rc = v.get("red_cards") if isinstance(v, dict) else None
+        if not isinstance(rc, dict) or not str(mid).isdigit():
+            continue
+        try:
+            h, a = int(rc.get("home") or 0), int(rc.get("away") or 0)
+        except (TypeError, ValueError):
+            continue
+        if h > 0 or a > 0:
+            red[str(mid)] = {"home": h, "away": a}
+        elif str(mid) in red:
+            del red[str(mid)]
+    write_text_safe(OUT_RED, json.dumps(
+        {"updated": dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "matches": red},
+        ensure_ascii=False, separators=(",", ":")))
+    return len(red)
+
+
 def main() -> int:
     try:
         leagues = json.loads(LEAGUES.read_text(encoding="utf-8"))
@@ -166,6 +199,7 @@ def main() -> int:
     payload = {"updated": dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                "matches": out}
     write_text_safe(OUT, json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
+    red_total = update_red_history(out)
     # 接入规则：当日赛程出现未映射英文队名时自动补齐（无缺口直接返回、不发网络请求）。
     try:
         zh = team_zh.update_mapping()
@@ -175,7 +209,7 @@ def main() -> int:
         print(f"[team-zh] 映射更新失败（保留旧映射）：{type(ex).__name__}: {ex}")
     live_n = sum(1 for v in out.values() if v.get("status") == "进行中")
     new_c = sync_crests(out)
-    print(f"[fm-live] days={ok}/{len(days)} matches={len(out)} live={live_n}"
+    print(f"[fm-live] days={ok}/{len(days)} matches={len(out)} live={live_n} red_history={red_total}"
           + (f" crest+{new_c}" if new_c else ""))
     return 0
 

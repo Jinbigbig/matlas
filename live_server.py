@@ -40,6 +40,7 @@ ODDS_FULL = DATA / "odds_full.json"
 LIVE_SCORES = DATA / "live_scores.json"  # 体彩官方比分直播
 FOTMOB_FIXTURES = DATA / "fotmob_fixtures.json"  # FotMob 各联赛整季赛程（非竞彩）
 FOTMOB_LIVE = DATA / "fotmob_live.json"  # FotMob 当日实时比分（非竞彩，宿主每分钟采集）
+FOTMOB_RED = DATA / "fotmob_red_cards.json"  # FotMob 非竞彩官方红牌历史（滚动快照过期后归档仍可用）
 FOTMOB_IDS = DATA / "fotmob_team_ids.json"
 MATCH_DETAILS = DATA / "match_details.json"  # ESPN 单场赛后详情（含进球时间线）
 
@@ -303,6 +304,7 @@ def _nonjc_items(date: str, day: dict | None, fx_rows: list[dict]) -> list[dict]
     """
     fx = _read(FOTMOB_FIXTURES) or {}
     live = ((_read(FOTMOB_LIVE) or {}).get("matches")) or {}
+    red_history = ((_read(FOTMOB_RED) or {}).get("matches")) or {}
     ids = _read(FOTMOB_IDS) or {}
     try:
         lo = dt.datetime.fromisoformat(f"{date}T12:00:00")
@@ -381,7 +383,7 @@ def _nonjc_items(date: str, day: dict | None, fx_rows: list[dict]) -> list[dict]
                 "odds": {},
                 "nonjc": True,
             }
-            rc = lv.get("red_cards") if isinstance(lv, dict) else None
+            rc = (lv.get("red_cards") if isinstance(lv, dict) else None) or red_history.get(mid)
             if isinstance(rc, dict):
                 item["red_cards"] = {
                     "home": int(rc.get("home") or 0),

@@ -910,3 +910,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - GH Pages传播后version.json1797750372（约15:32）；实测`/matlas/days/2026-12-19/` HTTP200有7条非竞彩红牌行：米尔沃尔1-1查尔顿客1、沃特福德3-2博尔顿客1、诺维奇3-1狼队主2、南安普顿3-2布莱克本客1、奥格斯堡3-2帕德博恩客1、勒沃库森4-1法兰克福客1、巴萨3-0皇家社会主1；每条title主客正确，bar顶点在score区上边缘上方4px，红条数主客正确。
 - CF实测version.json1797750372/1797750429；`/days/2026-12-19/` HTTP200同样7条红牌行与主客数量/title/above4px完全一致。当前12-20首页15条非竞彩均为未开赛，官方无红牌字段故不显示；已完赛非竞彩历史sales-day页正常显示。应用实时轮询mock在本地把诺维奇改为score4-1/red_cards主1客2，实测更新后title「主1·客2」红条1/2与比分4-1同显、无pageerror；live_server接口非竞彩item已带red_cards供CF/GH轮询。
 - Python strict通过、Next build通过、视觉门17/17PASS（无需更新基线）。清理：CF staging3.65GB、gh trashwv3v_hpg3.78GB；旧Next已删、预览停止。收尾 **C可用56.43GB、D可用86.55GB**；gh trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 五十、2026-12-21 上午第二十八轮（非竞彩红牌与比分数字水平正对；红牌历史持久化）
+
+- 用户反馈非竞彩红牌位置有点偏，没有上下正对。用Range逐字符量实际比分数字墨迹中心与红条中心：`.fm-xrow .fm-score`宽62，主客文字格式「H - A」；原通用`.fm-rc-side.home left:38%`中心相对22? 实测红组绝对中心主约712.5px（应有707.7–709.4），客727.4px（应有730.6–732.1），即主牌偏右约3–5px、客牌偏左约3–5px。
+- 修复仅在layout.py新增非竞彩专用override（16进制下方、`.fm-xrow`同级）：`.fm-xrow .fm-rc-side.home{left:32%}`→组中心约708.83px；`.fm-xrow .fm-rc-side.away{left:69%}`→中心约731.77px（多张主牌仍以组中心对齐数字，间隔2px）。重新实测7场：主队红牌中心708.828 vs对应数字707.695~709.398，差≤1.2px；客队中心731.766 vs对应数字730.594~732.055，差≤1.2px；比分上方4px保持。截图`.tmp/nav-menu-sandbox/r28-nonjc-red-aligned.png`可见1-1客牌正对1，3-1主双牌以3为中心，3-0/4-1等对齐。未改旧式`.mc-score`通用38/62。
+- 同时发现重要历史掉数据：主程序live采集只保留今日±1；12-21 09:38后`fotmob_live.json`只剩12-20~22，重建12-19归档时7条红牌仅巴萨（UTC12-19晚场落在北京12-20）仍有，其余6条丢失；旧发布快照虽还有计数，但一次轮询后也消失。根因是静态渲染只依赖滚动live字段。
+- 修复持久化：新`data/fotmob_red_cards.json`（updated/matches：FotMob matchId→{home,away}）由`_fetch_fotmob_live.update_red_history(out)`每次采集合并：只记正数、保留过去、有当前数据0则移除；实跑并回填12-18~21，历史共23场有红牌（含7条12-19非竞彩+瓦尔韦克等）。`pages._fm_extra_groups`在live无red_cards时回退该历史；`live_server._nonjc_items`同样`lv.red_cards or red_history[mid]`，实时轮询不会再把静态红牌清掉。重新build/sync后本地`/days/2026-12-19/`初始及轮询300ms/1.2s/2.5s后仍保持7条红牌、主客数字/ title正确。
+- strict通过、Next rebuild通过；因12-21新交易日数据变化更新home/home-fav/home-cal/league-epl/league-seriea/team-ars/matches7动态基线，最终视觉门17/17PASS。

@@ -4429,6 +4429,7 @@ def _fm_extra_groups(day_date: str, ms: list[Match],
     lgs = _load("fotmob_leagues.json") or {}
     ids = _load("fotmob_team_ids.json") or {}
     live = ((_load("fotmob_live.json") or {}).get("matches")) or {}
+    red_history = ((_load("fotmob_red_cards.json") or {}).get("matches")) or {}
     try:
         lo = dt.datetime.fromisoformat(f"{day_date}T12:00:00")
     except ValueError:
@@ -4483,6 +4484,10 @@ def _fm_extra_groups(day_date: str, ms: list[Match],
                 row["minute"] = str(lv.get("minute") or "")
                 if isinstance(lv.get("red_cards"), dict):
                     row["red_cards"] = lv["red_cards"]
+            if not isinstance(row.get("red_cards"), dict):
+                rc_hist = red_history.get(str(m.get("id") or ""))
+                if isinstance(rc_hist, dict):
+                    row["red_cards"] = rc_hist
             out.setdefault(lg, []).append(row)
 
     groups: list[tuple[str, str, dict, list[dict]]] = []
