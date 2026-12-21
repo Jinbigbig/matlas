@@ -919,3 +919,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 同时发现重要历史掉数据：主程序live采集只保留今日±1；12-21 09:38后`fotmob_live.json`只剩12-20~22，重建12-19归档时7条红牌仅巴萨（UTC12-19晚场落在北京12-20）仍有，其余6条丢失；旧发布快照虽还有计数，但一次轮询后也消失。根因是静态渲染只依赖滚动live字段。
 - 修复持久化：新`data/fotmob_red_cards.json`（updated/matches：FotMob matchId→{home,away}）由`_fetch_fotmob_live.update_red_history(out)`每次采集合并：只记正数、保留过去、有当前数据0则移除；实跑并回填12-18~21，历史共23场有红牌（含7条12-19非竞彩+瓦尔韦克等）。`pages._fm_extra_groups`在live无red_cards时回退该历史；`live_server._nonjc_items`同样`lv.red_cards or red_history[mid]`，实时轮询不会再把静态红牌清掉。重新build/sync后本地`/days/2026-12-19/`初始及轮询300ms/1.2s/2.5s后仍保持7条红牌、主客数字/ title正确。
 - strict通过、Next rebuild通过；因12-21新交易日数据变化更新home/home-fav/home-cal/league-epl/league-seriea/team-ars/matches7动态基线，最终视觉门17/17PASS。
+---
+
+## 五十一、第二十八轮最终发布 / 验证 / 清理（2026-12-21 10:12）
+
+- main：**`5bdc360c99b`** 已push（非竞彩红牌水平对齐override、官方红牌持久化文件/采集/静态回退/live回退、7动态基线、记录）。GH站点提交 **`ee4225d7e99`** 已push（其上有实时快照a1ccc7613ee；首次push遇snapshot race但远端已包含我们的commit且本地fetch后一致）。CF Pages：wrangler成功部署 **`https://d6bb340b.matlas-ath.pages.dev`**。版本1797817145。
+- GH最终实测（约15:58 ready，轮询3.5s后）：12-19归档仍7条红牌，逐一Range量数字中心与红牌组中心：1-1客红中心731.77 vs客数字730.59差+1.18；3-2客红 vs731.95差-0.18；3-1主双红组中心708.83 vs主数字709.40差-0.57；4-1客差-0.28；3-0主差+1.13。全部≤1.2px（此前偏3到5px），主客数量/title/上移4px保持，7条轮询后未丢。
+- CF最终实测：首次连接超时重试后version.json1797817145/1797817178，归档HTTP200仍7条；CF字体数字中心707.74/732.24，客红731.77差-0.47，主红708.83差+1.09（≤1.1px），title和条数正确。GH和CF均确认官方红牌历史文件生效、滚动快照过期及轮询后历史红牌不消失。
+- Python strict通过、Next rebuild通过；因新交易日实时数据更新home/home-fav/home-cal/league-epl/league-seriea/team-ars/matches7动态基线，最终视觉门17/17PASS。
+- 清理：CF staging3.66GB、gh trash yhlro8_m3.80GB、空snap60r3jgm3；旧Next已删、预览停止。收尾 **C可用55.22GB、D可用86.33GB**；gh trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
