@@ -1044,3 +1044,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
   - 对决：真实历史交锋主胜/平/客胜数、比例条、近期交锋列表(日期/赛事/双方比分)；无交锋显示空态。
 - 本地实测002 `/match/2026-12-22-002/`已经走新React `.fmx`（不再fallback）：tabs [`预览`,`对决`,`数据`,`对比`,`详情`,`情报`] active预览；右栏真实内容「Stadio Giuseppe Meazza Milano, Italy 容纳75,817 天然草皮 裁判 Marco Guida Italy 意超杯...解析 Inter haven't lost...谁将获胜63/22/15」徽章裁判头像均加载；预览标题国际米兰vs拉齐奥，赛前看点2，预测首发两栏各11人+教练；点对决active，summary国际米兰胜/平/拉齐奥胜，近期交锋2场首条2026-05-13 Coppa Italia国际米兰2-0拉齐奥，无pageerror。截图`r35-inter-preview.png`、`r35-inter-h2h.png`。
 - strict通过、Next build通过、视觉门17/17PASS（未更新基线）。这也回答用户：002不是目标无数据，是我们明细采集的整季白名单没覆盖Supercoppa；现改当日全赛事兜底，未来白名单外杯赛也可采；001/003是明细采集时点落后于当日数据生成，需保证采集调度在day生成后触发/补跑。
+---
+
+## 六十五、第三十五轮最终发布 / 验证 / 清理（2026-12-22 17:01）
+
+- main：**`e55df193136`** 已push（官方明细daily全赛事兜底、今日3场details、rounds222、未开赛预览/对决标签+内容+样式、记录）。GH Pages站点提交 **`1b530c902c6`** 已push。CF Pages成功部署 **`https://a2eeeb52.matlas-ath.pages.dev`**。版本1797927510。
+- GH实测（16:48 ready，等8s水合）：002 URL HTTP200，`.fmx`新React页；tabs=[预览,对决,数据,对比,详情,情报]且active预览；右栏 Stadio Giuseppe Meazza Milano, Italy/容纳75,817/天然草皮/裁判Marco Guida Italy/意超杯/同轮国米vs拉齐奥/解析2条/模型概率63-22-15；裁判头像/国旗/联赛222徽章/球队徽章全部naturalWidth>0。预览标题国际米兰vs拉齐奥，meta12月22日周二·球场，insights2，预测首发两栏各11人（国米3-5-2首49Provedel教练Cristian Chivu；拉齐奥4-3-3首35Mandas教练Gennaro Gattuso）。点对决active，历史交锋summary2，近期2场首条2026-05-13 Coppa Italia国际米兰2-0拉齐奥，无pageerror。
+- CF实测同版本完全一致：tabs六项，官方场馆/裁判/解析/同轮卡及图片全加载，预览预测首发22人，对决summary/2场记录正常，无pageerror。001/003详情也采到Braga球场/裁判JoãoFerreira、Alvalade/DavidSilva等。
+- strict通过、Next build通过、视觉门17/17PASS。清理：CF staging4.58GB、gh trash3cva2ank3.71GB、空snap8w9h2bo9；oldNext/预览清理。收尾C可用49.19GB、D可用60.68GB；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
