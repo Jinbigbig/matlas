@@ -928,3 +928,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - CF最终实测：首次连接超时重试后version.json1797817145/1797817178，归档HTTP200仍7条；CF字体数字中心707.74/732.24，客红731.77差-0.47，主红708.83差+1.09（≤1.1px），title和条数正确。GH和CF均确认官方红牌历史文件生效、滚动快照过期及轮询后历史红牌不消失。
 - Python strict通过、Next rebuild通过；因新交易日实时数据更新home/home-fav/home-cal/league-epl/league-seriea/team-ars/matches7动态基线，最终视觉门17/17PASS。
 - 清理：CF staging3.66GB、gh trash yhlro8_m3.80GB、空snap60r3jgm3；旧Next已删、预览停止。收尾 **C可用55.22GB、D可用86.33GB**；gh trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 五十二、2026-12-22 上午第三十轮（左上品牌去除描述文字；顺带刷新联赛积分）
+
+- 用户要求左上角不需要「足球赛事量化图谱」描述。全站有两套顶栏：Python `layout.py`生成的legacy顶栏React SiteHeader（联赛等React页）都硬编码了品牌后`<span>足球赛事量化图谱</span>`。两处`.brand`链接均删除该span，只保留黑底M方块+Matlas。菜单内「你的Matlas」问候下描述与页脚、页面title未动（仅顶栏左上）。
+- 本地重建后实测首页legacy与`/leagues/英超/` React页 `header.site a.brand`：innerText均为`M\nMatlas`、innerHTML仅`<span class="brand-mark">M</span>Matlas`，无描述文案。截图`.tmp/nav-menu-sandbox/r30-home-header.png`。
+- 本轮完整重建同时刷新了上一问的联赛积分：最新源英超阿森纳16场11胜4平1负、28-14、+14、37分；本地新构建联赛页已显示16/11/4/1/28-14/+14/37，不再是旧15场34分。说明上一问确为静态构建未刷新。
+- Python strict通过（103交易日/1330场/3723文件），Next build通过；视觉门因顶栏改版及最新积分更新home/home-fav/home-cal/league-epl/matches5个基线，最终17/17PASS。版本清单1797903263。

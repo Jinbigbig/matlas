@@ -4706,7 +4706,7 @@ def page(
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="brand" href="{home}"><span class="brand-mark">M</span>{C.esc(cfg.site_name)}<span>{C.esc(cfg.site_tagline)}</span></a>
+  <a class="brand" href="{home}"><span class="brand-mark">M</span>{C.esc(cfg.site_name)}</a>
   <div class="nav-tools">
     <div class="nav-search-form" role="search">
       {ICON_SEARCH}

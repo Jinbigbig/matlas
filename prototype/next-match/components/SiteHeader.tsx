@@ -52,7 +52,7 @@ export default function SiteHeader({ active }: { active?: string }) {
 
   return (
     <header className="site"><div className="wrap">
-      <Link className="brand" href="/"><span className="brand-mark">M</span>Matlas<span>足球赛事量化图谱</span></Link>
+      <Link className="brand" href="/"><span className="brand-mark">M</span>Matlas</Link>
       <div className="nav-tools">
         <div className="nav-search-form" role="search" ref={boxRef}>
           <Svg>{ICONS.search}</Svg>
