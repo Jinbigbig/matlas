@@ -61,11 +61,12 @@ export default function MatchPage({ params }: { params: { id: string } }) {
     // 旧站没有该 id 的落地页时，退回数据层判断是否存在，给出明确占位（不臆造）
     return <div style={{ padding: 40 }}>该场比赛暂无详情数据 —</div>;
   }
+  const sidebarProps = getMatchSidebarData(params.id);
   return (
     <>
       <div dangerouslySetInnerHTML={{ __html: page.body }} />
       <HeaderSlot {...getMatchHeaderData(params.id)} />
-      <SidebarSlot {...getMatchSidebarData(params.id)} />
+      <SidebarSlot {...sidebarProps} />
       <PaneSlot panes={getMatchPanes(params.id)} />
       <IntelSlot {...getMatchIntel(params.id)} />
       {page.scripts.map((code, i) => (

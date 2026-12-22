@@ -71,6 +71,7 @@ export default function MatchSidebar({ base, venue, referee, league, insights }:
               <span className="mlg-ft">全场</span>
             </a>
           ))}
+          {league.matches.length === 0 && <div className="mlg-empty">同轮暂无其他已结束场次</div>}
           <a className="fm-ms-more" href={`${base}/leagues/${league.name}`}>联赛专题 →</a>
         </div>
       )}

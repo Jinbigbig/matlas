@@ -271,8 +271,7 @@ function buildLeague(match: any, fm: any): SidebarLeague | null {
       if (rows.length >= 6) break;
     }
   }
-  // 与 Python _fm_league_card 一致：无已结束同轮/同联赛场次时整卡不渲染。
-  if (!rows.length) return null;
+  // 即使暂无同轮已结束场次，也保留赛事信息卡，不能让右栏在无 FotMob 明细的新赛事上整列消失。
   // 中文站：联赛名用本站中文赛事名（如「法乙」），不显示 FotMob 英文 "Ligue 2"。
   return { name: competition || str(fm?.league_name), round, crest, matches: rows };
 }

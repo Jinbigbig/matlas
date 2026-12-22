@@ -1004,3 +1004,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - CF实测三张均img naturalWidth>0(ok true)，002徽章222正常，文案与预测标签同GH，全部非pending。CF徽章URL HTTP200 bytes4729。本地截图`.tmp/nav-menu-sandbox/r33-002-badge-analyzed.png`。
 - strict通过、Next build通过；视觉门matches/preview因生成今日新分析更新2基线，最终17/17PASS。宿主机collect_lottery已移除fm_teams每分钟任务，clock新逻辑每次任务启动自动生效；version state重新对时避免构建期间重复publish。
 - 清理：CF staging3.56GB、gh trash pa3gi36z3.71GB、空snap9ossbbcb；oldNext已删、预览停止。收尾C可用49.53GB、D可用64.64GB；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 六十一、2026-12-22 下午第三十四轮（单场详情右栏消失：回退页四张卡全部无数据；增加赛事信息保底卡）
+
+- 用户问单场详情页右栏为什么没显示、原因及如何避免。实测今天三场`2026-12-22-001/002/003`：没有`data/fotmob_details/<id>.json`，`renderFmRoute`返回null，走旧站legacy迁移页(`.fm-match-main`+`.fm-match-side`)。旧aside SSR为空，客户端SidebarSlot hydration后已执行（data-sidebar-slot属性被移除），但没有输出任何卡，aside宽320高0；带详情的`2026-12-20-012`新React页`.fmx-right`宽300高2105正常。
+- **根因链**：`getMatchSidebarData`返回base+venue+referee+league+insights。今天新赛事无FotMob details且ESPN detail无场馆/裁判，venue=null/referee=null/insights=[]；`matchSidebar.ts::buildLeague`虽匹配到competition，但在没有同轮/同日同赛事已结束其他场次时`if(!rows.length)return null`，league也null。`MatchSidebar`全部条件渲染&&，四个null→返回空Fragment→整个右栏高度0，看起来像右栏没加载。不是CSS把右栏隐藏，也不是今天URL错，是回退路径缺少“可选数据全缺”的保底展示。
+- 修复：`lib/matchSidebar.ts::buildLeague`不再因rows为空返回null，保留赛事名称/round/crest卡片；`MatchSidebar`在无同轮已结束场次时显示「同轮暂无其他已结束场次」；`layout.py`新增`.mlg-empty`轻量样式中性提示。同步`data/league_crest_map.json`和`_build_fotmob_crest_map.py::FM_LEAGUE_ID`加意超杯→222，保证TS旧页也能显示赛事徽章。
+- 实测今天002本地：`.fm-match-side`hydration后kids1、rect x1056 y112 w320 h163.19，文本「意超杯 同轮暂无其他已结束场次 联赛专题 →」，徽章`/matlas/assets/logo/competitions/leagues/222.png` naturalWidth>0、无pageerror；截图`.tmp/nav-menu-sandbox/r34-match-002-right-sidebar.png`右栏清晰显示，不再整列空白。新React详情页不受影响。
+- **如何避免**：右栏等“可选增强区”必须有稳定兜底卡（至少有赛事/比赛基本信息），不能用多个可选字段AND决定整个区域是否渲染；新赛事/杯赛即使缺FotMob明细也要显示可用信息+明确空状态。数据采集侧把更多真实赛事纳入详情白名单是增强，不应成为布局存在的唯一前提。SSR预填充尝试因Next禁止server component import react-dom/server而回退，最终保留客户端portal+总有内容。

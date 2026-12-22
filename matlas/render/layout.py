@@ -474,6 +474,7 @@ a.card:hover { border-color: var(--accent2); text-decoration: none; }
 .mlg-hd span { display: flex; flex-direction: column; }
 .mlg-hd b { font-size: 14px; color: var(--ink); }
 .mlg-hd small { font-size: 11px; color: #9f9f9f; margin-top: 1px; }
+.mlg-empty { padding: 10px 0 2px; border-top: 1px solid #f0f0f0; color: #9f9f9f; font-size: 12px; line-height: 18px; }
 .mlg-match { position: relative; display: block; padding: 8px 44px 8px 0;
   border-bottom: 1px solid #fafafa; text-decoration: none; }
 .mlg-match:last-of-type { border-bottom: none; }
