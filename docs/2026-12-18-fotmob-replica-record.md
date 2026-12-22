@@ -1062,3 +1062,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - team.css调整：头像38→46px圆形、官方头像object-fit cover、浅色径向底、白边阴影；评分徽章右移贴合头像上缘；`.tm-player-events`绝对定位头像下缘，goal/assist角标样式，姓名仍在下方。截图`.tmp/nav-menu-sandbox/r36-barca-lineup-fixed.png`与目标绿场结构一致，Cubarsí仅助攻2不显示0球标、López进10助6两标都显示。
 - 本地巴塞罗那 `/team/巴萨/`：11 players、withImg11、imgsLoaded11（全部official playerimages，complete naturalWidth>0）、goalBadges9、assistBadges9，Koundé7.4进球1助攻1，López7.6进球10助攻6，无pageerror。因为TS-only构建不会自动变_site version，按流程补跑Python strict生成新version1797930942再sync，避免旧版本访问者缓存不刷新。strict通过、Next build通过、视觉门17/17PASS（team样本差异0.34–0.36%<1.5）。
 - **附带用户询问「赛事前瞻是什么时候去掉的」**：按docs§29/30与git：2026-12-19 19:14:51 +0800 提交`402f07452ab`（站点GH提交`0cb8560cdd4`，之后`55cf2ce8f34`强刷Pages）执行功能精简。不是删除数据/报告：是把独立的「赛事前瞻」菜单徽章撤掉，`/preview/`与`/review/`统一为「赛事报告」，顶部保留「赛前前瞻」「赛后复盘」两tab互切，两个归档页仍可访问；右上菜单只留赛事报告。更早2026-12-13曾把站内日维度前瞻回退成jinbet外链入口，与本次菜单合并不同。
+---
+
+## 六十七、第三十六轮最终发布 / 验证 / 清理（2026-12-22 18:42）
+
+- main：**`b6b9c10de57`**已push（TeamLineupPitch客户端头像+角标、TeamPage调用、team.css、记录）。GH Pages站点提交 **`412a60e9779`**已push（之后5b990快照叠加）。CF Pages成功部署 **`https://2ce54781.matlas-ath.pages.dev`**，回读version1797930942/built1797930980。旧CF为a2eeeb52。
+- GH实测巴塞罗那：title巴塞罗那、绿场11人全部official playerimages头像naturalWidth>0；进9/助9角标，Koundé7.4进1助1、Cubarsí7.6仅助2不显0球标、García8进1、Martín5.2橙标进1助1、López7.6进10助6。页面无pageerror。截图`.tmp/nav-menu-sandbox/r36-barca-lineup-gh.png`与目标同构，包含新当前首发（Raphinha/Gordon/Olmo等，缓存实时刷新）。
+- CF首访问超时一次，重试成功同样11头像加载、进9助9角标、真实人数与数值，版本1797930942。CF截图`r36-barca-lineup-cf.png`。
+- 视觉门17/17PASS；team-ars/liv/juve新头像角标差异0.34–0.36%<1.5阈值，无需改基线。strict、Next build通过。清理CF staging4.58GB、gh trash awz6564n4.73GB、空snap kdc67m1d；预览停止、oldNext0。收尾C可用49.16GB、D可用60.49GB；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。
+- **用户问赛事前瞻何时去掉**：核对历史，独立「赛事前瞻」菜单入口撤并是在 **2026-12-19 19:14:51 +0800**，main提交`402f07452ab`，GH提交`0cb8560cdd4`（后`55cf2ce8f34`强刷）。并不是删除赛事前瞻报告：`/preview/`与`/review/`合并为赛事报告，顶部保留赛前前瞻/赛后复盘两tab；现网GH `/preview/`实测HTTP200含赛事报告、赛前前瞻、赛后复盘。若要恢复独立菜单入口可改回，但会重新与赛事报告重复。
