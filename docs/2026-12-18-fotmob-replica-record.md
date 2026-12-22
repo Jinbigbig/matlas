@@ -995,3 +995,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 手工补跑引擎→import_data→enrich_squads成功生成today 3场：各15条预测，001让球盘口存在价值、002主胜胜面较大、003让球盘口存在价值；`data/days/2026-12-22.json`约31KB，`data/pred/2026-12-22.json`约11KB。002在pred源kickoff空；backfill_kickoff新增fallback：按销售日fixtures同code取time并HH<12加一天，补成2026-12-23 04:00（001=02:45、003=04:45原本已有），通用修复冷门杯赛不在FotMob联赛白名单时缺开赛时间；已更新kickoffs持久库。
 - **002无徽章**：`logos.LEAGUE_CREST`缺「意超杯」映射。FotMob allLeagues Italy男子Supercoppa id=222（11015为女足Supercoppa Italiana），/api/data/leagues?id=222确认fixture Inter vs Lazio UTC2026-12-22T20:00（北京12-23 04:00）。下载FotMob官方`leaguelogo/222.png`到`assets/logo/competitions/leagues/222.png`，LEAGUE_CREST增`意超杯: leagues/222`。首页周二002现在灰头显示官方蓝色徽标，img naturalWidth>0；卡片文案意超杯周二002 +1天04:00 国际米兰VS拉齐奥 主胜2-1 4球 主/主 主胜胜面较大。001/003徽章葡超61正常；3张都不再fm-pending。
 - strict通过（103交易日/1333场/3732文件），Next build通过；视觉门matches/preview因新分析生成更新2基线，最终17/17PASS。截图`.tmp/nav-menu-sandbox/r33-002-badge-analyzed.png`。
+---
+
+## 五十九、第三十三轮最终发布 / 验证 / 清理（2026-12-22 14:34）
+
+- main：**`ae0ce6a3aeb`** 已push（clock跨午夜修复、logos意超杯222、官方徽章asset、backfill_kickoff销售日fallback、移除宿主机fm_teams高频注册、今天3场pred/day数据、matches/preview基线、记录）。GH Pages站点提交 **`68f0e58ed0b`** 已push。CF Pages成功部署 **`https://70e5597c.matlas-ath.pages.dev`**。版本1797919043。
+- GH实测（约14:22 ready）：首页3张依次周二001葡超/周二002意超杯/周二003葡超；001文案主胜1-0 2球主/主 让球盘口存在价值，002主胜2-1 4球主/主 主胜胜面较大，003主胜1-0 2球主/主 让球盘口存在价值。002 img `/matlas/assets/logo/competitions/leagues/222.png`；资产直取HTTP200 bytes4729；GH headless懒加载ok false是首屏图片尚未触发，资产已可取。
+- CF实测三张均img naturalWidth>0(ok true)，002徽章222正常，文案与预测标签同GH，全部非pending。CF徽章URL HTTP200 bytes4729。本地截图`.tmp/nav-menu-sandbox/r33-002-badge-analyzed.png`。
+- strict通过、Next build通过；视觉门matches/preview因生成今日新分析更新2基线，最终17/17PASS。宿主机collect_lottery已移除fm_teams每分钟任务，clock新逻辑每次任务启动自动生效；version state重新对时避免构建期间重复publish。
+- 清理：CF staging3.56GB、gh trash pa3gi36z3.71GB、空snap9ossbbcb；oldNext已删、预览停止。收尾C可用49.53GB、D可用64.64GB；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
