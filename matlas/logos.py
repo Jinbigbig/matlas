@@ -855,6 +855,7 @@ LEAGUE_CREST: dict[str, str] = {
     "德国杯": "leagues/209",
     "德甲": "leagues/54",
     "意甲": "leagues/55",
+    "意超杯": "leagues/222",
     "意乙": "leagues/86",
     "意大利杯": "leagues/141",
     "挪超": "leagues/59",

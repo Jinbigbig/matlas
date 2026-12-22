@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+import datetime as dt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -25,6 +26,10 @@ def main() -> None:
     days_dir = I.OUT_DIR
     times_days, times_idx = I._load_match_times()
     store = I._load_kickoff_store()
+    try:
+        fx_days = (json.loads((ROOT / "data" / "fixtures.json").read_text(encoding="utf-8")).get("days") or {})
+    except (OSError, ValueError):
+        fx_days = {}
     filled_times = filled_fm = still_empty = 0
     for f in sorted(days_dir.glob("*.json")):
         if len(f.stem) != 10:
@@ -47,6 +52,20 @@ def main() -> None:
                                            str(m.get("away", {}).get("name") or ""))
                 if ko:
                     filled_fm += 1
+            if not ko:
+                # 冷门杯赛（如意超杯）不在 FotMob 联赛白名单，仍可由当日竞彩赛程的时间补齐。
+                for r in fx_days.get(date) or []:
+                    if str(r.get("code") or "") != str(m.get("code") or "") or not r.get("time"):
+                        continue
+                    tm = str(r.get("time") or "")
+                    try:
+                        hh = int(tm[:2])
+                        gd = dt.date.fromisoformat(date) + dt.timedelta(days=1 if hh < 12 else 0)
+                        ko = f"{gd.isoformat()} {tm}"
+                        filled_fm += 1
+                    except ValueError:
+                        pass
+                    break
             if not ko:
                 ko = store.get(mid, "")
             if ko:

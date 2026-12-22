@@ -51,7 +51,11 @@ def kickoffs(day: str | None = None) -> list[dt.datetime]:
                 continue
             try:
                 hh, mm = (int(x) for x in t.split(":"))
-                out.append(dt.datetime.combine(dt.date.fromisoformat(d), dt.time(hh, mm)))
+                sales_day = dt.date.fromisoformat(d)
+                # fixtures.days 以「销售日」分组：12:00 之前开球的场次属于次日凌晨。
+                # 例如 2026-12-22 的周二002 04:00 实际是 12-23 04:00，不能再拼成当日凌晨。
+                game_day = sales_day + dt.timedelta(days=1) if hh < 12 else sales_day
+                out.append(dt.datetime.combine(game_day, dt.time(hh, mm)))
             except ValueError:
                 continue
     return sorted(out)
@@ -79,14 +83,17 @@ def phase(now: dt.datetime | None = None) -> dict:
 
     # 窗外的两种情况：当日还有未开球的比赛 → idle；否则长睡
     same_day = [k for k in upcoming if k.date() == now.date()]
-    name = "idle" if same_day else "sleep"
+    # 销售日当日尚未开球（包括次日凌晨场）都仍属于活跃日历，版本任务必须继续检测赔率/赛程变化。
+    sales_upcoming = [k for k in kickoffs(now.date().isoformat()) if k > now]
+    active_idle = bool(same_day or sales_upcoming)
+    name = "idle" if active_idle else "sleep"
     interval = INTERVAL[name]
     if name == "sleep" and upcoming:
         gap = (upcoming[0] - now - dt.timedelta(hours=4)).total_seconds()
         # 上限 1 小时：空转只读文件指纹，代价可忽略，
         # 但当天最后一批赛果靠它被及时发现并入静态。
         interval = int(max(1800, min(3600, gap)))
-    return {"phase": name, "interval": interval, "active": bool(same_day),
+    return {"phase": name, "interval": interval, "active": active_idle,
             "next_ko": next_ko, "in_window": False}
 
 

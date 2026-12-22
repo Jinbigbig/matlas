@@ -985,3 +985,13 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - GH新版ready后实际：搜巴萨下拉count6首项巴萨→/matlas/team/巴萨/；搜巴塞罗那count1首项显示巴萨→同一URL；点击进入标题「巴塞罗那」，九标签全部可点非灰、绿场首发11人/4-3-3、阵容27、球员数据16项、球队数据16项、转会12、荣誉8、官方摘要3。CF重试后实测同样：搜巴塞罗那1条→巴塞罗那页，tabs全部on、lineup11/4-3-3、squad27/pstats16/tstats16/transfers12/trophies8/news3，无pageerror。本地搜巴萨6条、搜巴塞罗那1条，直接/team/巴萨与 /team/巴塞罗那 都能解析id8634；页面标题用官方中文「巴塞罗那」。 
 - 视觉门更新team-ars/liv/juve（有意外观增强绿场）与matches（实时数据），最终17/17PASS。strict、Next build通过。111队详情缓存约30MB纳入main。
 - 清理：CF staging3.56GB、gh trashdow014qg3.70GB、空snap2y_aduzw；oldNext已删、预览停止。收尾C可用49.65GB、D可用64.80GB；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 五十八、2026-12-22 下午第三十三轮（今天竞彩无分析：跨午夜销售日时钟误判；002意超杯无徽章）
+
+- 用户反馈今天竞彩比赛没分析、002联赛没队徽。`data/fixtures.json`销售日2026-12-22有3场jc：周二001葡超布拉迪斯vs维塞乌(time02:45)、周二002意超杯国际米兰vs拉齐奥(04:00)、周二003葡超里斯本vs埃斯托里(04:45)。这些是12-23凌晨实际开球，销售日键为12-22。`data/days/2026-12-22.json`为空0场，`data/pred/2026-12-22.json`仅81字节；odds_full实际已有3场盘口。
+- **根因** `matlas/clock.py::kickoffs`把销售日key直接与HH:MM拼成开球日，02:45误当成12-22凌晨（实际12-23）；`phase`只以日历same_day或实时窗口判active。因此08:42后当天版本任务判定sleep/active=false，即使赔率/赛程更新也不再重算；pred空、days空、首页3张只有待分析/预测占位。该bug影响所有销售日只有次日凌晨场的情况。
+- 修复clock：HH<12的场次game_day=sales_day+1；phase的active_idle改为calendar same_day OR 当前销售日key仍有未来场次（含次日凌晨）。实测12-22 08:00/13:55 → phase idle active=true next_ko=12-23 01:00；23:00 warm active；12-23 01:00 live。宿主机`matlas-lottery`每分钟重新启动collect_lottery读取新代码，无需重启常驻；继续保留fm_teams采集器但**从宿主机每分钟TASKS移除**，避免每分钟抓111队（仅保留脚本手动/低频运行）。
+- 手工补跑引擎→import_data→enrich_squads成功生成today 3场：各15条预测，001让球盘口存在价值、002主胜胜面较大、003让球盘口存在价值；`data/days/2026-12-22.json`约31KB，`data/pred/2026-12-22.json`约11KB。002在pred源kickoff空；backfill_kickoff新增fallback：按销售日fixtures同code取time并HH<12加一天，补成2026-12-23 04:00（001=02:45、003=04:45原本已有），通用修复冷门杯赛不在FotMob联赛白名单时缺开赛时间；已更新kickoffs持久库。
+- **002无徽章**：`logos.LEAGUE_CREST`缺「意超杯」映射。FotMob allLeagues Italy男子Supercoppa id=222（11015为女足Supercoppa Italiana），/api/data/leagues?id=222确认fixture Inter vs Lazio UTC2026-12-22T20:00（北京12-23 04:00）。下载FotMob官方`leaguelogo/222.png`到`assets/logo/competitions/leagues/222.png`，LEAGUE_CREST增`意超杯: leagues/222`。首页周二002现在灰头显示官方蓝色徽标，img naturalWidth>0；卡片文案意超杯周二002 +1天04:00 国际米兰VS拉齐奥 主胜2-1 4球 主/主 主胜胜面较大。001/003徽章葡超61正常；3张都不再fm-pending。
+- strict通过（103交易日/1333场/3732文件），Next build通过；视觉门matches/preview因新分析生成更新2基线，最终17/17PASS。截图`.tmp/nav-menu-sandbox/r33-002-badge-analyzed.png`。
