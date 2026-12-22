@@ -1020,3 +1020,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 初次只修TS侧后，本地有JS1.7s能看到，但GH冷启动headless要约5–7s才hydrate，水合前aside仍空320×0；无JS更永远空白。根因是legacy模板的`_fm_league_card`同样`if not rows:return ""`，SSR旧aside为空，全靠客户端portal填充。
 - 补齐：`pages.py::_fm_league_card`无同轮已结束场次时不再返回空，而渲染`<div class="mlg-empty">同轮暂无其他已结束场次</div>`，保留hd+more。现在`_site/matches/<id>.html`旧页右栏SSR已有真实赛事卡，Next legacyPage把这段body带进静态HTML；SidebarSlot水合后清空替换成同构React MatchSidebar，内容一致。
 - 注意patch曾因上下文不足误改`_standings_panel`的if not rows；已立即恢复并精确限定_fm_league_card，最终git diff只有正确处。最终本地`javaScriptEnabled:false`实测002：aside kids1、320×163、文本「意超杯 同轮暂无其他已结束场次 联赛专题 →」、官方徽章222；有JS水合后attr null、kids1、同文本/尺寸，无pageerror。即首屏（甚至禁JS）就有右栏，不再闪空白。视觉门17/17PASS。版本1797924054。
+---
+
+## 六十三、第三十四轮最终发布 / 验证 / 清理（2026-12-22 15:57）
+
+- main：**`81856eaabbb`** 已push（TS MatchSidebar/buildLeague保底、样式mlg-empty、TS徽章映射、Python旧页league card保底SSR；前一提交33c823a3223含TS/说明）。GH站点提交 **`522fdaed6eb`**已push（后续d322快照叠加）。CF Pages成功部署 **`https://5a097291.matlas-ath.pages.dev`**。版本1797924054。
+- GH实测：`javaScriptEnabled:false`访问002 HTTP200，`.fm-match-side` SSR kids1、文本「意超杯 同轮暂无其他已结束场次 联赛专题 →」、img leagues/222.png；有JS等待6.5s后仍kids1 h163（水合前已有SSR卡，attr尚1；此前相同等待为空白）。说明不再依赖异步portal才有右栏。
+- CF实测：初连超时重试；raw GET HTTP200 len400550 hasSSR=true/data-sidebar-slot；Playwright JS disabled HTTP200，aside 320×163、kids1、同文本、img leagues/222.png naturalWidth>0(ok true)。右栏首屏即显示，无空白闪烁。
+- strict通过、Next build通过、视觉门17/17PASS。清理CF staging3.56GB、gh trash4k7cnoce3.71GB + omwlgq467.27GB、空snap s_dg18n_；删残留next-old-20261222-144300；预览停止。收尾 **C可用49.24GB、D可用58.96GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
