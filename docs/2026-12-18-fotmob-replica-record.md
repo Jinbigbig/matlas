@@ -977,3 +977,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
   - 赛季数据绿卡：有lastLineupStats时改目标式最近首发阵型球场图：formation标题、11个首发按verticalLayout.x/y定位、绿色球场线、球衣号头像、FotMob评分徽章(低于6.5橙色)、球衣号+姓；巴塞罗那实测11 nodes/最近首发4-3-3，截图`.tmp/nav-menu-sandbox/r32-team-barca-pitch.png`，与目标FotMob右栏绿场首发图结构对齐。无缓存回退原统计格。
 - **搜索别名**：pipeline从fotmob_team_ids.json反查同id中文别名，teams索引新增`aliases`（134队有别名），如巴萨aliases=[巴塞罗那]、曼联=[曼彻斯特联]。legacy layout搜索JS与React SiteHeader均对别名包含匹配；team路由按同id中文别名解析并页面标题用官方zh显示。实测首页搜「巴萨」有结果（队/比赛6项），搜「巴塞罗那」有1个球队结果，href均`/matlas/team/巴萨/`；点击进入球队页标题「巴塞罗那」，有绿场首发与全部标签内容；直接`/team/巴萨/`及`/team/巴塞罗那/`均可解析同一id8634。
 - strict通过、Next build通过；视觉门team-ars/liv/juve因有意外观增强、matches因实时数据更新基线，最终17/17PASS。新详情缓存111 files约30MB。
+---
+
+## 五十七、第三十二轮最终发布 / 验证 / 清理（2026-12-22 11:38）
+
+- main：**`c960e1a64dd`** 已push（111队详情缓存、采集器+任务、球队九标签/绿场首发、别名搜索134队、4基线、记录）。GH Pages站点提交 **`c4a10e33be7`** 已push。CF Pages成功部署 **`https://f0a2c5cd.matlas-ath.pages.dev`**。版本1797908609。
+- GH新版ready后实际：搜巴萨下拉count6首项巴萨→/matlas/team/巴萨/；搜巴塞罗那count1首项显示巴萨→同一URL；点击进入标题「巴塞罗那」，九标签全部可点非灰、绿场首发11人/4-3-3、阵容27、球员数据16项、球队数据16项、转会12、荣誉8、官方摘要3。CF重试后实测同样：搜巴塞罗那1条→巴塞罗那页，tabs全部on、lineup11/4-3-3、squad27/pstats16/tstats16/transfers12/trophies8/news3，无pageerror。本地搜巴萨6条、搜巴塞罗那1条，直接/team/巴萨与 /team/巴塞罗那 都能解析id8634；页面标题用官方中文「巴塞罗那」。 
+- 视觉门更新team-ars/liv/juve（有意外观增强绿场）与matches（实时数据），最终17/17PASS。strict、Next build通过。111队详情缓存约30MB纳入main。
+- 清理：CF staging3.56GB、gh trashdow014qg3.70GB、空snap2y_aduzw；oldNext已删、预览停止。收尾C可用49.65GB、D可用64.80GB；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
