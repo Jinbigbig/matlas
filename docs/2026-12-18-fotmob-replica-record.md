@@ -936,3 +936,10 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 本地重建后实测首页legacy与`/leagues/英超/` React页 `header.site a.brand`：innerText均为`M\nMatlas`、innerHTML仅`<span class="brand-mark">M</span>Matlas`，无描述文案。截图`.tmp/nav-menu-sandbox/r30-home-header.png`。
 - 本轮完整重建同时刷新了上一问的联赛积分：最新源英超阿森纳16场11胜4平1负、28-14、+14、37分；本地新构建联赛页已显示16/11/4/1/28-14/+14/37，不再是旧15场34分。说明上一问确为静态构建未刷新。
 - Python strict通过（103交易日/1330场/3723文件），Next build通过；视觉门因顶栏改版及最新积分更新home/home-fav/home-cal/league-epl/matches5个基线，最终17/17PASS。版本清单1797903263。
+---
+
+## 五十三、第三十轮最终发布 / 验证 / 清理（2026-12-22 10:10）
+
+- main：**`f3122238df0`** 已push（legacy顶栏+React SiteHeader去品牌描述、5视觉基线、记录）。GH Pages站点提交 **`c1845d60128`** 已push。CF Pages成功部署 **`https://13e9a21d.matlas-ath.pages.dev`**。版本1797903263。
+- GH/CF实际均验证：首页legacy与`/leagues/英超/` React页`header.site a.brand`只显示M方块+Matlas，innerHTML=`<span class="brand-mark">M</span>Matlas`，已无足球赛事量化图谱描述。联赛页同时刷新为阿森纳16/11/4/1/28-14/+14/37分（最新源）。
+- 清理CF staging3.65GB、gh trash vkb4yx0x3.81GB、空snap41p6b3up；oldNext/预览已清。收尾C可用49.73GB、D可用64.82GB；trash/snap、next-old、TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
