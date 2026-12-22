@@ -1013,3 +1013,10 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 修复：`lib/matchSidebar.ts::buildLeague`不再因rows为空返回null，保留赛事名称/round/crest卡片；`MatchSidebar`在无同轮已结束场次时显示「同轮暂无其他已结束场次」；`layout.py`新增`.mlg-empty`轻量样式中性提示。同步`data/league_crest_map.json`和`_build_fotmob_crest_map.py::FM_LEAGUE_ID`加意超杯→222，保证TS旧页也能显示赛事徽章。
 - 实测今天002本地：`.fm-match-side`hydration后kids1、rect x1056 y112 w320 h163.19，文本「意超杯 同轮暂无其他已结束场次 联赛专题 →」，徽章`/matlas/assets/logo/competitions/leagues/222.png` naturalWidth>0、无pageerror；截图`.tmp/nav-menu-sandbox/r34-match-002-right-sidebar.png`右栏清晰显示，不再整列空白。新React详情页不受影响。
 - **如何避免**：右栏等“可选增强区”必须有稳定兜底卡（至少有赛事/比赛基本信息），不能用多个可选字段AND决定整个区域是否渲染；新赛事/杯赛即使缺FotMob明细也要显示可用信息+明确空状态。数据采集侧把更多真实赛事纳入详情白名单是增强，不应成为布局存在的唯一前提。SSR预填充尝试因Next禁止server component import react-dom/server而回退，最终保留客户端portal+总有内容。
+---
+
+## 六十二、第三十四轮补充（右栏保底卡同时服务端预渲染，避免水合前/无JS仍空白）
+
+- 初次只修TS侧后，本地有JS1.7s能看到，但GH冷启动headless要约5–7s才hydrate，水合前aside仍空320×0；无JS更永远空白。根因是legacy模板的`_fm_league_card`同样`if not rows:return ""`，SSR旧aside为空，全靠客户端portal填充。
+- 补齐：`pages.py::_fm_league_card`无同轮已结束场次时不再返回空，而渲染`<div class="mlg-empty">同轮暂无其他已结束场次</div>`，保留hd+more。现在`_site/matches/<id>.html`旧页右栏SSR已有真实赛事卡，Next legacyPage把这段body带进静态HTML；SidebarSlot水合后清空替换成同构React MatchSidebar，内容一致。
+- 注意patch曾因上下文不足误改`_standings_panel`的if not rows；已立即恢复并精确限定_fm_league_card，最终git diff只有正确处。最终本地`javaScriptEnabled:false`实测002：aside kids1、320×163、文本「意超杯 同轮暂无其他已结束场次 联赛专题 →」、官方徽章222；有JS水合后attr null、kids1、同文本/尺寸，无pageerror。即首屏（甚至禁JS）就有右栏，不再闪空白。视觉门17/17PASS。版本1797924054。

@@ -3442,7 +3442,7 @@ def _fm_league_card(m: Match, det: dict, pre: str) -> str:
                 f'<span class="mlg-score">{C.esc(as_)}</span></span>'
                 '<span class="mlg-ft">全场</span></a>')
     if not rows:
-        return ""
+        rows = '<div class="mlg-empty">同轮暂无其他已结束场次</div>'
     more = (f'<a class="fm-ms-more" href="{pre}{_lg_href(m.competition)}">'
             '联赛专题 →</a>')
     return '<div class="fm-ms card mlg">' + hd + rows + more + "</div>"
