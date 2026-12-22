@@ -1,4 +1,5 @@
 import SiteHeader from './SiteHeader';
+import TeamLineupPitch from './TeamLineupPitch';
 import { BASE, leagueCrestUrl } from '../lib/data';
 import {
   getLeagueFixtures, teamZhName, countryNameZh, beijingTime,
@@ -250,21 +251,7 @@ export default function TeamPage({ name, leagueName, league, row, detail }: Prop
               <div className="tm-season-head"><span className="tm-season-ico"><img src={lc || crest(tid)} alt="" /></span><h2>赛季数据</h2><span>{lineup ? `最近首发 · ${lineup.formation || ''}` : '球队概览'}</span></div>
               {lineup ? (
               <div className="tm-season-body tm-pitch-body">
-                <div className="tm-pitch-lines" aria-hidden="true"><i /><i /><i /></div>
-                <div className="tm-lineup-pitch">
-                  {(lineup.starters || []).map((p: any) => {
-                    const pos = p.verticalLayout || {};
-                    const rating = p.performance?.rating ?? p.performance?.seasonRating;
-                    const surname = String(p.name || '').split(' ').slice(-1)[0];
-                    return (
-                      <div className="tm-lineup-player" key={p.id} style={{ left: `${Number(pos.x ?? 0.5) * 100}%`, bottom: `${Number(pos.y ?? 0.5) * 100}%` }}>
-                        {rating != null && <span className={`tm-player-rating${Number(rating) < 6.5 ? ' low' : ''}`}>{rating}</span>}
-                        <span className="tm-player-avatar" title={p.name}>{p.shirtNumber || '•'}</span>
-                        <span className="tm-player-name"><b>{p.shirtNumber}</b> {surname}</span>
-                      </div>
-                    );
-                  })}
-                </div>
+                <TeamLineupPitch starters={lineup.starters || []} />
               </div>
               ) : (
               <div className="tm-season-body">

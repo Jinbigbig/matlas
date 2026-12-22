@@ -1052,3 +1052,13 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - GH实测（16:48 ready，等8s水合）：002 URL HTTP200，`.fmx`新React页；tabs=[预览,对决,数据,对比,详情,情报]且active预览；右栏 Stadio Giuseppe Meazza Milano, Italy/容纳75,817/天然草皮/裁判Marco Guida Italy/意超杯/同轮国米vs拉齐奥/解析2条/模型概率63-22-15；裁判头像/国旗/联赛222徽章/球队徽章全部naturalWidth>0。预览标题国际米兰vs拉齐奥，meta12月22日周二·球场，insights2，预测首发两栏各11人（国米3-5-2首49Provedel教练Cristian Chivu；拉齐奥4-3-3首35Mandas教练Gennaro Gattuso）。点对决active，历史交锋summary2，近期2场首条2026-05-13 Coppa Italia国际米兰2-0拉齐奥，无pageerror。
 - CF实测同版本完全一致：tabs六项，官方场馆/裁判/解析/同轮卡及图片全加载，预览预测首发22人，对决summary/2场记录正常，无pageerror。001/003详情也采到Braga球场/裁判JoãoFerreira、Alvalade/DavidSilva等。
 - strict通过、Next build通过、视觉门17/17PASS。清理：CF staging4.58GB、gh trash3cva2ank3.71GB、空snap8w9h2bo9；oldNext/预览清理。收尾C可用49.19GB、D可用60.68GB；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 六十六、2026-12-22 下午第三十六轮（球队赛季数据绿场：真人头像 + 对应进球/助攻信息角标）
+
+- 用户反馈球队页赛季数据只有球衣号圆标，没对应球员头像也没进球信息角标，与目标不一致。对照目标截图：绿场每名最近首发有官方头像圆框，评分pill在其上方，头像底缘叠放深浅小角标显示进球/助攻数字，名字球衣号在下。我们此前r32只使用shirtNumber文字占位。
+- 新增`components/TeamLineupPitch.tsx`（client，负责头像失败兜底）。TeamPage绿场改传`starters={lineup.starters||[]}`。每名球员用官方FotMob `https://images.fotmob.com/image_resources/playerimages/<playerId>.png`（抽查Raya/Koundé/Cubarsí等HTTP200约18–21KB真实人脸），`onError`失败回退球衣号/首字不破图。数据覆盖扫描110队有lineup/1210首发全部有官方portrait id；其余1队无lastLineup正常回退原统计卡。
+- 进球/助攻信息：逐球员读`performance.seasonGoals`/`seasonAssists`（缺失时回退performance.events统计goal/assist次数，仅当无season字段；ownGoal不算）。>0才显示对应角标；足球SVG+进球数、球鞋SVG+助攻数，圆角深绿半透明胶囊叠在头像下缘，title/aria-label「本赛季进球 N」「本赛季助攻 N」。评分仍用performance.rating回退seasonRating，<6.5橙色。全量覆盖seasonGoals>0有621名、seasonAssists>0有605名首发，真实无臆造。
+- team.css调整：头像38→46px圆形、官方头像object-fit cover、浅色径向底、白边阴影；评分徽章右移贴合头像上缘；`.tm-player-events`绝对定位头像下缘，goal/assist角标样式，姓名仍在下方。截图`.tmp/nav-menu-sandbox/r36-barca-lineup-fixed.png`与目标绿场结构一致，Cubarsí仅助攻2不显示0球标、López进10助6两标都显示。
+- 本地巴塞罗那 `/team/巴萨/`：11 players、withImg11、imgsLoaded11（全部official playerimages，complete naturalWidth>0）、goalBadges9、assistBadges9，Koundé7.4进球1助攻1，López7.6进球10助攻6，无pageerror。因为TS-only构建不会自动变_site version，按流程补跑Python strict生成新version1797930942再sync，避免旧版本访问者缓存不刷新。strict通过、Next build通过、视觉门17/17PASS（team样本差异0.34–0.36%<1.5）。
+- **附带用户询问「赛事前瞻是什么时候去掉的」**：按docs§29/30与git：2026-12-19 19:14:51 +0800 提交`402f07452ab`（站点GH提交`0cb8560cdd4`，之后`55cf2ce8f34`强刷Pages）执行功能精简。不是删除数据/报告：是把独立的「赛事前瞻」菜单徽章撤掉，`/preview/`与`/review/`统一为「赛事报告」，顶部保留「赛前前瞻」「赛后复盘」两tab互切，两个归档页仍可访问；右上菜单只留赛事报告。更早2026-12-13曾把站内日维度前瞻回退成jinbet外链入口，与本次菜单合并不同。
