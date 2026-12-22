@@ -14,14 +14,23 @@ export default function Page(props: { params: { name: string } }) {
   const dataDir = path.resolve(process.cwd(), '../..', 'data');
   let leagues: Record<string, any> = {};
   try { leagues = JSON.parse(fs.readFileSync(path.join(dataDir, 'fotmob_leagues.json'), 'utf8')); } catch {}
+  let teamIds: Record<string, string> = {};
+  try { teamIds = JSON.parse(fs.readFileSync(path.join(dataDir, 'fotmob_team_ids.json'), 'utf8')); } catch {}
   let found: { leagueName: string; league: any; row: any } | null = null;
   for (const [leagueName, league] of Object.entries<any>(leagues)) {
     const rows: any[] = league?.table?.tables?.all || [];
-    const row = rows.find((r) => String(r.name) === name || String(r.short) === name || teamZhName(r.name, r.id) === name);
+    const row = rows.find((r) => String(r.name) === name || String(r.short) === name || teamZhName(r.name, r.id) === name
+      || Object.entries(teamIds).some(([alias, id]) => String(id) === String(r.id) && alias === name && /[\u4e00-\u9fff]/.test(alias)));
     if (row && (!found || Number(row.played || 0) > Number(found.row.played || 0))) {
       found = { leagueName, league, row };
     }
   }
   if (!found) return <div style={{ padding: 40 }}>暂无球队数据 —</div>;
-  return <TeamPage name={name} leagueName={found.leagueName} league={found.league} row={found.row} />;
+  let detail: any = null;
+  try {
+    const tid = String(found.row.id || '');
+    if (tid) detail = JSON.parse(fs.readFileSync(path.join(dataDir, 'fotmob_teams', `${tid}.json`), 'utf8'));
+  } catch {}
+  const displayName = teamZhName(found.row.name, found.row.id) || name;
+  return <TeamPage name={displayName} leagueName={found.leagueName} league={found.league} row={found.row} detail={detail} />;
 }

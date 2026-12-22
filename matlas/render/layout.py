@@ -4264,7 +4264,9 @@ _SEARCH_JS = """
           if (g[0] === "matches") {
             return (x.h + " " + x.a + " " + x.lg).toLowerCase().indexOf(q) !== -1;
           }
-          return (x.n || "").toLowerCase().indexOf(q) !== -1;
+          if ((x.n || "").toLowerCase().indexOf(q) !== -1) return true;
+          return g[0] === "teams" && Array.isArray(x.aliases)
+            && x.aliases.some(function (al) {{ return String(al).toLowerCase().indexOf(q) !== -1; }});
         }).slice(0, 8);
         if (!hit.length) return;
         var rows = hit.map(function (x) {

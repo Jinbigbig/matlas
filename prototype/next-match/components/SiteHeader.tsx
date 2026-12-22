@@ -13,7 +13,7 @@ function Svg({ children }: { children: React.ReactNode }) {
   return <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>;
 }
 
-type SearchItem = { n?: string; u?: string; ic?: string; d?: string; lg?: string; h?: string; a?: string };
+type SearchItem = { n?: string; u?: string; ic?: string; d?: string; lg?: string; h?: string; a?: string; aliases?: string[] };
 
 export default function SiteHeader({ active }: { active?: string }) {
   const [q, setQ] = useState('');
@@ -43,7 +43,7 @@ export default function SiteHeader({ active }: { active?: string }) {
   };
   const term = q.trim().toLowerCase();
   const match = (s?: string) => !!s && s.toLowerCase().includes(term);
-  const teams = (index.teams || []).filter((x) => !term || match(x.n));
+  const teams = (index.teams || []).filter((x) => !term || match(x.n) || (x.aliases || []).some((v) => String(v).toLowerCase().includes(term)));
   const leagues = (index.leagues || []).filter((x) => !term || match(x.n));
   const matches = (index.matches || []).filter((x) => !term || match(x.h) || match(x.a) || match(x.lg));
   const showTeams = cat === 'all' || cat === 'teams';

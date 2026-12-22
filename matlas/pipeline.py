@@ -322,8 +322,25 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     _team_ic = {n: _logos.crest_url(n) for n in _search_teams}
     _lg_ic = {n: _logos.league_crest_url(n) for n in _search_leagues}
     _lg_search_names = sorted({("世界杯" if n == "国际赛" else n) for n in _search_leagues})
+    # 同队中文别名（如 巴萨 ↔ 巴塞罗那）：球队结果保留一个主名称，但两个叫法都能搜到。
+    _team_aliases: dict[str, list[str]] = {}
+    try:
+        _tid_map = json.loads((cfg.site_root / "data" / "fotmob_team_ids.json").read_text(encoding="utf-8"))
+        _by_id: dict[str, set[str]] = {}
+        for _nm, _tid in _tid_map.items():
+            if any("\u4e00" <= _ch <= "\u9fff" for _ch in str(_nm)):
+                _by_id.setdefault(str(_tid), set()).add(str(_nm))
+        for _nm in _search_teams:
+            _tid = str(_tid_map.get(_nm) or "")
+            _als = sorted(x for x in _by_id.get(_tid, set()) if x != _nm)
+            if _als:
+                _team_aliases[_nm] = _als
+    except Exception:
+        pass
     _search_index = {
-        "teams": [{"n": n, "u": f"team/{n}/", "ic": _team_ic.get(n, "")}
+        "teams": [({"n": n, "u": f"team/{n}/", "ic": _team_ic.get(n, ""),
+                    "aliases": _team_aliases[n]} if n in _team_aliases
+                   else {"n": n, "u": f"team/{n}/", "ic": _team_ic.get(n, "")})
                   for n in _search_teams],
         "leagues": [{"n": n, "u": "worldcup/" if n == "世界杯" else f"leagues/{n}/",
                      "ic": _lg_ic.get(n, "") or (_lg_ic.get("国际赛", "") if n == "世界杯" else "")}

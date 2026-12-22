@@ -964,3 +964,16 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - CF实测同版本：brand白15/800、30×30；搜索阿森纳href/team/...点击到新球队页，内容同GH、无pageerror。React联赛页SiteHeader搜索阿森纳本地实测也跳新球队页。
 - 视觉门因有意球队Overview重构更新team-ars/team-liv/team-juve3基线，最终17/17PASS；Python strict、Next rebuild通过。说明：球队Overview已目标式重构；目标球队页的阵容/球员数据等深层子页尚无真实采集数据，标签以灰色「暂未接入」显示，不伪造内容，其他真实可做部分（动态摘要/记者稿等）未冒充生成。
 - 清理：删CF staging3.55GB、gh trash q5_k6lge3.80GB、空snap my2dga0c；oldNext已删、预览停止。收尾C可用49.70GB、D可用65.02GB；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 五十六、2026-12-22 上午第三十二轮（球队详情深化：全标签有数据、最近首发阵型图；搜索巴萨↔巴塞罗那别名）
+
+- 用户指出球队页仍很多未做好（标签页、赛季数据图样等），并反馈搜「巴萨」无数据、搜「巴塞罗那」搜不到。复核：索引主名称只有「巴萨」，无别名；`team/巴萨`路由只按队名/官方zh匹配，Barcelona官方zh是巴塞罗那，故歧义/无数据；Season绿卡此前只是统计占位，非目标首发图。
+- **新增球队详情采集** `scripts/collectors/_fetch_fotmob_teams.py`：FotMob `/api/data/teams?id=<id>`，目标英超西甲意甲德甲法甲欧冠共111队，6线程实跑ok111/111；写`data/fotmob_teams/<id>.json`（去重删除庞大overview.table，保留details/overview/stats/squad/transfers/history/fixtures）。已注册`collect_lottery.TASKS["fm_teams"]`。
+- Team路由读取对应缓存传TeamPage；所有9标签不再是灰字：总览#tm-top、积分榜#tm-table、赛程#tm-fixtures、阵容#tm-squad、球员数据#tm-playerstats、球队数据#tm-teamstats、转会#tm-transfers、历史#tm-history、新闻#tm-news。新增主列内容：
+  - 阵容：真实coach/门将/后卫/中场/前锋分组、球衣号、年龄，巴塞罗那实测27人；
+  - 球员数据：FotMob stats.players中该teamId参与项，中文指标名+球员+值，实测16项；
+  - 球队数据：stats.teams该teamId，16项；转会：Players in/out真实记录，首6+6共12行；历史荣誉：trophyList实际冠军数/夺冠赛季，8项；新闻：overview.newsSummary官方摘要3条。无缓存球队回退原赛季统计/暂无提示，不臆造。
+  - 赛季数据绿卡：有lastLineupStats时改目标式最近首发阵型球场图：formation标题、11个首发按verticalLayout.x/y定位、绿色球场线、球衣号头像、FotMob评分徽章(低于6.5橙色)、球衣号+姓；巴塞罗那实测11 nodes/最近首发4-3-3，截图`.tmp/nav-menu-sandbox/r32-team-barca-pitch.png`，与目标FotMob右栏绿场首发图结构对齐。无缓存回退原统计格。
+- **搜索别名**：pipeline从fotmob_team_ids.json反查同id中文别名，teams索引新增`aliases`（134队有别名），如巴萨aliases=[巴塞罗那]、曼联=[曼彻斯特联]。legacy layout搜索JS与React SiteHeader均对别名包含匹配；team路由按同id中文别名解析并页面标题用官方zh显示。实测首页搜「巴萨」有结果（队/比赛6项），搜「巴塞罗那」有1个球队结果，href均`/matlas/team/巴萨/`；点击进入球队页标题「巴塞罗那」，有绿场首发与全部标签内容；直接`/team/巴萨/`及`/team/巴塞罗那/`均可解析同一id8634。
+- strict通过、Next build通过；视觉门team-ars/liv/juve因有意外观增强、matches因实时数据更新基线，最终17/17PASS。新详情缓存111 files约30MB。
