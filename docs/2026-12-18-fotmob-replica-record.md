@@ -943,3 +943,15 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - main：**`f3122238df0`** 已push（legacy顶栏+React SiteHeader去品牌描述、5视觉基线、记录）。GH Pages站点提交 **`c1845d60128`** 已push。CF Pages成功部署 **`https://13e9a21d.matlas-ath.pages.dev`**。版本1797903263。
 - GH/CF实际均验证：首页legacy与`/leagues/英超/` React页`header.site a.brand`只显示M方块+Matlas，innerHTML=`<span class="brand-mark">M</span>Matlas`，已无足球赛事量化图谱描述。联赛页同时刷新为阿森纳16/11/4/1/28-14/+14/37分（最新源）。
 - 清理CF staging3.65GB、gh trash vkb4yx0x3.81GB、空snap41p6b3up；oldNext/预览已清。收尾C可用49.73GB、D可用64.82GB；trash/snap、next-old、TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 五十四、2026-12-22 上午第三十一轮（球队页总览按目标重构；搜索球队跳首页修复；左上M图标恢复）
+
+- **搜索跳首页**：`matlas/pipeline.py`生成search_index的URL仍为旧Python静态路径：teams/xxx.html、leagues/xxx.html、matches/xxx.html。Next发布已改clean routes且sync不再复制旧teams/matches静态页，点击落到不存在路径/被兜底回首页。搜索索引三类全部改为新路由：`team/{中文名}/`、`leagues/{联赛}/`（世界杯仍worldcup/）、`match/{match_id}/`。实测首页legacy搜索阿森纳下拉链接`/matlas/team/阿森纳/`，点击到新球队页；联赛React SiteHeader同样点击到球队页，不再回首页；比赛联想链接也改新路由。
+- **左上M图标变丑根因**：删掉品牌后的描述span后，`brand-mark`成了`.brand > span:last-child`的唯一/最后一个span；globals.css旧规则font-size11/font-weight400/color#9f9f9f以更高specificity压过`.brand .brand-mark`白字15/800，所以M变灰变小。layout.py通用`.brand span`也收窄为`:not(.brand-mark)`，globals.css/home.css的last-child规则加`:not(.brand-mark)`。实测最终brand-mark 30×30、深底#222、白字rgb255, fontWeight800/fontSize15、margin0，恢复原风格M图标。标题不再带描述但图标不变丑。
+- **球队页总览重构**：原`app/team/[name]/page.tsx`直接嵌旧Python内部模型页面（六维战力雷达/市场走势/带AI置信度比赛卡），与目标FotMob球队页差异大。新`components/TeamPage.tsx`+`team.css`为服务器组件，路由从`data/fotmob_leagues.json`按中文名/英文名/简称匹配球队当前表及联赛，读`fotmob_fixtures.json`过滤该teamId。
+  - Hero：白底圆角团队徽+中文队名+国家、同步赛程/关注胶囊，顶部nav保留：总览、积分榜、赛程、阵容、球员数据、球队数据、转会、历史、新闻（总览active；积分榜/赛程/球队数据/转会/历史/新闻给锚点；阵容/球员数据无真实接入标灰title暂未接入，不伪造）。保留SiteHeader统一搜索/菜单。
+  - 总览主列（目标式）：上排左「球队近况」最近5场团队视角比分+胜负底色(绿胜灰平红负)+对手队徽；右「下一场比赛」联赛徽、双方队徽中文名、北京时间+日期。其下「近期比赛」近6场日期/对手/主客/比分/胜平负；再下完整联赛积分榜：联赛徽标题、赛季、排名/队徽中文队名/场胜平负/净/分/近5场彩条，当前球队高亮。右侧绿色「赛季数据」卡：大号联赛排名、比赛/胜平负/进失/积分/场均积分/胜率，下附球队资料。
+  - 实测`/team/阿森纳/` HTTP200：Hero阿森纳英格兰；近5场2-2,1-1,1-1,4-1,3-2；下一场水晶宫03:00 12月28日 对阿森纳（修正了误把水晶宫渲染两次及联赛徽BASE重复前缀）；近期比赛曼联3-2胜、伯恩茅斯4-1胜等；积分榜阿森纳16场11胜4平1负+14/37第1，曼城31第二；右侧#1/16/11-4-1/28:14/37/2.31/69%均来自最新数据。所有目标样式截图`.tmp/nav-menu-sandbox/r31-team-ars-final.png`，桌面1440首屏与目标球队Overview结构明显对齐；团队徽/联赛徽/对手徽全部naturalWidth>0，无pageerror。
+  - 原大型静态参数数组保留，所以原497队链接仍可生成；新路由对个别不在FotMob联赛表里的队可能显示暂无球队数据，后续可按需回退。
+- Python strict通过、Next build通过；视觉门team-ars/team-liv/team-juve因有意外观重构更新3基线，最终17/17PASS。未改其他页样式（仅图标CSS精确修复）。

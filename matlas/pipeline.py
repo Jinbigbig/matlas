@@ -323,13 +323,13 @@ def render(cfg: Config, days: list[Day], source: DataSource | None = None) -> di
     _lg_ic = {n: _logos.league_crest_url(n) for n in _search_leagues}
     _lg_search_names = sorted({("世界杯" if n == "国际赛" else n) for n in _search_leagues})
     _search_index = {
-        "teams": [{"n": n, "u": f"teams/{n}.html", "ic": _team_ic.get(n, "")}
+        "teams": [{"n": n, "u": f"team/{n}/", "ic": _team_ic.get(n, "")}
                   for n in _search_teams],
-        "leagues": [{"n": n, "u": "worldcup/" if n == "世界杯" else f"leagues/{n}.html",
+        "leagues": [{"n": n, "u": "worldcup/" if n == "世界杯" else f"leagues/{n}/",
                      "ic": _lg_ic.get(n, "") or (_lg_ic.get("国际赛", "") if n == "世界杯" else "")}
                     for n in _lg_search_names],
         "matches": [{"d": r[0][5:].replace("-", "/"), "lg": "世界杯" if r[1] == "国际赛" else r[1], "h": r[2], "a": r[3],
-                     "u": f"matches/{r[4]}.html"} for r in reversed(_search_matches)],
+                     "u": f"match/{r[4]}/"} for r in reversed(_search_matches)],
     }
     L.write(cfg, "data/search_index.json",
             _json.dumps(_search_index, ensure_ascii=False, separators=(",", ":")))

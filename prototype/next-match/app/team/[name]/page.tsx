@@ -1,4 +1,7 @@
-import { legacyRoute } from '../../../lib/legacy';
+import fs from 'node:fs';
+import path from 'node:path';
+import TeamPage from '../../../components/TeamPage';
+import { teamZhName } from '../../../lib/leagueOverview';
 
 export const dynamic = 'force-static';
 export function generateStaticParams() {
@@ -6,11 +9,19 @@ export function generateStaticParams() {
 }
 
 export default function Page(props: { params: { name: string } }) {
-  const seg = ['teams', props.params.name];
-  const page = legacyRoute(seg);
-  if (!page) return <div style={{ padding: 40 }}>暂无数据 —</div>;
-  return (<>
-    <div dangerouslySetInnerHTML={{ __html: page.body }} />
-    {page.scripts.map((c, i) => <script key={i} dangerouslySetInnerHTML={{ __html: c }} />)}
-  </>);
+  let name = props.params.name;
+  try { name = decodeURIComponent(name); } catch {}
+  const dataDir = path.resolve(process.cwd(), '../..', 'data');
+  let leagues: Record<string, any> = {};
+  try { leagues = JSON.parse(fs.readFileSync(path.join(dataDir, 'fotmob_leagues.json'), 'utf8')); } catch {}
+  let found: { leagueName: string; league: any; row: any } | null = null;
+  for (const [leagueName, league] of Object.entries<any>(leagues)) {
+    const rows: any[] = league?.table?.tables?.all || [];
+    const row = rows.find((r) => String(r.name) === name || String(r.short) === name || teamZhName(r.name, r.id) === name);
+    if (row && (!found || Number(row.played || 0) > Number(found.row.played || 0))) {
+      found = { leagueName, league, row };
+    }
+  }
+  if (!found) return <div style={{ padding: 40 }}>暂无球队数据 —</div>;
+  return <TeamPage name={name} leagueName={found.leagueName} league={found.league} row={found.row} />;
 }

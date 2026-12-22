@@ -30,7 +30,7 @@ body {
 header.site .wrap { max-width: 1400px; margin: 0 auto; height: 56px; display: flex; align-items: center; gap: 28px; padding: 0 24px; }
 .brand { font-size: 18px; font-weight: 700; color: #1a1a1a; text-decoration: none; display: flex; align-items: center; gap: 8px; }
 .brand-mark { display: inline-flex; width: 28px; height: 28px; border-radius: 8px; background: #1d4ed8; color: #fff; align-items: center; justify-content: center; font-size: 15px; }
-.brand > span:last-child { font-size: 11px; font-weight: 400; color: #9f9f9f; }
+.brand > span:not(.brand-mark):last-child { font-size: 11px; font-weight: 400; color: #9f9f9f; }
 nav.site { display: flex; gap: 22px; margin-left: auto; }
 nav.site a { color: #5b5b5b; text-decoration: none; font-size: 13px; padding: 18px 0; }
 nav.site a.active { color: #1d4ed8; font-weight: 600; border-bottom: 2px solid #1d4ed8; }
