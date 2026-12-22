@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import { BASE } from '../../lib/fmBase';
 
-export type FmTabKey = 'facts' | 'lineup' | 'table' | 'stats' | 'compare' | 'detail' | 'intel';
+export type FmTabKey = 'preview' | 'h2h' | 'facts' | 'lineup' | 'table' | 'stats' | 'compare' | 'detail' | 'intel';
 
 /**
  * 一级标签：数据 / 阵容 / 积分榜 / 技术统计 / 对比 / 详情 / 情报。
@@ -18,12 +18,18 @@ export const FM_TABS: { key: FmTabKey; label: string; route: string; hashKey: st
   { key: 'intel', label: '情报', route: 'intel', hashKey: 'intel' },
 ];
 
-/** 未开赛只有 对比 / 详情 / 情报 三个标签；有赛果后才显示全部。 */
-export const FM_PRE_KEYS: FmTabKey[] = ['compare', 'detail', 'intel'];
-export const FM_TABS_PRE = FM_TABS.filter((t) => FM_PRE_KEYS.includes(t.key));
+/** 目标赛前页的两个标签：预览、对决，固定排在最左 1 / 2 位。 */
+export const FM_PRE_ONLY_TABS: { key: FmTabKey; label: string; route: string; hashKey: string }[] = [
+  { key: 'preview', label: '预览', route: 'preview', hashKey: 'preview' },
+  { key: 'h2h', label: '对决', route: 'h2h', hashKey: 'h2h' },
+];
+export const FM_ALL_TABS = [...FM_TABS, ...FM_PRE_ONLY_TABS];
+/** 未开赛：预览、对决在最左，随后保留原有的数据/对比/详情/情报。 */
+export const FM_PRE_KEYS: FmTabKey[] = ['preview', 'h2h', 'facts', 'compare', 'detail', 'intel'];
+export const FM_TABS_PRE = [...FM_PRE_ONLY_TABS, ...FM_TABS.filter((t) => FM_PRE_KEYS.includes(t.key))];
 
 export function fmHashKey(tab: FmTabKey): string {
-  return FM_TABS.find((x) => x.key === tab)?.hashKey || 'facts';
+  return FM_ALL_TABS.find((x) => x.key === tab)?.hashKey || 'facts';
 }
 
 export function fmTabFromHash(hash: string, id: string): FmTabKey | null {
@@ -31,12 +37,12 @@ export function fmTabFromHash(hash: string, id: string): FmTabKey | null {
   const m = /:tab=([a-z]+)/i.exec(h);
   if (!m) return null;
   const key = m[1].toLowerCase();
-  const hit = FM_TABS.find((t) => t.hashKey === key || t.key === key);
+  const hit = FM_ALL_TABS.find((t) => t.hashKey === key || t.key === key);
   return hit ? hit.key : null;
 }
 
 export function fmTabHref(id: string, tab: FmTabKey): string {
-  const t = FM_TABS.find((x) => x.key === tab);
+  const t = FM_ALL_TABS.find((x) => x.key === tab);
   const base = `${BASE}/match/${encodeURIComponent(id)}`;
   return t && t.route ? `${base}/${t.route}` : base;
 }

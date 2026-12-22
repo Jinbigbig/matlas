@@ -1,12 +1,12 @@
 import { notFound } from 'next/navigation';
 import { getFmMatchData, getFmMatchIds } from '../../../../lib/fmMatch';
 import { renderFmRoute } from '../../../../components/fm/FmRoute';
-import { FM_TABS, FM_PRE_KEYS } from '../../../../components/fm/FmShell';
+import { FM_ALL_TABS, FM_PRE_KEYS } from '../../../../components/fm/FmShell';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 
-const TAB_ROUTES = FM_TABS.filter((t) => t.key !== 'facts');
+const TAB_ROUTES = FM_ALL_TABS.filter((t) => t.key !== 'facts');
 
 export function generateStaticParams() {
   const params: { id: string; tab: string }[] = [];
@@ -25,7 +25,7 @@ export default function MatchTabPage({ params }: { params: { id: string; tab: st
   const hit = TAB_ROUTES.find((t) => t.route === params.tab);
   if (!hit) notFound();
   const data = getFmMatchData(params.id);
-  // 未开赛的场次只有 对比 / 详情 / 情报，其余标签路由落到 404
+  // 未开赛场次只有赛前标签（预览/对决/数据/对比/详情/情报）。
   if (data && !data.finished && !FM_PRE_KEYS.includes(hit.key)) notFound();
   const el = renderFmRoute(params.id, hit.key);
   if (!el) notFound();

@@ -2,7 +2,7 @@ import { legacyPage } from '../../lib/legacy';
 import { getFmMatchData } from '../../lib/fmMatch';
 import { getFmLegacyTabs } from '../../lib/fmLegacyTabs';
 import FmMatchPage from './FmMatchPage';
-import type { FmTabKey } from './FmShell';
+import { FM_PRE_KEYS, type FmTabKey } from './FmShell';
 
 /**
  * 有 fotmob_details 的场次：SSR 直接输出新组件树，复用旧站 header/footer 外壳与实时脚本。
@@ -17,8 +17,8 @@ export function renderFmRoute(id: string, tab: FmTabKey) {
   const raw = legacyPage(`matches/${id}.html`);
   if (!raw) return null;
   const all = getFmLegacyTabs(id);
-  // 未开赛只保留 对比/详情/情报：其它路由（含默认 /match/<id>）一律落到「对比」
-  const effTab: FmTabKey = !fmData.finished && !['compare', 'detail', 'intel'].includes(tab) ? 'compare' : tab;
+  // 未开赛默认落目标「预览」；其余有效赛前标签保留。
+  const effTab: FmTabKey = !fmData.finished && !FM_PRE_KEYS.includes(tab) ? 'preview' : tab;
   const legacyTabs = {
     compare: effTab === 'compare' ? all.compare : '',
     detail: effTab === 'detail' ? all.detail : '',

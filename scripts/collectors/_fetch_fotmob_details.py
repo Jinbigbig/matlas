@@ -621,6 +621,38 @@ def _fixture_fid(day: str, home: str, away: str, idx: dict, tids: dict) -> str:
     return best
 
 
+def _daily_fid(day: str, home: str, away: str, tids: dict, cache: dict) -> str:
+    """整季赛程白名单未覆盖的杯赛/遗漏场次：回退 FotMob 当日全部赛事接口按 teamId 查找。"""
+    hi, ai = tids.get(home), tids.get(away)
+    if not (hi and ai):
+        return ""
+    if day not in cache:
+        entries: dict[tuple[str, str], list[tuple[str, str]]] = {}
+        try:
+            d0 = dt.date.fromisoformat(day)
+            for dd in (d0, d0 + dt.timedelta(days=1)):
+                raw = api(f"/api/data/matches?date={dd.strftime('%Y%m%d')}&timezone=Asia%2FShanghai", timeout=35) or {}
+                for lg in raw.get("leagues") or []:
+                    for m in lg.get("matches") or []:
+                        h = str((m.get("home") or {}).get("id") or "")
+                        a = str((m.get("away") or {}).get("id") or "")
+                        utc = str((m.get("status") or {}).get("utcTime") or "")[:10]
+                        if h and a and m.get("id") and utc:
+                            entries.setdefault((h, a), []).append((utc, str(m["id"])))
+        except (ValueError, TypeError):
+            pass
+        cache[day] = entries
+    best, best_d = "", 99
+    for utc, fid in (cache.get(day) or {}).get((hi, ai)) or []:
+        try:
+            delta = abs((dt.date.fromisoformat(utc) - dt.date.fromisoformat(day)).days)
+        except ValueError:
+            continue
+        if delta < best_d and delta <= 1:
+            best, best_d = fid, delta
+    return best
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="FotMob 官方接口采集体测数据")
     ap.add_argument("--date", help="只采某个日期 YYYY-MM-DD")
@@ -681,6 +713,7 @@ def main() -> int:
             espn = {}
     fx_idx = _fixture_index()
     tids = _team_id_index()
+    daily_cache: dict[str, dict] = {}
     # 实时快照可能先于 days.result 标记完赛；用它补全“终场后重抓”，避免赛前空评分被永久跳过。
     try:
         _live = json.loads((ROOT / "data" / "fotmob_live.json").read_text(encoding="utf-8"))
@@ -750,6 +783,8 @@ def main() -> int:
             continue
         hname, aname = names.get(mid, ("", ""))
         fid = _fixture_fid(day, hname, aname, fx_idx, tids)
+        if not fid:
+            fid = _daily_fid(day, hname, aname, tids, daily_cache)
         det = espn.get(mid) or {}
         teams = det.get("espn_teams") or {}
         h, a = str(teams.get("home") or ""), str(teams.get("away") or "")

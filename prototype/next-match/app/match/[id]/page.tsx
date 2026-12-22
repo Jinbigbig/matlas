@@ -50,7 +50,7 @@ export function generateStaticParams() {
 export default function MatchPage({ params }: { params: { id: string } }) {
   // 阶段 3：有 fotmob_details 的场次走 FotMob DOM 组件树（960+300 两列），
   // 一级标签为独立页面；仅复用旧站 header/footer 外壳与实时脚本。
-  const fmEl = renderFmRoute(params.id, 'facts');
+  const fmEl = renderFmRoute(params.id, 'preview');
   if (fmEl) return fmEl;
 
   // 阶段 2 兜底：无明细数据的场次仍保留旧站整页 DOM + React 接管（实时/情报等功能不变）。

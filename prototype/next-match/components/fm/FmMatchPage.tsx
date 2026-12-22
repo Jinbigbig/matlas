@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FmMatchData, FmH2H } from '../../lib/fmMatch';
-import FmShell, { type FmTabKey, fmHashKey, fmTabFromHash, fmTabHref, FM_TABS, FM_TABS_PRE } from './FmShell';
+import FmShell, { type FmTabKey, fmHashKey, fmTabFromHash, fmTabHref, FM_TABS, FM_TABS_PRE, FM_PRE_KEYS } from './FmShell';
 import { FmTabContext } from './FmTabContext';
 import FmHero from './FmHero';
 import {
@@ -10,6 +10,7 @@ import {
   FmTeamFormCard, FmNextMatchCard, FmNewsCard, FmAboutCard,
 } from './FmCards';
 import FmSidebar from './FmSidebar';
+import { FmPreviewTab, FmH2HTab } from './FmPreTabs';
 import FmStatsPanel from './FmStatsPanel';
 import { FmTableCard } from './FmTabCards';
 import type { FmLegacyTabs } from '../../lib/fmLegacyTabs';
@@ -35,10 +36,10 @@ export default function FmMatchPage({ data, tab = 'facts', legacyTabs }: { data:
   // 实时单场状态：静态构建时可能还是「未开始」，客户端接管后按实时快照切到「全场」并放开赛后标签。
   const live = useFmLiveMatch(data.id);
   const started = data.finished || live?.status === '进行中' || live?.status === '已结束';
-  // 未开赛：只展示 对比 / 详情 / 情报；开赛或完赛后展示全部标签
+  // 未开赛：目标预览/对决在左1、2，后接原有赛前标签；开赛或完赛后展示赛后全部标签。
   const tabs = started ? FM_TABS : FM_TABS_PRE;
   const allowed = (key: FmTabKey) => tabs.some((t) => t.key === key);
-  const firstTab: FmTabKey = allowed(tab) ? tab : started ? 'facts' : 'compare';
+  const firstTab: FmTabKey = allowed(tab) ? tab : started ? 'facts' : 'preview';
   const [active, setActive] = useState<FmTabKey>(firstTab);
   const wasStarted = useRef(started);
   useEffect(() => {
@@ -84,7 +85,7 @@ export default function FmMatchPage({ data, tab = 'facts', legacyTabs }: { data:
 
   const goTab = useCallback((key: FmTabKey) => {
     if (typeof window === 'undefined') return;
-    if (!started && !['compare', 'detail', 'intel'].includes(key)) return;
+    if (!started && !FM_PRE_KEYS.includes(key)) return;
     setActive(key);
     const hash = `#${data.id}:tab=${fmHashKey(key)}`;
     if (window.location.hash !== hash) {
@@ -97,7 +98,7 @@ export default function FmMatchPage({ data, tab = 'facts', legacyTabs }: { data:
     const sync = () => {
       const fromHash = fmTabFromHash(window.location.hash, data.id);
       if (!fromHash) return;
-      if (!started && !['compare', 'detail', 'intel'].includes(fromHash)) return;
+      if (!started && !FM_PRE_KEYS.includes(fromHash)) return;
       setActive(fromHash);
       if (isLegacyKey(fromHash) && !legacyRef.current[fromHash]) void fillLegacy(fromHash);
     };
@@ -111,7 +112,11 @@ export default function FmMatchPage({ data, tab = 'facts', legacyTabs }: { data:
   }, [data.id, started, fillLegacy]);
 
   let content;
-  if (active === 'stats') {
+  if (active === 'preview') {
+    content = <FmPreviewTab d={data} />;
+  } else if (active === 'h2h') {
+    content = <FmH2HTab d={data} />;
+  } else if (active === 'stats') {
     content = <FmStatsPanel d={data} />;
   } else if (active === 'lineup') {
     content = <FmLineupCard d={data} full />;

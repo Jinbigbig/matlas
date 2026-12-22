@@ -1028,3 +1028,19 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - GH实测：`javaScriptEnabled:false`访问002 HTTP200，`.fm-match-side` SSR kids1、文本「意超杯 同轮暂无其他已结束场次 联赛专题 →」、img leagues/222.png；有JS等待6.5s后仍kids1 h163（水合前已有SSR卡，attr尚1；此前相同等待为空白）。说明不再依赖异步portal才有右栏。
 - CF实测：初连超时重试；raw GET HTTP200 len400550 hasSSR=true/data-sidebar-slot；Playwright JS disabled HTTP200，aside 320×163、kids1、同文本、img leagues/222.png naturalWidth>0(ok true)。右栏首屏即显示，无空白闪烁。
 - strict通过、Next build通过、视觉门17/17PASS。清理CF staging3.56GB、gh trash4k7cnoce3.71GB + omwlgq467.27GB、空snap s_dg18n_；删残留next-old-20261222-144300；预览停止。收尾 **C可用49.24GB、D可用58.96GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 六十四、2026-12-22 下午第三十五轮（为何今日3场未采到官方明细；补齐采集并新增未开赛「预览」「对决」左1、2标签）
+
+- 用户指出目标网这几场右栏有裁判/球场信息，002为什么没采集。核查后：目标官方数据完全存在。FotMob当日全赛事`/api/data/matches?date=20261223&timezone=Asia/Shanghai`：001 Braga vs Académico Viseu id5887711(Liga Portugal61)、002 Inter vs Lazio id6400772(Super Cup222)、003 Sporting CP vs Estoril id5887716(Portugal61)。001/003的fid已在`fotmob_fixtures.json`/葡超整季赛程且team id映射都有；002所在Supercoppa不在整季联赛白名单39中，`_fixture_fid`只能查该白名单，所以返回空；同时今日13:56才生成days，明细采集调度还没跑到/或只拿不到002，故3场均无`data/fotmob_details`，旧回退右栏自然无场馆裁判。
+- 修复`_fetch_fotmob_details.py`新增`_daily_fid(day,home,away,tids,cache)`：整季映射未命中时回退FotMob当日全部赛事接口(查销售日D及D+1按teamId和UTC日期±1匹配)，缓存按day，不限于白名单；主循环_fixture_fid空时调用它。补跑`--date 2026-12-22 --workers1`：「待采3场，赛程ID命中3，完成3新增0未匹配，目录共1231场」，生成001/002/003详情：
+  - 001 id5887711，Estádio Municipal de Braga/Braga/Portugal/cap30286，裁判João Ferreira(POR)，6条insights，预测阵容有；
+  - 002 id6400772，Stadio Giuseppe Meazza/Milano/Italy/cap75817，裁判Marco Guida(ITA)，2条insights，预测首发各11人：国米3-5-2(Provedel/...教练Cristian Chivu)，拉齐奥4-3-3(Mandas/...教练Gennaro Gattuso)；
+  - 003 id5887716，Estádio José Alvalade/Lisboa/cap52095，裁判David Silva(POR)，6条insights。
+  同时`fotmob_rounds.json`增联赛222赛程(1场)，旧/新右栏同轮数据可用。
+- **未开赛标签新增**：`FmShell.tsx` FmTabKey加preview,h2h；`FM_PRE_ONLY_TABS=[预览,对决]`，`FM_PRE_KEYS=['preview','h2h','facts','compare','detail','intel']`，`FM_TABS_PRE=[预览,对决,数据,对比,详情,情报]`（原数据/对比/详情/情报保留在后；开赛/完赛后仍用原FM_TABS）。FmRoute未开赛默认路由从compare改preview；根`/match/[id]`调用renderFmRoute preview；动态子路由TAB_ROUTES用FM_ALL_TABS并按FM_PRE_KEYS生成 preview/h2h；FmMatchPage默认和guard/hashes同样允许新keys。
+- 新增`components/fm/FmPreTabs.tsx`及fm-match.css `.fmx-pv*/.fmx-h2h*`：
+  - 预览：赛事/轮次、对阵标题、北京时间与球场、赛前看点(真实insights)、预测首发两栏(球队徽/队名/阵型/11人号码姓名/主教练)、球队近况复用FmTeamFormCard；缺数据显式提示。
+  - 对决：真实历史交锋主胜/平/客胜数、比例条、近期交锋列表(日期/赛事/双方比分)；无交锋显示空态。
+- 本地实测002 `/match/2026-12-22-002/`已经走新React `.fmx`（不再fallback）：tabs [`预览`,`对决`,`数据`,`对比`,`详情`,`情报`] active预览；右栏真实内容「Stadio Giuseppe Meazza Milano, Italy 容纳75,817 天然草皮 裁判 Marco Guida Italy 意超杯...解析 Inter haven't lost...谁将获胜63/22/15」徽章裁判头像均加载；预览标题国际米兰vs拉齐奥，赛前看点2，预测首发两栏各11人+教练；点对决active，summary国际米兰胜/平/拉齐奥胜，近期交锋2场首条2026-05-13 Coppa Italia国际米兰2-0拉齐奥，无pageerror。截图`r35-inter-preview.png`、`r35-inter-h2h.png`。
+- strict通过、Next build通过、视觉门17/17PASS（未更新基线）。这也回答用户：002不是目标无数据，是我们明细采集的整季白名单没覆盖Supercoppa；现改当日全赛事兜底，未来白名单外杯赛也可采；001/003是明细采集时点落后于当日数据生成，需保证采集调度在day生成后触发/补跑。
