@@ -955,3 +955,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
   - 实测`/team/阿森纳/` HTTP200：Hero阿森纳英格兰；近5场2-2,1-1,1-1,4-1,3-2；下一场水晶宫03:00 12月28日 对阿森纳（修正了误把水晶宫渲染两次及联赛徽BASE重复前缀）；近期比赛曼联3-2胜、伯恩茅斯4-1胜等；积分榜阿森纳16场11胜4平1负+14/37第1，曼城31第二；右侧#1/16/11-4-1/28:14/37/2.31/69%均来自最新数据。所有目标样式截图`.tmp/nav-menu-sandbox/r31-team-ars-final.png`，桌面1440首屏与目标球队Overview结构明显对齐；团队徽/联赛徽/对手徽全部naturalWidth>0，无pageerror。
   - 原大型静态参数数组保留，所以原497队链接仍可生成；新路由对个别不在FotMob联赛表里的队可能显示暂无球队数据，后续可按需回退。
 - Python strict通过、Next build通过；视觉门team-ars/team-liv/team-juve因有意外观重构更新3基线，最终17/17PASS。未改其他页样式（仅图标CSS精确修复）。
+---
+
+## 五十五、第三十一轮最终发布 / 验证 / 清理（2026-12-22 10:55）
+
+- main：**`3f1d7a55c33`** 已push（TeamPage/team.css+路线、search_index新路由、brand CSS精准修复、3 team基线、记录）。GH Pages站点提交 **`6be979ad2d2`** 已push。CF Pages成功部署 **`https://502b13ca.matlas-ath.pages.dev`**。版本1797905512。
+- GH实测（10:44新版ready后）：首页brand-mark computed color rgb255白、bg rgb34深、15px/800、30×30；搜索阿森纳下拉href`/matlas/team/阿森纳/`，点击URL到`/team/%E9%98%BF%E6%A3%AE%E7%BA%B3/`，页面为阿森纳新总览（不是首页）；正文依次M Matlas、阿森纳英格兰、总览…球队近况2-2,1-1,1-1,4-1,3-2、下一场英超水晶宫03:00 12月28日阿森纳、近期比赛6场、英超积分榜等；sections=[球队近况,下一场比赛,近期比赛,英超,球队资料,数据说明]，pageerror0。
+- CF实测同版本：brand白15/800、30×30；搜索阿森纳href/team/...点击到新球队页，内容同GH、无pageerror。React联赛页SiteHeader搜索阿森纳本地实测也跳新球队页。
+- 视觉门因有意球队Overview重构更新team-ars/team-liv/team-juve3基线，最终17/17PASS；Python strict、Next rebuild通过。说明：球队Overview已目标式重构；目标球队页的阵容/球员数据等深层子页尚无真实采集数据，标签以灰色「暂未接入」显示，不伪造内容，其他真实可做部分（动态摘要/记者稿等）未冒充生成。
+- 清理：删CF staging3.55GB、gh trash q5_k6lge3.80GB、空snap my2dga0c；oldNext已删、预览停止。收尾C可用49.70GB、D可用65.02GB；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
