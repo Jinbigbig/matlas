@@ -1079,3 +1079,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 终场新站验证（本地构建后）：周二001 hero `布拉迪斯 3 - 2 全场 维塞乌`，进球Silva44'/Víctor76'/Horta90+4'/Moreno69'/Clóvis90'、红牌Pinheiro90+3'；tabs恢复赛后全七项[数据,阵容,积分榜,技术统计,对比,详情,情报]，数据默认页含比赛势头SVG23个绘制节点、事件20条、控球56/44、xG3.05/0.77、射门23/7等；阵容页终场评分（7.1/6.6 team rating，球员如7.4 Travassos、8.6 Moutinho等，31个评分数字），非预测首发。002 hero `国际米兰 1 - 2 全场 拉齐奥`，Spence76'/Isaksen29',56'，势头15节点、控球62/38、xG1.27/1.31、射门20/17，阵容31个评分数字；003 hero `里斯本 3 - 1 全场 埃斯托里`，Zalazar49'/Guilherme62'/Ioannidis75'/Begraoui36'，势头19节点、控球70/30、xG2.19/1.47、射门19/9，阵容32个评分数字。全部pageerror0。
 - 额外发现001数据页原本顶部Match review引用赛前情报文章，文案仍「布拉加将于周二主场迎战…」；虽统计/势头已终场，这会误导赛后内容。`FmCards.tsx::FmReviewCard`改为`if(!d.review || d.finished)return null`：review来源是赛前首发/伤停前瞻，终场后不再冒充赛后复盘。重建后001正文直接从「比赛势头」开始，Match review旧标题/文案消失；赛前预览标签仍可读相关情报（未开赛功能不变）。
 - 视觉门：match-facts因赛前→赛后真实内容变化9.182%并高度变化；matches因终场结果/新一天赛程变化1.353%，均属预期，更新match-facts/matches两基线后17/17PASS。strict通过104交易日/1329场/3716文件，Next build通过，version1797995552。记录更新时间2026-12-23上午。
+---
+
+## 六十九、第三十八轮最终发布 / 验证 / 清理（2026-12-23 12:03）
+
+- main：**`1d3ce5e8fa9`**已push（终场details3、days22结果/pred、days23、rounds、FmReviewCard finished隐藏、match-facts/matches基线、记录）。GH站点提交 **`f31cbca8099`**已push。CF Pages成功部署 **`https://530a665a.matlas-ath.pages.dev`**。版本1797995552，旧CF2ce54781。
+- GH实测（11:49 ready）：001 hero布拉迪斯3-2全场/进球及红牌、tabs七项恢复；数据正文直接比赛势头，SVG势头绘制23节点、控球56-44、xG3.05-0.77、射门23-7、20事件，无旧Match review；阵容页31个赛后评分数字。002 hero国米1-2拉齐奥（Spence76'/Isaksen29',56'），数据势头15节点/控球62-38/xG1.27-1.31/射门20-17，阵容31评分；003 hero里斯本3-1埃斯托里（Zalazar49'/Guilherme62'/Ioannidis75'/Begraoui36'），数据势头19节点/控球70-30/xG2.19-1.47/射门19-9，阵容32评分。无pageerror。
+- CF实测同版本同结果：三场终场hero/事件/势头节点/统计/阵容评分数全部与GH一致，001正文已无赛前Match review，无pageerror。本地`r38-tue001-finished-facts.png`、`r38-tue001-finished-lineup.png`记录。
+- 视觉门更新match-facts（赛前→终场9.182%）与matches（1.353%结果/赛程变化）后17/17PASS。strict通过103?最终输出104交易日/1329场/3716文件、Next build通过。清理CF staging4.57GB、gh trash muwr4q51 4.73GB、空snap np01l7yg；预览停止、oldNext0。收尾 **C可用47.38GB、D可用59.70GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。
