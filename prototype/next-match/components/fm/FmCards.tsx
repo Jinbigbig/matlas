@@ -55,7 +55,8 @@ const IconWeather = ({ kind }: { kind?: string }) => kind === 'cloud' ? (
 
 /* ---------------- 赛后回顾 / Match review ---------------- */
 export function FmReviewCard({ d }: { d: FmMatchData }) {
-  if (!d.review) return null;
+  // review 来自赛前情报文章（赛前首发/伤停预测）。终场后它不再是赛后复盘，不能继续挂 Match review 标题误导。
+  if (!d.review || d.finished) return null;
   return (
     <section className="fmx-card fmx-review">
       <div className="fmx-title-row"><h2 className="fmx-title">Match review</h2></div>

@@ -1071,3 +1071,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - CF首访问超时一次，重试成功同样11头像加载、进9助9角标、真实人数与数值，版本1797930942。CF截图`r36-barca-lineup-cf.png`。
 - 视觉门17/17PASS；team-ars/liv/juve新头像角标差异0.34–0.36%<1.5阈值，无需改基线。strict、Next build通过。清理CF staging4.58GB、gh trash awz6564n4.73GB、空snap kdc67m1d；预览停止、oldNext0。收尾C可用49.16GB、D可用60.49GB；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。
 - **用户问赛事前瞻何时去掉**：核对历史，独立「赛事前瞻」菜单入口撤并是在 **2026-12-19 19:14:51 +0800**，main提交`402f07452ab`，GH提交`0cb8560cdd4`（后`55cf2ce8f34`强刷）。并不是删除赛事前瞻报告：`/preview/`与`/review/`合并为赛事报告，顶部保留赛前前瞻/赛后复盘两tab；现网GH `/preview/`实测HTTP200含赛事报告、赛前前瞻、赛后复盘。若要恢复独立菜单入口可改回，但会重新与赛事报告重复。
+---
+
+## 六十八、2026-12-23 上午第三十八轮（已结束周二3场仍显示赛前：刷新静态发布；终场后隐藏错标Match review的赛前情报）
+
+- 用户反馈已结束的比赛（周二001等）数据/阵容/势头图仍是赛前。核查源数据：`data/fotmob_details/2026-12-22-001.json`已于12-23 05:48刷新（events20/top_stats41/all_stats7/momentum94/shots30，首发有rating），002于06:52刷新(ev19/mom94/shots37)，003于07:57刷新(ev24/mom94/shots28)；`data/days/2026-12-22.json`已结算3场实际比分：001布拉迪斯3-2维塞乌、002国际米兰1-2拉齐奥、003里斯本3-1埃斯托里，各有15预测与result.forecasts命中。**根因不是采集缺数据，而是公开静态产物没在终场数据刷新后重建**：`_site`/.next-live-final/.publish最后构建于12-22 17:xx赛前，云端版本任务虽早上跑过引擎/导入但未把终场产物发布到GH/CF；`data/.version_state.json`仍停12-22 14:08，宿主collect_lottery failed to publish。故用户看到的仍是赛前快照。已手工完整 Python strict→Next build→sync→gate→GH→CF重建，并重新对时version state防部署期间自动任务并发。
+- 终场新站验证（本地构建后）：周二001 hero `布拉迪斯 3 - 2 全场 维塞乌`，进球Silva44'/Víctor76'/Horta90+4'/Moreno69'/Clóvis90'、红牌Pinheiro90+3'；tabs恢复赛后全七项[数据,阵容,积分榜,技术统计,对比,详情,情报]，数据默认页含比赛势头SVG23个绘制节点、事件20条、控球56/44、xG3.05/0.77、射门23/7等；阵容页终场评分（7.1/6.6 team rating，球员如7.4 Travassos、8.6 Moutinho等，31个评分数字），非预测首发。002 hero `国际米兰 1 - 2 全场 拉齐奥`，Spence76'/Isaksen29',56'，势头15节点、控球62/38、xG1.27/1.31、射门20/17，阵容31个评分数字；003 hero `里斯本 3 - 1 全场 埃斯托里`，Zalazar49'/Guilherme62'/Ioannidis75'/Begraoui36'，势头19节点、控球70/30、xG2.19/1.47、射门19/9，阵容32个评分数字。全部pageerror0。
+- 额外发现001数据页原本顶部Match review引用赛前情报文章，文案仍「布拉加将于周二主场迎战…」；虽统计/势头已终场，这会误导赛后内容。`FmCards.tsx::FmReviewCard`改为`if(!d.review || d.finished)return null`：review来源是赛前首发/伤停前瞻，终场后不再冒充赛后复盘。重建后001正文直接从「比赛势头」开始，Match review旧标题/文案消失；赛前预览标签仍可读相关情报（未开赛功能不变）。
+- 视觉门：match-facts因赛前→赛后真实内容变化9.182%并高度变化；matches因终场结果/新一天赛程变化1.353%，均属预期，更新match-facts/matches两基线后17/17PASS。strict通过104交易日/1329场/3716文件，Next build通过，version1797995552。记录更新时间2026-12-23上午。
