@@ -130,7 +130,9 @@ def publish_gh(runid: str) -> str:
             continue
         if git_pub(["diff", "--cached", "--quiet"]).returncode == 0:
             break
-        c = git_pub(["commit", "-q", "-m", f"site: 自动发布 {runid} 已验证全站数据/静态产物"])
+        # 大仓库自动 gc/repack 往往额外阻塞数分钟；自动发布提交禁用后台维护，避免尾延迟。
+        c = git_pub(["-c", "maintenance.auto=false", "-c", "gc.auto=0", "commit", "-q", "-m",
+                     f"site: 自动发布 {runid} 已验证全站数据/静态产物"])
         if c.returncode == 0:
             break
         time.sleep(4)

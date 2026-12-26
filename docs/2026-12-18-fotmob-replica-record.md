@@ -1156,3 +1156,18 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - GH实测（21:32 ready）：001 HTTP200，tabs[数据,阵容,积分榜,技术统计,对比,详情,情报]active数据；hero4-2全场与5进球1乌龙；cards[比赛势头,事件,西悉尼,球队状态,下一场比赛,关于比赛]；momentumChart1、paths20、rect7（94点真实势头）；重点数据控球54-46/xG4.22-0.75/射门28-11/禁区触球49-22；事件22条；阵容页31个评分数字team7.5-6.4、Borrello9.0、Scicluna8.8?8.9已显示，无pageerror。截图本地`r42-today001-finished-data.png`、GH`...-gh.png`。CF同样HTTP200且返回完整momentumChart1/paths20/rect7、终场hero、统计事件；Data已验证无pageerror；CF最后截图调用字体加载超时但此前数据/页面已读取成功，截图以本地/GH为准。
 - 自动发布：_bash实测D:\Git\bin\bash.exe（之前返回WSL），前台`--version`错误已精确复现；run_version新增data/collect_lottery.log。提醒：publish.sh本身只重建Python站，Next静态重建尚未纳入自动链，本次终场页面为人工完整补发，后续仍应把Next构建/校验纳入定时发布并监控日志，不能宣称整条React自动发布已经修好。
 - strict106交易日/1343场/3775文件、Next build通过；视觉门先因001结算后首页变化home/home-fav/home-cal1.77–1.88%高度变化，更新3基线后17/17PASS。清理CF staging4.63GB、gh trash xbbl1qp3 4.76GB、空snap f4i0qyzq；stop40068、oldNext0。收尾 **C可用50.28GB、D可用55.65GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 七十八、2026-12-26 晚第四十三轮（彻底解决自动发布：数据版本触发→Python/Next全量重建→视觉门→GH→CF一条链真实跑通）
+
+- 用户要求彻底解决反复旧页。根因不是单点：旧`collect_lottery.run_version`的发布只调`publish.sh`(Python站)，没重建Next；且_bash曾误用WSL；即使修Git Bash也不会更新React势头/阵容。新增**`scripts/auto_publish.py`全站自动发布器**并接入`collect_lottery.run_version`步骤=[引擎→导入→评分注入→全站自动发布]，单步timeout4200s。
+- 自动链：
+  1. `build.py --strict`重建全部Python静态→_site；所有红线自检必须通过。
+  2. 备份旧`.next-live-final`到`.tmp/next-old-auto-<runid>`，`NEXT_BASE=matlas/NEXT_DIST_DIR=.next-live-final/NEXT_BUILD_CPUS=2/NODE_OPTIONS=--max-old-space-size=3072`执行Next全量build；失败恢复旧dist，不带半成品上线。
+  3. `sync_next.ps1`同步Next/assets/version/search→.publish；再`deploy_gh.py sync`执行17样本视觉门。仅当失败样本⊆允许的纯数据驱动集合(home/home-fav/home-cal/matches/match-facts/match-compare/match-intel/preview)才自动更新这些基线并复核，其余回归一律阻断；本次真实自动识别home三样本并更新后复核17/17PASS。
+  4. GH：git add -A/commit/push gh-pages带重试；提交禁用git maintenance auto/gc避免额外repack尾延迟。实际自动提交**`86718d79123`**推送成功。
+  5. CF：robocopy .publish/matlas-site→staging、复制data/live、写_redirects、wrangler pages deploy；清理未引用players保留`scripts/player_ref_ids.json`231 IDs中存在的229张（删10126张，最终17569文件<Pages 20000上限），完成后清staging。实际自动部署**`https://d368710a.matlas-ath.pages.dev`**。
+- 并发/竞态/可观测性：`data/.auto_publish.lock`独占，重复触发返回75不写version_state；`cf_push.push_gh_snapshot`见锁暂缓提交防index.lock和半同步；锁>3h视为陈旧。`run_version`记录**开始前**`_stamp/_results_mtime`，成功后写回的是开始指纹而非结束指纹，防止20–40分钟构建期间新终场/赔率变化被吞；已实测结束写回stamp=odds_full:1798297307/fixtures:1798297319/results:1798295417/ticks:1798297314，at=23:45:24，立即`version_due()==False`，30分钟后若有新指纹自动再发。
+- 可观测：`data/collect_lottery.log`记录各步exit/成功/失败/超时；`data/auto_publish.log`记录完整阶段和耗时；`data/.auto_publish_last.json`保存runid started ok gh_commit cf_url duration finished。Unicode/GBK输出安全；CF凭证分别正确映射CF_ACCOUNT_ID→CLOUDFLARE_ACCOUNT_ID、CF_API_TOKEN→CLOUDFLARE_API_TOKEN（不再误把token当account）。
+- **真实端到端测试**：通过detached `python scripts/collect_lottery.py --version`触发runid20261226-230236：23:02:36开始→Python strict193s→Next799s→sync60s→视觉门自动更新/复核→Git提交推送→CF清理/上传1011s→**23:45:19成功**，总2563s。自动产物version**1798297356**/built1798297397；最终`.auto_publish_last.json` ok=true gh_commit86718d79123 cf_url https://d368710a.matlas-ath.pages.dev duration2563。测试过程中先暴露并修复：git add/commit180s超时→900s且禁自动repack；GBK print emoji失败→UTF8 buffer；CF凭证映射错误→分别赋值；CF>20000文件→自动prune引用外球员图；锁忙返回0误确认→75。中间resume b7d9b9c8最终被本全量run取代。
+- 最终验证：GH version1798297356与CF version同；GH实际Playwright `/match/2026-12-26-001/` HTTP200 active数据、hero4-2、momentum paths20/rect7、cards比赛势头/重点数据/事件无pageerror。CF版本端点同版；CF首两次新部署瞬态超时随后version已读一致，CF截图非必需。state版本已更新；scheduled matlas-lottery运行正常并读同一锁/state。以后终场详情/赛果数据版本变化由宿主分钟任务触发这条真实可恢复链，不再靠人工重建；若任一步失败日志留存且state不推进，下一轮重试。
