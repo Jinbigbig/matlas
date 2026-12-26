@@ -1096,3 +1096,10 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 今天节奏：体彩赛程/全玩法赔率/时序由宿主任务高频跑（观察fixtures11:44、odds_full11:45、ticks11:45）；云采集TASKS在活跃窗口按TTL，天气/情报/首发等1800s档、FotMob详情/联赛/伤停等3600s档，因此慢数据不是固定整点、可能受前序任务耗时影响；当前active（销售日仍有未来场次），16:40开球后窗口更密。静态发布应单独确认；本次已完整严格构建并推送，避免“源数据有了但页面仍旧日”。
 - 本地新构建version1798256836/built1798256874：首页17卡全非pending且真实tips/天气/时间，最后两张周六016、017标+1天01:30/04:00；001详情新React tabs[预览,对决,数据,对比,详情,情报]active预览，右栏CommBank Stadium Sydney/Australia cap30000/草皮/裁判Alireza Faghani/澳超第10轮及同轮比分/模型概率62-25-13，预测首发两栏各11人；17场全部官方详情已入main。
 - 严格构建106交易日/1343场/3775文件通过；Next build通过。视觉门首页home/home-fav/home-cal因新比赛日高度变化3.37–3.56%、matches1.88%高度变化为预期，更新4基线后17/17PASS。
+---
+
+## 七十一、第三十九轮最终发布 / 验证 / 清理（2026-12-26 12:29）
+
+- main：**`4d098641792`**已push（12/26当天17场pred/day、17份官方details含新增10、home/home-fav/home-cal/matches新基线、记录）。GH站点提交 **`57a1d4dc414`**已push。CF Pages成功部署 **`https://2cc07aed.matlas-ath.pages.dev`**。version1798256836/built1798256874。
+- GH实测（12:14 ready）：首页`.fm-match`17卡全部非pending，首卡澳超周六00116:40西悉尼VS纽喷气机主胜2-1/2球/主主/澳超节礼日回归/19~21.8℃；周六002等20:30、005等23:00、末两张016/017标+1天01:30/04:00；无pageerror。001详情tabs[预览,对决,数据,对比,详情,情报]active预览；右栏CommBank Stadium/Sydney/Australia/容纳30,000/天然草皮/裁判Alireza Faghani/澳超第10轮同轮/模型62-25-13；预览两栏各11首发。CF重试后同样17卡及001详情，全部非pending。
+- strict106交易日/1343场/3775文件、Next build通过；视觉门更新home/home-fav/home-cal/matches四基线后17/17PASS。清理CF staging4.60GB、gh trash sy9bwj8m4.73GB、空snap c_vxiem1；stop3900、oldNext0。收尾 **C可用51.19GB、D可用55.24GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
