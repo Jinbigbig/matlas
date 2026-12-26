@@ -80,10 +80,20 @@ def _results_mtime() -> str:
 def _bash() -> str:
     """Windows 上 python 里的 "bash" 可能是 WSL，优先用 Git 自带 bash。"""
     import shutil
-    for c in (r"C://Program Files//Git//bin//bash.exe", r"C://Program Files (x86)//Git//bin//bash.exe"):
+    candidates = [r"C:\Program Files\Git\bin\bash.exe", r"C:\Program Files (x86)\Git\bin\bash.exe"]
+    # Git 不一定装在 C:\Program Files；本机实际在 D:\Git。从 git 命令反推安装根目录，
+    # 否则会落到 C:\Windows\System32\bash.exe(WSL)，publish.sh 永远报 /bin/bash 不存在。
+    git = shutil.which("git")
+    if git:
+        root = os.path.dirname(os.path.dirname(git))
+        candidates = [os.path.join(root, "bin", "bash.exe"), os.path.join(root, "usr", "bin", "bash.exe")] + candidates
+    for c in candidates:
         if os.path.exists(c):
             return c
-    return shutil.which("bash") or "bash"
+    which = shutil.which("bash") or ""
+    if which and "system32\\bash.exe" not in which.lower() and "windowsapps\\bash.exe" not in which.lower():
+        return which
+    return ""
 
 
 def version_due() -> bool:
@@ -112,25 +122,44 @@ def version_due() -> bool:
 def run_version() -> bool:
     import json
     import time
+    import datetime as dt
+    log_path = ROOT / "data" / "collect_lottery.log"
+    def vlog(msg: str) -> None:
+        try:
+            with open(log_path, "a", encoding="utf-8") as f:
+                f.write(f"[{dt.datetime.now():%Y-%m-%d %H:%M:%S}] {msg}\n")
+        except OSError:
+            pass
+    bash = _bash()
+    env = os.environ.copy()
+    env["PY"] = str(PY)
+    env["PATH"] = str(PY.parent) + os.pathsep + env.get("PATH", "")
     steps = [
         ("引擎", [str(PY), "-m", "matlas.engine.run"]),
         ("导入", [str(PY), "import_data.py"]),
-        ("发布", [_bash(), "publish.sh"]),
+        ("发布", [bash, "publish.sh"] if bash else []),
     ]
     for label, cmd in steps:
         t0 = time.time()
         try:
+            if not cmd:
+                vlog(f"[version] {label} 失败：找不到 Git Bash，原本会误用 WSL bash")
+                print(f"[version] {label} 失败：找不到 Git Bash")
+                return False
             p = subprocess.run(cmd, cwd=str(ROOT), timeout=1800,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                               creationflags=_NO_WINDOW)
+                               creationflags=_NO_WINDOW, env=env)
         except subprocess.TimeoutExpired:
+            vlog(f"[version] {label}: 超时")
             print(f"[version] {label}: 超时")
             return False
         out = (p.stdout or b"").decode("utf-8", errors="replace").strip()
         tail = (out.splitlines() or [""])[-1]
         if p.returncode != 0:
+            vlog(f"[version] {label} 失败（exit={p.returncode}）: {out[-500:]}")
             print(f"[version] {label} 失败（exit={p.returncode}）: {out[-200:]}")
             return False
+        vlog(f"[version] {label} 完成（{time.time() - t0:.0f}s）: {tail[:160]}")
         print(f"[version] {label} 完成（{time.time() - t0:.0f}s）: {tail[:100]}")
     STATE.write_text(json.dumps({"stamp": _stamp(), "results": _results_mtime(),
                                  "at": time.time()}, ensure_ascii=False),

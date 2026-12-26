@@ -1529,6 +1529,26 @@ def main() -> None:
             matches.append(cm)
         if not dry:
             matches = _carry_over_selling_matches(OUT_DIR / f"{date}.json", date, matches)
+            # 引擎在临场/终场可能只回写在售子集（不含 matchNumStr，且漏掉早场）。
+            # 被 carry 保留下来的旧场次仍须用全量赛果库结算，否则详情已有终场势头、页面却仍判未开赛。
+            for cm in matches:
+                if cm.get("result"):
+                    continue
+                code = str(cm.get("code") or "").strip()
+                rec = by_code.get(code) or by_name.get((
+                    _NAME_NORM((cm.get("home") or {}).get("name", "")),
+                    _NAME_NORM((cm.get("away") or {}).get("name", "")),
+                ))
+                if not rec:
+                    continue
+                full = _score_fmt(str(rec.get("fullScore", "")))
+                if not full:
+                    continue
+                cm["result"] = {
+                    "full_score": full,
+                    "half_score": _score_fmt(str(rec.get("halfScore", ""))),
+                    "settled_at": date,
+                }
         day = {
             "date": date,
             "note": "数据源：本站预测快照，赛果赛后回填。",
