@@ -122,7 +122,9 @@ NEWS_DETAIL = '/api/front/forum/topic/info?topicId='
 IDS_CACHE = str(_pathlib.Path(__file__).resolve().parent / 'hc_ids_cache.json')
 # 红彩 matchInfoId 分段：欧洲联赛 548xxxxx、亚洲/澳超等 557xxxxx。
 # 竞彩停售或未进在售接口的场次（如日职）只能按队名从这些段里反查。
-ID_SCAN_SEGS = (range(5480000, 5486000, 100), range(5570000, 5576000, 100))
+# 558xxxx 是红彩新分配的赛事 ID 段（2026-12-26 实际出现 5582062/5582204/5582210）。
+# 只扫旧 548/557 段会把澳超与部分英冠误当成“红彩未收录”，继续拿体彩 ID 请求而得到空/错数据。
+ID_SCAN_SEGS = (range(5580000, 5587000, 100), range(5480000, 5486000, 100), range(5570000, 5576000, 100))
 
 
 def _row_of(x: dict) -> dict:
@@ -885,7 +887,12 @@ def load_schedule(day: str | None) -> list[dict]:
                 hit += 1
             else:
                 miss += 1
+                # matches_data 的 matchId 是体彩 ID，不是红彩 matchInfoId；未匹配时绝不能直接拿来请求红彩。
+                m['_hc_unresolved'] = True
         print(f'[红彩赛程] 编号对上 {hit} 场' + (f'，{miss} 场红彩未收录' if miss else ''))
+    else:
+        for m in sched:
+            m['_hc_unresolved'] = True
     return sched
 
 
@@ -910,6 +917,11 @@ def main() -> None:
     miss: list[str] = []
     for m in sched:
         num_s = str(m.get('matchNumStr') or '')
+        if m.get('_hc_unresolved'):
+            msg = f'{num_s} {m.get("home")}vs{m.get("away")}: 红彩赛程未匹配到 matchInfoId，跳过（不使用体彩 ID）'
+            miss.append(msg)
+            print(f'  - {msg}')
+            continue
         try:
             got = fetch_one(m)
         except Exception as e:  # noqa: BLE001 - 单场失败只记缺失
@@ -938,6 +950,9 @@ def main() -> None:
         'matches': matches,
         'missing': miss,
     }
+    if not matches and miss:
+        print('\n[!] 本轮未采到任何红彩详情，保留现有 hongcai.json，避免用空文件覆盖。')
+        return
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
     print(f'\n已写入 {OUT}：{len(matches)}/{len(sched)} 场'
