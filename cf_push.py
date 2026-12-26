@@ -266,6 +266,10 @@ def push_gh_snapshot(days: int = 3, *, publish: bool = True) -> bool:
     if not (PUB / ".git").exists():
         print("[snapshot] 未找到 .publish 工作树，跳过", file=sys.stderr)
         return False
+    # 自动发布正在组装/校验完整站点时不要往同一工作树写快照并提交，避免 index.lock 与半同步竞态。
+    if (ROOT / "data" / ".auto_publish.lock").exists():
+        print("[snapshot] 全站自动发布进行中，本轮快照暂缓")
+        return True
     SNAP_DIR.mkdir(parents=True, exist_ok=True)
     wrote = []
     for d in window_dates(days):

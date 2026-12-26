@@ -130,23 +130,23 @@ def run_version() -> bool:
                 f.write(f"[{dt.datetime.now():%Y-%m-%d %H:%M:%S}] {msg}\n")
         except OSError:
             pass
-    bash = _bash()
     env = os.environ.copy()
     env["PY"] = str(PY)
     env["PATH"] = str(PY.parent) + os.pathsep + env.get("PATH", "")
+    # 发布可能持续二十多分钟；记录「开始构建前」的版本指纹。期间如果又有终场/赔率变化，
+    # 结束后不能把新指纹当作已发布，否则那些变化会被静默吞掉。
+    run_stamp = _stamp()
+    run_results = _results_mtime()
     steps = [
         ("引擎", [str(PY), "-m", "matlas.engine.run"]),
         ("导入", [str(PY), "import_data.py"]),
-        ("发布", [bash, "publish.sh"] if bash else []),
+        ("评分注入", [str(PY), "-m", "matlas.enrich_squads"]),
+        ("全站自动发布", [str(PY), str(ROOT / "scripts" / "auto_publish.py")]),
     ]
     for label, cmd in steps:
         t0 = time.time()
         try:
-            if not cmd:
-                vlog(f"[version] {label} 失败：找不到 Git Bash，原本会误用 WSL bash")
-                print(f"[version] {label} 失败：找不到 Git Bash")
-                return False
-            p = subprocess.run(cmd, cwd=str(ROOT), timeout=1800,
+            p = subprocess.run(cmd, cwd=str(ROOT), timeout=4200,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                creationflags=_NO_WINDOW, env=env)
         except subprocess.TimeoutExpired:
@@ -161,7 +161,7 @@ def run_version() -> bool:
             return False
         vlog(f"[version] {label} 完成（{time.time() - t0:.0f}s）: {tail[:160]}")
         print(f"[version] {label} 完成（{time.time() - t0:.0f}s）: {tail[:100]}")
-    STATE.write_text(json.dumps({"stamp": _stamp(), "results": _results_mtime(),
+    STATE.write_text(json.dumps({"stamp": run_stamp, "results": run_results,
                                  "at": time.time()}, ensure_ascii=False),
                      encoding="utf-8")
     return True
