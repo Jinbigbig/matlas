@@ -161,6 +161,17 @@ def deploy_cf(runid: str) -> str:
         if rc >= 8:
             log(f"失败 CF robocopy rc={rc}")
             return ""
+        # CF Pages 免费版上限 20000 文件；assets/logo/players 有一万多张历史球员图，仅保留页面引用的 ID。
+        ref_file = ROOT / "scripts" / "player_ref_ids.json"
+        players_dir = STAGE / "assets" / "logo" / "players"
+        if ref_file.exists() and players_dir.exists():
+            refs = set(json.loads(ref_file.read_text(encoding="utf-8")))
+            removed = 0
+            for img in players_dir.iterdir():
+                if img.is_file() and img.suffix.lower() == ".png" and img.stem not in refs:
+                    img.unlink(missing_ok=True)
+                    removed += 1
+            log(f"CF staging 清理未引用球员图 {removed} 张，保留 {len(refs)} 个引用 ID")
         live_src = PUB / "data" / "live"
         if live_src.exists():
             shutil.copytree(live_src, STAGE / "data" / "live", dirs_exist_ok=True)
@@ -200,7 +211,7 @@ def main() -> int:
     if "--resume-publish" in sys.argv:
         if not acquire():
             print("已有自动发布在运行")
-            return 0
+            return 75
         runid = "resume-" + dt.datetime.now().strftime("%Y%m%d-%H%M%S")
         info = {"runid": runid, "started": dt.datetime.now().isoformat(), "ok": False, "resumed": True}
         t0 = time.time()
@@ -223,7 +234,8 @@ def main() -> int:
             LOCK.unlink(missing_ok=True)
     if not acquire():
         print("已有自动发布在运行，跳过本轮")
-        return 0
+        # 忙碌不是成功：collect_lottery 看到非0不会推进 version_state，下一轮会继续确认。
+        return 75
     runid = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     t0 = time.time()
     info: dict = {"runid": runid, "started": dt.datetime.now().isoformat(), "ok": False}
