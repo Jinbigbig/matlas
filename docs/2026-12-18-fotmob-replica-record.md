@@ -1132,3 +1132,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - **根因**：红彩新分配558xxxx赛事ID。`_fetch_hongcai.py::ID_SCAN_SEGS`只扫548xxxx/557xxxx，漏掉558号段。`hc_ids` 8:??采集时对001/003/004映射缺失，`load_schedule`未命中却保留matches_data的体彩ID（2043681/2043683/2043684）去请求红彩，得到空/不完整数据，hongcai.json里的「hc_id」是体彩ID不是红彩matchInfoId。旧data显示001 stats/style/range等少量字段但无meeting_list/recent/fixture/dish/odds等完整已结束详情；003/004同样缺。002等用正确548/558ID的场次详情正常。探测红彩真实ID：focus接口001=**5582062**，批量详情新558段003=**5582210**、004=**5582204**（全部有正确jcNum）。
 - 修复`_fetch_hongcai.py`：ID_SCAN_SEGS把range(5580000,5587000,100)放首位再扫旧段；`load_schedule`未匹配的场次标`_hc_unresolved`，main明确跳过绝不拿体彩ID请求红彩；若整轮一个都没采到且有missing则保留原hongcai.json不覆盖。采集`--date 2026-12-26`实跑：红彩赛程编号对上17场，17/17成功；001统计10项/伤停1+8/分析5+4；002统计10/伤停4+5/分析3+6；003统计10/伤停4+5/分析7+6；004统计10/伤停4+10/分析4+2，其余13场也全部统计10项；hongcai.json updated13:50 count17，001 hc_id5582062。import_data+enrich把extras hc_at13:50更新，001现在有hc_dish/hc_meeting_list/hc_recent/hc_fixture/hc_odds等，003/004同样补齐。
 - Python strict重建（106交易日/1343场/3775文件）→Next build（源码已无官方兜底）→sync。本地`/match/2026-12-26-001/detail`：active详情，`.fmx-legacy-pane`真网易DOM len45012、无`.fmx-dt`；标题指数分析/盘路走势/积分排名/西悉尼/纽喷气机/交锋战绩/近期战绩/球队连赢盘输盘明细/未来赛事；首段「指数分析 查看变动历史 投注助手 玩法 时间 主胜 平 客胜 让球-1 初2.40 3.80 2.18 即时2.60 3.75 2.05…」真实网易数据；无pageerror。截图`.tmp/nav-menu-sandbox/r41-detail001-netease.png`。视觉门17/17PASS，version1798264242。
+---
+
+## 七十五、第四十一轮最终发布 / 验证 / 清理（2026-12-26 14:34）
+
+- 主提交：**`08462c4808e`** 已push（红彩558号段扫描、未匹配不使用体彩ID、保留原数据护栏、17场新hongcai缓存/hc_ids缓存/import extras、撤销官方兜底源码、记录§74）。上一轮误用FotMob替代的r40提交`f39feed041a`已由本轮源码实际撤销，不再对用户呈现。GH站点提交 **`41f3c644f59`**已push。CF Pages成功部署 **`https://53585123.matlas-ath.pages.dev`**。version1798264242/built1798264279。
+- GH实测（14:17 ready）今天001 `/detail` HTTP200：active详情，`.fmx-legacy-pane`存在len45012，`.fmx-dt` false，无panel-empty；标题为网易详情真实模块：指数分析(查看变动历史/投注助手)、盘路走势、积分排名西悉尼/纽喷气机、交锋战绩、近期战绩各30场、球队连赢盘/输盘明细、未来赛事各2场；文本首段玩法/让球/初盘即时真实赔率，无pageerror。CF重试后同字段、同legacy长度、无官方兜底。
+- 本地003详情len42416、004详情len49130，均有网易真实模块且dt false；004无meeting_list因红彩该场本身未返回交锋（不伪造）。全17场重采红彩详情成功，统计10项/各有伤停和分析。截图`r41-detail001-netease.png`、GH版`...-gh.png`、CF版`...-cf.png`。
+- strict106交易日/1343场/3775文件、Next build通过，视觉门17/17PASS（未更新基线）。清理CF staging4.61GB、gh trash s7xr4xqg4.76GB、空snap3klpkrzb；stop46200、oldNext0。收尾 **C可用49.37GB、D可用54.90GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
