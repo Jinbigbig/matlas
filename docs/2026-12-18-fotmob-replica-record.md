@@ -1116,3 +1116,10 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
   `fm-match.css`增`.fmx-dt*`响应式卡片两列/移动一列。原legacy详情有内容的老场次维持原优先显示，新兜底只在缺失时用。
 - 本地实测`/match/2026-12-26-001/detail`：active详情、`.panel-empty`不存在；字段赛事澳超·第10轮、日期12月26日周六、球场CommBank Stadium、城市Sydney, Australia、容纳30,000、天然草皮、裁判Alireza Faghani·Australia；球队西悉尼4-2-3-1主教练Ufuk Talay、纽喷气机4-2-3-1主教练Mark Milligan，各首发11/替补7；about正常；无pageerror。截图`.tmp/nav-menu-sandbox/r40-detail001-fixed.png`。
 - TS-only构建后补跑Python strict升version1798261674/1798261710，避免旧version缓存；strict106交易日/1343场/3775文件、Next build、视觉门17/17PASS。用户问题答案：详情来源是旧站统计二级面板，新赛事该面板为空被省略，不是官方详情抓取失败；已用官方真实比赛详情填充。
+---
+
+## 七十三、第四十轮最终发布 / 验证 / 清理（2026-12-26 13:40）
+
+- main：**`f39feed041a`**已push（FmMatchDetailTab官方详情兜底、FmMatchPage接入、fm-match.css、记录）。GH站点提交 **`1cf701b637c`**已push。CF Pages成功部署 **`https://3674943b.matlas-ath.pages.dev`**。version1798261674/built1798261710。
+- GH实测（13:24 ready）：直接访问`/match/2026-12-26-001/detail` HTTP200，active详情，`.panel-empty`为空；显示「比赛详情」：赛事澳超·第10轮、日期12月26日周六、球场CommBank Stadium、城市Sydney,Australia、容纳30,000、天然草皮、裁判Alireza Faghani·Australia；球队阵容西悉尼4-2-3-1主教练Ufuk Talay、纽喷气机4-2-3-1主教练Mark Milligan，各首发11/替补7；比赛简介官方fact文字；无pageerror。CF重试后相同字段/阵容/无空态，无pageerror。截图本地`r40-detail001-fixed.png`、GH`r40-detail001-gh.png`、CF`r40-detail001-cf.png`。
+- strict106交易日/1343场/3775文件、Next build通过，视觉门17/17PASS（未改基线）。清理CF staging4.61GB、gh trash zkdisnvp4.76GB、空snap a0cfugbr；stop50552、oldNext0。收尾 **C可用51.12GB、D可用55.09GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
