@@ -1047,3 +1047,28 @@
   .fmx-pitch-half.away .fmx-pitch-slot {
     left: calc(var(--my) * 100%); top: calc((1 - var(--mz)) * 50% + 50%); }
 }
+
+/* 赛前「详情」兜底：官方场馆、裁判、阵型、教练与伤停 */
+.fmx-dt { display: flex; flex-direction: column; gap: 16px; }
+.fmx-dt-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 28px; }
+.fmx-dt-item { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-top: 1px solid #f1f1f1; font-size: 14px; }
+.fmx-dt-item span { flex: 0 0 68px; color: #8a8a8a; font-size: 13px; }
+.fmx-dt-item b { color: #222; font-weight: 500; line-height: 1.5; }
+.fmx-dt-teams { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; }
+.fmx-dt-team + .fmx-dt-team { border-left: 1px solid #f0f0f0; padding-left: 28px; }
+.fmx-dt-coach { display: flex; align-items: baseline; gap: 10px; margin-top: 13px; font-size: 13px; }
+.fmx-dt-coach span { color: #8a8a8a; }
+.fmx-dt-coach b { color: #222; font-weight: 500; }
+.fmx-dt-sub { margin-top: 8px; color: #717171; font-size: 13px; }
+.fmx-dt-sub b { color: #222; font-weight: 600; }
+.fmx-dt-miss { margin-top: 16px; padding: 13px 14px; border-radius: 10px; background: #f7f7f7; }
+.fmx-dt-miss h4 { margin: 0 0 7px; color: #555; font-size: 12px; font-weight: 600; }
+.fmx-dt-missrow { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; font-size: 12px; }
+.fmx-dt-missrow b { color: #222; font-weight: 500; }
+.fmx-dt-missrow span { color: #8a8a8a; font-size: 11px; }
+.fmx-dt-about { margin: 0; color: #555; font-size: 13px; line-height: 1.75; }
+@media (max-width: 600px) {
+  .fmx-dt-grid { grid-template-columns: 1fr; }
+  .fmx-dt-teams { grid-template-columns: 1fr; gap: 18px; }
+  .fmx-dt-team + .fmx-dt-team { border-left: 0; border-top: 1px solid #f0f0f0; padding-left: 0; padding-top: 18px; }
+}

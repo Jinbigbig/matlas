@@ -10,7 +10,7 @@ import {
   FmTeamFormCard, FmNextMatchCard, FmNewsCard, FmAboutCard,
 } from './FmCards';
 import FmSidebar from './FmSidebar';
-import { FmPreviewTab, FmH2HTab } from './FmPreTabs';
+import { FmPreviewTab, FmH2HTab, FmMatchDetailTab } from './FmPreTabs';
 import FmStatsPanel from './FmStatsPanel';
 import { FmTableCard } from './FmTabCards';
 import type { FmLegacyTabs } from '../../lib/fmLegacyTabs';
@@ -129,7 +129,9 @@ export default function FmMatchPage({ data, tab = 'facts', legacyTabs }: { data:
       ? <div className="fmx-legacy-pane" dangerouslySetInnerHTML={{ __html: html }} />
       : legacyLoading === active
         ? <section className="fmx-legacy-pane"><section className="panel"><p className="panel-empty">加载中…</p></section></section>
-      : <section className="fmx-legacy-pane"><section className="panel"><p className="panel-empty">{emptyText}</p></section></section>;
+      : active === 'detail'
+        ? <FmMatchDetailTab d={data} />
+        : <section className="fmx-legacy-pane"><section className="panel"><p className="panel-empty">{emptyText}</p></section></section>;
   } else {
     content = (
       <>

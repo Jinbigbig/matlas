@@ -1103,3 +1103,16 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - main：**`4d098641792`**已push（12/26当天17场pred/day、17份官方details含新增10、home/home-fav/home-cal/matches新基线、记录）。GH站点提交 **`57a1d4dc414`**已push。CF Pages成功部署 **`https://2cc07aed.matlas-ath.pages.dev`**。version1798256836/built1798256874。
 - GH实测（12:14 ready）：首页`.fm-match`17卡全部非pending，首卡澳超周六00116:40西悉尼VS纽喷气机主胜2-1/2球/主主/澳超节礼日回归/19~21.8℃；周六002等20:30、005等23:00、末两张016/017标+1天01:30/04:00；无pageerror。001详情tabs[预览,对决,数据,对比,详情,情报]active预览；右栏CommBank Stadium/Sydney/Australia/容纳30,000/天然草皮/裁判Alireza Faghani/澳超第10轮同轮/模型62-25-13；预览两栏各11首发。CF重试后同样17卡及001详情，全部非pending。
 - strict106交易日/1343场/3775文件、Next build通过；视觉门更新home/home-fav/home-cal/matches四基线后17/17PASS。清理CF staging4.60GB、gh trash sy9bwj8m4.73GB、空snap c_vxiem1；stop3900、oldNext0。收尾 **C可用51.19GB、D可用55.24GB**；trash/snap、next-old、C TEMP matlas-next、CF staging全0残留。文档提交见main最新一条。
+---
+
+## 七十二、2026-12-26 下午第四十轮（未开赛「详情」空白原因与修复：旧统计明细无内容，新增官方比赛详情兜底）
+
+- 用户截图周六001点击「详情」只显示「暂无详情数据」。查 `_site/matches/2026-12-26-001.html` 旧站DOM：顶层数据pane只有扁平的对比内容（核心数据对比/交锋/近期战绩等约2300字符），原来数据内二级`对比/详情`的详情为空，`_hc_tabs`自动省略空详情标签所以旧页没有可抽取的detail片段；`getFmLegacyTabs`的detailRaw为空，新React页`FmMatchPage`对legacy detail空字符串显示空态。不是详情标签路由/点击问题，也不是官方详情没采到（今日17场已全采到）。
+- 具体哪些旧统计明细为空：`render_match`里detail=grp(_index_panel,_dish_panel,_rank_brief_panel,_meeting_list_panel,_recent_list_panel,_streak_panel,_fixture_panel,_trend_panel)，新生成当日场次这些二级统计尚未产出，故整体detail空；对比pane仍有数据。旧详情是“统计明细”，与已采集的官方场馆/裁判/阵容信息是两套来源。
+- 修复：`FmPreTabs.tsx`新增`FmMatchDetailTab({d})`，`FmMatchPage`在原legacy detail为空且非加载态时渲染它（不再只给空态、不伪造旧统计）。展示真实已采字段：
+  - 比赛详情：赛事+轮次、日期、球场、城市/国家、容纳人数、草皮类型、裁判（国籍）；有天气/简介也显示；
+  - 球队阵容：两队徽章、阵型、主教练、首发/替补人数，官方有伤停时列球员与伤停说明；
+  - 比赛简介：d.about来自官方场馆/裁判/insights英文事实。
+  `fm-match.css`增`.fmx-dt*`响应式卡片两列/移动一列。原legacy详情有内容的老场次维持原优先显示，新兜底只在缺失时用。
+- 本地实测`/match/2026-12-26-001/detail`：active详情、`.panel-empty`不存在；字段赛事澳超·第10轮、日期12月26日周六、球场CommBank Stadium、城市Sydney, Australia、容纳30,000、天然草皮、裁判Alireza Faghani·Australia；球队西悉尼4-2-3-1主教练Ufuk Talay、纽喷气机4-2-3-1主教练Mark Milligan，各首发11/替补7；about正常；无pageerror。截图`.tmp/nav-menu-sandbox/r40-detail001-fixed.png`。
+- TS-only构建后补跑Python strict升version1798261674/1798261710，避免旧version缓存；strict106交易日/1343场/3775文件、Next build、视觉门17/17PASS。用户问题答案：详情来源是旧站统计二级面板，新赛事该面板为空被省略，不是官方详情抓取失败；已用官方真实比赛详情填充。
