@@ -133,6 +133,9 @@ def run_version() -> bool:
     env = os.environ.copy()
     env["PY"] = str(PY)
     env["PATH"] = str(PY.parent) + os.pathsep + env.get("PATH", "")
+    # pythonw/计划任务没有控制台，默认 cp936 无法打印引擎校准日志里的 ✅/emoji，会 UnicodeEncodeError 退出。
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
     # 发布可能持续二十多分钟；记录「开始构建前」的版本指纹。期间如果又有终场/赔率变化，
     # 结束后不能把新指纹当作已发布，否则那些变化会被静默吞掉。
     run_stamp = _stamp()

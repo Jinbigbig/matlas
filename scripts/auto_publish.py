@@ -209,6 +209,9 @@ def deploy_cf(runid: str) -> str:
 
 
 def main() -> int:
+    # 无论从计划任务 pythonw 还是手工触发，子 Python(build/import/Next数据桥)都以 UTF-8 输出，避免 emoji 日志在 cp936 下崩溃。
+    os.environ.setdefault("PYTHONIOENCODING", "utf-8")
+    os.environ.setdefault("PYTHONUTF8", "1")
     # 仅用于本次构建/视觉门已成功、后续提交超时的恢复；正常定时任务永远完整重建。
     if "--resume-publish" in sys.argv:
         if not acquire():
