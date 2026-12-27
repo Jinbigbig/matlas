@@ -275,7 +275,7 @@ def main() -> int:
         # 3) sync_next.ps1
         ps = shutil.which("powershell.exe") or r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
         if not run("sync Next → .publish", [ps, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ROOT / "sync_next.ps1")],
-                   timeout=360):
+                   timeout=1800):
             return 1
         # 4) 数据/视觉门；只允许纯数据驱动样本更新基线，其余回归必须阻断
         gate = subprocess.run([str(PY), "deploy_gh.py", "sync"], cwd=str(ROOT), stdout=subprocess.PIPE,
