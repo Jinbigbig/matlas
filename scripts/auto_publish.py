@@ -266,7 +266,7 @@ def main() -> int:
                 shutil.rmtree(backup)
             shutil.move(str(dist), str(backup))
         if not run("Next build", [node, str(NEXT / "node_modules/next/dist/bin/next"), "build"], cwd=NEXT,
-                   timeout=1200, env=env_next(node)):
+                   timeout=2700, env=env_next(node)):
             if backup.exists():
                 if dist.exists():
                     shutil.rmtree(dist, ignore_errors=True)
