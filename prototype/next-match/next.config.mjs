@@ -8,6 +8,9 @@ const nextConfig = {
   // 让客户端组件也能拿到同一 basePath（避免 hydration 不一致）
   env: { NEXT_BASE: process.env.NEXT_BASE || '' },
   reactStrictMode: true,
+  // 默认60秒无响应就重启静态worker；自动发布常在系统繁忙/内存紧张时跑，单页收集可能超过60秒。
+  // 提高超时避免worker被SIGTERM误杀（不是失败重试次数增加，最终仍由自动构建日志与视觉门验收）。
+  staticPageGenerationTimeout: Number(process.env.NEXT_STATIC_TIMEOUT || '600'),
   // 静态生成 4000+ 页时默认按空闲内存起多 worker，内存紧张会 OOM；用 NEXT_BUILD_CPUS 限制并发
   ...(process.env.NEXT_BUILD_CPUS ? { experimental: { cpus: Number(process.env.NEXT_BUILD_CPUS) } } : {}),
   compiler: {
