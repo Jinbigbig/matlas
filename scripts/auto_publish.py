@@ -255,7 +255,7 @@ def main() -> int:
         log(f"========== 自动发布开始 {runid} ==========")
         write_last(info)
         # 1) Python strict
-        if not run("Python strict 构建", [str(PY), "build.py", "--strict"], timeout=900):
+        if not run("Python strict 构建", [str(PY), "build.py", "--strict"], timeout=2700):
             return 1
         # 2) Next build（失败恢复旧构建，绝不把半成品同步到线上）
         node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
