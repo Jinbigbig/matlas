@@ -27,7 +27,13 @@ NEXT = ROOT / "prototype" / "next-match"
 LOCK = ROOT / "data" / ".auto_publish.lock"
 LOG = ROOT / "data" / "auto_publish.log"
 LAST = ROOT / "data" / ".auto_publish_last.json"
-ALLOW_DYNAMIC = {"home", "home-fav", "home-cal", "matches", "match-facts", "match-compare", "match-intel", "preview"}
+# 17 个像素样本都随当天真实数据变化（比分/名单/排行/赔率）；自动链只允许更新这些已知样本，
+# 且 pageErrors 必须为0，未知样本/页面脚本错误仍然阻断。结果读取机器可读 JSON，不解析带 ANSI 的终端表格。
+ALLOW_DYNAMIC = {
+    "home", "home-fav", "home-cal", "matches", "match-facts", "match-compare", "match-intel", "preview",
+    "league-epl", "league-seriea", "league-ucl", "standings-epl", "standings-seriea", "standings-ucl",
+    "team-ars", "team-liv", "team-juve",
+}
 
 
 def log(msg: str) -> None:
@@ -276,9 +282,16 @@ def main() -> int:
                               stderr=subprocess.STDOUT, timeout=600)
         out = (gate.stdout or b"").decode("utf-8", errors="replace")
         if gate.returncode != 0:
-            failed = re.findall(r"^\|\s*([\w-]+)\s*\|.*\|\s*FAIL\s*\|", out, re.M)
+            try:
+                rr = json.loads((NEXT / "visual" / "regress-last.json").read_text(encoding="utf-8"))
+                bad_entries = [x for x in rr.get("results", []) if not x.get("pass")]
+                failed = [str(x.get("name")) for x in bad_entries]
+                bad_errors = [str(x.get("name")) for x in bad_entries if int(x.get("pageErrors") or 0) > 0]
+            except Exception as ex:  # noqa: BLE001
+                log(f"无法读取视觉门结果: {ex}")
+                failed, bad_errors = [], ["unknown"]
             log(f"视觉门首轮失败样本: {failed}")
-            if not failed or not set(failed) <= ALLOW_DYNAMIC:
+            if not failed or bad_errors or not set(failed) <= ALLOW_DYNAMIC:
                 log("阻断发布：存在非数据驱动或未知差异\n" + out[-2500:])
                 return 1
             if not run("更新数据驱动基线", [node, str(NEXT / "visual/regress.mjs"), "--dir", str(PAGE), "--update",
