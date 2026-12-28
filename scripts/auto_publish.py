@@ -192,10 +192,13 @@ def deploy_cf(runid: str) -> str:
             shutil.copytree(live_src, STAGE / "data" / "live", dirs_exist_ok=True)
         (STAGE / "_redirects").write_bytes(b"/matlas/*\t/:splat\t200\n")
         local = os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData/Local"))
-        wrangler = Path(local) / "npm-cache/_npx/32026684e21afda6/node_modules/wrangler/bin/wrangler.js"
+        # npx 的缓存目录哈希会随 npm cache 清理/重装变化（本机曾是320266…，12-28变成612146…），不能写死。
+        npx_root = Path(local) / "npm-cache" / "_npx"
+        matches = sorted(npx_root.glob("*/node_modules/wrangler/bin/wrangler.js"), key=lambda p: p.stat().st_mtime, reverse=True)
+        wrangler = matches[0] if matches else None
         node = shutil.which("node") or r"C:\Program Files\nodejs\node.exe"
-        if not wrangler.exists():
-            log(f"失败 CF: wrangler 不存在 {wrangler}")
+        if wrangler is None or not wrangler.exists():
+            log(f"失败 CF: wrangler 不存在 {npx_root}")
             return ""
         t0 = time.time()
         log("开始 CF deploy（约15分钟）")
