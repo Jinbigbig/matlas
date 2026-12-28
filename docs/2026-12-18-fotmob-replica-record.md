@@ -1189,3 +1189,9 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 清理实做：删除9个trash（含ho55cxk3 9.41GB等）、8个snap、D:\matlas-next-old-192555、空D:\matlas_trash，以及.tmp除当前活动run20261228-092508正在使用的next-old-auto-20261228-092508外全部旧备份/临时资料（旧next-old-auto-20261227-164550 6.95GB、edge profile/nav test等）。**共746项/约53.05GB**；D可用6.73→59.20GB，C约11.41GB。当前run完成后其备份会自删，未来自动链也会清>2h旧next备份。
 - **黑窗口根因**：计划任务自身用pythonw且collect_lottery/cf_push多数子进程有CREATE_NO_WINDOW，但auto_publish.py的subprocess.run（Next node、powershell sync、git add/commit/push、deploy_gh gate、robocopy、wrangler）及deploy_gh.py的node visual_gate/git check_output未传CREATE_NO_WINDOW；pythonw父进程无控制台，每启动一个console程序就新弹黑窗。已在auto_publish所有run/git_pub/robocopy/wrangler/gate调用与deploy_gh node/git调用补creationflags=CREATE_NO_WINDOW（当前已启动旧进程不热更新，下轮自动生效力）。
 - 永久防累积：`deploy_gh.py::sync`校验成功后删除本次trash；snap恢复后rmdir外层空壳；auto_publish启动清>2h旧next-old-auto备份。保持失败时trash不删可恢复。新路径不触碰当前活动备份。以后清理仅需清 D:\matlas\matlas-gh-*、.tmp old；不再每次堆5GB。
+---
+
+## 八十一、清理结果最终核验（2026-12-28 09:38）
+
+- 实际删除：9个matlas-gh-trash-*、8个matlas-gh-snap-*、D:\matlas-next-old-192555（2.48GB）、空D:\matlas_trash、.tmp旧next备份及全部旧探针/截图/开发脚本。共746项，**约53.05GB**。D盘可用6.73→59.20GB；C盘可用约11.41GB。D:\matlas.tmp经核实根本不存在，用户所指实际是D:\matlas\.tmp。列出的旧目录已全部不存在；`matlas-gh-*`残留0。
+- 清理时发现宿主自动run20261228-092508已自行进入Next阶段；保留其正在使用的.tmp备份不误删。其后该run Next失败，finally自行删除092508备份；新run20261228-093610使用已提交的隐藏窗口代码，.tmp中当前备份也会随finally清理。自动Next当前仍偶尔出现静态worker exited0xC000013A的历史稳定性问题，与本次磁盘清理和黑窗修复独立；不因此保留旧回收目录。deploy_gh已保证以后成功同步自动删trash/空snap壳，失败才保留回收以便恢复；auto启动清>2h旧备份。黑窗由auto_publish/deploy_gh子进程漏CREATE_NO_WINDOW导致，已全补（代码提交714100bd4e9，push成功）。
