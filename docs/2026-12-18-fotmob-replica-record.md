@@ -1195,3 +1195,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 
 - 实际删除：9个matlas-gh-trash-*、8个matlas-gh-snap-*、D:\matlas-next-old-192555（2.48GB）、空D:\matlas_trash、.tmp旧next备份及全部旧探针/截图/开发脚本。共746项，**约53.05GB**。D盘可用6.73→59.20GB；C盘可用约11.41GB。D:\matlas.tmp经核实根本不存在，用户所指实际是D:\matlas\.tmp。列出的旧目录已全部不存在；`matlas-gh-*`残留0。
 - 清理时发现宿主自动run20261228-092508已自行进入Next阶段；保留其正在使用的.tmp备份不误删。其后该run Next失败，finally自行删除092508备份；新run20261228-093610使用已提交的隐藏窗口代码，.tmp中当前备份也会随finally清理。自动Next当前仍偶尔出现静态worker exited0xC000013A的历史稳定性问题，与本次磁盘清理和黑窗修复独立；不因此保留旧回收目录。deploy_gh已保证以后成功同步自动删trash/空snap壳，失败才保留回收以便恢复；auto启动清>2h旧备份。黑窗由auto_publish/deploy_gh子进程漏CREATE_NO_WINDOW导致，已全补（代码提交714100bd4e9，push成功）。
+---
+
+## 八十二、2026-12-28 下午（CF站没更新原因：GH推送240s反复超时挡住CF；推送成功后又遇npx wrangler硬编码路径失效）
+
+- 用户问CF站（“cv站”）没更新。14:40查：今天自动任务每轮Python/Next/视觉门均成功，但从11:06、11:20、12:02、12:33、13:04、13:36各轮全部在`git push origin gh-pages`的240秒超时异常中止，因此流程根本没执行到deploy_cf；GH版本仅1798436169较旧，本地构建14:31成功version1798438038。根因是仓库大+持续实时快照，GH大推送耗时波动>4min；auto_publish.publish_gh用git_pub timeout240且未catch TimeoutExpired，外层直接异常退出，也不重试。修：push超时240→1200s并捕获TimeoutExpired继续重试；同步更新main提交9a105100c90。
+- 当前run20261228-140718在14:44:56终于GH push成功`1ab696c6df1`，约14:47到CF阶段又报「wrangler不存在 C:\...\npm-cache\_npx\32026684e21afda6\...\wrangler.js」。旧npx缓存哈希目录320…不知何时被清理/重建（C:\Users\Jin\AppData\Local\npm-cache在14:50检查时甚至不存在，后npx重新生成到**612146f84f1ddf77**）。auto_publish.deploy_cf硬编码旧hash导致找不到wrangler；修：动态glob `%LOCALAPPDATA%\npm-cache\_npx\*\node_modules\wrangler\bin\wrangler.js`取最新mtime（提交1162c84186a，main）。期间新run145223又自动开始，已停掉以免重复占用，按当前stamp重置state防冷却内重跑。
+- 已用npx wrangler@4.175.0重新建立缓存并确认路径；用已成功构建的`.publish/matlas-site`version1798438038执行auto_publish.deploy_cf（动态发现wrangler，清理10147张未引用头像后）约14:52:20开始→15:10:11完成1070s，获最终CF **https://757ecd0b.matlas-ath.pages.dev**。首次version请求超时，重试成功返回version1798438038/built1798438108，与GH在线版本及本地一致；CF首页HTTP200 len384927含新版本资源查询；`data/.auto_publish_last.json`记恢复ok。暂存.publish/matlas-site-cf已自动删除、无gh trash/snap残留。
+- 结论：CF更新的内容已备好，卡在两处cf之前/之内的路径/超时：1）GH push240s上限（之前多轮失败）2）npx缓存hash硬编码（本轮GH成功后失败）。均已改动态/长超时。次日自动发布可直接使用这些修复。
