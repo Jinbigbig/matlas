@@ -27,6 +27,7 @@ NEXT = ROOT / "prototype" / "next-match"
 LOCK = ROOT / "data" / ".auto_publish.lock"
 LOG = ROOT / "data" / "auto_publish.log"
 LAST = ROOT / "data" / ".auto_publish_last.json"
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 # 17 个像素样本都随当天真实数据变化（比分/名单/排行/赔率）；自动链只允许更新这些已知样本，
 # 且 pageErrors 必须为0，未知样本/页面脚本错误仍然阻断。结果读取机器可读 JSON，不解析带 ANSI 的终端表格。
 ALLOW_DYNAMIC = {
@@ -79,7 +80,7 @@ def run(label: str, cmd: list[str], *, cwd: Path = ROOT, timeout: int = 900, env
     t0 = time.time()
     log(f"开始 {label}: {cmd[0]}")
     try:
-        p = subprocess.run(cmd, cwd=str(cwd), env=env, timeout=timeout,
+        p = subprocess.run(cmd, cwd=str(cwd), env=env, timeout=timeout, creationflags=NO_WINDOW,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     except subprocess.TimeoutExpired:
         log(f"失败 {label}: 超时 {timeout}s")
@@ -124,7 +125,7 @@ def read_env() -> dict:
 
 
 def git_pub(args: list[str], timeout: int = 900) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", "-C", str(PUB)] + args, capture_output=True, timeout=timeout)
+    return subprocess.run(["git", "-C", str(PUB)] + args, capture_output=True, timeout=timeout, creationflags=NO_WINDOW)
 
 
 def publish_gh(runid: str) -> str:
@@ -164,7 +165,7 @@ def deploy_cf(runid: str) -> str:
     try:
         if STAGE.exists():
             shutil.rmtree(STAGE)
-        rc = subprocess.run(["robocopy", str(PAGE), str(STAGE), "/E", "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/MT:8"],
+        rc = subprocess.run(["robocopy", str(PAGE), str(STAGE), "/E", "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/MT:8"], creationflags=NO_WINDOW,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=600).returncode
         if rc >= 8:
             log(f"失败 CF robocopy rc={rc}")
@@ -194,7 +195,7 @@ def deploy_cf(runid: str) -> str:
         log("开始 CF deploy（约15分钟）")
         p = subprocess.run([node, str(wrangler), "pages", "deploy", str(STAGE.relative_to(ROOT)), "--project-name", "matlas",
                             "--branch", "main", "--commit-dirty=true"], cwd=str(ROOT), env=read_env(),
-                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=1800)
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=1800, creationflags=NO_WINDOW)
         out = (p.stdout or b"").decode("utf-8", errors="replace")
         urls = re.findall(r"https://[a-z0-9]+\.matlas-ath\.pages\.dev", out)
         if p.returncode != 0 or not urls:
@@ -254,6 +255,13 @@ def main() -> int:
     try:
         log(f"========== 自动发布开始 {runid} ==========")
         write_last(info)
+        # 被历史超时强杀的运行来不及执行 finally，启动时顺手清理超过2小时的旧 Next 备份。
+        try:
+            for old in (ROOT / ".tmp").glob("next-old-auto-*"):
+                if old.is_dir() and time.time() - old.stat().st_mtime > 7200:
+                    shutil.rmtree(old, ignore_errors=True)
+        except OSError:
+            pass
         # 1) Python strict
         if not run("Python strict 构建", [str(PY), "build.py", "--strict"], timeout=2700):
             return 1
@@ -278,7 +286,7 @@ def main() -> int:
                    timeout=1800):
             return 1
         # 4) 数据/视觉门；只允许纯数据驱动样本更新基线，其余回归必须阻断
-        gate = subprocess.run([str(PY), "deploy_gh.py", "sync"], cwd=str(ROOT), stdout=subprocess.PIPE,
+        gate = subprocess.run([str(PY), "deploy_gh.py", "sync"], cwd=str(ROOT), stdout=subprocess.PIPE, creationflags=NO_WINDOW,
                               stderr=subprocess.STDOUT, timeout=600)
         out = (gate.stdout or b"").decode("utf-8", errors="replace")
         if gate.returncode != 0:

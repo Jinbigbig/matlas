@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 NEXT_SITE = ROOT / ".publish" / "matlas-site"   # Next.js 迁移产物
 PUB = ROOT / ".publish"                          # gh-pages 工作树
+NO_WINDOW = getattr(__import__("subprocess"), "CREATE_NO_WINDOW", 0)
 
 
 def visual_gate():
@@ -29,7 +30,7 @@ def visual_gate():
     script = ROOT / "prototype" / "next-match" / "visual" / "regress.mjs"
     if not script.exists():
         return
-    p = subprocess.run(["node", str(script), "--dir", str(NEXT_SITE)], cwd=str(ROOT))
+    p = subprocess.run(["node", str(script), "--dir", str(NEXT_SITE)], cwd=str(ROOT), creationflags=NO_WINDOW)
     if p.returncode != 0:
         print("[!] 像素回归未通过，已阻断发布。确认是有意改版后运行: "
               "node prototype/next-match/visual/regress.mjs --dir .publish/matlas-site --update",
@@ -47,7 +48,7 @@ def sync():
 
     # 1) 校验当前分支必须是 gh-pages
     import subprocess
-    cur = subprocess.check_output(["git", "-C", str(PUB), "rev-parse", "--abbrev-ref", "HEAD"], text=True).strip()
+    cur = subprocess.check_output(["git", "-C", str(PUB), "rev-parse", "--abbrev-ref", "HEAD"], text=True, creationflags=NO_WINDOW).strip()
     if cur != "gh-pages":
         print(f"[!] .publish 当前在 '{cur}'，不是 gh-pages，拒绝写入", file=sys.stderr)
         sys.exit(1)
@@ -101,6 +102,11 @@ def sync():
         else:
             snap_keep.rename(live)
             print("[gh] 实时快照已恢复")
+        # rename 只移走子目录，外层 matlas-gh-snap-* 空壳必须一并删除，避免每次累积。
+        try:
+            snap_keep.parent.rmdir()
+        except OSError:
+            pass
 
     # 6) .nojekyll
     (PUB / ".nojekyll").touch()
@@ -110,6 +116,8 @@ def sync():
     ok_next = "/_next/static" in html
     ok_snap = (PUB / "data" / "live" / "2026-12-15.json").exists()
     print(f"[gh] 产物组装完成：Next标记={'是' if ok_next else '否'} 实时快照={'在' if ok_snap else '缺失!'}")
+    # 旧页面已完整替换且校验通过；trash 只是被移走的旧构建（git 里仍有历史），此时删除释放约5GB/次。
+    shutil.rmtree(trash, ignore_errors=True)
 
 
 if __name__ == "__main__":
