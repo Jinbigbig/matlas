@@ -148,7 +148,13 @@ def publish_gh(runid: str) -> str:
         return ""
     head = git_pub(["rev-parse", "--short", "HEAD"]).stdout.decode("utf-8", "replace").strip()
     for i in range(4):
-        p = git_pub(["push", "origin", "gh-pages"], timeout=240)
+        try:
+            # 大仓库（数万文件、含实时快照持续提交）推送常超过4分钟；2026-12-28 多次 240s 超时把整条链卡在 CF 之前。
+            p = git_pub(["push", "origin", "gh-pages"], timeout=1200)
+        except subprocess.TimeoutExpired:
+            log(f"GH push 第{i + 1}次超过1200s，检查远端后重试")
+            time.sleep(8)
+            continue
         if p.returncode == 0:
             log(f"GH 已推送 {head}")
             return head
