@@ -1211,3 +1211,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 根因1（最大）：Git松散对象未打包。自动发布每次git add -A为新静态页/实时快照写数十万loose objects；此前为躲避自动repack尾延迟，在auto_publish提交加maintenance.auto=false/gc.auto=0，长期只写不打包，loose膨胀到51.82GB，packed仅9.1GB。被超时杀的git还留tmp_obj/tmp_pack垃圾（当前小71MB但说明中断风险）。
 - 根因2：gh-pages2408个历史提交保存多轮13k+页整站与频繁实时快照，每次改动大多新内容难以delta压缩，历史天然偏大；`.publish`是它的检出工作树4.8GB（正常当前线上副本），`.next-live-final`是待下次同步的Next构建2.6GB，`.tmp/next-old-auto-20261231-121308`是当前活动自动发布正在用的旧构建回滚备份6.96GB（完成后自删，不应现在手动删）。源码/data/assets只约0.5GB，不是问题。
 - 处理建议：停止/等待当前自动发布完成后，独占执行`git gc --prune=now`或`git repack -Adf --window=250 --depth=50`把loose可达对象打包并清不可达；需预留至少相当于现有pack+新pack/临时空间（当前D剩11GB偏紧，应先释放当前7GB备份或外部空间）。未来不能永久gc.auto=0；应改为低频计划维护（如每日/每周git maintenance run --task=gc）或每次发布后`git repack -d`但限流；还可对gh-pages历史做定期squash/重建保留少量最近提交并强推（先备份远端、会重写历史，需用户同意）。本次仅诊断，未在活动发布期间跑gc或改历史。
+---
+
+## 八十四、2026-12-31 下午（彻底回收Git空间：1,168,375松散对象→0，单个9.45GiB pack；D盘恢复约74GB；加每周自动维护）
+
+- 用户要求完美解决。先暂停matlas-lottery/matlas-cf-push计划任务并强停12:33误触发的新构建，删除可再生临时产物：`.publish/matlas-site`4.789GB（待同步副本）、`prototype/next-match/.next-live-final`5.511GB、`.tmp/next-old-auto-20261231-121308`6.957GB（超长路径PowerShell删不掉，用cmd rd成功）、`_site`。未动`.publish`受Git跟踪的线上版本提交，未动data源码资产。
+- `git prune --expire=now`清掉不可达松散只有约1GB；确认51GB主要仍是可达松散对象。随后独占`git gc --prune=now`（12:44:15→13:21，约37分钟，资源占用高属正常）；重新打包成**单个 pack-9bc731bddb07…pack＝9.354GB逻辑，git统计size-pack9.45GiB，in-pack3,339,711对象；loose count0、garbage0、packs1**。`.git`从61.085GB→约9.47GB，回收约51.6GB。
+- **D盘可用空间从清理前7.83GB→74.59GB**（删除临时产物约18GB＋Git回收约52GB）；C盘43.65GB。`.publish`用`git reset --hard HEAD`从紧凑对象库恢复27,754文件，status完全干净，HEAD=9a048aee8a4仍为最新线上提交，未改历史/未强推。当前顶层：.git9.474GB、.publish4.809GB、prototype0.314GB（node_modules/源码，旧Next已删可重建）、.tmp空、_site空；下次自动发布会重建_site/.next并自清旧备份。
+- 防复发：新增`scripts/git_maintenance.py`+Windows任务**matlas-git-maintenance每天03:30检查，实际每7天执行一次git gc --prune=now**（MATLAS_GIT_GC_INTERVAL可调）；与自动发布共用data/.auto_publish.lock互斥，遇发布跳过次日再判断；日志data/git_maintenance.log、状态data/.git_maintenance_state.json存before/after/duration。首次状态标为刚手动GC完成，due=false，不会立刻重复。恢复启用matlas-lottery、matlas-cf-push为Ready。提交代码/记录后最终验证git count0 loose/1 pack，无锁无活动自动构建。
