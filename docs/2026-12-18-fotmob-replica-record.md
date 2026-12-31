@@ -1203,3 +1203,11 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 当前run20261228-140718在14:44:56终于GH push成功`1ab696c6df1`，约14:47到CF阶段又报「wrangler不存在 C:\...\npm-cache\_npx\32026684e21afda6\...\wrangler.js」。旧npx缓存哈希目录320…不知何时被清理/重建（C:\Users\Jin\AppData\Local\npm-cache在14:50检查时甚至不存在，后npx重新生成到**612146f84f1ddf77**）。auto_publish.deploy_cf硬编码旧hash导致找不到wrangler；修：动态glob `%LOCALAPPDATA%\npm-cache\_npx\*\node_modules\wrangler\bin\wrangler.js`取最新mtime（提交1162c84186a，main）。期间新run145223又自动开始，已停掉以免重复占用，按当前stamp重置state防冷却内重跑。
 - 已用npx wrangler@4.175.0重新建立缓存并确认路径；用已成功构建的`.publish/matlas-site`version1798438038执行auto_publish.deploy_cf（动态发现wrangler，清理10147张未引用头像后）约14:52:20开始→15:10:11完成1070s，获最终CF **https://757ecd0b.matlas-ath.pages.dev**。首次version请求超时，重试成功返回version1798438038/built1798438108，与GH在线版本及本地一致；CF首页HTTP200 len384927含新版本资源查询；`data/.auto_publish_last.json`记恢复ok。暂存.publish/matlas-site-cf已自动删除、无gh trash/snap残留。
 - 结论：CF更新的内容已备好，卡在两处cf之前/之内的路径/超时：1）GH push240s上限（之前多轮失败）2）npx缓存hash硬编码（本轮GH成功后失败）。均已改动态/长超时。次日自动发布可直接使用这些修复。
+---
+
+## 八十三、2026-12-31 中午（项目占用过大根因：.git大量松散对象；gh-pages全站快照历史）
+
+- 用户问项目占用过大原因。12:25实测：D盘剩11.51GB；项目目录顶层 `.git` **61.085GB**、`.tmp`6.957GB、`.publish`4.8GB、`prototype`2.156GB（`.next-live-final`2.643GB逻辑）、`_site`0.976GB、data0.311GB、assets0.195GB，其余小。`.git`内objects61.079GB；`git count-objects -vH`：loose **1,168,375个/51.82GiB**，in-pack2,189,074/9.10GiB，packs7，garbage21/71.13MiB，另有tmp_pack等残留。`git rev-list --count main=714`，`gh-pages=2408`；最新gh-pages9a048aee8a4（12-31 08:38实时快照）。
+- 根因1（最大）：Git松散对象未打包。自动发布每次git add -A为新静态页/实时快照写数十万loose objects；此前为躲避自动repack尾延迟，在auto_publish提交加maintenance.auto=false/gc.auto=0，长期只写不打包，loose膨胀到51.82GB，packed仅9.1GB。被超时杀的git还留tmp_obj/tmp_pack垃圾（当前小71MB但说明中断风险）。
+- 根因2：gh-pages2408个历史提交保存多轮13k+页整站与频繁实时快照，每次改动大多新内容难以delta压缩，历史天然偏大；`.publish`是它的检出工作树4.8GB（正常当前线上副本），`.next-live-final`是待下次同步的Next构建2.6GB，`.tmp/next-old-auto-20261231-121308`是当前活动自动发布正在用的旧构建回滚备份6.96GB（完成后自删，不应现在手动删）。源码/data/assets只约0.5GB，不是问题。
+- 处理建议：停止/等待当前自动发布完成后，独占执行`git gc --prune=now`或`git repack -Adf --window=250 --depth=50`把loose可达对象打包并清不可达；需预留至少相当于现有pack+新pack/临时空间（当前D剩11GB偏紧，应先释放当前7GB备份或外部空间）。未来不能永久gc.auto=0；应改为低频计划维护（如每日/每周git maintenance run --task=gc）或每次发布后`git repack -d`但限流；还可对gh-pages历史做定期squash/重建保留少量最近提交并强推（先备份远端、会重写历史，需用户同意）。本次仅诊断，未在活动发布期间跑gc或改历史。
