@@ -289,6 +289,9 @@ def main() -> int:
                     shutil.rmtree(dist, ignore_errors=True)
                 shutil.move(str(backup), str(dist))
             return 1
+        # Next 已成功产出完整新 dist，旧回滚备份不再需要；在同步/CF前就释放约7GB，避免一直压盘到整轮结束。
+        if backup.exists():
+            shutil.rmtree(backup, ignore_errors=True)
         # 3) sync_next.ps1
         ps = shutil.which("powershell.exe") or r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
         if not run("sync Next → .publish", [ps, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ROOT / "sync_next.ps1")],

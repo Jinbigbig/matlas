@@ -22,6 +22,8 @@ STATE = DATA / ".git_maintenance_state.json"
 LOG = DATA / "git_maintenance.log"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 INTERVAL = int(os.environ.get("MATLAS_GIT_GC_INTERVAL", str(7 * 86400)))
+COUNT_THRESHOLD = int(os.environ.get("MATLAS_GIT_GC_LOOSE_COUNT", "100000"))
+GIB_THRESHOLD = float(os.environ.get("MATLAS_GIT_GC_LOOSE_GIB", "3"))
 
 
 def log(msg: str) -> None:
@@ -49,14 +51,37 @@ def acquire() -> bool:
         return False
 
 
+def loose_stats() -> tuple[int, float]:
+    """读取当前松散对象数量和大小（GiB）；只做本地统计，很快。"""
+    p = subprocess.run(["git", "-C", str(ROOT), "count-objects", "-v"], stdout=subprocess.PIPE,
+                       stderr=subprocess.DEVNULL, timeout=180, creationflags=NO_WINDOW)
+    vals: dict[str, str] = {}
+    for line in (p.stdout or b"").decode("utf-8", "replace").splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            vals[k.strip()] = v.strip()
+    try:
+        return int(vals.get("count") or 0), int(vals.get("size") or 0) / (1024 * 1024)
+    except ValueError:
+        return 0, 0.0
+
+
 def main() -> int:
     now = time.time()
     st = read_state()
     last = float(st.get("last_success") or 0)
+    loose_count, loose_gib = loose_stats()
+    age_due = now >= last + INTERVAL
+    count_due = loose_count >= COUNT_THRESHOLD
+    size_due = loose_gib >= GIB_THRESHOLD
+    due = age_due or count_due or size_due
     if "--status" in sys.argv:
-        print(json.dumps({"last_success": last, "next_due": last + INTERVAL, "due": now >= last + INTERVAL, "state": st}, ensure_ascii=False))
+        print(json.dumps({"last_success": last, "next_due": last + INTERVAL, "due": due,
+                          "loose_count": loose_count, "loose_gib": loose_gib,
+                          "count_threshold": COUNT_THRESHOLD, "gib_threshold": GIB_THRESHOLD,
+                          "age_due": age_due, "count_due": count_due, "size_due": size_due, "state": st}, ensure_ascii=False))
         return 0
-    if "--force" not in sys.argv and now < last + INTERVAL:
+    if "--force" not in sys.argv and not due:
         return 0
     if not acquire():
         log("skip: auto publication is running")
@@ -68,7 +93,7 @@ def main() -> int:
                                stderr=subprocess.DEVNULL, timeout=180, creationflags=NO_WINDOW)
             return (p.stdout or b"").decode("utf-8", "replace").strip().replace("\n", " | ")
         before = count()
-        log(f"gc start before: {before}")
+        log(f"gc start reason=count:{loose_count} sizeGiB:{loose_gib:.2f} age_due={age_due} count_due={count_due} size_due={size_due} before: {before}")
         p = subprocess.run(["git", "-C", str(ROOT), "gc", "--prune=now"], stdout=subprocess.PIPE,
                            stderr=subprocess.STDOUT, timeout=7200, creationflags=NO_WINDOW)
         tail = (p.stdout or b"").decode("utf-8", "replace")[-1200:]

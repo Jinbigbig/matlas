@@ -1219,3 +1219,12 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - `git prune --expire=now`清掉不可达松散只有约1GB；确认51GB主要仍是可达松散对象。随后独占`git gc --prune=now`（12:44:15→13:21，约37分钟，资源占用高属正常）；重新打包成**单个 pack-9bc731bddb07…pack＝9.354GB逻辑，git统计size-pack9.45GiB，in-pack3,339,711对象；loose count0、garbage0、packs1**。`.git`从61.085GB→约9.47GB，回收约51.6GB。
 - **D盘可用空间从清理前7.83GB→74.59GB**（删除临时产物约18GB＋Git回收约52GB）；C盘43.65GB。`.publish`用`git reset --hard HEAD`从紧凑对象库恢复27,754文件，status完全干净，HEAD=9a048aee8a4仍为最新线上提交，未改历史/未强推。当前顶层：.git9.474GB、.publish4.809GB、prototype0.314GB（node_modules/源码，旧Next已删可重建）、.tmp空、_site空；下次自动发布会重建_site/.next并自清旧备份。
 - 防复发：新增`scripts/git_maintenance.py`+Windows任务**matlas-git-maintenance每天03:30检查，实际每7天执行一次git gc --prune=now**（MATLAS_GIT_GC_INTERVAL可调）；与自动发布共用data/.auto_publish.lock互斥，遇发布跳过次日再判断；日志data/git_maintenance.log、状态data/.git_maintenance_state.json存before/after/duration。首次状态标为刚手动GC完成，due=false，不会立刻重复。恢复启用matlas-lottery、matlas-cf-push为Ready。提交代码/记录后最终验证git count0 loose/1 pack，无锁无活动自动构建。
+---
+
+## 八十五、2027-01-01 晚（GC后约31小时又涨：固定7天周期不匹配日产25GB；改阈值触发并第二次回收）
+
+- 用户反馈空间又占用。20:39实测 D剩29.81GB：.git34.68GB（loose572,665个/25.22GiB，pack仍9.45GiB）；.tmp7.004GB活跃旧Next备份、.publish9.641GB（其中matlas-site待同步副本4.819GB）、prototype7.318GB（.next-live-final7.004GB）、_site0.955GB。自动12?—实际20:34刚完成Next、20:36sync、20:38视觉门，正要commit。
+- 根因：上一轮维护`git_maintenance.py`只看last_success+7天，不看实际松散对象量；自动发布一天多产生25GB loose，7天阈值根本来不及。另备份到整轮结束才清、待同步副本/构建副本也占约20GB是运行期峰值。
+- 处置：暂停lottery/cf_push，强停自动run，删除可再生.publish/matlas-site、.next-live-final、.tmp、_site；D29.77→50.03GB。**改git_maintenance.py为体积/数量阈值**：count>=100,000 或 loose>=3GiB 或 age>=7天即触发，--status输出count/size和各due；任务matlas-git-maintenance从每日1次改**每12小时**检查（03:30/15:30左右）。它独占data/.auto_publish.lock，自动发布看到锁会跳过，已实际验证第二进程见锁skip。
+- 用维护脚本`--force`真实跑：20:46:23开始（锁owner79660），log reason=count:575336 sizeGiB:25.47 count_due=True size_due=True；21:18:28 `gc OK 1955s`：loose575,365/25.47GiB→count5/511KiB，pack 1个9.69GiB，in-pack3,911,581；garbage0。state自动写last_success/duration/before/after，--status due=false。D回收至约66GB；清理时发现旧被杀auto留下孤儿`git add -A`进程20124/79288持index.lock，已Kill并删stale lock，`git -C .publish reset --hard HEAD`恢复27,794文件到最新0dbc29e31ff，线上工作树可用。
+- 另优化auto_publish：Next构建成功后立即删除旧回滚备份（原来一直保留到CF完成，平白多占7GB几十分钟）。重新启用lottery/cf_push，后台自动会重建_site/.next/matlas-site等运行期文件；稳态基线预计.git约10GB+.publish4.8GB+prototype(node+next)约7GB，备份仅在Next构建阶段短暂存在。之后维护每12h按阈值打包，避免再次堆积到数十GB。
