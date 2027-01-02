@@ -103,6 +103,9 @@ def version_due() -> bool:
         st = json.loads(STATE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         st = {}
+    # 全站自动发布独立于分钟采集任务运行；期间不重复跑引擎/导入，也绝不阻塞实时比分采集。
+    if (ROOT / "data" / ".auto_publish.lock").exists():
+        return False
     if _stamp() == st.get("stamp"):
         return False
     if time.time() - float(st.get("at") or 0) < COOLDOWN:
@@ -144,7 +147,6 @@ def run_version() -> bool:
         ("引擎", [str(PY), "-m", "matlas.engine.run"]),
         ("导入", [str(PY), "import_data.py"]),
         ("评分注入", [str(PY), "-m", "matlas.enrich_squads"]),
-        ("全站自动发布", [str(PY), str(ROOT / "scripts" / "auto_publish.py")]),
     ]
     for label, cmd in steps:
         t0 = time.time()
@@ -164,10 +166,21 @@ def run_version() -> bool:
             return False
         vlog(f"[version] {label} 完成（{time.time() - t0:.0f}s）: {tail[:160]}")
         print(f"[version] {label} 完成（{time.time() - t0:.0f}s）: {tail[:100]}")
-    STATE.write_text(json.dumps({"stamp": run_stamp, "results": run_results,
-                                 "at": time.time()}, ensure_ascii=False),
-                     encoding="utf-8")
-    return True
+    # 全量构建+Next+GH+CF约一小时，不能在本每分钟任务进程里同步等待；否则实时比分/赛程的分钟采集会被饿死。
+    # 触发无触发器的独立计划任务 matlas-auto-publish（pythonw隐藏）。成功后由 auto_publish 自己写回开始指纹。
+    try:
+        trig = subprocess.run(["schtasks.exe", "/Run", "/TN", "matlas-auto-publish"],
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30,
+                              creationflags=_NO_WINDOW)
+        if trig.returncode != 0:
+            out = (trig.stdout or b"").decode("utf-8", "replace").strip()
+            vlog(f"[version] 触发独立自动发布失败 exit={trig.returncode}: {out[-200:]}")
+            return False
+        vlog(f"[version] 已触发独立全站自动发布任务（开始指纹 {run_stamp}）")
+        return True
+    except Exception as ex:  # noqa: BLE001
+        vlog(f"[version] 触发独立自动发布异常: {type(ex).__name__}: {ex}")
+        return False
 
 
 def main() -> int:

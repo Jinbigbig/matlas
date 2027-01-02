@@ -43,6 +43,7 @@ CORE_FIELDS = ("match_id", "status", "score", "half", "goals")
 SKIP_FIELDS = {"updated", "odds", "odds_ticks", "trend_html", "odds_full"}
 
 STATE_FILE = ROOT / "data" / ".cf_push_state.json"
+GIT_PUBLISH_LOCK = ROOT / "data" / ".git_publish.lock"
 PUB = ROOT / ".publish"
 
 # 静态快照唯一落点：GH 站那份（.publish → gh-pages）。CF 站靠 KV，
@@ -257,7 +258,7 @@ def window_dates(days: int) -> list[str]:
     return [(base + dt.timedelta(days=i)).isoformat() for i in range(days)]
 
 
-def push_gh_snapshot(days: int = 3, *, publish: bool = True) -> bool:
+def _push_gh_snapshot_body(days: int = 3, *, publish: bool = True) -> bool:
     """把实时快照写到唯一落点 GH（.publish/data/live → gh-pages），不写 CF 静态。
 
     无条件写入（手动 update_live 用）；是否触发由调用方判断。
@@ -266,10 +267,6 @@ def push_gh_snapshot(days: int = 3, *, publish: bool = True) -> bool:
     if not (PUB / ".git").exists():
         print("[snapshot] 未找到 .publish 工作树，跳过", file=sys.stderr)
         return False
-    # 自动发布正在组装/校验完整站点时不要往同一工作树写快照并提交，避免 index.lock 与半同步竞态。
-    if (ROOT / "data" / ".auto_publish.lock").exists():
-        print("[snapshot] 全站自动发布进行中，本轮快照暂缓")
-        return True
     SNAP_DIR.mkdir(parents=True, exist_ok=True)
     wrote = []
     for d in window_dates(days):
@@ -305,6 +302,38 @@ def push_gh_snapshot(days: int = 3, *, publish: bool = True) -> bool:
         return False
     print(f"[snapshot] 已发布 {','.join(wrote)} → gh-pages")
     return True
+
+
+def push_gh_snapshot(days: int = 3, *, publish: bool = True) -> bool:
+    """实时快照提交与全站发布只在改写 .publish 的短窗口互斥；长时间构建/CF上传不再挡住实时数据。"""
+    if not publish:
+        return _push_gh_snapshot_body(days=days, publish=False)
+    fd = None
+    try:
+        fd = os.open(str(GIT_PUBLISH_LOCK), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.write(fd, f"{os.getpid()} cf-snapshot\n".encode())
+        os.close(fd)
+        fd = None
+    except FileExistsError:
+        try:
+            if time.time() - GIT_PUBLISH_LOCK.stat().st_mtime > 1800:
+                GIT_PUBLISH_LOCK.unlink(missing_ok=True)
+            else:
+                print("[snapshot] 全站发布正在提交 Git 的短窗口，本轮快照暂缓")
+                return False
+        except OSError:
+            return False
+    except OSError:
+        return False
+    try:
+        return _push_gh_snapshot_body(days=days, publish=True)
+    finally:
+        if fd is not None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        GIT_PUBLISH_LOCK.unlink(missing_ok=True)
 
 
 def freeze_snapshot(st: dict) -> bool:

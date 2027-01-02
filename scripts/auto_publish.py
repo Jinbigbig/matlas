@@ -2,8 +2,9 @@
 # -*- coding: utf-8 -*-
 """数据变化后的完整自动发布：Python strict → Next build → sync → 视觉门 → GH → CF。
 
-由 scripts/collect_lottery.py::run_version 调用。全过程持有 data/.auto_publish.lock，
-阻止每分钟新起的重复发布；cf_push.push_gh_snapshot 见到该锁会暂缓快照提交。
+由 scripts/collect_lottery.py::run_version 触发的独立计划任务 matlas-auto-publish 执行。
+全过程持有 data/.auto_publish.lock 阻止重复全量发布，但不阻塞分钟级实时采集；
+仅在同步/校验/提交 .publish 的短窗口另持 data/.git_publish.lock，和实时快照提交互斥。
 每一步输出与失败原因追加到 data/auto_publish.log 和 data/.auto_publish_last.json。
 """
 from __future__ import annotations
@@ -25,6 +26,7 @@ PAGE = PUB / "matlas-site"
 STAGE = PUB / "matlas-site-cf"
 NEXT = ROOT / "prototype" / "next-match"
 LOCK = ROOT / "data" / ".auto_publish.lock"
+GIT_LOCK = ROOT / "data" / ".git_publish.lock"
 LOG = ROOT / "data" / "auto_publish.log"
 LAST = ROOT / "data" / ".auto_publish_last.json"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -260,6 +262,12 @@ def main() -> int:
     runid = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     t0 = time.time()
     info: dict = {"runid": runid, "started": dt.datetime.now().isoformat(), "ok": False}
+    # 版本状态由实际完成构建发布的 auto_publish 写回，采集父进程只负责快速触发，不再阻塞分钟实时任务。
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import collect_lottery as _collector
+    start_stamp = _collector._stamp()
+    start_results = _collector._results_mtime()
+    git_lock_held = False
     backup = ROOT / ".tmp" / f"next-old-auto-{runid}"
     try:
         log(f"========== 自动发布开始 {runid} ==========")
@@ -298,6 +306,27 @@ def main() -> int:
                    timeout=1800):
             return 1
         # 4) 数据/视觉门；只允许纯数据驱动样本更新基线，其余回归必须阻断
+        # 仅在真正改写 .publish / 提交 Git 的短窗口持有 git_publish.lock；构建与CF上传期间允许实时快照正常提交。
+        for _try in range(360):
+            try:
+                _fd = os.open(str(GIT_LOCK), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(_fd, f"{os.getpid()} auto-publish\n".encode())
+                os.close(_fd)
+                git_lock_held = True
+                break
+            except FileExistsError:
+                try:
+                    if time.time() - GIT_LOCK.stat().st_mtime > 1800:
+                        GIT_LOCK.unlink(missing_ok=True)
+                        continue
+                except OSError:
+                    pass
+                time.sleep(5)
+            except OSError:
+                break
+        if not git_lock_held:
+            log("等待 git_publish.lock 超时，发布稍后重试")
+            return 1
         gate = subprocess.run([str(PY), "deploy_gh.py", "sync"], cwd=str(ROOT), stdout=subprocess.PIPE, creationflags=NO_WINDOW,
                               stderr=subprocess.STDOUT, timeout=600)
         out = (gate.stdout or b"").decode("utf-8", errors="replace")
@@ -325,11 +354,16 @@ def main() -> int:
         if not commit:
             return 1
         info["gh_commit"] = commit
+        # GH 提交完成即释放 Git 写锁，快照任务可继续提交；CF 使用已准备好的静态产物，不再改 .publish。
+        GIT_LOCK.unlink(missing_ok=True)
+        git_lock_held = False
         # 6) CF
         url = deploy_cf(runid)
         if not url:
             return 1
         info.update({"ok": True, "cf_url": url, "duration_s": round(time.time() - t0)})
+        _collector.STATE.write_text(json.dumps({"stamp": start_stamp, "results": start_results,
+                                                "at": time.time()}, ensure_ascii=False), encoding="utf-8")
         write_last(info)
         log(f"========== 自动发布成功 {runid}: GH {commit} / CF {url} / {info['duration_s']}s ==========")
         return 0
@@ -346,6 +380,8 @@ def main() -> int:
                 shutil.rmtree(backup, ignore_errors=True)
         except OSError:
             pass
+        if git_lock_held:
+            GIT_LOCK.unlink(missing_ok=True)
         LOCK.unlink(missing_ok=True)
 
 
