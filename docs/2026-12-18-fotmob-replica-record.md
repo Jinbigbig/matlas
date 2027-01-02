@@ -1240,3 +1240,13 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 17:18:09 scheduled auto run20270102-171809已加载17:17修正版rules。17:25:09 Python strict成功：113交易日/1375场/3868文件，红线自检0违规，用时414s。17:44:32 Next build成功1164s；17:46:55 sync完成13806页128s；视觉门首轮数据样本home/home-fav/home-cal/league-epl/matches更新后复核17/17PASS。
 - 18:01:08自动git push GH成功`2be47c41f95`（长推送最终在1200s超时内完成）；CF staging清10184图，18:03:32开始deploy，18:21:01完成1049s：**https://1aa93fa5.matlas-ath.pages.dev**；18:21:08自动发布成功，总3780s，`.auto_publish_last.json ok=true`，lock已释放。GH/CF/local version均**1798881489/built1798881572**，state写回开始指纹at18:21:08。
 - matlas-lottery/cf-push/git-maintenance均Ready；D盘余约35.55GB（自动重建working set已恢复）。主修复提交3728e20b222。今天比赛数据其实已在源，只是这条新闻正常汉语导致规则误杀；现整链全自动完成更新。
+---
+
+## 八十八、2027-01-02 晚（实时数据停更：长全量构建同步阻塞分钟采集，锁误挡GH实时快照）
+
+- 21:10接用户反馈“实时数据出问题了？”。当时 `data/fotmob_live.json`/`live_scores.json` mtime停20:29，但21:10；`matlas-cf-push`每分钟仍写CF KV，`.publish/data/live/2027-01-02.json`停在20:23:20；`.auto_publish.lock`所有者为20:29:10启动的auto run。
+- 根因一：`collect_lottery.py::run_version`最后一步同步`subprocess.run(auto_publish.py)`。auto整轮Python+Next+Gate+GH+CF耗时3350s~3934s；分钟任务matlas-lottery在整轮期间被父进程占住，不能启动下一分钟实例，`_fetch_fixtures.py`、`_fetch_live_scores.py`、`_fetch_fotmob_live.py`全部停摆约1小时。auto本身并不坏，20:29那轮21:25成功：GH2029253c093 / CF https://4a0ecf8e.matlas-ath.pages.dev / 3350s。
+- 根因二：`cf_push.push_gh_snapshot`见`.auto_publish.lock`时直接`return True`并写“暂缓”，调用者随后更新`last_gh_snapshot`，把“没推”误当成功；GH实时快照停在旧版本。另外旧方案全轮持auto锁，太长。
+- 修复（提交 b2654b5d320）：①collect_lottery.version_due遇auto锁直接False；run_version只保留引擎/导入/评分注入（合计仅几秒），随后`schtasks /Run /TN matlas-auto-publish`触发独立pythonw计划任务，立即返回，不写STATE。②新注册无触发器任务 matlas-auto-publish：pythonw `D:\matlas\scripts\auto_publish.py`、工作目录D:\matlas、隐藏、IgnoreNew、3h上限；成功由auto自己写回它开始时的指纹/时间，失败不推进可下轮重试。③auto_publish构建后仍持`.auto_publish.lock`防重复全量发布，但只在sync/gate/commit/push Git的短窗口持新`.git_publish.lock`，GH push成功立即释放，CF上传期间允许实时快照提交。④cf_push恢复真正发送：删掉对auto锁的跳过，改为O_EXCL抢`.git_publish.lock`，仅全站改.publish/提交的短窗口暂缓且返回False；陈旧>1800s清理，dry-run不受锁影响。
+- 回收验证：21:24:20（旧auto仍持锁、正在CF上传）新cf_push已成功写出并推送实时快照`a3237b12065`；21:25:00旧auto成功并释放锁；21:25–21:26 `fotmob_live.json`恢复到21:26:09、`live_scores.json`到21:26:03，CF KV ts继续每分钟更新，GH实时快照继续提交。说明不再需要等整轮结束才更新实时。
+- 新架构自然触发实证：上一轮成功把STATE.at设为21:25，30min冷却到21:55。21:55:08–11 分钟任务matlas-lottery自动跑引擎/导入/评分注入共3秒，日志写“已触发独立全站自动发布任务（开始指纹 odds_full.json:1798898088|...）”，随后立即退出；无触发器任务matlas-auto-publish变Running，21:55:11 auto新run 20270102-215511开始并写锁owner34272。全量构建仍在跑时，21:58/21:59 `fotmob_live.json` mtime持续刷新到21:59:03、`live_scores.json`到21:58:58，CF last_gh_snapshot到21:58:27、writes 74、live_ts到21:57:20，GH实时快照连续提交`e4c1cde18da`(21:51)/`7db5c8ab7f0`(21:58)，均说明长构建已不再饿死实时采集和GH快照。独立任务本轮后续GH/CF结果待收尾记录。
