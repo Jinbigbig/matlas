@@ -1228,3 +1228,10 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 处置：暂停lottery/cf_push，强停自动run，删除可再生.publish/matlas-site、.next-live-final、.tmp、_site；D29.77→50.03GB。**改git_maintenance.py为体积/数量阈值**：count>=100,000 或 loose>=3GiB 或 age>=7天即触发，--status输出count/size和各due；任务matlas-git-maintenance从每日1次改**每12小时**检查（03:30/15:30左右）。它独占data/.auto_publish.lock，自动发布看到锁会跳过，已实际验证第二进程见锁skip。
 - 用维护脚本`--force`真实跑：20:46:23开始（锁owner79660），log reason=count:575336 sizeGiB:25.47 count_due=True size_due=True；21:18:28 `gc OK 1955s`：loose575,365/25.47GiB→count5/511KiB，pack 1个9.69GiB，in-pack3,911,581；garbage0。state自动写last_success/duration/before/after，--status due=false。D回收至约66GB；清理时发现旧被杀auto留下孤儿`git add -A`进程20124/79288持index.lock，已Kill并删stale lock，`git -C .publish reset --hard HEAD`恢复27,794文件到最新0dbc29e31ff，线上工作树可用。
 - 另优化auto_publish：Next构建成功后立即删除旧回滚备份（原来一直保留到CF完成，平白多占7GB几十分钟）。重新启用lottery/cf_push，后台自动会重建_site/.next/matlas-site等运行期文件；稳态基线预计.git约10GB+.publish4.8GB+prototype(node+next)约7GB，备份仅在Next构建阶段短暂存在。之后维护每12h按阈值打包，避免再次堆积到数十GB。
+---
+
+## 八十六、2027-01-02 下午（今天比赛没更新：strict红线把新闻“值得投入”误报为评级词“值得投”）
+
+- 17:16查：auto从17:02起严格构建exit2，报`[评级词漂移] 1项 news/2027-01-02-016-114972.html:46`。原文是网易红彩普通转会新闻「只要**值得投入**，钱就会花」，旧`GRADE_DRIFT`列表用子串包含，把“值得投”误命中“值得投入”；类似“值得投资/不建议投资”也会误报。违规导致strict拒绝，后续Next/GH/CF全部不执行，source数据已采到但线上仍旧日。
+- 修`matlas/rules.py`：评级词改`GRADE_DRIFT_RE`边界匹配 `推荐指数|买入评级|值得投(?![入资])|不建议投(?![资])|建议投注`；仍拦截真正评级漂移词，但放行“值得投入/值得投资/不建议投资”等正常汉语。单元抽查：值得投入False、值得投资False、不建议投资False、这只值得投True、不建议投True、推荐指数True、买入评级True、建议投注True。复扫已有_site：violations=0。
+- 定时任务17:18:09已自动启动新run20270102-171809（pythonw/collect/auto/build进程确认），等待它完成整链后核验今日页面和版本。

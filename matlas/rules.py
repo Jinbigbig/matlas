@@ -49,8 +49,11 @@ BETTING_WORDS = [
 # ---- §3.3 评级词表：只允许这几个词 ----
 ALLOWED_GRADES = ("可用", "慎用", "别跟")
 
-# 出现这些近似词说明词表走偏了
-GRADE_DRIFT = ["推荐指数", "买入评级", "值得投", "不建议投", "建议投注"]
+# 出现这些近似词说明词表走偏了。
+# 注意新闻正文里「值得投入」「值得投资」「不建议投资」是正常汉语，不能按子串误判成评级词「值得投」。
+GRADE_DRIFT_RE = re.compile(
+    r"推荐指数|买入评级|值得投(?![入资])|不建议投(?![资])|建议投注"
+)
 
 # ---- 概率渲染：搜集所有裸百分比 ----
 PERCENT_RE = re.compile(r"\d+(?:\.\d+)?%")
@@ -80,13 +83,16 @@ def _scan_text(rel: str, text: str, *, ignore_quoted_words: bool = True) -> list
             ("推演痕迹", REASONING_TRACE),
             ("说明句", EXPLAINER_SENTENCES),
             ("投注诱导", BETTING_WORDS),
-            ("评级词漂移", GRADE_DRIFT),
         ]
         for rule, words in checks:
             for w in words:
                 if w.lower() in low.lower():
                     out.append(Violation(rel, i, rule, (w, line.strip()[:120])[1]))
                     break
+        # 评级词用带否定前瞻的边界匹配，避免把新闻里的「值得投入」误报为「值得投」。
+        m = GRADE_DRIFT_RE.search(low)
+        if m:
+            out.append(Violation(rel, i, "评级词漂移", (m.group(0), line.strip()[:120])[1]))
     return out
 
 
