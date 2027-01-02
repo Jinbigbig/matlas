@@ -1235,3 +1235,8 @@ visual/regress.mjs          像素回归（18 样本，阈值 1.5%）
 - 17:16查：auto从17:02起严格构建exit2，报`[评级词漂移] 1项 news/2027-01-02-016-114972.html:46`。原文是网易红彩普通转会新闻「只要**值得投入**，钱就会花」，旧`GRADE_DRIFT`列表用子串包含，把“值得投”误命中“值得投入”；类似“值得投资/不建议投资”也会误报。违规导致strict拒绝，后续Next/GH/CF全部不执行，source数据已采到但线上仍旧日。
 - 修`matlas/rules.py`：评级词改`GRADE_DRIFT_RE`边界匹配 `推荐指数|买入评级|值得投(?![入资])|不建议投(?![资])|建议投注`；仍拦截真正评级漂移词，但放行“值得投入/值得投资/不建议投资”等正常汉语。单元抽查：值得投入False、值得投资False、不建议投资False、这只值得投True、不建议投True、推荐指数True、买入评级True、建议投注True。复扫已有_site：violations=0。
 - 定时任务17:18:09已自动启动新run20270102-171809（pythonw/collect/auto/build进程确认），等待它完成整链后核验今日页面和版本。
+## 八十七、2027-01-02 晚（评级词误报修复后自动整链成功：GH 2be47c41f95 / CF 1aa93fa5）
+
+- 17:18:09 scheduled auto run20270102-171809已加载17:17修正版rules。17:25:09 Python strict成功：113交易日/1375场/3868文件，红线自检0违规，用时414s。17:44:32 Next build成功1164s；17:46:55 sync完成13806页128s；视觉门首轮数据样本home/home-fav/home-cal/league-epl/matches更新后复核17/17PASS。
+- 18:01:08自动git push GH成功`2be47c41f95`（长推送最终在1200s超时内完成）；CF staging清10184图，18:03:32开始deploy，18:21:01完成1049s：**https://1aa93fa5.matlas-ath.pages.dev**；18:21:08自动发布成功，总3780s，`.auto_publish_last.json ok=true`，lock已释放。GH/CF/local version均**1798881489/built1798881572**，state写回开始指纹at18:21:08。
+- matlas-lottery/cf-push/git-maintenance均Ready；D盘余约35.55GB（自动重建working set已恢复）。主修复提交3728e20b222。今天比赛数据其实已在源，只是这条新闻正常汉语导致规则误杀；现整链全自动完成更新。
